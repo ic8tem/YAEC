@@ -10,9 +10,10 @@ Uscita: pa0ply.gz, testo UTF-8 compresso con gzip:
   <banda>\t<nominativo>\t<locator>\t<antenna>\t<potenza W>
 Uso: pa0ply.py <pa0ply.gz> [--bande 432,1296] [--sempre]
 """
-import datetime as dt, gzip, io, os, re, sys, urllib.request
+import datetime as dt, gzip, io, json, os, re, sys, time, urllib.request
 
 PAGINA = 'https://www.pa0ply.nl/eme-directory/'
+API = 'https://www.pa0ply.nl/wp-json/wp/v2/pages/438'   # la stessa pagina, senza la cache
 UA = 'YAEC EME calculator (https://github.com/ic8tem/YAEC), once a day'
 CALL = re.compile(r'^(?:[A-Z0-9]{1,3}/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}[A-Z](?:/[A-Z0-9]{1,4})?$')
 LOC = re.compile(r'^[A-R]{2}[0-9]{2}(?:[A-X]{2})?$', re.I)
@@ -22,7 +23,7 @@ NOMI = {432: r'432Mhz[^"/]*\.pdf', 1296: r'1296Mhz[^"/]*\.pdf', 2320: r'2320Mhz[
 
 
 def scarica(url):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,application/json,application/pdf,*/*'})
     return urllib.request.urlopen(req, timeout=90).read()
 
 
@@ -33,6 +34,29 @@ def collegamenti(html):
         if m:
             l[b] = m.group(1)
     return l
+
+
+def trova_collegamenti():
+    """collegamenti ai PDF delle bande. La pagina passa da una cache (LiteSpeed) che a volte risponde con una
+    pagina incompleta, senza i collegamenti: si riprova due volte e poi si legge la stessa pagina dalle API di WordPress."""
+    for tentativo in range(3):
+        try:
+            html = scarica(PAGINA).decode('utf-8', 'replace')
+            link = collegamenti(html)
+            print('pagina: %d byte, %d collegamenti' % (len(html), len(link)))
+            if link:
+                return link
+        except Exception as e:
+            print('pagina non letta (%s)' % e)
+        time.sleep(20)
+    try:
+        j = json.loads(scarica(API).decode('utf-8', 'replace'))
+        link = collegamenti(j.get('content', {}).get('rendered', ''))
+        print('API di WordPress: %d collegamenti' % len(link))
+        return link
+    except Exception as e:
+        print('API di WordPress non lette (%s)' % e)
+        return {}
 
 
 def watt(s):
@@ -135,8 +159,7 @@ def main():
             p = r.rstrip('\n').split('\t')
             if len(p) == 5:
                 vecchio.setdefault(int(p[0]), []).append(tuple(p[1:]))
-    html = scarica(PAGINA).decode('utf-8', 'replace')
-    link = collegamenti(html)
+    link = trova_collegamenti()
     nuovo, testa = {}, {}
     for b in bande:
         if b not in link:
