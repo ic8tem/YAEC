@@ -4058,6 +4058,7 @@ namespace LunaCalc
             "YAEC è stato aggiornato dalla versione {0} alla {1}.",
             "1.9.11 - Aggiornamento automatico silenzioso, come in YA-NEC: YAEC controlla GitHub all'avvio e ogni 30 minuti, scarica il pacchetto in background e ne controlla l'impronta SHA-256; su Windows si installa da solo quando chiudi il programma, su Linux, BSD e macOS la nuova versione parte al prossimo avvio, e un avviso dice da quale versione è stato aggiornato (i pacchetti .deb, .rpm, Arch e Slackware restano al gestore dei pacchetti). Il mio orizzonte: il riquadro viola della zona puntabile ha il minimo a scalini, grado per grado di azimut (il più alto fra il limite dell'antenna e il terreno), per la tua stazione e per il DX.",
             "1.9.12 - Meno CPU e meno memoria, con gli stessi calcoli: nella pagina In diretta le schede in alto e il pannello grande si ridisegnano solo quando cambia un valore visibile (l'orologio UTC ogni secondo), e in memoria si carica solo la lingua in uso; su Windows la CPU della pagina In diretta scende di circa il 60% e il picco di memoria all'avvio da circa 350 a circa 155 MB.",
+            "1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API.",
         };
     }
     static class Testi_EN
@@ -6045,6 +6046,7 @@ namespace LunaCalc
             "YAEC has been updated from version {0} to {1}.",
             "1.9.11 - Silent automatic update, as in YA-NEC: YAEC checks GitHub at start-up and every 30 minutes, downloads the package in the background and checks its SHA-256 fingerprint; on Windows it installs itself when you close the program, on Linux, BSD and macOS the new version starts at the next launch, and a message tells you which version it was updated from (.deb, .rpm, Arch and Slackware packages stay with the package manager). My horizon: the violet box of the pointable area has a stepped minimum, degree by degree of azimuth (the higher of the antenna limit and the terrain), for your station and for the DX.",
             "1.9.12 - Less CPU and less memory, with the same calculations: on the Live page the top cards and the large panel are redrawn only when a visible value changes (the UTC clock every second), and only the language in use is loaded into memory; on Windows the CPU of the Live page drops by about 60% and the memory peak at start-up from about 350 to about 155 MB.",
+            "1.9.13 - Stations to try: up to 432 MHz Dpol no longer subtracts from the S/N a loss computed as if Faraday rotation were zero (in reality it is unknown) and counts only as polarization risk, so it does not weigh twice on the index; at 1296 MHz it stays as before, because there Faraday is negligible. PA0PLY list: if the site answers with an incomplete page it retries and reads from its API.",
         };
     }
     static class Testi_DE
@@ -8032,6 +8034,7 @@ namespace LunaCalc
             "YAEC wurde von Version {0} auf {1} aktualisiert.",
             "1.9.11 - Stille automatische Aktualisierung wie in YA-NEC: YAEC prüft GitHub beim Start und alle 30 Minuten, lädt das Paket im Hintergrund herunter und prüft seinen SHA-256-Fingerabdruck; unter Windows installiert es sich beim Schließen des Programms, unter Linux, BSD und macOS startet die neue Version beim nächsten Aufruf, und ein Hinweis nennt die vorherige Version (.deb-, .rpm-, Arch- und Slackware-Pakete bleiben beim Paketmanager). Mein Horizont: Der violette Rahmen des anpeilbaren Bereichs hat ein gestuftes Minimum, Grad für Grad im Azimut (das höhere aus Antennengrenze und Gelände), für deine Station und für den DX.",
             "1.9.12 - Weniger CPU und weniger Speicher bei gleichen Berechnungen: Auf der Seite Live werden die oberen Karten und das große Feld nur neu gezeichnet, wenn sich ein sichtbarer Wert ändert (die UTC-Uhr jede Sekunde), und im Speicher wird nur die verwendete Sprache geladen; unter Windows sinkt die CPU der Seite Live um etwa 60 % und die Speicherspitze beim Start von etwa 350 auf etwa 155 MB.",
+            "1.9.13 - Stationen zum Ausprobieren: bis 432 MHz zieht Dpol vom S/N keinen Verlust mehr ab, der so berechnet wurde, als wäre die Faraday-Drehung null (in Wirklichkeit ist sie unbekannt), und zählt nur noch als Polarisationsrisiko, sodass es nicht doppelt auf den Index wirkt; bei 1296 MHz bleibt es wie bisher, weil Faraday dort vernachlässigbar ist. PA0PLY-Liste: Antwortet die Seite mit einer unvollständigen Seite, wird erneut versucht und über ihre API gelesen.",
         };
     }
     static class Testi_FR
@@ -10019,6 +10022,7 @@ namespace LunaCalc
             "YAEC a été mis à jour de la version {0} à la {1}.",
             "1.9.11 - Mise à jour automatique silencieuse, comme dans YA-NEC : YAEC interroge GitHub au démarrage et toutes les 30 minutes, télécharge le paquet en arrière-plan et vérifie son empreinte SHA-256 ; sous Windows il s'installe tout seul à la fermeture du programme, sous Linux, BSD et macOS la nouvelle version démarre au lancement suivant, et un message indique la version précédente (les paquets .deb, .rpm, Arch et Slackware restent au gestionnaire de paquets). Mon horizon : le cadre violet de la zone pointable a un minimum en escalier, degré par degré d'azimut (le plus élevé entre la limite de l'antenne et le terrain), pour ta station et pour le DX.",
             "1.9.12 - Moins de CPU et moins de mémoire, avec les mêmes calculs : sur la page En direct, les cartes du haut et le grand panneau ne sont redessinés que lorsqu'une valeur visible change (l'horloge UTC chaque seconde), et seule la langue utilisée est chargée en mémoire ; sous Windows, le CPU de la page En direct baisse d'environ 60 % et le pic de mémoire au démarrage passe d'environ 350 à environ 155 Mo.",
+            "1.9.13 - Stations à essayer : jusqu'à 432 MHz, Dpol ne retire plus du S/B une perte calculée comme si la rotation de Faraday était nulle (en réalité elle est inconnue) et ne compte plus que comme risque de polarisation, pour ne pas peser deux fois sur l'indice ; à 1296 MHz rien ne change, car Faraday y est négligeable. Liste de PA0PLY : si le site renvoie une page incomplète, on réessaie et on lit depuis son API.",
         };
     }
     static class Testi_ES
@@ -12006,6 +12010,7 @@ namespace LunaCalc
             "YAEC se ha actualizado de la versión {0} a la {1}.",
             "1.9.11 - Actualización automática silenciosa, como en YA-NEC: YAEC consulta GitHub al arrancar y cada 30 minutos, descarga el paquete en segundo plano y comprueba su huella SHA-256; en Windows se instala solo al cerrar el programa, en Linux, BSD y macOS la nueva versión arranca en el próximo inicio, y un aviso indica desde qué versión se actualizó (los paquetes .deb, .rpm, Arch y Slackware siguen con el gestor de paquetes). Mi horizonte: el recuadro violeta de la zona apuntable tiene el mínimo escalonado, grado a grado de acimut (el mayor entre el límite de la antena y el terreno), para tu estación y para el DX.",
             "1.9.12 - Menos CPU y menos memoria, con los mismos cálculos: en la página En directo las tarjetas superiores y el panel grande se redibujan solo cuando cambia un valor visible (el reloj UTC cada segundo), y en memoria se carga solo el idioma en uso; en Windows la CPU de la página En directo baja alrededor de un 60 % y el pico de memoria al arrancar pasa de unos 350 a unos 155 MB.",
+            "1.9.13 - Estaciones para probar: hasta 432 MHz el Dpol ya no resta de la S/R una pérdida calculada como si la rotación de Faraday fuera cero (en realidad no se conoce) y cuenta solo como riesgo de polarización, para no pesar dos veces en el índice; en 1296 MHz sigue como antes, porque allí Faraday es despreciable. Lista de PA0PLY: si el sitio responde con una página incompleta se reintenta y se lee desde su API.",
         };
     }
     static class Testi_PT
@@ -13993,6 +13998,7 @@ namespace LunaCalc
             "O YAEC foi atualizado da versão {0} para a {1}.",
             "1.9.11 - Atualização automática silenciosa, como no YA-NEC: o YAEC consulta o GitHub no arranque e a cada 30 minutos, descarrega o pacote em segundo plano e verifica a sua impressão SHA-256; no Windows instala-se sozinho ao fechar o programa, no Linux, BSD e macOS a nova versão arranca no próximo início, e um aviso indica a versão anterior (os pacotes .deb, .rpm, Arch e Slackware ficam com o gestor de pacotes). O meu horizonte: o quadro violeta da zona apontável tem o mínimo em degraus, grau a grau de azimute (o maior entre o limite da antena e o terreno), para a tua estação e para o DX.",
             "1.9.12 - Menos CPU e menos memória, com os mesmos cálculos: na página Em direto os cartões de cima e o painel grande só se redesenham quando muda um valor visível (o relógio UTC a cada segundo), e em memória carrega-se só a língua em uso; no Windows a CPU da página Em direto desce cerca de 60 % e o pico de memória no arranque passa de cerca de 350 para cerca de 155 MB.",
+            "1.9.13 - Estações a experimentar: até 432 MHz o Dpol já não tira da S/R uma perda calculada como se a rotação de Faraday fosse zero (na realidade não se conhece) e conta só como risco de polarização, para não pesar duas vezes no índice; em 1296 MHz fica como antes, porque aí Faraday é desprezável. Lista de PA0PLY: se o site responde com uma página incompleta, tenta-se de novo e lê-se pela sua API.",
         };
     }
     static class Testi_ZH
@@ -15980,6 +15986,7 @@ namespace LunaCalc
             "YAEC 已从 {0} 版更新到 {1} 版。",
             "1.9.11 - 与 YA-NEC 相同的静默自动更新：YAEC 在启动时及每 30 分钟检查 GitHub，在后台下载软件包并校验 SHA-256 指纹；Windows 上在关闭程序时自动安装，Linux、BSD 和 macOS 上新版本在下次启动时运行，并提示是从哪个版本更新的（.deb、.rpm、Arch 和 Slackware 软件包仍由包管理器更新）。我的地平线：可指向区域的紫色框下限按方位逐度呈阶梯状（取天线下限与地形中较高者），适用于你的电台和 DX。",
             "1.9.12 - 计算不变，CPU 和内存占用更少：实时页面顶部的卡片和大面板仅在可见数值变化时重绘（UTC 时钟每秒一次），内存中只加载当前使用的语言；在 Windows 上，实时页面的 CPU 占用下降约 60%，启动时的内存峰值从约 350 MB 降至约 155 MB。",
+            "1.9.13 - 值得尝试的电台：432 MHz 及以下，Dpol 不再按法拉第旋转为零的假设从信噪比中扣除损耗（实际上法拉第旋转未知），只作为极化风险计入，避免对指数重复扣分；1296 MHz 保持不变，因为那里法拉第旋转可忽略。PA0PLY 名单：网站返回不完整页面时会重试，并改从其 API 读取。",
         };
     }
     static class Testi_JA
@@ -17967,6 +17974,7 @@ namespace LunaCalc
             "YAEC はバージョン {0} から {1} に更新されました。",
             "1.9.11 - YA-NEC と同じサイレント自動更新：起動時と 30 分ごとに GitHub を確認し、バックグラウンドでパッケージをダウンロードして SHA-256 指紋を検証します。Windows ではプログラムを閉じると自動でインストールされ、Linux・BSD・macOS では次回起動時に新バージョンになり、どのバージョンから更新したかを表示します（.deb、.rpm、Arch、Slackware パッケージは引き続きパッケージマネージャーで更新）。自局の地平線：指向可能範囲の紫の枠の下限を方位 1 度ごとの階段状に（アンテナ下限と地形の高い方）、自局と DX の両方で表示。",
             "1.9.12 - 計算はそのままで CPU とメモリを削減：ライブページの上部カードと大きなパネルは、表示される値が変わったときだけ再描画し（UTC 時計は毎秒）、メモリには使用中の言語だけを読み込みます。Windows ではライブページの CPU が約 60% 減り、起動時のメモリのピークは約 350 MB から約 155 MB に下がりました。",
+            "1.9.13 - 試してみたい局：432 MHz までは、ファラデー回転をゼロとみなして計算した損失を Dpol で S/N から差し引くのをやめ（実際には不明なため）、偏波リスクとしてだけ数えるようにしました。指数に二重に効かないためです。1296 MHz ではファラデー回転が無視できるので従来どおりです。PA0PLY の名簿：サイトが不完全なページを返したら再試行し、API から読み込みます。",
         };
     }
     static class Testi_HI
@@ -19954,6 +19962,7 @@ namespace LunaCalc
             "YAEC संस्करण {0} से {1} में अपडेट हो गया है।",
             "1.9.11 - YA-NEC की तरह मौन स्वचालित अपडेट: YAEC शुरू होने पर और हर 30 मिनट में GitHub जाँचता है, पैकेज पृष्ठभूमि में डाउनलोड करता है और उसका SHA-256 फिंगरप्रिंट जाँचता है; Windows पर प्रोग्राम बंद करने पर अपने आप इंस्टॉल होता है, Linux, BSD और macOS पर नया संस्करण अगली बार शुरू होने पर चलता है, और एक संदेश बताता है कि किस संस्करण से अपडेट हुआ (.deb, .rpm, Arch और Slackware पैकेज पैकेज मैनेजर से ही अपडेट होते हैं)। मेरा क्षितिज: लक्ष्य-योग्य क्षेत्र के बैंगनी बॉक्स का न्यूनतम अब दिगंश के हर अंश पर सीढ़ीनुमा है (एंटीना सीमा और भूभाग में से ऊँचा), आपके स्टेशन और DX दोनों के लिए।",
             "1.9.12 - वही गणनाएँ, कम CPU और कम मेमोरी: लाइव पृष्ठ पर ऊपर के कार्ड और बड़ा पैनल तभी दोबारा बनते हैं जब कोई दिखने वाला मान बदलता है (UTC घड़ी हर सेकंड), और मेमोरी में केवल उपयोग की जा रही भाषा लोड होती है; Windows पर लाइव पृष्ठ का CPU लगभग 60% घटता है और शुरू होने पर मेमोरी का शिखर लगभग 350 से लगभग 155 MB हो जाता है।",
+            "1.9.13 - आज़माने के लिए स्टेशन: 432 MHz तक Dpol अब S/N से वह हानि नहीं घटाता जो फैराडे घूर्णन को शून्य मानकर निकाली जाती थी (वास्तव में वह अज्ञात है), और केवल ध्रुवण जोखिम के रूप में गिना जाता है, ताकि सूचकांक पर दो बार असर न पड़े; 1296 MHz पर पहले जैसा ही है, क्योंकि वहाँ फैराडे नगण्य है। PA0PLY की सूची: साइट अधूरा पृष्ठ दे तो दोबारा कोशिश होती है और उसके API से पढ़ा जाता है।",
         };
     }
     static class Testi_KO
@@ -21941,6 +21950,7 @@ namespace LunaCalc
             "YAEC가 {0} 버전에서 {1} 버전으로 업데이트되었습니다.",
             "1.9.11 - YA-NEC와 같은 무음 자동 업데이트: YAEC는 시작할 때와 30분마다 GitHub를 확인하고, 백그라운드에서 패키지를 내려받아 SHA-256 지문을 검사합니다. Windows에서는 프로그램을 닫을 때 자동으로 설치되고, Linux·BSD·macOS에서는 다음 실행 때 새 버전이 시작되며, 어느 버전에서 업데이트되었는지 알려 줍니다(.deb, .rpm, Arch, Slackware 패키지는 패키지 관리자로 업데이트). 내 지평선: 지향 가능 영역의 보라색 상자 하한이 방위각 1도마다 계단식입니다(안테나 하한과 지형 중 높은 값), 내 국과 DX 모두.",
             "1.9.12 - 계산은 같고 CPU와 메모리는 줄었습니다: 실시간 페이지의 위쪽 카드와 큰 패널은 보이는 값이 바뀔 때만 다시 그리며(UTC 시계는 매초), 메모리에는 사용 중인 언어만 불러옵니다. Windows에서 실시간 페이지의 CPU가 약 60% 줄고 시작 시 메모리 최고치가 약 350 MB에서 약 155 MB로 내려갑니다.",
+            "1.9.13 - 시도해 볼 국: 432 MHz까지는 패러데이 회전을 0으로 보고 계산한 손실을 Dpol로 S/N에서 빼지 않고(실제로는 알 수 없음) 편파 위험으로만 반영해 지수에 두 번 반영되지 않게 했습니다. 1296 MHz에서는 패러데이 회전이 무시할 만하므로 그대로입니다. PA0PLY 목록: 사이트가 불완전한 페이지를 보내면 다시 시도하고 API에서 읽습니다.",
         };
     }
     static class Testi_ID
@@ -23928,6 +23938,7 @@ namespace LunaCalc
             "YAEC telah diperbarui dari versi {0} ke {1}.",
             "1.9.11 - Pembaruan otomatis senyap, seperti di YA-NEC: YAEC memeriksa GitHub saat mulai dan setiap 30 menit, mengunduh paket di latar belakang dan memeriksa sidik jari SHA-256-nya; di Windows terpasang sendiri saat program ditutup, di Linux, BSD dan macOS versi baru berjalan pada peluncuran berikutnya, dan sebuah pesan menyebut versi sebelumnya (paket .deb, .rpm, Arch dan Slackware tetap lewat pengelola paket). Cakrawala saya: kotak ungu area yang dapat diarahkan memiliki minimum bertingkat, derajat demi derajat azimut (yang lebih tinggi antara batas antena dan medan), untuk stasiunmu dan untuk DX.",
             "1.9.12 - CPU dan memori lebih sedikit, dengan perhitungan yang sama: di halaman Langsung kartu atas dan panel besar hanya digambar ulang saat nilai yang terlihat berubah (jam UTC setiap detik), dan di memori hanya dimuat bahasa yang dipakai; di Windows CPU halaman Langsung turun sekitar 60% dan puncak memori saat mulai dari sekitar 350 menjadi sekitar 155 MB.",
+            "1.9.13 - Stasiun untuk dicoba: hingga 432 MHz Dpol tidak lagi mengurangi S/N dengan rugi yang dihitung seolah rotasi Faraday nol (padahal tidak diketahui) dan hanya dihitung sebagai risiko polarisasi, agar tidak berpengaruh dua kali pada indeks; di 1296 MHz tetap seperti sebelumnya, karena di sana Faraday dapat diabaikan. Daftar PA0PLY: jika situs mengirim halaman tidak lengkap, dicoba lagi dan dibaca dari API-nya.",
         };
 
     }
@@ -25916,6 +25927,7 @@ namespace LunaCalc
             "YAEC обновлён с версии {0} до {1}.",
             "1.9.11 - Тихое автоматическое обновление, как в YA-NEC: YAEC проверяет GitHub при запуске и каждые 30 минут, скачивает пакет в фоне и проверяет его отпечаток SHA-256; в Windows он устанавливается сам при закрытии программы, в Linux, BSD и macOS новая версия запускается при следующем старте, а сообщение сообщает, с какой версии было обновление (пакеты .deb, .rpm, Arch и Slackware обновляются менеджером пакетов). Мой горизонт: фиолетовая рамка зоны наведения имеет ступенчатый минимум, градус за градусом по азимуту (большее из предела антенны и рельефа), для твоей станции и для DX.",
             "1.9.12 - Меньше CPU и памяти при тех же расчётах: на странице В реальном времени верхние карточки и большая панель перерисовываются только при изменении видимого значения (часы UTC каждую секунду), а в память загружается только используемый язык; в Windows нагрузка CPU этой страницы снижается примерно на 60 %, а пик памяти при запуске — примерно с 350 до 155 МБ.",
+            "1.9.13 - Станции для попытки: до 432 МГц Dpol больше не вычитает из С/Ш потери, рассчитанные так, будто фарадеевское вращение равно нулю (на деле оно неизвестно), а учитывается только как риск поляризации, чтобы не влиять на индекс дважды; на 1296 МГц всё как раньше, там фарадеевское вращение пренебрежимо мало. Список PA0PLY: если сайт отдаёт неполную страницу, запрос повторяется и данные читаются через его API.",
         };
 
     }
@@ -27904,6 +27916,7 @@ namespace LunaCalc
             "YAEC оновлено з версії {0} до {1}.",
             "1.9.11 - Тихе автоматичне оновлення, як у YA-NEC: YAEC перевіряє GitHub під час запуску і кожні 30 хвилин, завантажує пакет у фоні та перевіряє його відбиток SHA-256; у Windows він встановлюється сам під час закриття програми, у Linux, BSD і macOS нова версія запускається під час наступного старту, а повідомлення каже, з якої версії було оновлення (пакети .deb, .rpm, Arch і Slackware оновлюються менеджером пакетів). Мій горизонт: фіолетова рамка зони наведення має ступінчастий мінімум, градус за градусом за азимутом (більше з межі антени та рельєфу), для твоєї станції і для DX.",
             "1.9.12 - Менше CPU і пам'яті за тих самих розрахунків: на сторінці Наживо верхні картки й велика панель перемальовуються лише тоді, коли змінюється видиме значення (годинник UTC щосекунди), а в пам'ять завантажується лише мова, що використовується; у Windows навантаження CPU цієї сторінки знижується приблизно на 60 %, а пік пам'яті під час запуску — приблизно з 350 до 155 МБ.",
+            "1.9.13 - Станції для спроби: до 432 МГц Dpol більше не віднімає від С/Ш втрати, розраховані так, ніби фарадеївське обертання дорівнює нулю (насправді воно невідоме), а враховується лише як ризик поляризації, щоб не впливати на індекс двічі; на 1296 МГц усе як раніше, бо там фарадеївське обертання знехтувано мале. Список PA0PLY: якщо сайт віддає неповну сторінку, запит повторюється і дані читаються через його API.",
         };
 
     }
@@ -29892,6 +29905,7 @@ namespace LunaCalc
             "YAEC is van weergawe {0} na {1} opgedateer.",
             "1.9.11 - Stil outomatiese opdatering, soos in YA-NEC: YAEC kyk by die begin en elke 30 minute op GitHub, laai die pakket op die agtergrond af en kontroleer sy SHA-256-vingerafdruk; op Windows installeer dit self wanneer jy die program toemaak, op Linux, BSD en macOS begin die nuwe weergawe by die volgende keer, en 'n boodskap sê van watter weergawe opgedateer is (.deb-, .rpm-, Arch- en Slackware-pakkette bly by die pakketbestuurder). My horison: die pers blok van die rigbare gebied het 'n trapsgewyse minimum, graad vir graad van asimut (die hoogste van die antennagrens en die terrein), vir jou stasie en vir die DX.",
             "1.9.12 - Minder SVE en minder geheue, met dieselfde berekeninge: op die Regstreeks-bladsy word die boonste kaarte en die groot paneel net herteken wanneer 'n sigbare waarde verander (die UTC-horlosie elke sekonde), en net die taal in gebruik word in die geheue gelaai; op Windows daal die SVE van die Regstreeks-bladsy met sowat 60% en die geheuepiek by die begin van sowat 350 tot sowat 155 MB.",
+            "1.9.13 - Stasies om te probeer: tot 432 MHz trek Dpol nie meer 'n verlies van die S/N af wat bereken is asof Faraday-rotasie nul is nie (in werklikheid is dit onbekend) en tel dit net as polarisasierisiko, sodat dit nie twee keer op die indeks weeg nie; op 1296 MHz bly dit soos voorheen, want daar is Faraday weglaatbaar. PA0PLY-lys: as die webwerf 'n onvolledige bladsy terugstuur, word weer probeer en van sy API gelees.",
         };
 
     }
@@ -31879,6 +31893,7 @@ namespace LunaCalc
             "YAEC সংস্করণ {0} থেকে {1}-এ আপডেট হয়েছে।",
             "1.9.11 - YA-NEC-এর মতো নীরব স্বয়ংক্রিয় আপডেট: YAEC চালু হওয়ার সময় ও প্রতি 30 মিনিটে GitHub দেখে, পটভূমিতে প্যাকেজ ডাউনলোড করে এবং এর SHA-256 ফিঙ্গারপ্রিন্ট যাচাই করে; Windows-এ প্রোগ্রাম বন্ধ করলে নিজে থেকেই ইনস্টল হয়, Linux, BSD ও macOS-এ নতুন সংস্করণ পরের বার চালু হলে চলে, এবং একটি বার্তা জানায় কোন সংস্করণ থেকে আপডেট হয়েছে (.deb, .rpm, Arch ও Slackware প্যাকেজ প্যাকেজ ম্যানেজারেই থাকে)। আমার দিগন্ত: লক্ষ্যযোগ্য অঞ্চলের বেগুনি বাক্সের ন্যূনতম এখন দিগংশের প্রতি ডিগ্রিতে সিঁড়ির মতো (অ্যান্টেনার সীমা ও ভূখণ্ডের মধ্যে বড়টি), তোমার স্টেশন ও DX উভয়ের জন্য।",
             "1.9.12 - একই গণনা, কম CPU ও কম মেমরি: সরাসরি পৃষ্ঠায় উপরের কার্ড ও বড় প্যানেল কেবল তখনই আবার আঁকা হয় যখন কোনো দৃশ্যমান মান বদলায় (UTC ঘড়ি প্রতি সেকেন্ডে), এবং মেমরিতে শুধু ব্যবহৃত ভাষা লোড হয়; Windows-এ সরাসরি পৃষ্ঠার CPU প্রায় 60% কমে এবং শুরুতে মেমরির শীর্ষ প্রায় 350 থেকে প্রায় 155 MB-এ নামে।",
+            "1.9.13 - চেষ্টা করার স্টেশন: 432 MHz পর্যন্ত Dpol আর S/N থেকে সেই ক্ষতি বাদ দেয় না যা ফ্যারাডে ঘূর্ণন শূন্য ধরে হিসাব করা হত (আসলে তা অজানা), শুধু পোলারাইজেশন ঝুঁকি হিসেবে গোনা হয়, যাতে সূচকে দুবার প্রভাব না পড়ে; 1296 MHz-এ আগের মতোই থাকে, কারণ সেখানে ফ্যারাডে নগণ্য। PA0PLY-র তালিকা: সাইট অসম্পূর্ণ পৃষ্ঠা দিলে আবার চেষ্টা করে এবং তার API থেকে পড়া হয়।",
         };
 
     }
@@ -33866,6 +33881,7 @@ namespace LunaCalc
             "تم تحديث YAEC من الإصدار {0} إلى {1}.",
             "1.9.11 - تحديث تلقائي صامت كما في YA-NEC: يتحقق YAEC من GitHub عند التشغيل وكل 30 دقيقة، وينزّل الحزمة في الخلفية ويتحقق من بصمة SHA-256؛ على Windows يُثبَّت تلقائيًا عند إغلاق البرنامج، وعلى Linux وBSD وmacOS يعمل الإصدار الجديد عند التشغيل التالي، وتخبرك رسالة بالإصدار السابق (حزم .deb و.rpm وArch وSlackware تبقى لمدير الحزم). أفق محطتي: للإطار البنفسجي لمنطقة التوجيه حدّ أدنى متدرّج درجةً بدرجة في السمت (الأعلى بين حد الهوائي والتضاريس)، لمحطتك وللـ DX.",
             "1.9.12 - استهلاك أقل للمعالج والذاكرة مع الحسابات نفسها: في صفحة مباشر لا تُعاد رسم البطاقات العلوية واللوحة الكبيرة إلا عند تغيّر قيمة ظاهرة (ساعة UTC كل ثانية)، ولا تُحمَّل في الذاكرة إلا اللغة المستخدمة؛ على Windows ينخفض استهلاك المعالج لصفحة مباشر بنحو 60% وتنخفض ذروة الذاكرة عند التشغيل من نحو 350 إلى نحو 155 ميغابايت.",
+            "1.9.13 - محطات للتجربة: حتى 432 ميغاهرتز لم يعد Dpol يطرح من نسبة الإشارة إلى الضجيج فقدًا محسوبًا كأن دوران فاراداي صفر (وهو في الواقع غير معروف)، بل يُحتسب فقط كخطر استقطاب، حتى لا يؤثر في المؤشر مرتين؛ عند 1296 ميغاهرتز يبقى كما كان لأن فاراداي هناك مهمل. قائمة PA0PLY: إذا أعاد الموقع صفحة ناقصة تُعاد المحاولة ويُقرأ من واجهته البرمجية.",
         };
 
     }
@@ -35853,6 +35869,7 @@ namespace LunaCalc
             "YAEC {0} sürümünden {1} sürümüne güncellendi.",
             "1.9.11 - YA-NEC'teki gibi sessiz otomatik güncelleme: YAEC açılışta ve her 30 dakikada GitHub'ı denetler, paketi arka planda indirir ve SHA-256 parmak izini doğrular; Windows'ta program kapatılınca kendiliğinden kurulur, Linux, BSD ve macOS'ta yeni sürüm bir sonraki açılışta başlar ve bir ileti hangi sürümden güncellendiğini söyler (.deb, .rpm, Arch ve Slackware paketleri paket yöneticisinde kalır). Ufkum: yönlendirilebilir alanın mor çerçevesinin alt sınırı artık azimutta derece derece basamaklı (anten sınırı ile arazinin yüksek olanı), senin istasyonun ve DX için.",
             "1.9.12 - Aynı hesaplarla daha az CPU ve daha az bellek: Canlı sayfasında üstteki kartlar ve büyük panel yalnızca görünen bir değer değiştiğinde yeniden çizilir (UTC saati her saniye) ve bellekte yalnızca kullanılan dil yüklenir; Windows'ta Canlı sayfasının CPU kullanımı yaklaşık %60 düşer, açılıştaki bellek tepesi yaklaşık 350'den yaklaşık 155 MB'ye iner.",
+            "1.9.13 - Denenecek istasyonlar: 432 MHz'e kadar Dpol artık S/N'den, Faraday dönmesi sıfırmış gibi hesaplanan bir kaybı düşmüyor (gerçekte bilinmiyor) ve yalnızca polarizasyon riski olarak sayılıyor, böylece endekse iki kez etki etmiyor; 1296 MHz'de eskisi gibi kalıyor, çünkü orada Faraday ihmal edilebilir. PA0PLY listesi: site eksik bir sayfa döndürürse yeniden denenir ve API'sinden okunur.",
         };
 
     }
@@ -37840,6 +37857,7 @@ namespace LunaCalc
             "YAEC is bijgewerkt van versie {0} naar {1}.",
             "1.9.11 - Stille automatische update, zoals in YA-NEC: YAEC controleert GitHub bij het starten en elke 30 minuten, downloadt het pakket op de achtergrond en controleert de SHA-256-vingerafdruk; op Windows installeert het zichzelf bij het sluiten van het programma, op Linux, BSD en macOS start de nieuwe versie bij de volgende keer, en een melding noemt de vorige versie (.deb-, .rpm-, Arch- en Slackware-pakketten blijven bij de pakketbeheerder). Mijn horizon: het paarse kader van het richtbare gebied heeft een getrapt minimum, graad voor graad in azimut (het hoogste van antennegrens en terrein), voor jouw station en voor de DX.",
             "1.9.12 - Minder CPU en minder geheugen, met dezelfde berekeningen: op de pagina Live worden de bovenste kaarten en het grote paneel alleen opnieuw getekend als een zichtbare waarde verandert (de UTC-klok elke seconde), en alleen de gebruikte taal wordt in het geheugen geladen; op Windows daalt de CPU van de pagina Live met ongeveer 60% en de geheugenpiek bij het starten van ongeveer 350 naar ongeveer 155 MB.",
+            "1.9.13 - Stations om te proberen: tot 432 MHz trekt Dpol geen verlies meer van de S/R af dat berekend is alsof de Faraday-rotatie nul is (in werkelijkheid is die onbekend) en telt het alleen als polarisatierisico, zodat het niet dubbel op de index weegt; op 1296 MHz blijft het zoals voorheen, omdat Faraday daar verwaarloosbaar is. Lijst van PA0PLY: als de site een onvolledige pagina geeft, wordt opnieuw geprobeerd en via de API gelezen.",
         };
 
     }
@@ -39827,6 +39845,7 @@ namespace LunaCalc
             "YAEC on uuendatud versioonilt {0} versioonile {1}.",
             "1.9.11 - Vaikne automaatne uuendus nagu YA-NEC-is: YAEC kontrollib GitHubi käivitumisel ja iga 30 minuti järel, laadib paketi taustal alla ja kontrollib selle SHA-256 sõrmejälge; Windowsis paigaldub see programmi sulgemisel ise, Linuxis, BSD-s ja macOS-is käivitub uus versioon järgmisel korral ning teade ütleb, milliselt versioonilt uuendati (.deb-, .rpm-, Arch- ja Slackware-paketid jäävad paketihalduri hooleks). Minu horisont: suunatava ala lilla raami miinimum on astmeline, asimuudi kraadhaaval (antenni piiri ja maastiku kõrgem), sinu jaama ja DX-i jaoks.",
             "1.9.12 - Vähem protsessorit ja mälu samade arvutustega: lehel Reaalajas joonistatakse ülemised kaardid ja suur paneel uuesti ainult siis, kui mõni nähtav väärtus muutub (UTC kell igal sekundil), ja mällu laaditakse ainult kasutatav keel; Windowsis väheneb lehe Reaalajas protsessorikoormus umbes 60% ja mälu tipp käivitamisel umbes 350-lt umbes 155 MB-ni.",
+            "1.9.13 - Jaamad proovimiseks: kuni 432 MHz ei lahuta Dpol enam S/N-ist kadu, mis arvutati nii, nagu oleks Faraday pööre null (tegelikult pole see teada), vaid arvestatakse ainult polarisatsiooniriskina, et see ei mõjutaks indeksit kaks korda; 1296 MHz juures jääb kõik endiseks, sest seal on Faraday tühine. PA0PLY nimekiri: kui sait annab poolik lehe, proovitakse uuesti ja loetakse selle API kaudu.",
         };
 
     }
@@ -41814,6 +41833,7 @@ namespace LunaCalc
             "YAEC ir atjaunināts no versijas {0} uz {1}.",
             "1.9.11 - Klusa automātiska atjaunināšana kā YA-NEC: YAEC pārbauda GitHub palaišanas brīdī un ik pēc 30 minūtēm, lejupielādē pakotni fonā un pārbauda tās SHA-256 nospiedumu; Windows tā instalējas pati, aizverot programmu, Linux, BSD un macOS jaunā versija sāk darboties nākamajā palaišanā, un ziņojums pasaka, no kuras versijas atjaunināts (.deb, .rpm, Arch un Slackware pakotnes paliek pakotņu pārvaldnieka ziņā). Mans horizonts: notēmējamās zonas violetajam rāmim ir pakāpenisks minimums, grādu pa grādam azimutā (augstākais no antenas robežas un reljefa), tavai stacijai un DX.",
             "1.9.12 - Mazāk CPU un atmiņas ar tiem pašiem aprēķiniem: lapā Tiešraide augšējās kartītes un lielais panelis tiek pārzīmēti tikai tad, kad mainās redzama vērtība (UTC pulkstenis katru sekundi), un atmiņā tiek ielādēta tikai lietotā valoda; Windows lapas Tiešraide CPU slodze samazinās par aptuveni 60% un atmiņas maksimums palaišanas brīdī no aptuveni 350 līdz aptuveni 155 MB.",
+            "1.9.13 - Stacijas, ko izmēģināt: līdz 432 MHz Dpol vairs neatņem no S/N zudumus, kas aprēķināti tā, it kā Faradeja rotācija būtu nulle (patiesībā tā nav zināma), bet tiek ņemts vērā tikai kā polarizācijas risks, lai indeksu neietekmētu divreiz; 1296 MHz viss paliek kā agrāk, jo tur Faradeja ietekme ir niecīga. PA0PLY saraksts: ja vietne atdod nepilnīgu lapu, mēģina vēlreiz un nolasa caur tās API.",
         };
 
     }
@@ -43801,6 +43821,7 @@ namespace LunaCalc
             "YAEC atnaujintas iš versijos {0} į {1}.",
             "1.9.11 - Tylus automatinis atnaujinimas kaip YA-NEC: YAEC tikrina GitHub paleidžiant ir kas 30 minučių, fone atsisiunčia paketą ir patikrina jo SHA-256 piršto atspaudą; Windows sistemoje jis įsidiegia pats uždarius programą, Linux, BSD ir macOS nauja versija paleidžiama kitą kartą, o pranešimas nurodo, iš kurios versijos atnaujinta (.deb, .rpm, Arch ir Slackware paketus atnaujina paketų tvarkyklė). Mano horizontas: nutaikomos zonos violetinio rėmelio minimumas yra laiptuotas, laipsnis po laipsnio azimutu (didesnis iš antenos ribos ir reljefo), tavo stočiai ir DX.",
             "1.9.12 - Mažiau CPU ir atminties su tais pačiais skaičiavimais: puslapyje Tiesiogiai viršutinės kortelės ir didelis skydelis perpiešiami tik pasikeitus matomai reikšmei (UTC laikrodis kas sekundę), o į atmintį įkeliama tik naudojama kalba; Windows sistemoje puslapio Tiesiogiai CPU apkrova sumažėja apie 60 %, o atminties viršūnė paleidžiant – nuo maždaug 350 iki maždaug 155 MB.",
+            "1.9.13 - Stotys išbandyti: iki 432 MHz Dpol nebeatima iš S/N nuostolių, apskaičiuotų taip, lyg Faradėjaus sukimas būtų lygus nuliui (iš tikrųjų jis nežinomas), o skaičiuojamas tik kaip poliarizacijos rizika, kad indekso neveiktų du kartus; ties 1296 MHz viskas kaip anksčiau, nes ten Faradėjaus poveikis nereikšmingas. PA0PLY sąrašas: jei svetainė grąžina nepilną puslapį, bandoma dar kartą ir skaitoma per jos API.",
         };
 
     }
@@ -45788,6 +45809,7 @@ namespace LunaCalc
             "YAEC har uppdaterats från version {0} till {1}.",
             "1.9.11 - Tyst automatisk uppdatering, som i YA-NEC: YAEC kollar GitHub vid start och var 30:e minut, laddar ner paketet i bakgrunden och kontrollerar dess SHA-256-fingeravtryck; på Windows installerar det sig självt när du stänger programmet, på Linux, BSD och macOS startar den nya versionen nästa gång, och ett meddelande talar om vilken version det uppdaterades från (.deb-, .rpm-, Arch- och Slackware-paket sköts av pakethanteraren). Min horisont: den violetta ramen för det riktbara området har ett trappstegsminimum, grad för grad i azimut (det högsta av antenngränsen och terrängen), för din station och för DX.",
             "1.9.12 - Mindre CPU och mindre minne, med samma beräkningar: på sidan Live ritas de övre korten och den stora panelen om bara när ett synligt värde ändras (UTC-klockan varje sekund), och bara det språk som används läses in i minnet; på Windows sjunker CPU-användningen på sidan Live med omkring 60 % och minnestoppen vid start från omkring 350 till omkring 155 MB.",
+            "1.9.13 - Stationer att prova: upp till 432 MHz drar Dpol inte längre av en förlust från S/N som räknats som om Faradayrotationen vore noll (i verkligheten är den okänd), utan räknas bara som polarisationsrisk, så att den inte väger två gånger på indexet; på 1296 MHz är det som förut, eftersom Faraday där är försumbar. PA0PLY-listan: om webbplatsen svarar med en ofullständig sida görs ett nytt försök och den läses via dess API.",
         };
 
     }
@@ -47775,6 +47797,7 @@ namespace LunaCalc
             "YAEC er oppdatert fra versjon {0} til {1}.",
             "1.9.11 - Stille automatisk oppdatering, som i YA-NEC: YAEC sjekker GitHub ved oppstart og hvert 30. minutt, laster ned pakken i bakgrunnen og kontrollerer SHA-256-fingeravtrykket; på Windows installerer det seg selv når du lukker programmet, på Linux, BSD og macOS starter den nye versjonen neste gang, og en melding forteller hvilken versjon det ble oppdatert fra (.deb-, .rpm-, Arch- og Slackware-pakker oppdateres av pakkebehandleren). Min horisont: den fiolette rammen for området som kan siktes har et trappetrinnsminimum, grad for grad i asimut (det høyeste av antennegrensen og terrenget), for stasjonen din og for DX.",
             "1.9.12 - Mindre CPU og mindre minne, med de samme beregningene: på siden Direkte tegnes de øverste kortene og det store panelet på nytt bare når en synlig verdi endres (UTC-klokken hvert sekund), og bare språket som brukes lastes inn i minnet; på Windows faller CPU-bruken på siden Direkte med omtrent 60 % og minnetoppen ved oppstart fra omtrent 350 til omtrent 155 MB.",
+            "1.9.13 - Stasjoner å prøve: opp til 432 MHz trekker Dpol ikke lenger fra S/N et tap beregnet som om Faraday-rotasjonen var null (i virkeligheten er den ukjent), men teller bare som polarisasjonsrisiko, så den ikke veier dobbelt på indeksen; på 1296 MHz er det som før, fordi Faraday der er ubetydelig. PA0PLY-listen: hvis nettstedet svarer med en ufullstendig side, prøves det på nytt og leses via API-et.",
         };
 
     }
@@ -49762,6 +49785,7 @@ namespace LunaCalc
             "YAEC hefur verið uppfært úr útgáfu {0} í {1}.",
             "1.9.11 - Hljóðlát sjálfvirk uppfærsla, eins og í YA-NEC: YAEC athugar GitHub við ræsingu og á 30 mínútna fresti, sækir pakkann í bakgrunni og athugar SHA-256 fingrafar hans; á Windows setur það sig sjálft upp þegar forritinu er lokað, á Linux, BSD og macOS ræsist nýja útgáfan næst, og skilaboð segja úr hvaða útgáfu var uppfært (.deb-, .rpm-, Arch- og Slackware-pakkar eru áfram í höndum pakkastjórans). Sjóndeildarhringurinn minn: fjólublái rammi miðanlega svæðisins hefur þrepaskipt lágmark, gráðu fyrir gráðu í áttarhorni (það hærra af loftnetsmörkum og landslagi), fyrir stöðina þína og fyrir DX.",
             "1.9.12 - Minni örgjörvanotkun og minna minni, með sömu útreikningum: á síðunni Í beinni eru efstu spjöldin og stóra spjaldið aðeins teiknuð upp á nýtt þegar sýnilegt gildi breytist (UTC-klukkan á hverri sekúndu), og aðeins tungumálið sem er í notkun er hlaðið í minni; á Windows lækkar örgjörvanotkun síðunnar Í beinni um um 60% og minnistoppurinn við ræsingu úr um 350 í um 155 MB.",
+            "1.9.13 - Stöðvar til að prófa: upp að 432 MHz dregur Dpol ekki lengur frá S/N tap reiknað eins og Faraday-snúningur væri núll (í raun er hann óþekktur), heldur telst aðeins sem skautunaráhætta, svo það vegi ekki tvisvar í vísitölunni; á 1296 MHz er allt eins og áður, því þar er Faraday hverfandi. Listi PA0PLY: ef vefurinn svarar með ófullkominni síðu er reynt aftur og lesið úr API hans.",
         };
 
     }
@@ -51749,6 +51773,7 @@ namespace LunaCalc
             "YAEC עודכן מגרסה {0} לגרסה {1}.",
             "1.9.11 - עדכון אוטומטי שקט, כמו ב־YA-NEC: YAEC בודק את GitHub בהפעלה וכל 30 דקות, מוריד את החבילה ברקע ובודק את טביעת ה־SHA-256 שלה; ב־Windows הוא מותקן מעצמו בסגירת התוכנה, ב־Linux, BSD ו־macOS הגרסה החדשה עולה בהפעלה הבאה, והודעה מציינת מאיזו גרסה עודכן (חבילות ‎.deb, ‎.rpm, Arch ו־Slackware נשארות אצל מנהל החבילות). האופק שלי: למסגרת הסגולה של אזור הכיוון יש מינימום מדורג, מעלה אחר מעלה באזימוט (הגבוה מבין גבול האנטנה והשטח), לתחנה שלך ול־DX.",
             "1.9.12 - פחות מעבד ופחות זיכרון, עם אותם חישובים: בדף חי הכרטיסים העליונים והלוח הגדול מצוירים מחדש רק כשערך גלוי משתנה (שעון ה־UTC בכל שנייה), ונטענת לזיכרון רק השפה שבשימוש; ב־Windows עומס המעבד של הדף חי יורד בכ־60% ושיא הזיכרון בהפעלה יורד מכ־350 לכ־155 MB.",
+            "1.9.13 - תחנות לנסות: עד 432 MHz ה־Dpol כבר לא מפחית מה־S/N הפסד שחושב כאילו סיבוב פאראדיי הוא אפס (במציאות הוא לא ידוע), ונספר רק כסיכון קיטוב, כדי שלא ישפיע פעמיים על המדד; ב־1296 MHz הכול נשאר כמו קודם, כי שם פאראדיי זניח. רשימת PA0PLY: אם האתר מחזיר דף חלקי, מנסים שוב וקוראים דרך ה־API שלו.",
         };
 
     }
@@ -53736,6 +53761,7 @@ namespace LunaCalc
             "YAEC ورژن {0} سے {1} میں اپ ڈیٹ ہو گیا ہے۔",
             "1.9.11 - YA-NEC کی طرح خاموش خودکار اپ ڈیٹ: YAEC شروع ہونے پر اور ہر 30 منٹ بعد GitHub دیکھتا ہے، پیکیج پس منظر میں ڈاؤن لوڈ کرتا ہے اور اس کا SHA-256 فنگرپرنٹ جانچتا ہے؛ Windows پر پروگرام بند کرنے پر خود انسٹال ہوتا ہے، Linux، BSD اور macOS پر نیا ورژن اگلی بار شروع ہونے پر چلتا ہے، اور ایک پیغام بتاتا ہے کہ کس ورژن سے اپ ڈیٹ ہوا (.deb، .rpm، Arch اور Slackware پیکیج پیکیج مینیجر ہی سے اپ ڈیٹ ہوتے ہیں)۔ میرا افق: ہدف کے قابل علاقے کے بنفشی خانے کی کم از کم حد اب سمت کے ہر درجے پر سیڑھی نما ہے (اینٹینا کی حد اور زمین میں سے اونچی)، آپ کے اسٹیشن اور DX دونوں کے لیے۔",
             "1.9.12 - وہی حسابات، کم CPU اور کم میموری: براہِ راست صفحے پر اوپر کے کارڈ اور بڑا پینل صرف تب دوبارہ بنتے ہیں جب کوئی نظر آنے والی قدر بدلے (UTC گھڑی ہر سیکنڈ)، اور میموری میں صرف زیرِ استعمال زبان لوڈ ہوتی ہے؛ Windows پر براہِ راست صفحے کا CPU تقریباً 60% کم ہوتا ہے اور شروع میں میموری کی چوٹی تقریباً 350 سے تقریباً 155 MB رہ جاتی ہے۔",
+            "1.9.13 - آزمانے کے لیے اسٹیشن: 432 MHz تک Dpol اب S/N سے وہ نقصان نہیں گھٹاتا جو فیراڈے گردش کو صفر مان کر نکالا جاتا تھا (حقیقت میں وہ معلوم نہیں)، بلکہ صرف پولرائزیشن خطرے کے طور پر گنا جاتا ہے، تاکہ اشاریے پر دو بار اثر نہ پڑے؛ 1296 MHz پر پہلے جیسا ہی ہے، کیونکہ وہاں فیراڈے نہ ہونے کے برابر ہے۔ PA0PLY کی فہرست: اگر سائٹ نامکمل صفحہ دے تو دوبارہ کوشش کی جاتی ہے اور اس کے API سے پڑھا جاتا ہے۔",
         };
     }
     static class Testi_DA
@@ -55722,6 +55748,7 @@ namespace LunaCalc
             "YAEC er opdateret fra version {0} til {1}.",
             "1.9.11 - Stille automatisk opdatering, som i YA-NEC: YAEC tjekker GitHub ved start og hvert 30. minut, henter pakken i baggrunden og kontrollerer dens SHA-256-fingeraftryk; på Windows installerer det sig selv, når du lukker programmet, på Linux, BSD og macOS starter den nye version næste gang, og en besked fortæller, hvilken version der blev opdateret fra (.deb-, .rpm-, Arch- og Slackware-pakker opdateres af pakkehåndteringen). Min horisont: den violette ramme for det område, der kan peges på, har et trinvist minimum, grad for grad i azimut (det højeste af antennegrænsen og terrænet), for din station og for DX.",
             "1.9.12 - Mindre CPU og mindre hukommelse, med de samme beregninger: på siden Live tegnes de øverste kort og det store panel kun igen, når en synlig værdi ændres (UTC-uret hvert sekund), og kun det sprog, der bruges, indlæses i hukommelsen; på Windows falder CPU-forbruget på siden Live med omkring 60 %, og hukommelsestoppen ved start fra omkring 350 til omkring 155 MB.",
+            "1.9.13 - Stationer at prøve: op til 432 MHz trækker Dpol ikke længere et tab fra S/N, der er beregnet, som om Faraday-rotationen var nul (i virkeligheden er den ukendt), men tæller kun som polarisationsrisiko, så den ikke vejer dobbelt på indekset; på 1296 MHz er det som før, fordi Faraday der er ubetydelig. PA0PLY-listen: hvis siden svarer med en ufuldstændig side, prøves igen og læses via dens API.",
         };
     }
     static class Testi_TL
@@ -57708,6 +57735,7 @@ namespace LunaCalc
             "Na-update ang YAEC mula sa bersyong {0} patungong {1}.",
             "1.9.11 - Tahimik na awtomatikong update, gaya ng sa YA-NEC: tinitingnan ng YAEC ang GitHub sa pagsisimula at bawat 30 minuto, dina-download ang package sa background at sinusuri ang SHA-256 fingerprint nito; sa Windows kusa itong nag-i-install kapag isinara ang programa, sa Linux, BSD at macOS tatakbo ang bagong bersyon sa susunod na pagbukas, at sinasabi ng isang mensahe kung mula saang bersyon ito na-update (ang mga package na .deb, .rpm, Arch at Slackware ay nananatili sa package manager). Aking horizon: ang lilang kahon ng maaaring tutukang lugar ay may minimum na pabaitang, digri kada digri ng azimuth (ang mas mataas sa hangganan ng antena at sa lupa), para sa iyong istasyon at para sa DX.",
             "1.9.12 - Mas kaunting CPU at memorya, sa parehong mga kalkulasyon: sa pahinang Live, ang mga card sa itaas at ang malaking panel ay iginuguhit lang muli kapag nagbago ang isang nakikitang halaga (ang orasan ng UTC bawat segundo), at ang wikang ginagamit lang ang inilo-load sa memorya; sa Windows, bumababa nang mga 60% ang CPU ng pahinang Live at ang rurok ng memorya sa pagsisimula mula mga 350 hanggang mga 155 MB.",
+            "1.9.13 - Mga istasyong susubukan: hanggang 432 MHz, hindi na ibinabawas ng Dpol sa S/N ang pagkawalang kinalkula na parang zero ang Faraday rotation (sa totoo, hindi ito alam), at binibilang na lang bilang panganib sa polarisasyon, para hindi dalawang beses tumama sa index; sa 1296 MHz tulad pa rin ng dati, dahil doon ay napakaliit ng Faraday. Listahan ng PA0PLY: kapag kulang ang pahinang ibinigay ng site, susubukang muli at babasahin mula sa API nito.",
         };
     }
     static class Testi_BR
@@ -59694,6 +59722,7 @@ namespace LunaCalc
             "O YAEC foi atualizado da versão {0} para a {1}.",
             "1.9.11 - Atualização automática silenciosa, como no YA-NEC: o YAEC consulta o GitHub na inicialização e a cada 30 minutos, baixa o pacote em segundo plano e verifica sua impressão SHA-256; no Windows ele se instala sozinho ao fechar o programa, no Linux, BSD e macOS a nova versão começa na próxima inicialização, e um aviso informa a versão anterior (os pacotes .deb, .rpm, Arch e Slackware continuam com o gerenciador de pacotes). Meu horizonte: o quadro violeta da zona apontável tem o mínimo em degraus, grau a grau de azimute (o maior entre o limite da antena e o terreno), para a sua estação e para o DX.",
             "1.9.12 - Menos CPU e menos memória, com os mesmos cálculos: na página Ao vivo os cartões de cima e o painel grande só são redesenhados quando muda um valor visível (o relógio UTC a cada segundo), e na memória é carregado só o idioma em uso; no Windows a CPU da página Ao vivo cai cerca de 60 % e o pico de memória na inicialização passa de cerca de 350 para cerca de 155 MB.",
+            "1.9.13 - Estações para testar: até 432 MHz o Dpol não tira mais da S/R uma perda calculada como se a rotação de Faraday fosse zero (na realidade ela é desconhecida) e conta só como risco de polarização, para não pesar duas vezes no índice; em 1296 MHz continua como antes, porque lá Faraday é desprezível. Lista de PA0PLY: se o site responde com uma página incompleta, tenta de novo e lê pela API dele.",
         };
     }
     static class Testi_TH
@@ -61680,6 +61709,7 @@ namespace LunaCalc
             "YAEC อัปเดตจากเวอร์ชัน {0} เป็น {1} แล้ว",
             "1.9.11 - อัปเดตอัตโนมัติแบบเงียบเหมือน YA-NEC: YAEC ตรวจ GitHub ตอนเปิดและทุก 30 นาที ดาวน์โหลดแพ็กเกจเบื้องหลังและตรวจลายนิ้วมือ SHA-256 บน Windows จะติดตั้งเองเมื่อปิดโปรแกรม บน Linux, BSD และ macOS เวอร์ชันใหม่จะเริ่มในการเปิดครั้งถัดไป และมีข้อความบอกว่าอัปเดตจากเวอร์ชันใด (แพ็กเกจ .deb, .rpm, Arch และ Slackware ยังอัปเดตผ่านตัวจัดการแพ็กเกจ) ขอบฟ้าของฉัน: กรอบสีม่วงของพื้นที่ที่ชี้ได้มีค่าต่ำสุดแบบขั้นบันไดทีละองศาของแอซิมัท (ค่าที่สูงกว่าระหว่างขีดจำกัดของสายอากาศกับภูมิประเทศ) ทั้งสำหรับสถานีของคุณและ DX",
             "1.9.12 - ใช้ CPU และหน่วยความจำน้อยลงโดยการคำนวณเหมือนเดิม: ในหน้า สด การ์ดด้านบนและแผงใหญ่จะวาดใหม่เฉพาะเมื่อค่าที่มองเห็นเปลี่ยน (นาฬิกา UTC ทุกวินาที) และโหลดเฉพาะภาษาที่ใช้ลงในหน่วยความจำ บน Windows CPU ของหน้า สด ลดลงประมาณ 60% และหน่วยความจำสูงสุดตอนเริ่มโปรแกรมลดจากประมาณ 350 เหลือประมาณ 155 MB",
+            "1.9.13 - สถานีที่ควรลอง: ตั้งแต่ 432 MHz ลงมา Dpol จะไม่หักการสูญเสียออกจาก S/N โดยถือว่าการหมุนฟาราเดย์เป็นศูนย์อีกต่อไป (ความจริงไม่ทราบค่า) แต่นับเป็นความเสี่ยงด้านโพลาไรเซชันเท่านั้น เพื่อไม่ให้มีผลต่อดัชนีซ้ำสองครั้ง ที่ 1296 MHz ยังคงเหมือนเดิม เพราะที่นั่นฟาราเดย์แทบไม่มีผล รายชื่อ PA0PLY: หากเว็บไซต์ส่งหน้าที่ไม่ครบ จะลองใหม่และอ่านผ่าน API ของเว็บไซต์",
         };
     }
     static class Testi_TW
@@ -63666,6 +63696,7 @@ namespace LunaCalc
             "YAEC 已從 {0} 版更新到 {1} 版。",
             "1.9.11 - 與 YA-NEC 相同的靜默自動更新：YAEC 在啟動時及每 30 分鐘檢查 GitHub，在背景下載套件並驗證 SHA-256 指紋；Windows 上於關閉程式時自動安裝，Linux、BSD 與 macOS 上新版本於下次啟動時執行，並提示是從哪個版本更新的（.deb、.rpm、Arch 與 Slackware 套件仍由套件管理員更新）。我的地平線：可指向區域的紫色框下限依方位逐度呈階梯狀（取天線下限與地形中較高者），適用於你的電台與 DX。",
             "1.9.12 - 計算不變，CPU 與記憶體用量更少：即時頁面頂部的卡片與大面板僅在可見數值變化時重繪（UTC 時鐘每秒一次），記憶體中只載入目前使用的語言；在 Windows 上，即時頁面的 CPU 用量下降約 60%，啟動時的記憶體峰值從約 350 MB 降至約 155 MB。",
+            "1.9.13 - 值得嘗試的電台：432 MHz 以下，Dpol 不再依法拉第旋轉為零的假設從信噪比扣除損耗（實際上法拉第旋轉未知），只當作極化風險計入，避免對指數重複扣分；1296 MHz 維持不變，因為那裡法拉第旋轉可忽略。PA0PLY 名單：網站回應不完整頁面時會重試，並改從其 API 讀取。",
         };
     }
     static class Testi_PL
@@ -65652,6 +65683,7 @@ namespace LunaCalc
             "YAEC został zaktualizowany z wersji {0} do {1}.",
             "1.9.11 - Cicha automatyczna aktualizacja, jak w YA-NEC: YAEC sprawdza GitHub przy starcie i co 30 minut, pobiera pakiet w tle i sprawdza jego odcisk SHA-256; w Windows instaluje się sam po zamknięciu programu, w Linuksie, BSD i macOS nowa wersja startuje przy następnym uruchomieniu, a komunikat podaje, z której wersji zaktualizowano (pakiety .deb, .rpm, Arch i Slackware aktualizuje menedżer pakietów). Mój horyzont: fioletowa ramka obszaru do nakierowania ma schodkowe minimum, stopień po stopniu w azymucie (wyższe z limitu anteny i terenu), dla twojej stacji i dla DX.",
             "1.9.12 - Mniej CPU i pamięci przy tych samych obliczeniach: na stronie Na żywo górne karty i duży panel są przerysowywane tylko wtedy, gdy zmienia się widoczna wartość (zegar UTC co sekundę), a do pamięci wczytywany jest tylko używany język; w Windows obciążenie CPU strony Na żywo spada o około 60%, a szczyt pamięci przy starcie z około 350 do około 155 MB.",
+            "1.9.13 - Stacje do spróbowania: do 432 MHz Dpol nie odejmuje już od S/N straty liczonej tak, jakby rotacja Faradaya była zerowa (w rzeczywistości jest nieznana), a liczy się tylko jako ryzyko polaryzacji, żeby nie wpływać dwa razy na indeks; na 1296 MHz bez zmian, bo tam Faraday jest pomijalny. Lista PA0PLY: jeśli strona zwróci niepełną stronę, następuje ponowna próba i odczyt przez jej API.",
         };
     }
     static class Testi_CS
@@ -67638,6 +67670,7 @@ namespace LunaCalc
             "YAEC byl aktualizován z verze {0} na {1}.",
             "1.9.11 - Tichá automatická aktualizace jako v YA-NEC: YAEC kontroluje GitHub při spuštění a každých 30 minut, stahuje balíček na pozadí a ověřuje jeho otisk SHA-256; ve Windows se nainstaluje sám po zavření programu, v Linuxu, BSD a macOS se nová verze spustí příště a zpráva řekne, ze které verze se aktualizovalo (balíčky .deb, .rpm, Arch a Slackware zůstávají správci balíčků). Můj obzor: fialový rámeček zaměřitelné oblasti má stupňovité minimum, stupeň po stupni v azimutu (vyšší z limitu antény a terénu), pro tvou stanici i pro DX.",
             "1.9.12 - Méně CPU a paměti při stejných výpočtech: na stránce Živě se horní karty a velký panel překreslují jen tehdy, když se změní viditelná hodnota (hodiny UTC každou sekundu), a do paměti se načítá jen používaný jazyk; ve Windows klesá zátěž CPU stránky Živě asi o 60 % a špička paměti při spuštění z asi 350 na asi 155 MB.",
+            "1.9.13 - Stanice k vyzkoušení: do 432 MHz už Dpol neodečítá od S/Š ztrátu počítanou, jako by Faradayova rotace byla nulová (ve skutečnosti není známa), a počítá se jen jako riziko polarizace, aby index neovlivnil dvakrát; na 1296 MHz zůstává vše jako dřív, protože tam je Faraday zanedbatelný. Seznam PA0PLY: když web vrátí neúplnou stránku, zkusí se to znovu a čte se přes jeho API.",
         };
     }
     static class Testi_RO
@@ -69624,6 +69657,7 @@ namespace LunaCalc
             "YAEC a fost actualizat de la versiunea {0} la {1}.",
             "1.9.11 - Actualizare automată silențioasă, ca în YA-NEC: YAEC verifică GitHub la pornire și la fiecare 30 de minute, descarcă pachetul în fundal și îi verifică amprenta SHA-256; pe Windows se instalează singur la închiderea programului, pe Linux, BSD și macOS noua versiune pornește la următoarea lansare, iar un mesaj spune de la ce versiune s-a actualizat (pachetele .deb, .rpm, Arch și Slackware rămân la managerul de pachete). Orizontul meu: caseta violetă a zonei în care se poate ținti are minimul în trepte, grad cu grad în azimut (cel mai mare dintre limita antenei și teren), pentru stația ta și pentru DX.",
             "1.9.12 - Mai puțin CPU și mai puțină memorie, cu aceleași calcule: în pagina În direct cardurile de sus și panoul mare se redesenează doar când se schimbă o valoare vizibilă (ceasul UTC în fiecare secundă), iar în memorie se încarcă doar limba folosită; pe Windows CPU-ul paginii În direct scade cu aproximativ 60 %, iar vârful de memorie la pornire de la circa 350 la circa 155 MB.",
+            "1.9.13 - Stații de încercat: până la 432 MHz, Dpol nu mai scade din S/Z o pierdere calculată ca și cum rotația Faraday ar fi zero (în realitate nu se cunoaște), ci contează doar ca risc de polarizare, ca să nu apese de două ori pe indice; la 1296 MHz rămâne ca înainte, pentru că acolo Faraday e neglijabil. Lista PA0PLY: dacă site-ul răspunde cu o pagină incompletă, se reîncearcă și se citește prin API-ul lui.",
         };
     }
     static class Testi_EL
@@ -71610,6 +71644,7 @@ namespace LunaCalc
             "Το YAEC ενημερώθηκε από την έκδοση {0} στην {1}.",
             "1.9.11 - Σιωπηλή αυτόματη ενημέρωση, όπως στο YA-NEC: το YAEC ελέγχει το GitHub κατά την εκκίνηση και κάθε 30 λεπτά, κατεβάζει το πακέτο στο παρασκήνιο και ελέγχει το αποτύπωμα SHA-256· στα Windows εγκαθίσταται μόνο του όταν κλείνεις το πρόγραμμα, σε Linux, BSD και macOS η νέα έκδοση ξεκινά στην επόμενη εκκίνηση και ένα μήνυμα λέει από ποια έκδοση έγινε η ενημέρωση (τα πακέτα .deb, .rpm, Arch και Slackware μένουν στον διαχειριστή πακέτων). Ο ορίζοντάς μου: το μωβ πλαίσιο της περιοχής σκόπευσης έχει κλιμακωτό ελάχιστο, μοίρα προς μοίρα στο αζιμούθιο (το υψηλότερο ανάμεσα στο όριο της κεραίας και στο έδαφος), για τον σταθμό σου και για τον DX.",
             "1.9.12 - Λιγότερη CPU και λιγότερη μνήμη, με τους ίδιους υπολογισμούς: στη σελίδα Ζωντανά οι επάνω κάρτες και το μεγάλο πλαίσιο ξανασχεδιάζονται μόνο όταν αλλάζει μια ορατή τιμή (το ρολόι UTC κάθε δευτερόλεπτο), και στη μνήμη φορτώνεται μόνο η γλώσσα που χρησιμοποιείται· στα Windows η CPU της σελίδας Ζωντανά μειώνεται περίπου κατά 60 % και η κορυφή μνήμης στην εκκίνηση από περίπου 350 σε περίπου 155 MB.",
+            "1.9.13 - Σταθμοί για δοκιμή: έως τα 432 MHz το Dpol δεν αφαιρεί πλέον από το S/N απώλεια υπολογισμένη σαν να ήταν μηδέν η περιστροφή Faraday (στην πράξη είναι άγνωστη), αλλά μετρά μόνο ως κίνδυνος πόλωσης, ώστε να μη βαραίνει δύο φορές τον δείκτη· στα 1296 MHz μένει όπως πριν, γιατί εκεί το Faraday είναι αμελητέο. Λίστα PA0PLY: αν ο ιστότοπος απαντήσει με ελλιπή σελίδα, γίνεται νέα προσπάθεια και ανάγνωση από το API του.",
         };
     }
     static class Testi_HU
@@ -73596,6 +73631,7 @@ namespace LunaCalc
             "A YAEC frissült a {0} verzióról a {1} verzióra.",
             "1.9.11 - Csendes automatikus frissítés, mint a YA-NEC-ben: a YAEC induláskor és 30 percenként megnézi a GitHubot, a háttérben letölti a csomagot és ellenőrzi az SHA-256 ujjlenyomatát; Windowson a program bezárásakor magától települ, Linuxon, BSD-n és macOS-en az új verzió a következő indításkor indul, és egy üzenet megmondja, melyik verzióról frissült (a .deb, .rpm, Arch és Slackware csomagokat továbbra is a csomagkezelő frissíti). Az én horizontom: a célozható terület lila keretének alsó határa lépcsős, azimutban fokról fokra (az antennahatár és a terep közül a magasabb), a saját állomásodra és a DX-re.",
             "1.9.12 - Kevesebb CPU és kevesebb memória ugyanazokkal a számításokkal: az Élő oldalon a felső kártyák és a nagy panel csak akkor rajzolódnak újra, ha egy látható érték változik (az UTC óra másodpercenként), és a memóriába csak a használt nyelv töltődik be; Windowson az Élő oldal CPU-terhelése kb. 60%-kal csökken, az indításkori memóriacsúcs kb. 350-ről kb. 155 MB-ra.",
+            "1.9.13 - Kipróbálandó állomások: 432 MHz-ig a Dpol már nem von le az S/Z-ből olyan veszteséget, amelyet úgy számoltunk, mintha a Faraday-forgatás nulla lenne (valójában ismeretlen), hanem csak polarizációs kockázatként számít, így nem hat kétszer az indexre; 1296 MHz-en minden a régi, mert ott a Faraday elhanyagolható. PA0PLY listája: ha az oldal hiányos lapot ad, újrapróbálja és az API-jából olvas.",
         };
     }
     static class Testi_SK
@@ -75582,6 +75618,7 @@ namespace LunaCalc
             "YAEC bol aktualizovaný z verzie {0} na {1}.",
             "1.9.11 - Tichá automatická aktualizácia ako v YA-NEC: YAEC kontroluje GitHub pri spustení a každých 30 minút, sťahuje balík na pozadí a overuje jeho odtlačok SHA-256; vo Windows sa nainštaluje sám po zatvorení programu, v Linuxe, BSD a macOS sa nová verzia spustí nabudúce a správa povie, z ktorej verzie sa aktualizovalo (balíky .deb, .rpm, Arch a Slackware ostávajú správcovi balíkov). Môj obzor: fialový rámček zamerateľnej oblasti má stupňovité minimum, stupeň po stupni v azimute (vyššie z limitu antény a terénu), pre tvoju stanicu aj pre DX.",
             "1.9.12 - Menej CPU a pamäte pri rovnakých výpočtoch: na stránke Naživo sa horné karty a veľký panel prekresľujú len vtedy, keď sa zmení viditeľná hodnota (hodiny UTC každú sekundu), a do pamäte sa načítava len používaný jazyk; vo Windows klesá záťaž CPU stránky Naživo asi o 60 % a špička pamäte pri spustení z asi 350 na asi 155 MB.",
+            "1.9.13 - Stanice na vyskúšanie: do 432 MHz už Dpol neodpočítava od S/Š stratu počítanú, ako keby Faradayova rotácia bola nulová (v skutočnosti nie je známa), a počíta sa len ako riziko polarizácie, aby index neovplyvnil dvakrát; na 1296 MHz zostáva všetko ako predtým, lebo tam je Faraday zanedbateľný. Zoznam PA0PLY: keď web vráti neúplnú stránku, skúsi sa to znova a číta sa cez jeho API.",
         };
     }
 
@@ -82332,7 +82369,9 @@ namespace LunaCalc
                         double dpS = Moon.PolOffset(Moon.PolAngle(me.Lat, pm[i].Az, pm[i].ElGeo), Moon.PolAngle(s.Lat, q.Az, q.ElGeo));
                         if (stazPol == 3 && s.Pol == 3) lpol = PerditaCircolare;   // circolare con circolare: la perdita tipica degli illuminatori
                         else if (stazPol == 3 || s.Pol == 3) lpol = 3.0;           // circolare contro lineare: 3 dB fissi
-                        else if (stazPol != 2 && s.Pol != 2) lpol = Math.Min(30, Moon.PolLoss(stazPol == s.Pol ? dpS : dpS + 90));
+                        // 1.9.13: fino a 500 MHz la rotazione di Faraday non si conosce, quindi la perdita da Dpol con Faraday zero
+                        // non va nell'S/N: lì il Dpol conta solo come rischio (MNR, qui sotto), senza contarlo due volte
+                        else if (stazPol != 2 && s.Pol != 2 && fS > 500) lpol = Math.Min(30, Moon.PolLoss(stazPol == s.Pol ? dpS : dpS + 90));
                         // rischio di polarizzazione (v1.9.6), alla frequenza della banda
                         int rpS = RischioPol(dpS, fS, stazPol, s.Pol);
                         f.NTot++;
@@ -88275,7 +88314,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.12";
+        public const string Versione = "1.9.13";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -91695,6 +91734,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API."),
             Lang.T("1.9.12 - Meno CPU e meno memoria, con gli stessi calcoli: nella pagina In diretta le schede in alto e il pannello grande si ridisegnano solo quando cambia un valore visibile (l'orologio UTC ogni secondo), e in memoria si carica solo la lingua in uso; su Windows la CPU della pagina In diretta scende di circa il 60% e il picco di memoria all'avvio da circa 350 a circa 155 MB."),
             Lang.T("1.9.11 - Aggiornamento automatico silenzioso, come in YA-NEC: YAEC controlla GitHub all'avvio e ogni 30 minuti, scarica il pacchetto in background e ne controlla l'impronta SHA-256; su Windows si installa da solo quando chiudi il programma, su Linux, BSD e macOS la nuova versione parte al prossimo avvio, e un avviso dice da quale versione è stato aggiornato (i pacchetti .deb, .rpm, Arch e Slackware restano al gestore dei pacchetti). Il mio orizzonte: il riquadro viola della zona puntabile ha il minimo a scalini, grado per grado di azimut (il più alto fra il limite dell'antenna e il terreno), per la tua stazione e per il DX."),
             Lang.T("1.9.10 - Nuova linguetta Polarizzazione sul mondo (Pianificazione): mappa del mondo colorata secondo l'offset di polarizzazione spaziale (Dpol) tra la tua stazione e ogni località che vede la Luna, con la linea tratteggiata dei 45° (3 dB); Dpol e perdita al passaggio del mouse e sull'etichetta del DX."),
