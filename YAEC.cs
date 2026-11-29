@@ -4058,7 +4058,13 @@ namespace LunaCalc
             "YAEC è stato aggiornato dalla versione {0} alla {1}.",
             "1.9.11 - Aggiornamento automatico silenzioso, come in YA-NEC: YAEC controlla GitHub all'avvio e ogni 30 minuti, scarica il pacchetto in background e ne controlla l'impronta SHA-256; su Windows si installa da solo quando chiudi il programma, su Linux, BSD e macOS la nuova versione parte al prossimo avvio, e un avviso dice da quale versione è stato aggiornato (i pacchetti .deb, .rpm, Arch e Slackware restano al gestore dei pacchetti). Il mio orizzonte: il riquadro viola della zona puntabile ha il minimo a scalini, grado per grado di azimut (il più alto fra il limite dell'antenna e il terreno), per la tua stazione e per il DX.",
             "1.9.12 - Meno CPU e meno memoria, con gli stessi calcoli: nella pagina In diretta le schede in alto e il pannello grande si ridisegnano solo quando cambia un valore visibile (l'orologio UTC ogni secondo), e in memoria si carica solo la lingua in uso; su Windows la CPU della pagina In diretta scende di circa il 60% e il picco di memoria all'avvio da circa 350 a circa 155 MB.",
-            "1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API.",
+            "1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API. Polarizzazione sul mondo: si sceglie la banda (144, 432 o 1296 MHz, la stessa di Stazioni da provare); fino a 432 MHz i colori mostrano il rischio che manchi uno dei due sensi (MNR, peggiore con Dpol a 45°), a 1296 MHz la perdita diretta (peggiore a 90°); i pallini sono le stazioni con il punteggio del giorno: passandoci sopra un fumetto mostra nominativo, punteggio, finestra migliore e S/N, con un clic la stazione diventa il DX.",
+            "Rischio che uno dei due sensi manchi (MNR) rispetto alla tua stazione",
+            "Dpol {0}° · MNR {1} dB (con la rotazione di Faraday uno dei due sensi può mancare)",
+            "Pallini: punteggi delle stazioni del {0}, da Stazioni da provare. Passa sopra un pallino per vedere la stazione; clic: diventa il DX.",
+            "Punteggio {0}/100 · finestra migliore {1}–{2} UTC",
+            "S/N nel momento migliore: io → DX {0} dB · DX → io {1} dB",
+            "Nessuna stazione con finestre comuni in questo giorno",
         };
     }
     static class Testi_EN
@@ -6046,7 +6052,13 @@ namespace LunaCalc
             "YAEC has been updated from version {0} to {1}.",
             "1.9.11 - Silent automatic update, as in YA-NEC: YAEC checks GitHub at start-up and every 30 minutes, downloads the package in the background and checks its SHA-256 fingerprint; on Windows it installs itself when you close the program, on Linux, BSD and macOS the new version starts at the next launch, and a message tells you which version it was updated from (.deb, .rpm, Arch and Slackware packages stay with the package manager). My horizon: the violet box of the pointable area has a stepped minimum, degree by degree of azimuth (the higher of the antenna limit and the terrain), for your station and for the DX.",
             "1.9.12 - Less CPU and less memory, with the same calculations: on the Live page the top cards and the large panel are redrawn only when a visible value changes (the UTC clock every second), and only the language in use is loaded into memory; on Windows the CPU of the Live page drops by about 60% and the memory peak at start-up from about 350 to about 155 MB.",
-            "1.9.13 - Stations to try: up to 432 MHz Dpol no longer subtracts from the S/N a loss computed as if Faraday rotation were zero (in reality it is unknown) and counts only as polarization risk, so it does not weigh twice on the index; at 1296 MHz it stays as before, because there Faraday is negligible. PA0PLY list: if the site answers with an incomplete page it retries and reads from its API.",
+            "1.9.13 - Stations to try: up to 432 MHz Dpol no longer subtracts from the S/N a loss computed as if Faraday rotation were zero (in reality it is unknown) and counts only as polarization risk, so it does not weigh twice on the index; at 1296 MHz it stays as before, because there Faraday is negligible. PA0PLY list: if the site answers with an incomplete page it retries and reads from its API. Polarization over the world: you choose the band (144, 432 or 1296 MHz, the same as Stations to try); up to 432 MHz the colours show the risk that one of the two directions fails (MNR, worst with Dpol at 45°), at 1296 MHz the direct loss (worst at 90°); the dots are the stations with the score of the day: hovering shows a tooltip with callsign, score, best window and S/N, and a click makes the station the DX.",
+            "Risk that one of the two directions fails (MNR) relative to your station",
+            "Dpol {0}° · MNR {1} dB (with Faraday rotation one of the two directions may fail)",
+            "Dots: scores of the stations on {0}, from Stations to try. Hover over a dot to see the station; click: it becomes the DX.",
+            "Score {0}/100 · best window {1}–{2} UTC",
+            "S/N at the best moment: me → DX {0} dB · DX → me {1} dB",
+            "No station with common windows on this day",
         };
     }
     static class Testi_DE
@@ -8034,7 +8046,13 @@ namespace LunaCalc
             "YAEC wurde von Version {0} auf {1} aktualisiert.",
             "1.9.11 - Stille automatische Aktualisierung wie in YA-NEC: YAEC prüft GitHub beim Start und alle 30 Minuten, lädt das Paket im Hintergrund herunter und prüft seinen SHA-256-Fingerabdruck; unter Windows installiert es sich beim Schließen des Programms, unter Linux, BSD und macOS startet die neue Version beim nächsten Aufruf, und ein Hinweis nennt die vorherige Version (.deb-, .rpm-, Arch- und Slackware-Pakete bleiben beim Paketmanager). Mein Horizont: Der violette Rahmen des anpeilbaren Bereichs hat ein gestuftes Minimum, Grad für Grad im Azimut (das höhere aus Antennengrenze und Gelände), für deine Station und für den DX.",
             "1.9.12 - Weniger CPU und weniger Speicher bei gleichen Berechnungen: Auf der Seite Live werden die oberen Karten und das große Feld nur neu gezeichnet, wenn sich ein sichtbarer Wert ändert (die UTC-Uhr jede Sekunde), und im Speicher wird nur die verwendete Sprache geladen; unter Windows sinkt die CPU der Seite Live um etwa 60 % und die Speicherspitze beim Start von etwa 350 auf etwa 155 MB.",
-            "1.9.13 - Stationen zum Ausprobieren: bis 432 MHz zieht Dpol vom S/N keinen Verlust mehr ab, der so berechnet wurde, als wäre die Faraday-Drehung null (in Wirklichkeit ist sie unbekannt), und zählt nur noch als Polarisationsrisiko, sodass es nicht doppelt auf den Index wirkt; bei 1296 MHz bleibt es wie bisher, weil Faraday dort vernachlässigbar ist. PA0PLY-Liste: Antwortet die Seite mit einer unvollständigen Seite, wird erneut versucht und über ihre API gelesen.",
+            "1.9.13 - Stationen zum Ausprobieren: bis 432 MHz zieht Dpol vom S/N keinen Verlust mehr ab, der so berechnet wurde, als wäre die Faraday-Drehung null (in Wirklichkeit ist sie unbekannt), und zählt nur noch als Polarisationsrisiko, sodass es nicht doppelt auf den Index wirkt; bei 1296 MHz bleibt es wie bisher, weil Faraday dort vernachlässigbar ist. PA0PLY-Liste: Antwortet die Seite mit einer unvollständigen Seite, wird erneut versucht und über ihre API gelesen. Polarisation über der Welt: man wählt das Band (144, 432 oder 1296 MHz, dasselbe wie in Stationen zum Ausprobieren); bis 432 MHz zeigen die Farben das Risiko, dass eine der beiden Richtungen ausfällt (MNR, am schlechtesten bei Dpol 45°), bei 1296 MHz den direkten Verlust (am schlechtesten bei 90°); die Punkte sind die Stationen mit der Bewertung des Tages: beim Überfahren zeigt ein Tooltip Rufzeichen, Bewertung, bestes Fenster und S/N, ein Klick macht die Station zum DX.",
+            "Risiko, dass eine der beiden Richtungen ausfällt (MNR), gegenüber deiner Station",
+            "Dpol {0}° · MNR {1} dB (mit der Faraday-Drehung kann eine der beiden Richtungen ausfallen)",
+            "Punkte: Bewertungen der Stationen am {0}, aus Stationen zum Ausprobieren. Fahre mit der Maus über einen Punkt, um die Station zu sehen; Klick: sie wird der DX.",
+            "Bewertung {0}/100 · bestes Fenster {1}–{2} UTC",
+            "S/N im besten Moment: ich → DX {0} dB · DX → ich {1} dB",
+            "Keine Station mit gemeinsamen Fenstern an diesem Tag",
         };
     }
     static class Testi_FR
@@ -10022,7 +10040,13 @@ namespace LunaCalc
             "YAEC a été mis à jour de la version {0} à la {1}.",
             "1.9.11 - Mise à jour automatique silencieuse, comme dans YA-NEC : YAEC interroge GitHub au démarrage et toutes les 30 minutes, télécharge le paquet en arrière-plan et vérifie son empreinte SHA-256 ; sous Windows il s'installe tout seul à la fermeture du programme, sous Linux, BSD et macOS la nouvelle version démarre au lancement suivant, et un message indique la version précédente (les paquets .deb, .rpm, Arch et Slackware restent au gestionnaire de paquets). Mon horizon : le cadre violet de la zone pointable a un minimum en escalier, degré par degré d'azimut (le plus élevé entre la limite de l'antenne et le terrain), pour ta station et pour le DX.",
             "1.9.12 - Moins de CPU et moins de mémoire, avec les mêmes calculs : sur la page En direct, les cartes du haut et le grand panneau ne sont redessinés que lorsqu'une valeur visible change (l'horloge UTC chaque seconde), et seule la langue utilisée est chargée en mémoire ; sous Windows, le CPU de la page En direct baisse d'environ 60 % et le pic de mémoire au démarrage passe d'environ 350 à environ 155 Mo.",
-            "1.9.13 - Stations à essayer : jusqu'à 432 MHz, Dpol ne retire plus du S/B une perte calculée comme si la rotation de Faraday était nulle (en réalité elle est inconnue) et ne compte plus que comme risque de polarisation, pour ne pas peser deux fois sur l'indice ; à 1296 MHz rien ne change, car Faraday y est négligeable. Liste de PA0PLY : si le site renvoie une page incomplète, on réessaie et on lit depuis son API.",
+            "1.9.13 - Stations à essayer : jusqu'à 432 MHz, Dpol ne retire plus du S/B une perte calculée comme si la rotation de Faraday était nulle (en réalité elle est inconnue) et ne compte plus que comme risque de polarisation, pour ne pas peser deux fois sur l'indice ; à 1296 MHz rien ne change, car Faraday y est négligeable. Liste de PA0PLY : si le site renvoie une page incomplète, on réessaie et on lit depuis son API. Polarisation sur le monde : on choisit la bande (144, 432 ou 1296 MHz, la même que dans Stations à essayer) ; jusqu'à 432 MHz les couleurs montrent le risque qu'un des deux sens manque (MNR, pire avec Dpol à 45°), à 1296 MHz la perte directe (pire à 90°) ; les points sont les stations avec le score du jour : au survol une bulle montre l'indicatif, le score, la meilleure fenêtre et le S/B, et un clic fait de la station le DX.",
+            "Risque qu'un des deux sens manque (MNR) par rapport à ta station",
+            "Dpol {0}° · MNR {1} dB (avec la rotation de Faraday, un des deux sens peut manquer)",
+            "Points : scores des stations du {0}, depuis Stations à essayer. Survole un point pour voir la station ; clic : elle devient le DX.",
+            "Score {0}/100 · meilleure fenêtre {1}–{2} UTC",
+            "S/B au meilleur moment : moi → DX {0} dB · DX → moi {1} dB",
+            "Aucune station avec des fenêtres communes ce jour-là",
         };
     }
     static class Testi_ES
@@ -12010,7 +12034,13 @@ namespace LunaCalc
             "YAEC se ha actualizado de la versión {0} a la {1}.",
             "1.9.11 - Actualización automática silenciosa, como en YA-NEC: YAEC consulta GitHub al arrancar y cada 30 minutos, descarga el paquete en segundo plano y comprueba su huella SHA-256; en Windows se instala solo al cerrar el programa, en Linux, BSD y macOS la nueva versión arranca en el próximo inicio, y un aviso indica desde qué versión se actualizó (los paquetes .deb, .rpm, Arch y Slackware siguen con el gestor de paquetes). Mi horizonte: el recuadro violeta de la zona apuntable tiene el mínimo escalonado, grado a grado de acimut (el mayor entre el límite de la antena y el terreno), para tu estación y para el DX.",
             "1.9.12 - Menos CPU y menos memoria, con los mismos cálculos: en la página En directo las tarjetas superiores y el panel grande se redibujan solo cuando cambia un valor visible (el reloj UTC cada segundo), y en memoria se carga solo el idioma en uso; en Windows la CPU de la página En directo baja alrededor de un 60 % y el pico de memoria al arrancar pasa de unos 350 a unos 155 MB.",
-            "1.9.13 - Estaciones para probar: hasta 432 MHz el Dpol ya no resta de la S/R una pérdida calculada como si la rotación de Faraday fuera cero (en realidad no se conoce) y cuenta solo como riesgo de polarización, para no pesar dos veces en el índice; en 1296 MHz sigue como antes, porque allí Faraday es despreciable. Lista de PA0PLY: si el sitio responde con una página incompleta se reintenta y se lee desde su API.",
+            "1.9.13 - Estaciones para probar: hasta 432 MHz el Dpol ya no resta de la S/R una pérdida calculada como si la rotación de Faraday fuera cero (en realidad no se conoce) y cuenta solo como riesgo de polarización, para no pesar dos veces en el índice; en 1296 MHz sigue como antes, porque allí Faraday es despreciable. Lista de PA0PLY: si el sitio responde con una página incompleta se reintenta y se lee desde su API. Polarización sobre el mundo: se elige la banda (144, 432 o 1296 MHz, la misma que en Estaciones para probar); hasta 432 MHz los colores muestran el riesgo de que falle uno de los dos sentidos (MNR, peor con Dpol a 45°), en 1296 MHz la pérdida directa (peor a 90°); los puntos son las estaciones con la puntuación del día: al pasar el ratón un globo muestra indicativo, puntuación, mejor ventana y S/R, y con un clic la estación pasa a ser el DX.",
+            "Riesgo de que falle uno de los dos sentidos (MNR) respecto a tu estación",
+            "Dpol {0}° · MNR {1} dB (con la rotación de Faraday puede fallar uno de los dos sentidos)",
+            "Puntos: puntuaciones de las estaciones del {0}, de Estaciones para probar. Pasa el ratón sobre un punto para ver la estación; clic: pasa a ser el DX.",
+            "Puntuación {0}/100 · mejor ventana {1}–{2} UTC",
+            "S/R en el mejor momento: yo → DX {0} dB · DX → yo {1} dB",
+            "Ninguna estación con ventanas comunes este día",
         };
     }
     static class Testi_PT
@@ -13998,7 +14028,13 @@ namespace LunaCalc
             "O YAEC foi atualizado da versão {0} para a {1}.",
             "1.9.11 - Atualização automática silenciosa, como no YA-NEC: o YAEC consulta o GitHub no arranque e a cada 30 minutos, descarrega o pacote em segundo plano e verifica a sua impressão SHA-256; no Windows instala-se sozinho ao fechar o programa, no Linux, BSD e macOS a nova versão arranca no próximo início, e um aviso indica a versão anterior (os pacotes .deb, .rpm, Arch e Slackware ficam com o gestor de pacotes). O meu horizonte: o quadro violeta da zona apontável tem o mínimo em degraus, grau a grau de azimute (o maior entre o limite da antena e o terreno), para a tua estação e para o DX.",
             "1.9.12 - Menos CPU e menos memória, com os mesmos cálculos: na página Em direto os cartões de cima e o painel grande só se redesenham quando muda um valor visível (o relógio UTC a cada segundo), e em memória carrega-se só a língua em uso; no Windows a CPU da página Em direto desce cerca de 60 % e o pico de memória no arranque passa de cerca de 350 para cerca de 155 MB.",
-            "1.9.13 - Estações a experimentar: até 432 MHz o Dpol já não tira da S/R uma perda calculada como se a rotação de Faraday fosse zero (na realidade não se conhece) e conta só como risco de polarização, para não pesar duas vezes no índice; em 1296 MHz fica como antes, porque aí Faraday é desprezável. Lista de PA0PLY: se o site responde com uma página incompleta, tenta-se de novo e lê-se pela sua API.",
+            "1.9.13 - Estações a experimentar: até 432 MHz o Dpol já não tira da S/R uma perda calculada como se a rotação de Faraday fosse zero (na realidade não se conhece) e conta só como risco de polarização, para não pesar duas vezes no índice; em 1296 MHz fica como antes, porque aí Faraday é desprezável. Lista de PA0PLY: se o site responde com uma página incompleta, tenta-se de novo e lê-se pela sua API. Polarização sobre o mundo: escolhe-se a banda (144, 432 ou 1296 MHz, a mesma de Estações a experimentar); até 432 MHz as cores mostram o risco de falhar um dos dois sentidos (MNR, pior com Dpol a 45°), em 1296 MHz a perda direta (pior a 90°); os pontos são as estações com a pontuação do dia: ao passar o rato um balão mostra indicativo, pontuação, melhor janela e S/R, e com um clique a estação passa a ser o DX.",
+            "Risco de que falhe um dos dois sentidos (MNR) em relação à tua estação",
+            "Dpol {0}° · MNR {1} dB (com a rotação de Faraday pode falhar um dos dois sentidos)",
+            "Pontos: pontuações das estações de {0}, de Estações a experimentar. Passa o rato sobre um ponto para ver a estação; clique: passa a ser o DX.",
+            "Pontuação {0}/100 · melhor janela {1}–{2} UTC",
+            "S/R no melhor momento: eu → DX {0} dB · DX → eu {1} dB",
+            "Nenhuma estação com janelas comuns neste dia",
         };
     }
     static class Testi_ZH
@@ -15986,7 +16022,13 @@ namespace LunaCalc
             "YAEC 已从 {0} 版更新到 {1} 版。",
             "1.9.11 - 与 YA-NEC 相同的静默自动更新：YAEC 在启动时及每 30 分钟检查 GitHub，在后台下载软件包并校验 SHA-256 指纹；Windows 上在关闭程序时自动安装，Linux、BSD 和 macOS 上新版本在下次启动时运行，并提示是从哪个版本更新的（.deb、.rpm、Arch 和 Slackware 软件包仍由包管理器更新）。我的地平线：可指向区域的紫色框下限按方位逐度呈阶梯状（取天线下限与地形中较高者），适用于你的电台和 DX。",
             "1.9.12 - 计算不变，CPU 和内存占用更少：实时页面顶部的卡片和大面板仅在可见数值变化时重绘（UTC 时钟每秒一次），内存中只加载当前使用的语言；在 Windows 上，实时页面的 CPU 占用下降约 60%，启动时的内存峰值从约 350 MB 降至约 155 MB。",
-            "1.9.13 - 值得尝试的电台：432 MHz 及以下，Dpol 不再按法拉第旋转为零的假设从信噪比中扣除损耗（实际上法拉第旋转未知），只作为极化风险计入，避免对指数重复扣分；1296 MHz 保持不变，因为那里法拉第旋转可忽略。PA0PLY 名单：网站返回不完整页面时会重试，并改从其 API 读取。",
+            "1.9.13 - 值得尝试的电台：432 MHz 及以下，Dpol 不再按法拉第旋转为零的假设从信噪比中扣除损耗（实际上法拉第旋转未知），只作为极化风险计入，避免对指数重复扣分；1296 MHz 保持不变，因为那里法拉第旋转可忽略。PA0PLY 名单：网站返回不完整页面时会重试，并改从其 API 读取。 全球极化图：可选择频段（144、432 或 1296 MHz，与“值得尝试的电台”相同）；432 MHz 及以下颜色表示两个方向之一失败的风险（MNR，Dpol 为 45° 时最差），1296 MHz 表示直接损耗（90° 时最差）；圆点是带有当天得分的电台：鼠标悬停时提示框显示呼号、得分、最佳窗口和信噪比，点击即可将该电台设为 DX。",
+            "相对于你电台的单向失败风险 (MNR)",
+            "Dpol {0}° · MNR {1} dB（受法拉第旋转影响，两个方向之一可能失败）",
+            "圆点：{0} 各电台的得分，来自“值得尝试的电台”。鼠标悬停在圆点上可查看电台；点击：设为 DX。",
+            "得分 {0}/100 · 最佳窗口 {1}–{2} UTC",
+            "最佳时刻的信噪比：我 → DX {0} dB · DX → 我 {1} dB",
+            "这一天没有共同窗口的电台",
         };
     }
     static class Testi_JA
@@ -17974,7 +18016,13 @@ namespace LunaCalc
             "YAEC はバージョン {0} から {1} に更新されました。",
             "1.9.11 - YA-NEC と同じサイレント自動更新：起動時と 30 分ごとに GitHub を確認し、バックグラウンドでパッケージをダウンロードして SHA-256 指紋を検証します。Windows ではプログラムを閉じると自動でインストールされ、Linux・BSD・macOS では次回起動時に新バージョンになり、どのバージョンから更新したかを表示します（.deb、.rpm、Arch、Slackware パッケージは引き続きパッケージマネージャーで更新）。自局の地平線：指向可能範囲の紫の枠の下限を方位 1 度ごとの階段状に（アンテナ下限と地形の高い方）、自局と DX の両方で表示。",
             "1.9.12 - 計算はそのままで CPU とメモリを削減：ライブページの上部カードと大きなパネルは、表示される値が変わったときだけ再描画し（UTC 時計は毎秒）、メモリには使用中の言語だけを読み込みます。Windows ではライブページの CPU が約 60% 減り、起動時のメモリのピークは約 350 MB から約 155 MB に下がりました。",
-            "1.9.13 - 試してみたい局：432 MHz までは、ファラデー回転をゼロとみなして計算した損失を Dpol で S/N から差し引くのをやめ（実際には不明なため）、偏波リスクとしてだけ数えるようにしました。指数に二重に効かないためです。1296 MHz ではファラデー回転が無視できるので従来どおりです。PA0PLY の名簿：サイトが不完全なページを返したら再試行し、API から読み込みます。",
+            "1.9.13 - 試してみたい局：432 MHz までは、ファラデー回転をゼロとみなして計算した損失を Dpol で S/N から差し引くのをやめ（実際には不明なため）、偏波リスクとしてだけ数えるようにしました。指数に二重に効かないためです。1296 MHz ではファラデー回転が無視できるので従来どおりです。PA0PLY の名簿：サイトが不完全なページを返したら再試行し、API から読み込みます。 世界の偏波：バンドを選べます（144、432、1296 MHz、「試してみたい局」と共通）。432 MHz までは色が片方向が届かないリスク（MNR、Dpol 45° で最悪）、1296 MHz では直接の損失（90° で最悪）を示します。点はその日のスコア付きの局で、マウスを重ねるとコールサイン、スコア、最良ウィンドウ、S/N が表示され、クリックでその局が DX になります。",
+            "自局に対して片方向が届かないリスク (MNR)",
+            "Dpol {0}° · MNR {1} dB（ファラデー回転により片方向が届かないことがあります）",
+            "点：{0} の各局のスコア（「試してみたい局」より）。点にマウスを重ねると局が表示され、クリックするとその局が DX になります。",
+            "スコア {0}/100 · 最良ウィンドウ {1}–{2} UTC",
+            "最良時点の S/N：自局 → DX {0} dB · DX → 自局 {1} dB",
+            "この日に共通ウィンドウのある局はありません",
         };
     }
     static class Testi_HI
@@ -19962,7 +20010,13 @@ namespace LunaCalc
             "YAEC संस्करण {0} से {1} में अपडेट हो गया है।",
             "1.9.11 - YA-NEC की तरह मौन स्वचालित अपडेट: YAEC शुरू होने पर और हर 30 मिनट में GitHub जाँचता है, पैकेज पृष्ठभूमि में डाउनलोड करता है और उसका SHA-256 फिंगरप्रिंट जाँचता है; Windows पर प्रोग्राम बंद करने पर अपने आप इंस्टॉल होता है, Linux, BSD और macOS पर नया संस्करण अगली बार शुरू होने पर चलता है, और एक संदेश बताता है कि किस संस्करण से अपडेट हुआ (.deb, .rpm, Arch और Slackware पैकेज पैकेज मैनेजर से ही अपडेट होते हैं)। मेरा क्षितिज: लक्ष्य-योग्य क्षेत्र के बैंगनी बॉक्स का न्यूनतम अब दिगंश के हर अंश पर सीढ़ीनुमा है (एंटीना सीमा और भूभाग में से ऊँचा), आपके स्टेशन और DX दोनों के लिए।",
             "1.9.12 - वही गणनाएँ, कम CPU और कम मेमोरी: लाइव पृष्ठ पर ऊपर के कार्ड और बड़ा पैनल तभी दोबारा बनते हैं जब कोई दिखने वाला मान बदलता है (UTC घड़ी हर सेकंड), और मेमोरी में केवल उपयोग की जा रही भाषा लोड होती है; Windows पर लाइव पृष्ठ का CPU लगभग 60% घटता है और शुरू होने पर मेमोरी का शिखर लगभग 350 से लगभग 155 MB हो जाता है।",
-            "1.9.13 - आज़माने के लिए स्टेशन: 432 MHz तक Dpol अब S/N से वह हानि नहीं घटाता जो फैराडे घूर्णन को शून्य मानकर निकाली जाती थी (वास्तव में वह अज्ञात है), और केवल ध्रुवण जोखिम के रूप में गिना जाता है, ताकि सूचकांक पर दो बार असर न पड़े; 1296 MHz पर पहले जैसा ही है, क्योंकि वहाँ फैराडे नगण्य है। PA0PLY की सूची: साइट अधूरा पृष्ठ दे तो दोबारा कोशिश होती है और उसके API से पढ़ा जाता है।",
+            "1.9.13 - आज़माने के लिए स्टेशन: 432 MHz तक Dpol अब S/N से वह हानि नहीं घटाता जो फैराडे घूर्णन को शून्य मानकर निकाली जाती थी (वास्तव में वह अज्ञात है), और केवल ध्रुवण जोखिम के रूप में गिना जाता है, ताकि सूचकांक पर दो बार असर न पड़े; 1296 MHz पर पहले जैसा ही है, क्योंकि वहाँ फैराडे नगण्य है। PA0PLY की सूची: साइट अधूरा पृष्ठ दे तो दोबारा कोशिश होती है और उसके API से पढ़ा जाता है। विश्व पर ध्रुवण: बैंड चुना जाता है (144, 432 या 1296 MHz, आज़माने के लिए स्टेशन वाला ही); 432 MHz तक रंग दो में से एक दिशा के विफल होने का जोखिम दिखाते हैं (MNR, Dpol 45° पर सबसे बुरा), 1296 MHz पर सीधी हानि (90° पर सबसे बुरी); बिंदु दिन के अंकों वाले स्टेशन हैं: माउस रखने पर टिप में कॉलसाइन, अंक, सबसे अच्छी खिड़की और S/N दिखते हैं, और क्लिक से स्टेशन DX बन जाता है।",
+            "आपके स्टेशन के सापेक्ष दो में से एक दिशा के विफल होने का जोखिम (MNR)",
+            "Dpol {0}° · MNR {1} dB (फैराडे घूर्णन से दो में से एक दिशा विफल हो सकती है)",
+            "बिंदु: {0} के स्टेशनों के अंक, आज़माने के लिए स्टेशन से। स्टेशन देखने के लिए किसी बिंदु पर माउस रखें; क्लिक: वह DX बन जाता है।",
+            "अंक {0}/100 · सबसे अच्छी खिड़की {1}–{2} UTC",
+            "सबसे अच्छे क्षण पर S/N: मैं → DX {0} dB · DX → मैं {1} dB",
+            "इस दिन साझा खिड़की वाला कोई स्टेशन नहीं",
         };
     }
     static class Testi_KO
@@ -21950,7 +22004,13 @@ namespace LunaCalc
             "YAEC가 {0} 버전에서 {1} 버전으로 업데이트되었습니다.",
             "1.9.11 - YA-NEC와 같은 무음 자동 업데이트: YAEC는 시작할 때와 30분마다 GitHub를 확인하고, 백그라운드에서 패키지를 내려받아 SHA-256 지문을 검사합니다. Windows에서는 프로그램을 닫을 때 자동으로 설치되고, Linux·BSD·macOS에서는 다음 실행 때 새 버전이 시작되며, 어느 버전에서 업데이트되었는지 알려 줍니다(.deb, .rpm, Arch, Slackware 패키지는 패키지 관리자로 업데이트). 내 지평선: 지향 가능 영역의 보라색 상자 하한이 방위각 1도마다 계단식입니다(안테나 하한과 지형 중 높은 값), 내 국과 DX 모두.",
             "1.9.12 - 계산은 같고 CPU와 메모리는 줄었습니다: 실시간 페이지의 위쪽 카드와 큰 패널은 보이는 값이 바뀔 때만 다시 그리며(UTC 시계는 매초), 메모리에는 사용 중인 언어만 불러옵니다. Windows에서 실시간 페이지의 CPU가 약 60% 줄고 시작 시 메모리 최고치가 약 350 MB에서 약 155 MB로 내려갑니다.",
-            "1.9.13 - 시도해 볼 국: 432 MHz까지는 패러데이 회전을 0으로 보고 계산한 손실을 Dpol로 S/N에서 빼지 않고(실제로는 알 수 없음) 편파 위험으로만 반영해 지수에 두 번 반영되지 않게 했습니다. 1296 MHz에서는 패러데이 회전이 무시할 만하므로 그대로입니다. PA0PLY 목록: 사이트가 불완전한 페이지를 보내면 다시 시도하고 API에서 읽습니다.",
+            "1.9.13 - 시도해 볼 국: 432 MHz까지는 패러데이 회전을 0으로 보고 계산한 손실을 Dpol로 S/N에서 빼지 않고(실제로는 알 수 없음) 편파 위험으로만 반영해 지수에 두 번 반영되지 않게 했습니다. 1296 MHz에서는 패러데이 회전이 무시할 만하므로 그대로입니다. PA0PLY 목록: 사이트가 불완전한 페이지를 보내면 다시 시도하고 API에서 읽습니다. 세계 편파 지도: 밴드를 고릅니다(144, 432, 1296 MHz, 시도해 볼 국와 같음). 432 MHz까지는 두 방향 중 하나가 실패할 위험(MNR, Dpol 45°에서 최악)을, 1296 MHz에서는 직접 손실(90°에서 최악)을 색으로 보여 줍니다. 점은 그날 점수가 있는 국이며, 마우스를 올리면 호출부호, 점수, 최적 창, S/N이 보이고 클릭하면 그 국이 DX가 됩니다.",
+            "내 국 기준 두 방향 중 하나가 실패할 위험 (MNR)",
+            "Dpol {0}° · MNR {1} dB (패러데이 회전으로 두 방향 중 하나가 실패할 수 있음)",
+            "점: {0} 국들의 점수(시도해 볼 국에서). 점 위에 마우스를 올리면 국이 보이고, 클릭하면 그 국이 DX가 됩니다.",
+            "점수 {0}/100 · 최적 창 {1}–{2} UTC",
+            "최적 시점의 S/N: 나 → DX {0} dB · DX → 나 {1} dB",
+            "이날 공통 창이 있는 국이 없습니다",
         };
     }
     static class Testi_ID
@@ -23938,7 +23998,13 @@ namespace LunaCalc
             "YAEC telah diperbarui dari versi {0} ke {1}.",
             "1.9.11 - Pembaruan otomatis senyap, seperti di YA-NEC: YAEC memeriksa GitHub saat mulai dan setiap 30 menit, mengunduh paket di latar belakang dan memeriksa sidik jari SHA-256-nya; di Windows terpasang sendiri saat program ditutup, di Linux, BSD dan macOS versi baru berjalan pada peluncuran berikutnya, dan sebuah pesan menyebut versi sebelumnya (paket .deb, .rpm, Arch dan Slackware tetap lewat pengelola paket). Cakrawala saya: kotak ungu area yang dapat diarahkan memiliki minimum bertingkat, derajat demi derajat azimut (yang lebih tinggi antara batas antena dan medan), untuk stasiunmu dan untuk DX.",
             "1.9.12 - CPU dan memori lebih sedikit, dengan perhitungan yang sama: di halaman Langsung kartu atas dan panel besar hanya digambar ulang saat nilai yang terlihat berubah (jam UTC setiap detik), dan di memori hanya dimuat bahasa yang dipakai; di Windows CPU halaman Langsung turun sekitar 60% dan puncak memori saat mulai dari sekitar 350 menjadi sekitar 155 MB.",
-            "1.9.13 - Stasiun untuk dicoba: hingga 432 MHz Dpol tidak lagi mengurangi S/N dengan rugi yang dihitung seolah rotasi Faraday nol (padahal tidak diketahui) dan hanya dihitung sebagai risiko polarisasi, agar tidak berpengaruh dua kali pada indeks; di 1296 MHz tetap seperti sebelumnya, karena di sana Faraday dapat diabaikan. Daftar PA0PLY: jika situs mengirim halaman tidak lengkap, dicoba lagi dan dibaca dari API-nya.",
+            "1.9.13 - Stasiun untuk dicoba: hingga 432 MHz Dpol tidak lagi mengurangi S/N dengan rugi yang dihitung seolah rotasi Faraday nol (padahal tidak diketahui) dan hanya dihitung sebagai risiko polarisasi, agar tidak berpengaruh dua kali pada indeks; di 1296 MHz tetap seperti sebelumnya, karena di sana Faraday dapat diabaikan. Daftar PA0PLY: jika situs mengirim halaman tidak lengkap, dicoba lagi dan dibaca dari API-nya. Polarisasi di seluruh dunia: pita dapat dipilih (144, 432 atau 1296 MHz, sama dengan Stasiun untuk dicoba); hingga 432 MHz warna menunjukkan risiko salah satu dari dua arah gagal (MNR, terburuk pada Dpol 45°), di 1296 MHz rugi langsung (terburuk pada 90°); titik-titik adalah stasiun dengan skor hari itu: saat mouse diarahkan, balon menampilkan callsign, skor, jendela terbaik dan S/N, dan klik menjadikan stasiun itu DX.",
+            "Risiko salah satu dari dua arah gagal (MNR) terhadap stasiunmu",
+            "Dpol {0}° · MNR {1} dB (dengan rotasi Faraday salah satu dari dua arah bisa gagal)",
+            "Titik: skor stasiun pada {0}, dari Stasiun untuk dicoba. Arahkan mouse ke titik untuk melihat stasiunnya; klik: menjadi DX.",
+            "Skor {0}/100 · jendela terbaik {1}–{2} UTC",
+            "S/N pada saat terbaik: saya → DX {0} dB · DX → saya {1} dB",
+            "Tidak ada stasiun dengan jendela bersama pada hari ini",
         };
 
     }
@@ -25927,7 +25993,13 @@ namespace LunaCalc
             "YAEC обновлён с версии {0} до {1}.",
             "1.9.11 - Тихое автоматическое обновление, как в YA-NEC: YAEC проверяет GitHub при запуске и каждые 30 минут, скачивает пакет в фоне и проверяет его отпечаток SHA-256; в Windows он устанавливается сам при закрытии программы, в Linux, BSD и macOS новая версия запускается при следующем старте, а сообщение сообщает, с какой версии было обновление (пакеты .deb, .rpm, Arch и Slackware обновляются менеджером пакетов). Мой горизонт: фиолетовая рамка зоны наведения имеет ступенчатый минимум, градус за градусом по азимуту (большее из предела антенны и рельефа), для твоей станции и для DX.",
             "1.9.12 - Меньше CPU и памяти при тех же расчётах: на странице В реальном времени верхние карточки и большая панель перерисовываются только при изменении видимого значения (часы UTC каждую секунду), а в память загружается только используемый язык; в Windows нагрузка CPU этой страницы снижается примерно на 60 %, а пик памяти при запуске — примерно с 350 до 155 МБ.",
-            "1.9.13 - Станции для попытки: до 432 МГц Dpol больше не вычитает из С/Ш потери, рассчитанные так, будто фарадеевское вращение равно нулю (на деле оно неизвестно), а учитывается только как риск поляризации, чтобы не влиять на индекс дважды; на 1296 МГц всё как раньше, там фарадеевское вращение пренебрежимо мало. Список PA0PLY: если сайт отдаёт неполную страницу, запрос повторяется и данные читаются через его API.",
+            "1.9.13 - Станции для попытки: до 432 МГц Dpol больше не вычитает из С/Ш потери, рассчитанные так, будто фарадеевское вращение равно нулю (на деле оно неизвестно), а учитывается только как риск поляризации, чтобы не влиять на индекс дважды; на 1296 МГц всё как раньше, там фарадеевское вращение пренебрежимо мало. Список PA0PLY: если сайт отдаёт неполную страницу, запрос повторяется и данные читаются через его API. Поляризация по миру: выбирается диапазон (144, 432 или 1296 МГц, тот же, что в «Станции для попытки»); до 432 МГц цвета показывают риск, что одно из двух направлений не пройдёт (MNR, хуже всего при Dpol 45°), на 1296 МГц — прямые потери (хуже всего при 90°); точки — станции с оценкой дня: при наведении подсказка показывает позывной, оценку, лучшее окно и С/Ш, а щелчок делает станцию DX.",
+            "Риск, что одно из двух направлений не пройдёт (MNR), относительно твоей станции",
+            "Dpol {0}° · MNR {1} дБ (из-за фарадеевского вращения одно из двух направлений может не пройти)",
+            "Точки: оценки станций на {0} из «Станции для попытки». Наведи мышь на точку, чтобы увидеть станцию; щелчок: она становится DX.",
+            "Оценка {0}/100 · лучшее окно {1}–{2} UTC",
+            "С/Ш в лучший момент: я → DX {0} дБ · DX → я {1} дБ",
+            "В этот день нет станций с общими окнами",
         };
 
     }
@@ -27916,7 +27988,13 @@ namespace LunaCalc
             "YAEC оновлено з версії {0} до {1}.",
             "1.9.11 - Тихе автоматичне оновлення, як у YA-NEC: YAEC перевіряє GitHub під час запуску і кожні 30 хвилин, завантажує пакет у фоні та перевіряє його відбиток SHA-256; у Windows він встановлюється сам під час закриття програми, у Linux, BSD і macOS нова версія запускається під час наступного старту, а повідомлення каже, з якої версії було оновлення (пакети .deb, .rpm, Arch і Slackware оновлюються менеджером пакетів). Мій горизонт: фіолетова рамка зони наведення має ступінчастий мінімум, градус за градусом за азимутом (більше з межі антени та рельєфу), для твоєї станції і для DX.",
             "1.9.12 - Менше CPU і пам'яті за тих самих розрахунків: на сторінці Наживо верхні картки й велика панель перемальовуються лише тоді, коли змінюється видиме значення (годинник UTC щосекунди), а в пам'ять завантажується лише мова, що використовується; у Windows навантаження CPU цієї сторінки знижується приблизно на 60 %, а пік пам'яті під час запуску — приблизно з 350 до 155 МБ.",
-            "1.9.13 - Станції для спроби: до 432 МГц Dpol більше не віднімає від С/Ш втрати, розраховані так, ніби фарадеївське обертання дорівнює нулю (насправді воно невідоме), а враховується лише як ризик поляризації, щоб не впливати на індекс двічі; на 1296 МГц усе як раніше, бо там фарадеївське обертання знехтувано мале. Список PA0PLY: якщо сайт віддає неповну сторінку, запит повторюється і дані читаються через його API.",
+            "1.9.13 - Станції для спроби: до 432 МГц Dpol більше не віднімає від С/Ш втрати, розраховані так, ніби фарадеївське обертання дорівнює нулю (насправді воно невідоме), а враховується лише як ризик поляризації, щоб не впливати на індекс двічі; на 1296 МГц усе як раніше, бо там фарадеївське обертання знехтувано мале. Список PA0PLY: якщо сайт віддає неповну сторінку, запит повторюється і дані читаються через його API. Поляризація по світу: вибирається діапазон (144, 432 або 1296 МГц, той самий, що в «Станції для спроби»); до 432 МГц кольори показують ризик, що один із двох напрямків не пройде (MNR, найгірше при Dpol 45°), на 1296 МГц — прямі втрати (найгірше при 90°); точки — станції з оцінкою дня: при наведенні підказка показує позивний, оцінку, найкраще вікно і С/Ш, а клік робить станцію DX.",
+            "Ризик, що один із двох напрямків не пройде (MNR), відносно твоєї станції",
+            "Dpol {0}° · MNR {1} дБ (через фарадеївське обертання один із двох напрямків може не пройти)",
+            "Точки: оцінки станцій на {0} із «Станції для спроби». Наведи мишу на точку, щоб побачити станцію; клік: вона стає DX.",
+            "Оцінка {0}/100 · найкраще вікно {1}–{2} UTC",
+            "С/Ш у найкращий момент: я → DX {0} дБ · DX → я {1} дБ",
+            "Цього дня немає станцій зі спільними вікнами",
         };
 
     }
@@ -29905,7 +29983,13 @@ namespace LunaCalc
             "YAEC is van weergawe {0} na {1} opgedateer.",
             "1.9.11 - Stil outomatiese opdatering, soos in YA-NEC: YAEC kyk by die begin en elke 30 minute op GitHub, laai die pakket op die agtergrond af en kontroleer sy SHA-256-vingerafdruk; op Windows installeer dit self wanneer jy die program toemaak, op Linux, BSD en macOS begin die nuwe weergawe by die volgende keer, en 'n boodskap sê van watter weergawe opgedateer is (.deb-, .rpm-, Arch- en Slackware-pakkette bly by die pakketbestuurder). My horison: die pers blok van die rigbare gebied het 'n trapsgewyse minimum, graad vir graad van asimut (die hoogste van die antennagrens en die terrein), vir jou stasie en vir die DX.",
             "1.9.12 - Minder SVE en minder geheue, met dieselfde berekeninge: op die Regstreeks-bladsy word die boonste kaarte en die groot paneel net herteken wanneer 'n sigbare waarde verander (die UTC-horlosie elke sekonde), en net die taal in gebruik word in die geheue gelaai; op Windows daal die SVE van die Regstreeks-bladsy met sowat 60% en die geheuepiek by die begin van sowat 350 tot sowat 155 MB.",
-            "1.9.13 - Stasies om te probeer: tot 432 MHz trek Dpol nie meer 'n verlies van die S/N af wat bereken is asof Faraday-rotasie nul is nie (in werklikheid is dit onbekend) en tel dit net as polarisasierisiko, sodat dit nie twee keer op die indeks weeg nie; op 1296 MHz bly dit soos voorheen, want daar is Faraday weglaatbaar. PA0PLY-lys: as die webwerf 'n onvolledige bladsy terugstuur, word weer probeer en van sy API gelees.",
+            "1.9.13 - Stasies om te probeer: tot 432 MHz trek Dpol nie meer 'n verlies van die S/N af wat bereken is asof Faraday-rotasie nul is nie (in werklikheid is dit onbekend) en tel dit net as polarisasierisiko, sodat dit nie twee keer op die indeks weeg nie; op 1296 MHz bly dit soos voorheen, want daar is Faraday weglaatbaar. PA0PLY-lys: as die webwerf 'n onvolledige bladsy terugstuur, word weer probeer en van sy API gelees. Polarisasie oor die wêreld: jy kies die band (144, 432 of 1296 MHz, dieselfde as in Stasies om te probeer); tot 432 MHz wys die kleure die risiko dat een van die twee rigtings misluk (MNR, ergste by Dpol 45°), op 1296 MHz die direkte verlies (ergste by 90°); die kolletjies is die stasies met die telling van die dag: as jy daaroor beweeg, wys 'n wenk roepnaam, telling, beste venster en S/N, en 'n klik maak die stasie die DX.",
+            "Risiko dat een van die twee rigtings misluk (MNR) teenoor jou stasie",
+            "Dpol {0}° · MNR {1} dB (met Faraday-rotasie kan een van die twee rigtings misluk)",
+            "Kolletjies: tellings van die stasies op {0}, uit Stasies om te probeer. Beweeg die muis oor 'n kolletjie om die stasie te sien; klik: dit word die DX.",
+            "Telling {0}/100 · beste venster {1}–{2} UTC",
+            "S/N op die beste oomblik: ek → DX {0} dB · DX → ek {1} dB",
+            "Geen stasie met gemeenskaplike vensters op hierdie dag nie",
         };
 
     }
@@ -31893,7 +31977,13 @@ namespace LunaCalc
             "YAEC সংস্করণ {0} থেকে {1}-এ আপডেট হয়েছে।",
             "1.9.11 - YA-NEC-এর মতো নীরব স্বয়ংক্রিয় আপডেট: YAEC চালু হওয়ার সময় ও প্রতি 30 মিনিটে GitHub দেখে, পটভূমিতে প্যাকেজ ডাউনলোড করে এবং এর SHA-256 ফিঙ্গারপ্রিন্ট যাচাই করে; Windows-এ প্রোগ্রাম বন্ধ করলে নিজে থেকেই ইনস্টল হয়, Linux, BSD ও macOS-এ নতুন সংস্করণ পরের বার চালু হলে চলে, এবং একটি বার্তা জানায় কোন সংস্করণ থেকে আপডেট হয়েছে (.deb, .rpm, Arch ও Slackware প্যাকেজ প্যাকেজ ম্যানেজারেই থাকে)। আমার দিগন্ত: লক্ষ্যযোগ্য অঞ্চলের বেগুনি বাক্সের ন্যূনতম এখন দিগংশের প্রতি ডিগ্রিতে সিঁড়ির মতো (অ্যান্টেনার সীমা ও ভূখণ্ডের মধ্যে বড়টি), তোমার স্টেশন ও DX উভয়ের জন্য।",
             "1.9.12 - একই গণনা, কম CPU ও কম মেমরি: সরাসরি পৃষ্ঠায় উপরের কার্ড ও বড় প্যানেল কেবল তখনই আবার আঁকা হয় যখন কোনো দৃশ্যমান মান বদলায় (UTC ঘড়ি প্রতি সেকেন্ডে), এবং মেমরিতে শুধু ব্যবহৃত ভাষা লোড হয়; Windows-এ সরাসরি পৃষ্ঠার CPU প্রায় 60% কমে এবং শুরুতে মেমরির শীর্ষ প্রায় 350 থেকে প্রায় 155 MB-এ নামে।",
-            "1.9.13 - চেষ্টা করার স্টেশন: 432 MHz পর্যন্ত Dpol আর S/N থেকে সেই ক্ষতি বাদ দেয় না যা ফ্যারাডে ঘূর্ণন শূন্য ধরে হিসাব করা হত (আসলে তা অজানা), শুধু পোলারাইজেশন ঝুঁকি হিসেবে গোনা হয়, যাতে সূচকে দুবার প্রভাব না পড়ে; 1296 MHz-এ আগের মতোই থাকে, কারণ সেখানে ফ্যারাডে নগণ্য। PA0PLY-র তালিকা: সাইট অসম্পূর্ণ পৃষ্ঠা দিলে আবার চেষ্টা করে এবং তার API থেকে পড়া হয়।",
+            "1.9.13 - চেষ্টা করার স্টেশন: 432 MHz পর্যন্ত Dpol আর S/N থেকে সেই ক্ষতি বাদ দেয় না যা ফ্যারাডে ঘূর্ণন শূন্য ধরে হিসাব করা হত (আসলে তা অজানা), শুধু পোলারাইজেশন ঝুঁকি হিসেবে গোনা হয়, যাতে সূচকে দুবার প্রভাব না পড়ে; 1296 MHz-এ আগের মতোই থাকে, কারণ সেখানে ফ্যারাডে নগণ্য। PA0PLY-র তালিকা: সাইট অসম্পূর্ণ পৃষ্ঠা দিলে আবার চেষ্টা করে এবং তার API থেকে পড়া হয়। বিশ্বজুড়ে পোলারাইজেশন: ব্যান্ড বেছে নেওয়া যায় (144, 432 বা 1296 MHz, চেষ্টা করার স্টেশন-এর মতোই); 432 MHz পর্যন্ত রঙ দেখায় দুটি দিকের একটি ব্যর্থ হওয়ার ঝুঁকি (MNR, Dpol 45°-এ সবচেয়ে খারাপ), 1296 MHz-এ সরাসরি ক্ষতি (90°-এ সবচেয়ে খারাপ); বিন্দুগুলি দিনের স্কোরসহ স্টেশন: মাউস রাখলে একটি টিপে কলসাইন, স্কোর, সেরা জানালা ও S/N দেখা যায়, এবং ক্লিকে স্টেশনটি DX হয়।",
+            "তোমার স্টেশনের সাপেক্ষে দুটি দিকের একটি ব্যর্থ হওয়ার ঝুঁকি (MNR)",
+            "Dpol {0}° · MNR {1} dB (ফ্যারাডে ঘূর্ণনে দুটি দিকের একটি ব্যর্থ হতে পারে)",
+            "বিন্দু: {0} তারিখের স্টেশনগুলির স্কোর, চেষ্টা করার স্টেশন থেকে। স্টেশন দেখতে বিন্দুর উপর মাউস রাখো; ক্লিক: সেটি DX হয়।",
+            "স্কোর {0}/100 · সেরা জানালা {1}–{2} UTC",
+            "সেরা মুহূর্তে S/N: আমি → DX {0} dB · DX → আমি {1} dB",
+            "এই দিনে সাধারণ জানালাসহ কোনো স্টেশন নেই",
         };
 
     }
@@ -33881,7 +33971,13 @@ namespace LunaCalc
             "تم تحديث YAEC من الإصدار {0} إلى {1}.",
             "1.9.11 - تحديث تلقائي صامت كما في YA-NEC: يتحقق YAEC من GitHub عند التشغيل وكل 30 دقيقة، وينزّل الحزمة في الخلفية ويتحقق من بصمة SHA-256؛ على Windows يُثبَّت تلقائيًا عند إغلاق البرنامج، وعلى Linux وBSD وmacOS يعمل الإصدار الجديد عند التشغيل التالي، وتخبرك رسالة بالإصدار السابق (حزم .deb و.rpm وArch وSlackware تبقى لمدير الحزم). أفق محطتي: للإطار البنفسجي لمنطقة التوجيه حدّ أدنى متدرّج درجةً بدرجة في السمت (الأعلى بين حد الهوائي والتضاريس)، لمحطتك وللـ DX.",
             "1.9.12 - استهلاك أقل للمعالج والذاكرة مع الحسابات نفسها: في صفحة مباشر لا تُعاد رسم البطاقات العلوية واللوحة الكبيرة إلا عند تغيّر قيمة ظاهرة (ساعة UTC كل ثانية)، ولا تُحمَّل في الذاكرة إلا اللغة المستخدمة؛ على Windows ينخفض استهلاك المعالج لصفحة مباشر بنحو 60% وتنخفض ذروة الذاكرة عند التشغيل من نحو 350 إلى نحو 155 ميغابايت.",
-            "1.9.13 - محطات للتجربة: حتى 432 ميغاهرتز لم يعد Dpol يطرح من نسبة الإشارة إلى الضجيج فقدًا محسوبًا كأن دوران فاراداي صفر (وهو في الواقع غير معروف)، بل يُحتسب فقط كخطر استقطاب، حتى لا يؤثر في المؤشر مرتين؛ عند 1296 ميغاهرتز يبقى كما كان لأن فاراداي هناك مهمل. قائمة PA0PLY: إذا أعاد الموقع صفحة ناقصة تُعاد المحاولة ويُقرأ من واجهته البرمجية.",
+            "1.9.13 - محطات للتجربة: حتى 432 ميغاهرتز لم يعد Dpol يطرح من نسبة الإشارة إلى الضجيج فقدًا محسوبًا كأن دوران فاراداي صفر (وهو في الواقع غير معروف)، بل يُحتسب فقط كخطر استقطاب، حتى لا يؤثر في المؤشر مرتين؛ عند 1296 ميغاهرتز يبقى كما كان لأن فاراداي هناك مهمل. قائمة PA0PLY: إذا أعاد الموقع صفحة ناقصة تُعاد المحاولة ويُقرأ من واجهته البرمجية. الاستقطاب حول العالم: يمكن اختيار النطاق (144 أو 432 أو 1296 ميغاهرتز، النطاق نفسه في «محطات للتجربة»)؛ حتى 432 ميغاهرتز تُظهر الألوان خطر فشل أحد الاتجاهين (MNR، الأسوأ عند Dpol بزاوية 45°)، وعند 1296 ميغاهرتز الفقد المباشر (الأسوأ عند 90°)؛ النقاط هي المحطات مع درجة اليوم: عند تمرير الفأرة تُظهر فقاعة النداء والدرجة وأفضل نافذة وS/N، والنقر يجعل المحطة هي DX.",
+            "خطر فشل أحد الاتجاهين (MNR) بالنسبة إلى محطتك",
+            "Dpol {0}° · MNR {1} dB (مع دوران فاراداي قد يفشل أحد الاتجاهين)",
+            "النقاط: درجات المحطات في {0}، من «محطات للتجربة». مرّر الفأرة فوق نقطة لرؤية المحطة؛ النقر: تصبح هي DX.",
+            "الدرجة {0}/100 · أفضل نافذة {1}–{2} UTC",
+            "S/N في أفضل لحظة: أنا → DX {0} dB · DX → أنا {1} dB",
+            "لا توجد محطة ذات نوافذ مشتركة في هذا اليوم",
         };
 
     }
@@ -35869,7 +35965,13 @@ namespace LunaCalc
             "YAEC {0} sürümünden {1} sürümüne güncellendi.",
             "1.9.11 - YA-NEC'teki gibi sessiz otomatik güncelleme: YAEC açılışta ve her 30 dakikada GitHub'ı denetler, paketi arka planda indirir ve SHA-256 parmak izini doğrular; Windows'ta program kapatılınca kendiliğinden kurulur, Linux, BSD ve macOS'ta yeni sürüm bir sonraki açılışta başlar ve bir ileti hangi sürümden güncellendiğini söyler (.deb, .rpm, Arch ve Slackware paketleri paket yöneticisinde kalır). Ufkum: yönlendirilebilir alanın mor çerçevesinin alt sınırı artık azimutta derece derece basamaklı (anten sınırı ile arazinin yüksek olanı), senin istasyonun ve DX için.",
             "1.9.12 - Aynı hesaplarla daha az CPU ve daha az bellek: Canlı sayfasında üstteki kartlar ve büyük panel yalnızca görünen bir değer değiştiğinde yeniden çizilir (UTC saati her saniye) ve bellekte yalnızca kullanılan dil yüklenir; Windows'ta Canlı sayfasının CPU kullanımı yaklaşık %60 düşer, açılıştaki bellek tepesi yaklaşık 350'den yaklaşık 155 MB'ye iner.",
-            "1.9.13 - Denenecek istasyonlar: 432 MHz'e kadar Dpol artık S/N'den, Faraday dönmesi sıfırmış gibi hesaplanan bir kaybı düşmüyor (gerçekte bilinmiyor) ve yalnızca polarizasyon riski olarak sayılıyor, böylece endekse iki kez etki etmiyor; 1296 MHz'de eskisi gibi kalıyor, çünkü orada Faraday ihmal edilebilir. PA0PLY listesi: site eksik bir sayfa döndürürse yeniden denenir ve API'sinden okunur.",
+            "1.9.13 - Denenecek istasyonlar: 432 MHz'e kadar Dpol artık S/N'den, Faraday dönmesi sıfırmış gibi hesaplanan bir kaybı düşmüyor (gerçekte bilinmiyor) ve yalnızca polarizasyon riski olarak sayılıyor, böylece endekse iki kez etki etmiyor; 1296 MHz'de eskisi gibi kalıyor, çünkü orada Faraday ihmal edilebilir. PA0PLY listesi: site eksik bir sayfa döndürürse yeniden denenir ve API'sinden okunur. Dünya genelinde polarizasyon: bant seçilir (144, 432 veya 1296 MHz, Denenecek istasyonlar ile aynı); 432 MHz'e kadar renkler iki yönden birinin başarısız olma riskini (MNR, Dpol 45°'de en kötü), 1296 MHz'de doğrudan kaybı (90°'de en kötü) gösterir; noktalar günün puanlı istasyonlarıdır: üzerine gelince bir balon çağrı işaretini, puanı, en iyi pencereyi ve S/N'yi gösterir, tıklayınca istasyon DX olur.",
+            "İstasyonuna göre iki yönden birinin başarısız olma riski (MNR)",
+            "Dpol {0}° · MNR {1} dB (Faraday dönmesiyle iki yönden biri başarısız olabilir)",
+            "Noktalar: {0} tarihli istasyon puanları, Denenecek istasyonlar bölümünden. İstasyonu görmek için farenle noktanın üzerine gel; tıkla: DX olur.",
+            "Puan {0}/100 · en iyi pencere {1}–{2} UTC",
+            "En iyi anda S/N: ben → DX {0} dB · DX → ben {1} dB",
+            "Bu gün ortak penceresi olan istasyon yok",
         };
 
     }
@@ -37857,7 +37959,13 @@ namespace LunaCalc
             "YAEC is bijgewerkt van versie {0} naar {1}.",
             "1.9.11 - Stille automatische update, zoals in YA-NEC: YAEC controleert GitHub bij het starten en elke 30 minuten, downloadt het pakket op de achtergrond en controleert de SHA-256-vingerafdruk; op Windows installeert het zichzelf bij het sluiten van het programma, op Linux, BSD en macOS start de nieuwe versie bij de volgende keer, en een melding noemt de vorige versie (.deb-, .rpm-, Arch- en Slackware-pakketten blijven bij de pakketbeheerder). Mijn horizon: het paarse kader van het richtbare gebied heeft een getrapt minimum, graad voor graad in azimut (het hoogste van antennegrens en terrein), voor jouw station en voor de DX.",
             "1.9.12 - Minder CPU en minder geheugen, met dezelfde berekeningen: op de pagina Live worden de bovenste kaarten en het grote paneel alleen opnieuw getekend als een zichtbare waarde verandert (de UTC-klok elke seconde), en alleen de gebruikte taal wordt in het geheugen geladen; op Windows daalt de CPU van de pagina Live met ongeveer 60% en de geheugenpiek bij het starten van ongeveer 350 naar ongeveer 155 MB.",
-            "1.9.13 - Stations om te proberen: tot 432 MHz trekt Dpol geen verlies meer van de S/R af dat berekend is alsof de Faraday-rotatie nul is (in werkelijkheid is die onbekend) en telt het alleen als polarisatierisico, zodat het niet dubbel op de index weegt; op 1296 MHz blijft het zoals voorheen, omdat Faraday daar verwaarloosbaar is. Lijst van PA0PLY: als de site een onvolledige pagina geeft, wordt opnieuw geprobeerd en via de API gelezen.",
+            "1.9.13 - Stations om te proberen: tot 432 MHz trekt Dpol geen verlies meer van de S/R af dat berekend is alsof de Faraday-rotatie nul is (in werkelijkheid is die onbekend) en telt het alleen als polarisatierisico, zodat het niet dubbel op de index weegt; op 1296 MHz blijft het zoals voorheen, omdat Faraday daar verwaarloosbaar is. Lijst van PA0PLY: als de site een onvolledige pagina geeft, wordt opnieuw geprobeerd en via de API gelezen. Polarisatie over de wereld: je kiest de band (144, 432 of 1296 MHz, dezelfde als in Stations om te proberen); tot 432 MHz tonen de kleuren het risico dat een van de twee richtingen faalt (MNR, het slechtst bij Dpol 45°), op 1296 MHz het directe verlies (het slechtst bij 90°); de stippen zijn de stations met de score van de dag: met de muis erboven toont een ballon roepnaam, score, beste venster en S/R, en een klik maakt het station de DX.",
+            "Risico dat een van de twee richtingen faalt (MNR) ten opzichte van jouw station",
+            "Dpol {0}° · MNR {1} dB (door Faraday-rotatie kan een van de twee richtingen falen)",
+            "Stippen: scores van de stations op {0}, uit Stations om te proberen. Ga met de muis over een stip om het station te zien; klik: het wordt de DX.",
+            "Score {0}/100 · beste venster {1}–{2} UTC",
+            "S/R op het beste moment: ik → DX {0} dB · DX → ik {1} dB",
+            "Geen station met gemeenschappelijke vensters op deze dag",
         };
 
     }
@@ -39845,7 +39953,13 @@ namespace LunaCalc
             "YAEC on uuendatud versioonilt {0} versioonile {1}.",
             "1.9.11 - Vaikne automaatne uuendus nagu YA-NEC-is: YAEC kontrollib GitHubi käivitumisel ja iga 30 minuti järel, laadib paketi taustal alla ja kontrollib selle SHA-256 sõrmejälge; Windowsis paigaldub see programmi sulgemisel ise, Linuxis, BSD-s ja macOS-is käivitub uus versioon järgmisel korral ning teade ütleb, milliselt versioonilt uuendati (.deb-, .rpm-, Arch- ja Slackware-paketid jäävad paketihalduri hooleks). Minu horisont: suunatava ala lilla raami miinimum on astmeline, asimuudi kraadhaaval (antenni piiri ja maastiku kõrgem), sinu jaama ja DX-i jaoks.",
             "1.9.12 - Vähem protsessorit ja mälu samade arvutustega: lehel Reaalajas joonistatakse ülemised kaardid ja suur paneel uuesti ainult siis, kui mõni nähtav väärtus muutub (UTC kell igal sekundil), ja mällu laaditakse ainult kasutatav keel; Windowsis väheneb lehe Reaalajas protsessorikoormus umbes 60% ja mälu tipp käivitamisel umbes 350-lt umbes 155 MB-ni.",
-            "1.9.13 - Jaamad proovimiseks: kuni 432 MHz ei lahuta Dpol enam S/N-ist kadu, mis arvutati nii, nagu oleks Faraday pööre null (tegelikult pole see teada), vaid arvestatakse ainult polarisatsiooniriskina, et see ei mõjutaks indeksit kaks korda; 1296 MHz juures jääb kõik endiseks, sest seal on Faraday tühine. PA0PLY nimekiri: kui sait annab poolik lehe, proovitakse uuesti ja loetakse selle API kaudu.",
+            "1.9.13 - Jaamad proovimiseks: kuni 432 MHz ei lahuta Dpol enam S/N-ist kadu, mis arvutati nii, nagu oleks Faraday pööre null (tegelikult pole see teada), vaid arvestatakse ainult polarisatsiooniriskina, et see ei mõjutaks indeksit kaks korda; 1296 MHz juures jääb kõik endiseks, sest seal on Faraday tühine. PA0PLY nimekiri: kui sait annab poolik lehe, proovitakse uuesti ja loetakse selle API kaudu. Polarisatsioon maailmas: valitakse sagedusala (144, 432 või 1296 MHz, sama mis lehel Jaamad proovimiseks); kuni 432 MHz näitavad värvid riski, et üks kahest suunast ei toimi (MNR, halvim Dpol 45° juures), 1296 MHz juures otsest kadu (halvim 90° juures); täpid on päeva punktidega jaamad: hiirega kohal näitab mull kutsungit, punkte, parimat akent ja S/N-i, klõps teeb jaamast DX-i.",
+            "Risk, et üks kahest suunast ei toimi (MNR), sinu jaama suhtes",
+            "Dpol {0}° · MNR {1} dB (Faraday pöörde tõttu võib üks kahest suunast mitte toimida)",
+            "Täpid: jaamade punktid {0}, lehelt Jaamad proovimiseks. Vii hiir täpi kohale, et jaama näha; klõps: see saab DX-iks.",
+            "Punktid {0}/100 · parim aken {1}–{2} UTC",
+            "S/N parimal hetkel: mina → DX {0} dB · DX → mina {1} dB",
+            "Sel päeval pole ühegi jaamaga ühist akent",
         };
 
     }
@@ -41833,7 +41947,13 @@ namespace LunaCalc
             "YAEC ir atjaunināts no versijas {0} uz {1}.",
             "1.9.11 - Klusa automātiska atjaunināšana kā YA-NEC: YAEC pārbauda GitHub palaišanas brīdī un ik pēc 30 minūtēm, lejupielādē pakotni fonā un pārbauda tās SHA-256 nospiedumu; Windows tā instalējas pati, aizverot programmu, Linux, BSD un macOS jaunā versija sāk darboties nākamajā palaišanā, un ziņojums pasaka, no kuras versijas atjaunināts (.deb, .rpm, Arch un Slackware pakotnes paliek pakotņu pārvaldnieka ziņā). Mans horizonts: notēmējamās zonas violetajam rāmim ir pakāpenisks minimums, grādu pa grādam azimutā (augstākais no antenas robežas un reljefa), tavai stacijai un DX.",
             "1.9.12 - Mazāk CPU un atmiņas ar tiem pašiem aprēķiniem: lapā Tiešraide augšējās kartītes un lielais panelis tiek pārzīmēti tikai tad, kad mainās redzama vērtība (UTC pulkstenis katru sekundi), un atmiņā tiek ielādēta tikai lietotā valoda; Windows lapas Tiešraide CPU slodze samazinās par aptuveni 60% un atmiņas maksimums palaišanas brīdī no aptuveni 350 līdz aptuveni 155 MB.",
-            "1.9.13 - Stacijas, ko izmēģināt: līdz 432 MHz Dpol vairs neatņem no S/N zudumus, kas aprēķināti tā, it kā Faradeja rotācija būtu nulle (patiesībā tā nav zināma), bet tiek ņemts vērā tikai kā polarizācijas risks, lai indeksu neietekmētu divreiz; 1296 MHz viss paliek kā agrāk, jo tur Faradeja ietekme ir niecīga. PA0PLY saraksts: ja vietne atdod nepilnīgu lapu, mēģina vēlreiz un nolasa caur tās API.",
+            "1.9.13 - Stacijas, ko izmēģināt: līdz 432 MHz Dpol vairs neatņem no S/N zudumus, kas aprēķināti tā, it kā Faradeja rotācija būtu nulle (patiesībā tā nav zināma), bet tiek ņemts vērā tikai kā polarizācijas risks, lai indeksu neietekmētu divreiz; 1296 MHz viss paliek kā agrāk, jo tur Faradeja ietekme ir niecīga. PA0PLY saraksts: ja vietne atdod nepilnīgu lapu, mēģina vēlreiz un nolasa caur tās API. Polarizācija pasaulē: izvēlas joslu (144, 432 vai 1296 MHz, to pašu, kas sadaļā «Stacijas, ko izmēģināt»); līdz 432 MHz krāsas rāda risku, ka viens no diviem virzieniem neizdosies (MNR, sliktākais pie Dpol 45°), 1296 MHz – tiešos zudumus (sliktākie pie 90°); punkti ir stacijas ar dienas vērtējumu: novietojot peli, padoms rāda izsaukuma signālu, vērtējumu, labāko logu un S/N, un klikšķis padara staciju par DX.",
+            "Risks, ka viens no diviem virzieniem neizdosies (MNR), attiecībā pret tavu staciju",
+            "Dpol {0}° · MNR {1} dB (Faradeja rotācijas dēļ viens no diviem virzieniem var neizdoties)",
+            "Punkti: staciju vērtējumi {0} no sadaļas «Stacijas, ko izmēģināt». Novieto peli virs punkta, lai redzētu staciju; klikšķis: tā kļūst par DX.",
+            "Vērtējums {0}/100 · labākais logs {1}–{2} UTC",
+            "S/N labākajā brīdī: es → DX {0} dB · DX → es {1} dB",
+            "Šajā dienā nav stacijas ar kopīgiem logiem",
         };
 
     }
@@ -43821,7 +43941,13 @@ namespace LunaCalc
             "YAEC atnaujintas iš versijos {0} į {1}.",
             "1.9.11 - Tylus automatinis atnaujinimas kaip YA-NEC: YAEC tikrina GitHub paleidžiant ir kas 30 minučių, fone atsisiunčia paketą ir patikrina jo SHA-256 piršto atspaudą; Windows sistemoje jis įsidiegia pats uždarius programą, Linux, BSD ir macOS nauja versija paleidžiama kitą kartą, o pranešimas nurodo, iš kurios versijos atnaujinta (.deb, .rpm, Arch ir Slackware paketus atnaujina paketų tvarkyklė). Mano horizontas: nutaikomos zonos violetinio rėmelio minimumas yra laiptuotas, laipsnis po laipsnio azimutu (didesnis iš antenos ribos ir reljefo), tavo stočiai ir DX.",
             "1.9.12 - Mažiau CPU ir atminties su tais pačiais skaičiavimais: puslapyje Tiesiogiai viršutinės kortelės ir didelis skydelis perpiešiami tik pasikeitus matomai reikšmei (UTC laikrodis kas sekundę), o į atmintį įkeliama tik naudojama kalba; Windows sistemoje puslapio Tiesiogiai CPU apkrova sumažėja apie 60 %, o atminties viršūnė paleidžiant – nuo maždaug 350 iki maždaug 155 MB.",
-            "1.9.13 - Stotys išbandyti: iki 432 MHz Dpol nebeatima iš S/N nuostolių, apskaičiuotų taip, lyg Faradėjaus sukimas būtų lygus nuliui (iš tikrųjų jis nežinomas), o skaičiuojamas tik kaip poliarizacijos rizika, kad indekso neveiktų du kartus; ties 1296 MHz viskas kaip anksčiau, nes ten Faradėjaus poveikis nereikšmingas. PA0PLY sąrašas: jei svetainė grąžina nepilną puslapį, bandoma dar kartą ir skaitoma per jos API.",
+            "1.9.13 - Stotys išbandyti: iki 432 MHz Dpol nebeatima iš S/N nuostolių, apskaičiuotų taip, lyg Faradėjaus sukimas būtų lygus nuliui (iš tikrųjų jis nežinomas), o skaičiuojamas tik kaip poliarizacijos rizika, kad indekso neveiktų du kartus; ties 1296 MHz viskas kaip anksčiau, nes ten Faradėjaus poveikis nereikšmingas. PA0PLY sąrašas: jei svetainė grąžina nepilną puslapį, bandoma dar kartą ir skaitoma per jos API. Poliarizacija pasaulyje: pasirenkama juosta (144, 432 arba 1296 MHz, ta pati kaip skiltyje „Stotys išbandyti“); iki 432 MHz spalvos rodo riziką, kad viena iš dviejų krypčių nepavyks (MNR, blogiausia esant Dpol 45°), ties 1296 MHz – tiesioginius nuostolius (blogiausia ties 90°); taškai – stotys su dienos balu: užvedus pelę patarimas rodo šaukinį, balą, geriausią langą ir S/N, o spustelėjus stotis tampa DX.",
+            "Rizika, kad viena iš dviejų krypčių nepavyks (MNR), tavo stoties atžvilgiu",
+            "Dpol {0}° · MNR {1} dB (dėl Faradėjaus sukimo viena iš dviejų krypčių gali nepavykti)",
+            "Taškai: stočių balai {0} iš skilties „Stotys išbandyti“. Užvesk pelę ant taško, kad pamatytum stotį; spustelėjus ji tampa DX.",
+            "Balas {0}/100 · geriausias langas {1}–{2} UTC",
+            "S/N geriausiu momentu: aš → DX {0} dB · DX → aš {1} dB",
+            "Šią dieną nėra stočių su bendrais langais",
         };
 
     }
@@ -45809,7 +45935,13 @@ namespace LunaCalc
             "YAEC har uppdaterats från version {0} till {1}.",
             "1.9.11 - Tyst automatisk uppdatering, som i YA-NEC: YAEC kollar GitHub vid start och var 30:e minut, laddar ner paketet i bakgrunden och kontrollerar dess SHA-256-fingeravtryck; på Windows installerar det sig självt när du stänger programmet, på Linux, BSD och macOS startar den nya versionen nästa gång, och ett meddelande talar om vilken version det uppdaterades från (.deb-, .rpm-, Arch- och Slackware-paket sköts av pakethanteraren). Min horisont: den violetta ramen för det riktbara området har ett trappstegsminimum, grad för grad i azimut (det högsta av antenngränsen och terrängen), för din station och för DX.",
             "1.9.12 - Mindre CPU och mindre minne, med samma beräkningar: på sidan Live ritas de övre korten och den stora panelen om bara när ett synligt värde ändras (UTC-klockan varje sekund), och bara det språk som används läses in i minnet; på Windows sjunker CPU-användningen på sidan Live med omkring 60 % och minnestoppen vid start från omkring 350 till omkring 155 MB.",
-            "1.9.13 - Stationer att prova: upp till 432 MHz drar Dpol inte längre av en förlust från S/N som räknats som om Faradayrotationen vore noll (i verkligheten är den okänd), utan räknas bara som polarisationsrisk, så att den inte väger två gånger på indexet; på 1296 MHz är det som förut, eftersom Faraday där är försumbar. PA0PLY-listan: om webbplatsen svarar med en ofullständig sida görs ett nytt försök och den läses via dess API.",
+            "1.9.13 - Stationer att prova: upp till 432 MHz drar Dpol inte längre av en förlust från S/N som räknats som om Faradayrotationen vore noll (i verkligheten är den okänd), utan räknas bara som polarisationsrisk, så att den inte väger två gånger på indexet; på 1296 MHz är det som förut, eftersom Faraday där är försumbar. PA0PLY-listan: om webbplatsen svarar med en ofullständig sida görs ett nytt försök och den läses via dess API. Polarisation över världen: man väljer band (144, 432 eller 1296 MHz, samma som i Stationer att prova); upp till 432 MHz visar färgerna risken att en av de två riktningarna fallerar (MNR, sämst vid Dpol 45°), på 1296 MHz den direkta förlusten (sämst vid 90°); prickarna är stationerna med dagens poäng: när musen hålls över visar en bubbla anropssignal, poäng, bästa fönster och S/N, och ett klick gör stationen till DX.",
+            "Risk att en av de två riktningarna fallerar (MNR) jämfört med din station",
+            "Dpol {0}° · MNR {1} dB (med Faradayrotationen kan en av de två riktningarna fallera)",
+            "Prickar: stationernas poäng den {0}, från Stationer att prova. Håll musen över en prick för att se stationen; klick: den blir DX.",
+            "Poäng {0}/100 · bästa fönster {1}–{2} UTC",
+            "S/N i bästa ögonblicket: jag → DX {0} dB · DX → jag {1} dB",
+            "Ingen station med gemensamma fönster den här dagen",
         };
 
     }
@@ -47797,7 +47929,13 @@ namespace LunaCalc
             "YAEC er oppdatert fra versjon {0} til {1}.",
             "1.9.11 - Stille automatisk oppdatering, som i YA-NEC: YAEC sjekker GitHub ved oppstart og hvert 30. minutt, laster ned pakken i bakgrunnen og kontrollerer SHA-256-fingeravtrykket; på Windows installerer det seg selv når du lukker programmet, på Linux, BSD og macOS starter den nye versjonen neste gang, og en melding forteller hvilken versjon det ble oppdatert fra (.deb-, .rpm-, Arch- og Slackware-pakker oppdateres av pakkebehandleren). Min horisont: den fiolette rammen for området som kan siktes har et trappetrinnsminimum, grad for grad i asimut (det høyeste av antennegrensen og terrenget), for stasjonen din og for DX.",
             "1.9.12 - Mindre CPU og mindre minne, med de samme beregningene: på siden Direkte tegnes de øverste kortene og det store panelet på nytt bare når en synlig verdi endres (UTC-klokken hvert sekund), og bare språket som brukes lastes inn i minnet; på Windows faller CPU-bruken på siden Direkte med omtrent 60 % og minnetoppen ved oppstart fra omtrent 350 til omtrent 155 MB.",
-            "1.9.13 - Stasjoner å prøve: opp til 432 MHz trekker Dpol ikke lenger fra S/N et tap beregnet som om Faraday-rotasjonen var null (i virkeligheten er den ukjent), men teller bare som polarisasjonsrisiko, så den ikke veier dobbelt på indeksen; på 1296 MHz er det som før, fordi Faraday der er ubetydelig. PA0PLY-listen: hvis nettstedet svarer med en ufullstendig side, prøves det på nytt og leses via API-et.",
+            "1.9.13 - Stasjoner å prøve: opp til 432 MHz trekker Dpol ikke lenger fra S/N et tap beregnet som om Faraday-rotasjonen var null (i virkeligheten er den ukjent), men teller bare som polarisasjonsrisiko, så den ikke veier dobbelt på indeksen; på 1296 MHz er det som før, fordi Faraday der er ubetydelig. PA0PLY-listen: hvis nettstedet svarer med en ufullstendig side, prøves det på nytt og leses via API-et. Polarisasjon over verden: du velger bånd (144, 432 eller 1296 MHz, det samme som i Stasjoner å prøve); opp til 432 MHz viser fargene risikoen for at én av de to retningene svikter (MNR, verst ved Dpol 45°), på 1296 MHz det direkte tapet (verst ved 90°); prikkene er stasjonene med dagens poeng: holder du musen over, viser en boble kallesignal, poeng, beste vindu og S/N, og et klikk gjør stasjonen til DX.",
+            "Risiko for at én av de to retningene svikter (MNR) i forhold til stasjonen din",
+            "Dpol {0}° · MNR {1} dB (med Faraday-rotasjon kan én av de to retningene svikte)",
+            "Prikker: poengene til stasjonene den {0}, fra Stasjoner å prøve. Hold musen over en prikk for å se stasjonen; klikk: den blir DX.",
+            "Poeng {0}/100 · beste vindu {1}–{2} UTC",
+            "S/N i beste øyeblikk: jeg → DX {0} dB · DX → jeg {1} dB",
+            "Ingen stasjon med felles vinduer denne dagen",
         };
 
     }
@@ -49785,7 +49923,13 @@ namespace LunaCalc
             "YAEC hefur verið uppfært úr útgáfu {0} í {1}.",
             "1.9.11 - Hljóðlát sjálfvirk uppfærsla, eins og í YA-NEC: YAEC athugar GitHub við ræsingu og á 30 mínútna fresti, sækir pakkann í bakgrunni og athugar SHA-256 fingrafar hans; á Windows setur það sig sjálft upp þegar forritinu er lokað, á Linux, BSD og macOS ræsist nýja útgáfan næst, og skilaboð segja úr hvaða útgáfu var uppfært (.deb-, .rpm-, Arch- og Slackware-pakkar eru áfram í höndum pakkastjórans). Sjóndeildarhringurinn minn: fjólublái rammi miðanlega svæðisins hefur þrepaskipt lágmark, gráðu fyrir gráðu í áttarhorni (það hærra af loftnetsmörkum og landslagi), fyrir stöðina þína og fyrir DX.",
             "1.9.12 - Minni örgjörvanotkun og minna minni, með sömu útreikningum: á síðunni Í beinni eru efstu spjöldin og stóra spjaldið aðeins teiknuð upp á nýtt þegar sýnilegt gildi breytist (UTC-klukkan á hverri sekúndu), og aðeins tungumálið sem er í notkun er hlaðið í minni; á Windows lækkar örgjörvanotkun síðunnar Í beinni um um 60% og minnistoppurinn við ræsingu úr um 350 í um 155 MB.",
-            "1.9.13 - Stöðvar til að prófa: upp að 432 MHz dregur Dpol ekki lengur frá S/N tap reiknað eins og Faraday-snúningur væri núll (í raun er hann óþekktur), heldur telst aðeins sem skautunaráhætta, svo það vegi ekki tvisvar í vísitölunni; á 1296 MHz er allt eins og áður, því þar er Faraday hverfandi. Listi PA0PLY: ef vefurinn svarar með ófullkominni síðu er reynt aftur og lesið úr API hans.",
+            "1.9.13 - Stöðvar til að prófa: upp að 432 MHz dregur Dpol ekki lengur frá S/N tap reiknað eins og Faraday-snúningur væri núll (í raun er hann óþekktur), heldur telst aðeins sem skautunaráhætta, svo það vegi ekki tvisvar í vísitölunni; á 1296 MHz er allt eins og áður, því þar er Faraday hverfandi. Listi PA0PLY: ef vefurinn svarar með ófullkominni síðu er reynt aftur og lesið úr API hans. Skautun um heiminn: valið er band (144, 432 eða 1296 MHz, það sama og í Stöðvar til að prófa); upp að 432 MHz sýna litirnir hættuna á að önnur af tveimur áttum bregðist (MNR, verst við Dpol 45°), á 1296 MHz beint tap (verst við 90°); punktarnir eru stöðvarnar með stig dagsins: þegar músin er yfir sýnir blaðra kallmerki, stig, besta glugga og S/N, og smellur gerir stöðina að DX.",
+            "Hætta á að önnur af tveimur áttum bregðist (MNR) miðað við stöðina þína",
+            "Dpol {0}° · MNR {1} dB (vegna Faraday-snúnings getur önnur af tveimur áttum brugðist)",
+            "Punktar: stig stöðvanna {0}, úr Stöðvar til að prófa. Haltu músinni yfir punkti til að sjá stöðina; smelltu: hún verður DX.",
+            "Stig {0}/100 · besti gluggi {1}–{2} UTC",
+            "S/N á besta augnabliki: ég → DX {0} dB · DX → ég {1} dB",
+            "Engin stöð með sameiginlega glugga þennan dag",
         };
 
     }
@@ -51773,7 +51917,13 @@ namespace LunaCalc
             "YAEC עודכן מגרסה {0} לגרסה {1}.",
             "1.9.11 - עדכון אוטומטי שקט, כמו ב־YA-NEC: YAEC בודק את GitHub בהפעלה וכל 30 דקות, מוריד את החבילה ברקע ובודק את טביעת ה־SHA-256 שלה; ב־Windows הוא מותקן מעצמו בסגירת התוכנה, ב־Linux, BSD ו־macOS הגרסה החדשה עולה בהפעלה הבאה, והודעה מציינת מאיזו גרסה עודכן (חבילות ‎.deb, ‎.rpm, Arch ו־Slackware נשארות אצל מנהל החבילות). האופק שלי: למסגרת הסגולה של אזור הכיוון יש מינימום מדורג, מעלה אחר מעלה באזימוט (הגבוה מבין גבול האנטנה והשטח), לתחנה שלך ול־DX.",
             "1.9.12 - פחות מעבד ופחות זיכרון, עם אותם חישובים: בדף חי הכרטיסים העליונים והלוח הגדול מצוירים מחדש רק כשערך גלוי משתנה (שעון ה־UTC בכל שנייה), ונטענת לזיכרון רק השפה שבשימוש; ב־Windows עומס המעבד של הדף חי יורד בכ־60% ושיא הזיכרון בהפעלה יורד מכ־350 לכ־155 MB.",
-            "1.9.13 - תחנות לנסות: עד 432 MHz ה־Dpol כבר לא מפחית מה־S/N הפסד שחושב כאילו סיבוב פאראדיי הוא אפס (במציאות הוא לא ידוע), ונספר רק כסיכון קיטוב, כדי שלא ישפיע פעמיים על המדד; ב־1296 MHz הכול נשאר כמו קודם, כי שם פאראדיי זניח. רשימת PA0PLY: אם האתר מחזיר דף חלקי, מנסים שוב וקוראים דרך ה־API שלו.",
+            "1.9.13 - תחנות לנסות: עד 432 MHz ה־Dpol כבר לא מפחית מה־S/N הפסד שחושב כאילו סיבוב פאראדיי הוא אפס (במציאות הוא לא ידוע), ונספר רק כסיכון קיטוב, כדי שלא ישפיע פעמיים על המדד; ב־1296 MHz הכול נשאר כמו קודם, כי שם פאראדיי זניח. רשימת PA0PLY: אם האתר מחזיר דף חלקי, מנסים שוב וקוראים דרך ה־API שלו. קיטוב על פני העולם: בוחרים את הפס (144, 432 או 1296 MHz, אותו פס כמו ב־«תחנות לנסות»); עד 432 MHz הצבעים מראים את הסיכון שאחד משני הכיוונים ייכשל (MNR, הגרוע ביותר ב־Dpol של 45°), ב־1296 MHz את ההפסד הישיר (הגרוע ביותר ב־90°); הנקודות הן התחנות עם ציון היום: במעבר עכבר בועה מציגה אות קריאה, ציון, החלון הטוב ביותר ו־S/N, ולחיצה הופכת את התחנה ל־DX.",
+            "סיכון שאחד משני הכיוונים ייכשל (MNR) ביחס לתחנה שלך",
+            "Dpol {0}° · MNR {1} dB (בגלל סיבוב פאראדיי אחד משני הכיוונים עלול להיכשל)",
+            "נקודות: ציוני התחנות ב־{0}, מתוך «תחנות לנסות». העבר את העכבר מעל נקודה כדי לראות את התחנה; לחיצה: היא הופכת ל־DX.",
+            "ציון {0}/100 · החלון הטוב ביותר {1}–{2} UTC",
+            "S/N ברגע הטוב ביותר: אני → DX {0} dB · DX → אני {1} dB",
+            "אין ביום זה תחנה עם חלונות משותפים",
         };
 
     }
@@ -53761,7 +53911,13 @@ namespace LunaCalc
             "YAEC ورژن {0} سے {1} میں اپ ڈیٹ ہو گیا ہے۔",
             "1.9.11 - YA-NEC کی طرح خاموش خودکار اپ ڈیٹ: YAEC شروع ہونے پر اور ہر 30 منٹ بعد GitHub دیکھتا ہے، پیکیج پس منظر میں ڈاؤن لوڈ کرتا ہے اور اس کا SHA-256 فنگرپرنٹ جانچتا ہے؛ Windows پر پروگرام بند کرنے پر خود انسٹال ہوتا ہے، Linux، BSD اور macOS پر نیا ورژن اگلی بار شروع ہونے پر چلتا ہے، اور ایک پیغام بتاتا ہے کہ کس ورژن سے اپ ڈیٹ ہوا (.deb، .rpm، Arch اور Slackware پیکیج پیکیج مینیجر ہی سے اپ ڈیٹ ہوتے ہیں)۔ میرا افق: ہدف کے قابل علاقے کے بنفشی خانے کی کم از کم حد اب سمت کے ہر درجے پر سیڑھی نما ہے (اینٹینا کی حد اور زمین میں سے اونچی)، آپ کے اسٹیشن اور DX دونوں کے لیے۔",
             "1.9.12 - وہی حسابات، کم CPU اور کم میموری: براہِ راست صفحے پر اوپر کے کارڈ اور بڑا پینل صرف تب دوبارہ بنتے ہیں جب کوئی نظر آنے والی قدر بدلے (UTC گھڑی ہر سیکنڈ)، اور میموری میں صرف زیرِ استعمال زبان لوڈ ہوتی ہے؛ Windows پر براہِ راست صفحے کا CPU تقریباً 60% کم ہوتا ہے اور شروع میں میموری کی چوٹی تقریباً 350 سے تقریباً 155 MB رہ جاتی ہے۔",
-            "1.9.13 - آزمانے کے لیے اسٹیشن: 432 MHz تک Dpol اب S/N سے وہ نقصان نہیں گھٹاتا جو فیراڈے گردش کو صفر مان کر نکالا جاتا تھا (حقیقت میں وہ معلوم نہیں)، بلکہ صرف پولرائزیشن خطرے کے طور پر گنا جاتا ہے، تاکہ اشاریے پر دو بار اثر نہ پڑے؛ 1296 MHz پر پہلے جیسا ہی ہے، کیونکہ وہاں فیراڈے نہ ہونے کے برابر ہے۔ PA0PLY کی فہرست: اگر سائٹ نامکمل صفحہ دے تو دوبارہ کوشش کی جاتی ہے اور اس کے API سے پڑھا جاتا ہے۔",
+            "1.9.13 - آزمانے کے لیے اسٹیشن: 432 MHz تک Dpol اب S/N سے وہ نقصان نہیں گھٹاتا جو فیراڈے گردش کو صفر مان کر نکالا جاتا تھا (حقیقت میں وہ معلوم نہیں)، بلکہ صرف پولرائزیشن خطرے کے طور پر گنا جاتا ہے، تاکہ اشاریے پر دو بار اثر نہ پڑے؛ 1296 MHz پر پہلے جیسا ہی ہے، کیونکہ وہاں فیراڈے نہ ہونے کے برابر ہے۔ PA0PLY کی فہرست: اگر سائٹ نامکمل صفحہ دے تو دوبارہ کوشش کی جاتی ہے اور اس کے API سے پڑھا جاتا ہے۔ دنیا بھر میں پولرائزیشن: بینڈ منتخب کیا جاتا ہے (144، 432 یا 1296 MHz، وہی جو آزمانے کے لیے اسٹیشن میں ہے)؛ 432 MHz تک رنگ دو میں سے ایک سمت کے ناکام ہونے کا خطرہ دکھاتے ہیں (MNR، Dpol 45° پر سب سے برا)، 1296 MHz پر براہِ راست نقصان (90° پر سب سے برا)؛ نقطے دن کے اسکور والے اسٹیشن ہیں: ماؤس رکھنے پر ایک ٹپ کال سائن، اسکور، بہترین کھڑکی اور S/N دکھاتی ہے، اور کلک سے اسٹیشن DX بن جاتا ہے۔",
+            "آپ کے اسٹیشن کے لحاظ سے دو میں سے ایک سمت کے ناکام ہونے کا خطرہ (MNR)",
+            "Dpol {0}° · MNR {1} dB (فیراڈے گردش سے دو میں سے ایک سمت ناکام ہو سکتی ہے)",
+            "نقطے: {0} کے اسٹیشنوں کے اسکور، آزمانے کے لیے اسٹیشن سے۔ اسٹیشن دیکھنے کے لیے نقطے پر ماؤس رکھیں؛ کلک: وہ DX بن جاتا ہے۔",
+            "اسکور {0}/100 · بہترین کھڑکی {1}–{2} UTC",
+            "بہترین لمحے پر S/N: میں → DX {0} dB · DX → میں {1} dB",
+            "اس دن مشترکہ کھڑکی والا کوئی اسٹیشن نہیں",
         };
     }
     static class Testi_DA
@@ -55748,7 +55904,13 @@ namespace LunaCalc
             "YAEC er opdateret fra version {0} til {1}.",
             "1.9.11 - Stille automatisk opdatering, som i YA-NEC: YAEC tjekker GitHub ved start og hvert 30. minut, henter pakken i baggrunden og kontrollerer dens SHA-256-fingeraftryk; på Windows installerer det sig selv, når du lukker programmet, på Linux, BSD og macOS starter den nye version næste gang, og en besked fortæller, hvilken version der blev opdateret fra (.deb-, .rpm-, Arch- og Slackware-pakker opdateres af pakkehåndteringen). Min horisont: den violette ramme for det område, der kan peges på, har et trinvist minimum, grad for grad i azimut (det højeste af antennegrænsen og terrænet), for din station og for DX.",
             "1.9.12 - Mindre CPU og mindre hukommelse, med de samme beregninger: på siden Live tegnes de øverste kort og det store panel kun igen, når en synlig værdi ændres (UTC-uret hvert sekund), og kun det sprog, der bruges, indlæses i hukommelsen; på Windows falder CPU-forbruget på siden Live med omkring 60 %, og hukommelsestoppen ved start fra omkring 350 til omkring 155 MB.",
-            "1.9.13 - Stationer at prøve: op til 432 MHz trækker Dpol ikke længere et tab fra S/N, der er beregnet, som om Faraday-rotationen var nul (i virkeligheden er den ukendt), men tæller kun som polarisationsrisiko, så den ikke vejer dobbelt på indekset; på 1296 MHz er det som før, fordi Faraday der er ubetydelig. PA0PLY-listen: hvis siden svarer med en ufuldstændig side, prøves igen og læses via dens API.",
+            "1.9.13 - Stationer at prøve: op til 432 MHz trækker Dpol ikke længere et tab fra S/N, der er beregnet, som om Faraday-rotationen var nul (i virkeligheden er den ukendt), men tæller kun som polarisationsrisiko, så den ikke vejer dobbelt på indekset; på 1296 MHz er det som før, fordi Faraday der er ubetydelig. PA0PLY-listen: hvis siden svarer med en ufuldstændig side, prøves igen og læses via dens API. Polarisation over verden: du vælger bånd (144, 432 eller 1296 MHz, det samme som i Stationer at prøve); op til 432 MHz viser farverne risikoen for at en af de to retninger svigter (MNR, værst ved Dpol 45°), på 1296 MHz det direkte tab (værst ved 90°); prikkerne er stationerne med dagens point: holder du musen over, viser en boble kaldesignal, point, bedste vindue og S/N, og et klik gør stationen til DX.",
+            "Risiko for at en af de to retninger svigter (MNR) i forhold til din station",
+            "Dpol {0}° · MNR {1} dB (med Faraday-rotation kan en af de to retninger svigte)",
+            "Prikker: stationernes point den {0}, fra Stationer at prøve. Hold musen over en prik for at se stationen; klik: den bliver DX.",
+            "Point {0}/100 · bedste vindue {1}–{2} UTC",
+            "S/N i bedste øjeblik: mig → DX {0} dB · DX → mig {1} dB",
+            "Ingen station med fælles vinduer denne dag",
         };
     }
     static class Testi_TL
@@ -57735,7 +57897,13 @@ namespace LunaCalc
             "Na-update ang YAEC mula sa bersyong {0} patungong {1}.",
             "1.9.11 - Tahimik na awtomatikong update, gaya ng sa YA-NEC: tinitingnan ng YAEC ang GitHub sa pagsisimula at bawat 30 minuto, dina-download ang package sa background at sinusuri ang SHA-256 fingerprint nito; sa Windows kusa itong nag-i-install kapag isinara ang programa, sa Linux, BSD at macOS tatakbo ang bagong bersyon sa susunod na pagbukas, at sinasabi ng isang mensahe kung mula saang bersyon ito na-update (ang mga package na .deb, .rpm, Arch at Slackware ay nananatili sa package manager). Aking horizon: ang lilang kahon ng maaaring tutukang lugar ay may minimum na pabaitang, digri kada digri ng azimuth (ang mas mataas sa hangganan ng antena at sa lupa), para sa iyong istasyon at para sa DX.",
             "1.9.12 - Mas kaunting CPU at memorya, sa parehong mga kalkulasyon: sa pahinang Live, ang mga card sa itaas at ang malaking panel ay iginuguhit lang muli kapag nagbago ang isang nakikitang halaga (ang orasan ng UTC bawat segundo), at ang wikang ginagamit lang ang inilo-load sa memorya; sa Windows, bumababa nang mga 60% ang CPU ng pahinang Live at ang rurok ng memorya sa pagsisimula mula mga 350 hanggang mga 155 MB.",
-            "1.9.13 - Mga istasyong susubukan: hanggang 432 MHz, hindi na ibinabawas ng Dpol sa S/N ang pagkawalang kinalkula na parang zero ang Faraday rotation (sa totoo, hindi ito alam), at binibilang na lang bilang panganib sa polarisasyon, para hindi dalawang beses tumama sa index; sa 1296 MHz tulad pa rin ng dati, dahil doon ay napakaliit ng Faraday. Listahan ng PA0PLY: kapag kulang ang pahinang ibinigay ng site, susubukang muli at babasahin mula sa API nito.",
+            "1.9.13 - Mga istasyong susubukan: hanggang 432 MHz, hindi na ibinabawas ng Dpol sa S/N ang pagkawalang kinalkula na parang zero ang Faraday rotation (sa totoo, hindi ito alam), at binibilang na lang bilang panganib sa polarisasyon, para hindi dalawang beses tumama sa index; sa 1296 MHz tulad pa rin ng dati, dahil doon ay napakaliit ng Faraday. Listahan ng PA0PLY: kapag kulang ang pahinang ibinigay ng site, susubukang muli at babasahin mula sa API nito. Polarisasyon sa buong mundo: pinipili ang banda (144, 432 o 1296 MHz, pareho sa Mga istasyong susubukan); hanggang 432 MHz ipinapakita ng kulay ang panganib na pumalya ang isa sa dalawang direksyon (MNR, pinakamasama sa Dpol na 45°), sa 1296 MHz ang direktang pagkawala (pinakamasama sa 90°); ang mga tuldok ay ang mga istasyong may iskor ng araw: kapag itinapat ang mouse, ipinapakita ng tooltip ang callsign, iskor, pinakamagandang window at S/N, at sa isang click nagiging DX ang istasyon.",
+            "Panganib na pumalya ang isa sa dalawang direksyon (MNR) kumpara sa iyong istasyon",
+            "Dpol {0}° · MNR {1} dB (dahil sa Faraday rotation, maaaring pumalya ang isa sa dalawang direksyon)",
+            "Mga tuldok: iskor ng mga istasyon sa {0}, mula sa Mga istasyong susubukan. Itapat ang mouse sa tuldok para makita ang istasyon; i-click: ito ang magiging DX.",
+            "Iskor {0}/100 · pinakamagandang window {1}–{2} UTC",
+            "S/N sa pinakamagandang sandali: ako → DX {0} dB · DX → ako {1} dB",
+            "Walang istasyong may magkasabay na window sa araw na ito",
         };
     }
     static class Testi_BR
@@ -59722,7 +59890,13 @@ namespace LunaCalc
             "O YAEC foi atualizado da versão {0} para a {1}.",
             "1.9.11 - Atualização automática silenciosa, como no YA-NEC: o YAEC consulta o GitHub na inicialização e a cada 30 minutos, baixa o pacote em segundo plano e verifica sua impressão SHA-256; no Windows ele se instala sozinho ao fechar o programa, no Linux, BSD e macOS a nova versão começa na próxima inicialização, e um aviso informa a versão anterior (os pacotes .deb, .rpm, Arch e Slackware continuam com o gerenciador de pacotes). Meu horizonte: o quadro violeta da zona apontável tem o mínimo em degraus, grau a grau de azimute (o maior entre o limite da antena e o terreno), para a sua estação e para o DX.",
             "1.9.12 - Menos CPU e menos memória, com os mesmos cálculos: na página Ao vivo os cartões de cima e o painel grande só são redesenhados quando muda um valor visível (o relógio UTC a cada segundo), e na memória é carregado só o idioma em uso; no Windows a CPU da página Ao vivo cai cerca de 60 % e o pico de memória na inicialização passa de cerca de 350 para cerca de 155 MB.",
-            "1.9.13 - Estações para testar: até 432 MHz o Dpol não tira mais da S/R uma perda calculada como se a rotação de Faraday fosse zero (na realidade ela é desconhecida) e conta só como risco de polarização, para não pesar duas vezes no índice; em 1296 MHz continua como antes, porque lá Faraday é desprezível. Lista de PA0PLY: se o site responde com uma página incompleta, tenta de novo e lê pela API dele.",
+            "1.9.13 - Estações para testar: até 432 MHz o Dpol não tira mais da S/R uma perda calculada como se a rotação de Faraday fosse zero (na realidade ela é desconhecida) e conta só como risco de polarização, para não pesar duas vezes no índice; em 1296 MHz continua como antes, porque lá Faraday é desprezível. Lista de PA0PLY: se o site responde com uma página incompleta, tenta de novo e lê pela API dele. Polarização sobre o mundo: você escolhe a banda (144, 432 ou 1296 MHz, a mesma de Estações para testar); até 432 MHz as cores mostram o risco de falhar um dos dois sentidos (MNR, pior com Dpol a 45°), em 1296 MHz a perda direta (pior a 90°); os pontos são as estações com a pontuação do dia: passando o mouse um balão mostra indicativo, pontuação, melhor janela e S/R, e com um clique a estação vira o DX.",
+            "Risco de falhar um dos dois sentidos (MNR) em relação à sua estação",
+            "Dpol {0}° · MNR {1} dB (com a rotação de Faraday um dos dois sentidos pode falhar)",
+            "Pontos: pontuações das estações de {0}, de Estações para testar. Passe o mouse sobre um ponto para ver a estação; clique: ela vira o DX.",
+            "Pontuação {0}/100 · melhor janela {1}–{2} UTC",
+            "S/R no melhor momento: eu → DX {0} dB · DX → eu {1} dB",
+            "Nenhuma estação com janelas em comum neste dia",
         };
     }
     static class Testi_TH
@@ -61709,7 +61883,13 @@ namespace LunaCalc
             "YAEC อัปเดตจากเวอร์ชัน {0} เป็น {1} แล้ว",
             "1.9.11 - อัปเดตอัตโนมัติแบบเงียบเหมือน YA-NEC: YAEC ตรวจ GitHub ตอนเปิดและทุก 30 นาที ดาวน์โหลดแพ็กเกจเบื้องหลังและตรวจลายนิ้วมือ SHA-256 บน Windows จะติดตั้งเองเมื่อปิดโปรแกรม บน Linux, BSD และ macOS เวอร์ชันใหม่จะเริ่มในการเปิดครั้งถัดไป และมีข้อความบอกว่าอัปเดตจากเวอร์ชันใด (แพ็กเกจ .deb, .rpm, Arch และ Slackware ยังอัปเดตผ่านตัวจัดการแพ็กเกจ) ขอบฟ้าของฉัน: กรอบสีม่วงของพื้นที่ที่ชี้ได้มีค่าต่ำสุดแบบขั้นบันไดทีละองศาของแอซิมัท (ค่าที่สูงกว่าระหว่างขีดจำกัดของสายอากาศกับภูมิประเทศ) ทั้งสำหรับสถานีของคุณและ DX",
             "1.9.12 - ใช้ CPU และหน่วยความจำน้อยลงโดยการคำนวณเหมือนเดิม: ในหน้า สด การ์ดด้านบนและแผงใหญ่จะวาดใหม่เฉพาะเมื่อค่าที่มองเห็นเปลี่ยน (นาฬิกา UTC ทุกวินาที) และโหลดเฉพาะภาษาที่ใช้ลงในหน่วยความจำ บน Windows CPU ของหน้า สด ลดลงประมาณ 60% และหน่วยความจำสูงสุดตอนเริ่มโปรแกรมลดจากประมาณ 350 เหลือประมาณ 155 MB",
-            "1.9.13 - สถานีที่ควรลอง: ตั้งแต่ 432 MHz ลงมา Dpol จะไม่หักการสูญเสียออกจาก S/N โดยถือว่าการหมุนฟาราเดย์เป็นศูนย์อีกต่อไป (ความจริงไม่ทราบค่า) แต่นับเป็นความเสี่ยงด้านโพลาไรเซชันเท่านั้น เพื่อไม่ให้มีผลต่อดัชนีซ้ำสองครั้ง ที่ 1296 MHz ยังคงเหมือนเดิม เพราะที่นั่นฟาราเดย์แทบไม่มีผล รายชื่อ PA0PLY: หากเว็บไซต์ส่งหน้าที่ไม่ครบ จะลองใหม่และอ่านผ่าน API ของเว็บไซต์",
+            "1.9.13 - สถานีที่ควรลอง: ตั้งแต่ 432 MHz ลงมา Dpol จะไม่หักการสูญเสียออกจาก S/N โดยถือว่าการหมุนฟาราเดย์เป็นศูนย์อีกต่อไป (ความจริงไม่ทราบค่า) แต่นับเป็นความเสี่ยงด้านโพลาไรเซชันเท่านั้น เพื่อไม่ให้มีผลต่อดัชนีซ้ำสองครั้ง ที่ 1296 MHz ยังคงเหมือนเดิม เพราะที่นั่นฟาราเดย์แทบไม่มีผล รายชื่อ PA0PLY: หากเว็บไซต์ส่งหน้าที่ไม่ครบ จะลองใหม่และอ่านผ่าน API ของเว็บไซต์ โพลาไรเซชันทั่วโลก: เลือกย่านความถี่ได้ (144, 432 หรือ 1296 MHz เหมือนใน สถานีที่ควรลอง) ถึง 432 MHz สีแสดงความเสี่ยงที่ทิศทางใดทิศทางหนึ่งจะใช้ไม่ได้ (MNR แย่ที่สุดเมื่อ Dpol 45°) ที่ 1296 MHz แสดงการสูญเสียโดยตรง (แย่ที่สุดที่ 90°) จุดคือสถานีพร้อมคะแนนของวัน เมื่อวางเมาส์จะมีกล่องแสดงสัญญาณเรียกขาน คะแนน หน้าต่างดีที่สุด และ S/N และคลิกเพื่อให้สถานีเป็น DX",
+            "ความเสี่ยงที่ทิศทางใดทิศทางหนึ่งจะใช้ไม่ได้ (MNR) เทียบกับสถานีของคุณ",
+            "Dpol {0}° · MNR {1} dB (เพราะการหมุนฟาราเดย์ ทิศทางใดทิศทางหนึ่งอาจใช้ไม่ได้)",
+            "จุด: คะแนนของสถานีวันที่ {0} จาก สถานีที่ควรลอง เลื่อนเมาส์ไปวางบนจุดเพื่อดูสถานี คลิก: สถานีนั้นจะเป็น DX",
+            "คะแนน {0}/100 · หน้าต่างดีที่สุด {1}–{2} UTC",
+            "S/N ในช่วงที่ดีที่สุด: ฉัน → DX {0} dB · DX → ฉัน {1} dB",
+            "ไม่มีสถานีที่มีหน้าต่างร่วมกันในวันนี้",
         };
     }
     static class Testi_TW
@@ -63696,7 +63876,13 @@ namespace LunaCalc
             "YAEC 已從 {0} 版更新到 {1} 版。",
             "1.9.11 - 與 YA-NEC 相同的靜默自動更新：YAEC 在啟動時及每 30 分鐘檢查 GitHub，在背景下載套件並驗證 SHA-256 指紋；Windows 上於關閉程式時自動安裝，Linux、BSD 與 macOS 上新版本於下次啟動時執行，並提示是從哪個版本更新的（.deb、.rpm、Arch 與 Slackware 套件仍由套件管理員更新）。我的地平線：可指向區域的紫色框下限依方位逐度呈階梯狀（取天線下限與地形中較高者），適用於你的電台與 DX。",
             "1.9.12 - 計算不變，CPU 與記憶體用量更少：即時頁面頂部的卡片與大面板僅在可見數值變化時重繪（UTC 時鐘每秒一次），記憶體中只載入目前使用的語言；在 Windows 上，即時頁面的 CPU 用量下降約 60%，啟動時的記憶體峰值從約 350 MB 降至約 155 MB。",
-            "1.9.13 - 值得嘗試的電台：432 MHz 以下，Dpol 不再依法拉第旋轉為零的假設從信噪比扣除損耗（實際上法拉第旋轉未知），只當作極化風險計入，避免對指數重複扣分；1296 MHz 維持不變，因為那裡法拉第旋轉可忽略。PA0PLY 名單：網站回應不完整頁面時會重試，並改從其 API 讀取。",
+            "1.9.13 - 值得嘗試的電台：432 MHz 以下，Dpol 不再依法拉第旋轉為零的假設從信噪比扣除損耗（實際上法拉第旋轉未知），只當作極化風險計入，避免對指數重複扣分；1296 MHz 維持不變，因為那裡法拉第旋轉可忽略。PA0PLY 名單：網站回應不完整頁面時會重試，並改從其 API 讀取。 全球極化圖：可選擇頻段（144、432 或 1296 MHz，與「值得嘗試的電台」相同）；432 MHz 以下顏色表示兩個方向之一失敗的風險（MNR，Dpol 為 45° 時最差），1296 MHz 表示直接損耗（90° 時最差）；圓點是帶有當天分數的電台：滑鼠停留時提示框顯示呼號、分數、最佳窗口與信噪比，點擊即可將該電台設為 DX。",
+            "相對於你電台的單向失敗風險 (MNR)",
+            "Dpol {0}° · MNR {1} dB（受法拉第旋轉影響，兩個方向之一可能失敗）",
+            "圓點：{0} 各電台的分數，來自「值得嘗試的電台」。滑鼠停在圓點上可查看電台；點擊：設為 DX。",
+            "分數 {0}/100 · 最佳窗口 {1}–{2} UTC",
+            "最佳時刻的信噪比：我 → DX {0} dB · DX → 我 {1} dB",
+            "這一天沒有共同窗口的電台",
         };
     }
     static class Testi_PL
@@ -65683,7 +65869,13 @@ namespace LunaCalc
             "YAEC został zaktualizowany z wersji {0} do {1}.",
             "1.9.11 - Cicha automatyczna aktualizacja, jak w YA-NEC: YAEC sprawdza GitHub przy starcie i co 30 minut, pobiera pakiet w tle i sprawdza jego odcisk SHA-256; w Windows instaluje się sam po zamknięciu programu, w Linuksie, BSD i macOS nowa wersja startuje przy następnym uruchomieniu, a komunikat podaje, z której wersji zaktualizowano (pakiety .deb, .rpm, Arch i Slackware aktualizuje menedżer pakietów). Mój horyzont: fioletowa ramka obszaru do nakierowania ma schodkowe minimum, stopień po stopniu w azymucie (wyższe z limitu anteny i terenu), dla twojej stacji i dla DX.",
             "1.9.12 - Mniej CPU i pamięci przy tych samych obliczeniach: na stronie Na żywo górne karty i duży panel są przerysowywane tylko wtedy, gdy zmienia się widoczna wartość (zegar UTC co sekundę), a do pamięci wczytywany jest tylko używany język; w Windows obciążenie CPU strony Na żywo spada o około 60%, a szczyt pamięci przy starcie z około 350 do około 155 MB.",
-            "1.9.13 - Stacje do spróbowania: do 432 MHz Dpol nie odejmuje już od S/N straty liczonej tak, jakby rotacja Faradaya była zerowa (w rzeczywistości jest nieznana), a liczy się tylko jako ryzyko polaryzacji, żeby nie wpływać dwa razy na indeks; na 1296 MHz bez zmian, bo tam Faraday jest pomijalny. Lista PA0PLY: jeśli strona zwróci niepełną stronę, następuje ponowna próba i odczyt przez jej API.",
+            "1.9.13 - Stacje do spróbowania: do 432 MHz Dpol nie odejmuje już od S/N straty liczonej tak, jakby rotacja Faradaya była zerowa (w rzeczywistości jest nieznana), a liczy się tylko jako ryzyko polaryzacji, żeby nie wpływać dwa razy na indeks; na 1296 MHz bez zmian, bo tam Faraday jest pomijalny. Lista PA0PLY: jeśli strona zwróci niepełną stronę, następuje ponowna próba i odczyt przez jej API. Polaryzacja na świecie: wybiera się pasmo (144, 432 lub 1296 MHz, to samo co w Stacje do spróbowania); do 432 MHz kolory pokazują ryzyko, że jeden z dwóch kierunków zawiedzie (MNR, najgorzej przy Dpol 45°), na 1296 MHz stratę bezpośrednią (najgorzej przy 90°); kropki to stacje z punktami dnia: po najechaniu dymek pokazuje znak, punkty, najlepsze okno i S/N, a kliknięcie czyni stację DX.",
+            "Ryzyko, że jeden z dwóch kierunków zawiedzie (MNR), względem twojej stacji",
+            "Dpol {0}° · MNR {1} dB (przez rotację Faradaya jeden z dwóch kierunków może zawieść)",
+            "Kropki: punkty stacji z dnia {0}, z Stacje do spróbowania. Najedź myszą na kropkę, aby zobaczyć stację; kliknięcie: staje się DX.",
+            "Punkty {0}/100 · najlepsze okno {1}–{2} UTC",
+            "S/N w najlepszym momencie: ja → DX {0} dB · DX → ja {1} dB",
+            "Brak stacji ze wspólnymi oknami tego dnia",
         };
     }
     static class Testi_CS
@@ -67670,7 +67862,13 @@ namespace LunaCalc
             "YAEC byl aktualizován z verze {0} na {1}.",
             "1.9.11 - Tichá automatická aktualizace jako v YA-NEC: YAEC kontroluje GitHub při spuštění a každých 30 minut, stahuje balíček na pozadí a ověřuje jeho otisk SHA-256; ve Windows se nainstaluje sám po zavření programu, v Linuxu, BSD a macOS se nová verze spustí příště a zpráva řekne, ze které verze se aktualizovalo (balíčky .deb, .rpm, Arch a Slackware zůstávají správci balíčků). Můj obzor: fialový rámeček zaměřitelné oblasti má stupňovité minimum, stupeň po stupni v azimutu (vyšší z limitu antény a terénu), pro tvou stanici i pro DX.",
             "1.9.12 - Méně CPU a paměti při stejných výpočtech: na stránce Živě se horní karty a velký panel překreslují jen tehdy, když se změní viditelná hodnota (hodiny UTC každou sekundu), a do paměti se načítá jen používaný jazyk; ve Windows klesá zátěž CPU stránky Živě asi o 60 % a špička paměti při spuštění z asi 350 na asi 155 MB.",
-            "1.9.13 - Stanice k vyzkoušení: do 432 MHz už Dpol neodečítá od S/Š ztrátu počítanou, jako by Faradayova rotace byla nulová (ve skutečnosti není známa), a počítá se jen jako riziko polarizace, aby index neovlivnil dvakrát; na 1296 MHz zůstává vše jako dřív, protože tam je Faraday zanedbatelný. Seznam PA0PLY: když web vrátí neúplnou stránku, zkusí se to znovu a čte se přes jeho API.",
+            "1.9.13 - Stanice k vyzkoušení: do 432 MHz už Dpol neodečítá od S/Š ztrátu počítanou, jako by Faradayova rotace byla nulová (ve skutečnosti není známa), a počítá se jen jako riziko polarizace, aby index neovlivnil dvakrát; na 1296 MHz zůstává vše jako dřív, protože tam je Faraday zanedbatelný. Seznam PA0PLY: když web vrátí neúplnou stránku, zkusí se to znovu a čte se přes jeho API. Polarizace na světě: volí se pásmo (144, 432 nebo 1296 MHz, stejné jako v Stanice k vyzkoušení); do 432 MHz barvy ukazují riziko, že jeden ze dvou směrů selže (MNR, nejhorší při Dpol 45°), na 1296 MHz přímou ztrátu (nejhorší při 90°); tečky jsou stanice se skóre dne: po najetí myší bublina ukáže značku, skóre, nejlepší okno a S/Š, kliknutím se stanice stane DX.",
+            "Riziko, že jeden ze dvou směrů selže (MNR), vůči tvé stanici",
+            "Dpol {0}° · MNR {1} dB (kvůli Faradayově rotaci může jeden ze dvou směrů selhat)",
+            "Tečky: skóre stanic dne {0} ze záložky Stanice k vyzkoušení. Najeď myší na tečku a uvidíš stanici; klik: stane se DX.",
+            "Skóre {0}/100 · nejlepší okno {1}–{2} UTC",
+            "S/Š v nejlepší chvíli: já → DX {0} dB · DX → já {1} dB",
+            "Tento den žádná stanice se společnými okny",
         };
     }
     static class Testi_RO
@@ -69657,7 +69855,13 @@ namespace LunaCalc
             "YAEC a fost actualizat de la versiunea {0} la {1}.",
             "1.9.11 - Actualizare automată silențioasă, ca în YA-NEC: YAEC verifică GitHub la pornire și la fiecare 30 de minute, descarcă pachetul în fundal și îi verifică amprenta SHA-256; pe Windows se instalează singur la închiderea programului, pe Linux, BSD și macOS noua versiune pornește la următoarea lansare, iar un mesaj spune de la ce versiune s-a actualizat (pachetele .deb, .rpm, Arch și Slackware rămân la managerul de pachete). Orizontul meu: caseta violetă a zonei în care se poate ținti are minimul în trepte, grad cu grad în azimut (cel mai mare dintre limita antenei și teren), pentru stația ta și pentru DX.",
             "1.9.12 - Mai puțin CPU și mai puțină memorie, cu aceleași calcule: în pagina În direct cardurile de sus și panoul mare se redesenează doar când se schimbă o valoare vizibilă (ceasul UTC în fiecare secundă), iar în memorie se încarcă doar limba folosită; pe Windows CPU-ul paginii În direct scade cu aproximativ 60 %, iar vârful de memorie la pornire de la circa 350 la circa 155 MB.",
-            "1.9.13 - Stații de încercat: până la 432 MHz, Dpol nu mai scade din S/Z o pierdere calculată ca și cum rotația Faraday ar fi zero (în realitate nu se cunoaște), ci contează doar ca risc de polarizare, ca să nu apese de două ori pe indice; la 1296 MHz rămâne ca înainte, pentru că acolo Faraday e neglijabil. Lista PA0PLY: dacă site-ul răspunde cu o pagină incompletă, se reîncearcă și se citește prin API-ul lui.",
+            "1.9.13 - Stații de încercat: până la 432 MHz, Dpol nu mai scade din S/Z o pierdere calculată ca și cum rotația Faraday ar fi zero (în realitate nu se cunoaște), ci contează doar ca risc de polarizare, ca să nu apese de două ori pe indice; la 1296 MHz rămâne ca înainte, pentru că acolo Faraday e neglijabil. Lista PA0PLY: dacă site-ul răspunde cu o pagină incompletă, se reîncearcă și se citește prin API-ul lui. Polarizarea pe glob: se alege banda (144, 432 sau 1296 MHz, aceeași ca în Stații de încercat); până la 432 MHz culorile arată riscul ca unul dintre cele două sensuri să eșueze (MNR, cel mai rău la Dpol 45°), la 1296 MHz pierderea directă (cea mai rea la 90°); punctele sunt stațiile cu scorul zilei: la trecerea mouse-ului un balon arată indicativul, scorul, cea mai bună fereastră și S/Z, iar un clic face stația DX.",
+            "Riscul ca unul dintre cele două sensuri să eșueze (MNR) față de stația ta",
+            "Dpol {0}° · MNR {1} dB (din cauza rotației Faraday unul dintre cele două sensuri poate eșua)",
+            "Puncte: scorurile stațiilor din {0}, din Stații de încercat. Treci cu mouse-ul peste un punct ca să vezi stația; clic: devine DX.",
+            "Scor {0}/100 · cea mai bună fereastră {1}–{2} UTC",
+            "S/Z în cel mai bun moment: eu → DX {0} dB · DX → eu {1} dB",
+            "Nicio stație cu ferestre comune în această zi",
         };
     }
     static class Testi_EL
@@ -71644,7 +71848,13 @@ namespace LunaCalc
             "Το YAEC ενημερώθηκε από την έκδοση {0} στην {1}.",
             "1.9.11 - Σιωπηλή αυτόματη ενημέρωση, όπως στο YA-NEC: το YAEC ελέγχει το GitHub κατά την εκκίνηση και κάθε 30 λεπτά, κατεβάζει το πακέτο στο παρασκήνιο και ελέγχει το αποτύπωμα SHA-256· στα Windows εγκαθίσταται μόνο του όταν κλείνεις το πρόγραμμα, σε Linux, BSD και macOS η νέα έκδοση ξεκινά στην επόμενη εκκίνηση και ένα μήνυμα λέει από ποια έκδοση έγινε η ενημέρωση (τα πακέτα .deb, .rpm, Arch και Slackware μένουν στον διαχειριστή πακέτων). Ο ορίζοντάς μου: το μωβ πλαίσιο της περιοχής σκόπευσης έχει κλιμακωτό ελάχιστο, μοίρα προς μοίρα στο αζιμούθιο (το υψηλότερο ανάμεσα στο όριο της κεραίας και στο έδαφος), για τον σταθμό σου και για τον DX.",
             "1.9.12 - Λιγότερη CPU και λιγότερη μνήμη, με τους ίδιους υπολογισμούς: στη σελίδα Ζωντανά οι επάνω κάρτες και το μεγάλο πλαίσιο ξανασχεδιάζονται μόνο όταν αλλάζει μια ορατή τιμή (το ρολόι UTC κάθε δευτερόλεπτο), και στη μνήμη φορτώνεται μόνο η γλώσσα που χρησιμοποιείται· στα Windows η CPU της σελίδας Ζωντανά μειώνεται περίπου κατά 60 % και η κορυφή μνήμης στην εκκίνηση από περίπου 350 σε περίπου 155 MB.",
-            "1.9.13 - Σταθμοί για δοκιμή: έως τα 432 MHz το Dpol δεν αφαιρεί πλέον από το S/N απώλεια υπολογισμένη σαν να ήταν μηδέν η περιστροφή Faraday (στην πράξη είναι άγνωστη), αλλά μετρά μόνο ως κίνδυνος πόλωσης, ώστε να μη βαραίνει δύο φορές τον δείκτη· στα 1296 MHz μένει όπως πριν, γιατί εκεί το Faraday είναι αμελητέο. Λίστα PA0PLY: αν ο ιστότοπος απαντήσει με ελλιπή σελίδα, γίνεται νέα προσπάθεια και ανάγνωση από το API του.",
+            "1.9.13 - Σταθμοί για δοκιμή: έως τα 432 MHz το Dpol δεν αφαιρεί πλέον από το S/N απώλεια υπολογισμένη σαν να ήταν μηδέν η περιστροφή Faraday (στην πράξη είναι άγνωστη), αλλά μετρά μόνο ως κίνδυνος πόλωσης, ώστε να μη βαραίνει δύο φορές τον δείκτη· στα 1296 MHz μένει όπως πριν, γιατί εκεί το Faraday είναι αμελητέο. Λίστα PA0PLY: αν ο ιστότοπος απαντήσει με ελλιπή σελίδα, γίνεται νέα προσπάθεια και ανάγνωση από το API του. Πόλωση σε όλο τον κόσμο: επιλέγεται η μπάντα (144, 432 ή 1296 MHz, η ίδια με τους Σταθμοί για δοκιμή)· έως τα 432 MHz τα χρώματα δείχνουν τον κίνδυνο να αποτύχει μία από τις δύο κατευθύνσεις (MNR, χειρότερα με Dpol 45°), στα 1296 MHz την άμεση απώλεια (χειρότερα στις 90°)· οι κουκκίδες είναι οι σταθμοί με τη βαθμολογία της ημέρας: περνώντας το ποντίκι ένα μπαλόνι δείχνει διακριτικό, βαθμολογία, καλύτερο παράθυρο και S/N, και με ένα κλικ ο σταθμός γίνεται ο DX.",
+            "Κίνδυνος να αποτύχει μία από τις δύο κατευθύνσεις (MNR) ως προς τον σταθμό σου",
+            "Dpol {0}° · MNR {1} dB (με την περιστροφή Faraday μία από τις δύο κατευθύνσεις μπορεί να αποτύχει)",
+            "Κουκκίδες: βαθμολογίες των σταθμών της {0}, από τους Σταθμοί για δοκιμή. Πέρασε το ποντίκι πάνω από μια κουκκίδα για να δεις τον σταθμό· κλικ: γίνεται ο DX.",
+            "Βαθμολογία {0}/100 · καλύτερο παράθυρο {1}–{2} UTC",
+            "S/N την καλύτερη στιγμή: εγώ → DX {0} dB · DX → εγώ {1} dB",
+            "Κανένας σταθμός με κοινά παράθυρα αυτή την ημέρα",
         };
     }
     static class Testi_HU
@@ -73631,7 +73841,13 @@ namespace LunaCalc
             "A YAEC frissült a {0} verzióról a {1} verzióra.",
             "1.9.11 - Csendes automatikus frissítés, mint a YA-NEC-ben: a YAEC induláskor és 30 percenként megnézi a GitHubot, a háttérben letölti a csomagot és ellenőrzi az SHA-256 ujjlenyomatát; Windowson a program bezárásakor magától települ, Linuxon, BSD-n és macOS-en az új verzió a következő indításkor indul, és egy üzenet megmondja, melyik verzióról frissült (a .deb, .rpm, Arch és Slackware csomagokat továbbra is a csomagkezelő frissíti). Az én horizontom: a célozható terület lila keretének alsó határa lépcsős, azimutban fokról fokra (az antennahatár és a terep közül a magasabb), a saját állomásodra és a DX-re.",
             "1.9.12 - Kevesebb CPU és kevesebb memória ugyanazokkal a számításokkal: az Élő oldalon a felső kártyák és a nagy panel csak akkor rajzolódnak újra, ha egy látható érték változik (az UTC óra másodpercenként), és a memóriába csak a használt nyelv töltődik be; Windowson az Élő oldal CPU-terhelése kb. 60%-kal csökken, az indításkori memóriacsúcs kb. 350-ről kb. 155 MB-ra.",
-            "1.9.13 - Kipróbálandó állomások: 432 MHz-ig a Dpol már nem von le az S/Z-ből olyan veszteséget, amelyet úgy számoltunk, mintha a Faraday-forgatás nulla lenne (valójában ismeretlen), hanem csak polarizációs kockázatként számít, így nem hat kétszer az indexre; 1296 MHz-en minden a régi, mert ott a Faraday elhanyagolható. PA0PLY listája: ha az oldal hiányos lapot ad, újrapróbálja és az API-jából olvas.",
+            "1.9.13 - Kipróbálandó állomások: 432 MHz-ig a Dpol már nem von le az S/Z-ből olyan veszteséget, amelyet úgy számoltunk, mintha a Faraday-forgatás nulla lenne (valójában ismeretlen), hanem csak polarizációs kockázatként számít, így nem hat kétszer az indexre; 1296 MHz-en minden a régi, mert ott a Faraday elhanyagolható. PA0PLY listája: ha az oldal hiányos lapot ad, újrapróbálja és az API-jából olvas. Polarizáció a világon: kiválasztható a sáv (144, 432 vagy 1296 MHz, ugyanaz, mint a(z) Kipróbálandó állomások lapon); 432 MHz-ig a színek annak kockázatát mutatják, hogy a két irány egyike kiesik (MNR, Dpol 45°-nál a legrosszabb), 1296 MHz-en a közvetlen veszteséget (90°-nál a legrosszabb); a pöttyök a nap pontszámával rendelkező állomások: az egér alatt buborék mutatja a hívójelet, a pontszámot, a legjobb ablakot és az S/Z-t, kattintásra az állomás lesz a DX.",
+            "Annak kockázata, hogy a két irány közül az egyik nem működik (MNR), a saját állomásodhoz képest",
+            "Dpol {0}° · MNR {1} dB (a Faraday-forgatás miatt a két irány egyike kieshet)",
+            "Pöttyök: az állomások pontszámai {0} napra, a(z) Kipróbálandó állomások lapról. Vidd az egeret egy pötty fölé az állomás megtekintéséhez; kattintás: az lesz a DX.",
+            "Pontszám {0}/100 · legjobb ablak {1}–{2} UTC",
+            "S/Z a legjobb pillanatban: én → DX {0} dB · DX → én {1} dB",
+            "Ezen a napon nincs közös ablakkal rendelkező állomás",
         };
     }
     static class Testi_SK
@@ -75618,7 +75834,13 @@ namespace LunaCalc
             "YAEC bol aktualizovaný z verzie {0} na {1}.",
             "1.9.11 - Tichá automatická aktualizácia ako v YA-NEC: YAEC kontroluje GitHub pri spustení a každých 30 minút, sťahuje balík na pozadí a overuje jeho odtlačok SHA-256; vo Windows sa nainštaluje sám po zatvorení programu, v Linuxe, BSD a macOS sa nová verzia spustí nabudúce a správa povie, z ktorej verzie sa aktualizovalo (balíky .deb, .rpm, Arch a Slackware ostávajú správcovi balíkov). Môj obzor: fialový rámček zamerateľnej oblasti má stupňovité minimum, stupeň po stupni v azimute (vyššie z limitu antény a terénu), pre tvoju stanicu aj pre DX.",
             "1.9.12 - Menej CPU a pamäte pri rovnakých výpočtoch: na stránke Naživo sa horné karty a veľký panel prekresľujú len vtedy, keď sa zmení viditeľná hodnota (hodiny UTC každú sekundu), a do pamäte sa načítava len používaný jazyk; vo Windows klesá záťaž CPU stránky Naživo asi o 60 % a špička pamäte pri spustení z asi 350 na asi 155 MB.",
-            "1.9.13 - Stanice na vyskúšanie: do 432 MHz už Dpol neodpočítava od S/Š stratu počítanú, ako keby Faradayova rotácia bola nulová (v skutočnosti nie je známa), a počíta sa len ako riziko polarizácie, aby index neovplyvnil dvakrát; na 1296 MHz zostáva všetko ako predtým, lebo tam je Faraday zanedbateľný. Zoznam PA0PLY: keď web vráti neúplnú stránku, skúsi sa to znova a číta sa cez jeho API.",
+            "1.9.13 - Stanice na vyskúšanie: do 432 MHz už Dpol neodpočítava od S/Š stratu počítanú, ako keby Faradayova rotácia bola nulová (v skutočnosti nie je známa), a počíta sa len ako riziko polarizácie, aby index neovplyvnil dvakrát; na 1296 MHz zostáva všetko ako predtým, lebo tam je Faraday zanedbateľný. Zoznam PA0PLY: keď web vráti neúplnú stránku, skúsi sa to znova a číta sa cez jeho API. Polarizácia vo svete: volí sa pásmo (144, 432 alebo 1296 MHz, rovnaké ako v Stanice na vyskúšanie); do 432 MHz farby ukazujú riziko, že jeden z dvoch smerov zlyhá (MNR, najhoršie pri Dpol 45°), na 1296 MHz priamu stratu (najhoršie pri 90°); bodky sú stanice so skóre dňa: po prechode myšou bublina ukáže značku, skóre, najlepšie okno a S/Š, kliknutím sa stanica stane DX.",
+            "Riziko, že jeden z dvoch smerov zlyhá (MNR), voči tvojej stanici",
+            "Dpol {0}° · MNR {1} dB (pre Faradayovu rotáciu môže jeden z dvoch smerov zlyhať)",
+            "Bodky: skóre staníc dňa {0} zo záložky Stanice na vyskúšanie. Prejdi myšou nad bodku a uvidíš stanicu; klik: stane sa DX.",
+            "Skóre {0}/100 · najlepšie okno {1}–{2} UTC",
+            "S/Š v najlepšej chvíli: ja → DX {0} dB · DX → ja {1} dB",
+            "V tento deň žiadna stanica so spoločnými oknami",
         };
     }
 
@@ -87006,6 +87228,48 @@ namespace LunaCalc
             return MondoPolColori[MondoPolColori.Length - 1];
         }
 
+        // 1.9.13: la mappa della polarizzazione dipende dalla banda (la stessa di Stazioni da provare). Fino a 500 MHz conta il
+        // rischio che con la rotazione di Faraday manchi uno dei due sensi (MNR = −20·log|cos 2·Dpol|, peggiore a 45°);
+        // più in alto la perdita diretta (−20·log|cos Dpol|, peggiore a 90°). Per usare la stessa scala di colori si passa
+        // all'angolo che dà la stessa perdita in dB: fino a 500 MHz 2·min(Dpol, 90° − Dpol), più in alto Dpol.
+        int mondoBandaCol = 144;
+        static double DpolEquivalente(double dpol, int banda)
+        {
+            dpol = Math.Abs(dpol);
+            return banda <= 500 ? 2 * Math.Min(dpol, 90 - dpol) : dpol;
+        }
+        static double PerditaPolBanda(double dpol, int banda) { return Math.Min(30, Moon.PolLoss(DpolEquivalente(dpol, banda))); }
+        Tendina cmbMondoBanda;
+        bool mondoBandaImposta;
+        List<KeyValuePair<PointF, StazProva>> mondoPallini = new List<KeyValuePair<PointF, StazProva>>();
+        string mondoPunteggiNota = "";
+
+        // punteggi di Stazioni da provare per la banda e il giorno della mappa (stesso calcolo, stessa chiave)
+        List<StazProva> MondoPunteggi()
+        {
+            mondoPunteggiNota = "";
+            if (pnlStaz == null || !me.Ok) return new List<StazProva>();
+            DateTime giorno = MondoMomento().Date;
+            if (stazGiorno != giorno)
+            {
+                if (dtpStaz != null) dtpStaz.Value = giorno;   // anche Stazioni da provare passa a quel giorno
+                stazGiorno = giorno;
+            }
+            CalcolaStaz();
+            if (stazBanda != 144 && Pa0ply.Tutte(stazBanda).Count == 0)
+                mondoPunteggiNota = Lang.T("L'elenco di PA0PLY non è ancora stato scaricato: serve la connessione a internet all'avvio del programma.");
+            else if (stazTutteSt.Count == 0) mondoPunteggiNota = Lang.T("Nessuna stazione con finestre comuni in questo giorno");
+            return stazTutteSt;
+        }
+
+        static Color ColorePunteggio(int ind)
+        {
+            if (ind >= 75) return Color.FromArgb(30, 58, 138);
+            if (ind >= 50) return Color.FromArgb(59, 130, 246);
+            if (ind >= 25) return Color.FromArgb(147, 197, 253);
+            return Color.FromArgb(203, 213, 225);
+        }
+
         bool MondoVisibile() { return tabs != null && (tabs.SelectedTab == tpMondo || (tpMondoPol != null && tabs.SelectedTab == tpMondoPol)); }
 
         DateTime MondoMomento()
@@ -87144,10 +87408,40 @@ namespace LunaCalc
                 if (prima != mondoMouse) pnlMondo.Invalidate();
             };
             pnlMondo.MouseLeave += (s, e) => { mondoMouse = new Point(-1, -1); pnlMondo.Invalidate(); };
+            cmbMondoBanda = TendinaDi(new string[] { "144 MHz", "432 MHz", "1296 MHz" }, 110);
+            cmbMondoBanda.Visible = false;
+            cmbMondoBanda.SelectedIndex = Math.Max(0, Array.IndexOf(StazBande, stazBanda));
+            tip.SetToolTip(cmbMondoBanda, Lang.T("Banda") + "\u0001" + Lang.T("A 144 MHz le stazioni attive negli ultimi 90 giorni nella chat EME di N0UK, con l'impianto scritto nell'intestazione dei messaggi. A 432 e 1296 MHz le stazioni dell'elenco EME di PA0PLY, con l'antenna e la potenza scritte nell'elenco. La tua stazione è quella del Budget EME della stessa banda (yagi o disco)."));
+            cmbMondoBanda.SelectedIndexChanged += (s, e) =>
+            {
+                if (mondoBandaImposta || cmbStazBanda == null) return;
+                // la stessa banda di Stazioni da provare: cambia anche lì, e cambiano i colori e i pallini
+                if (cmbStazBanda.SelectedIndex != cmbMondoBanda.SelectedIndex) cmbStazBanda.SelectedIndex = cmbMondoBanda.SelectedIndex;
+                mondoSporca = true;
+                pnlMondo.Invalidate();
+            };
+            pnlMondo.Controls.Add(cmbMondoBanda);
             pnlMondo.MouseClick += (s, e) =>
             {
-                // clic: quella località diventa la stazione DX (locator di 6 caratteri)
+                // clic: quella località diventa la stazione DX (locator di 6 caratteri); su un pallino, quella stazione
                 if (e.Button != MouseButtons.Left || !mondoRett.Contains(e.Location)) return;
+                if (mondoPol && txtDxCall != null)
+                {
+                    StazProva sc = null; double dMin = S(9);
+                    foreach (KeyValuePair<PointF, StazProva> kv in mondoPallini)
+                    {
+                        double dd = Math.Sqrt((kv.Key.X - e.X) * (kv.Key.X - e.X) + (kv.Key.Y - e.Y) * (kv.Key.Y - e.Y));
+                        if (dd <= dMin) { dMin = dd; sc = kv.Value; }
+                    }
+                    if (sc != null)
+                    {
+                        txtDxCall.Text = sc.Call;
+                        if (sc.Loc.Length >= 4 && !string.Equals(dx.Loc.Text.Trim(), sc.Loc, StringComparison.OrdinalIgnoreCase)) dx.Loc.Text = sc.Loc;
+                        if (!chkDx.Checked) chkDx.Checked = true;
+                        pnlMondo.Invalidate();
+                        return;
+                    }
+                }
                 double la, lo;
                 MondoPuntoA(e.Location, out la, out lo);
                 if (txtDxCall != null) { caricamento = true; try { txtDxCall.Text = ""; } finally { caricamento = false; } dxCallPrec = ""; }
@@ -87240,6 +87534,7 @@ namespace LunaCalc
             }
             mondoEl = new float[mondoW * mondoH];
             mondoDp = mondoPol ? new float[mondoW * mondoH] : null;
+            mondoBandaCol = stazBanda;
             double[] sinH = null;
             if (mondoPol)
             {
@@ -87271,7 +87566,7 @@ namespace LunaCalc
                         double est = -cosD * sinH[x], nord = sinD * Math.Cos(phi) - cosD * Math.Sin(phi) * cosH[x];
                         double az = Math.Atan2(est, nord) * 180.0 / Math.PI;
                         if (az < 0) az += 360.0;
-                        mondoDp[y * mondoW + x] = (float)Math.Abs(Moon.PolOffset(mondoPolMe, Moon.PolAngle(lat, az, el)));
+                        mondoDp[y * mondoW + x] = (float)DpolEquivalente(Math.Abs(Moon.PolOffset(mondoPolMe, Moon.PolAngle(lat, az, el))), mondoBandaCol);
                     }
                 }
             }
@@ -87367,6 +87662,13 @@ namespace LunaCalc
             RectangleF card = new RectangleF(S(2), S(2), cr.Width - S(6), cr.Height - S(7));
             Scheda(g, card, Color.Empty);
             Rectangle dentro = new Rectangle((int)card.Left + S(12), (int)card.Top + S(12), (int)card.Width - S(24), (int)card.Height - S(20));
+            if (mondoPol && mondoBandaCol != stazBanda) mondoSporca = true;
+            if (cmbMondoBanda != null)
+            {
+                cmbMondoBanda.Visible = mondoPol;
+                int ib = Math.Max(0, Array.IndexOf(StazBande, stazBanda));
+                if (cmbMondoBanda.SelectedIndex != ib) { mondoBandaImposta = true; try { cmbMondoBanda.SelectedIndex = ib; } finally { mondoBandaImposta = false; } }
+            }
             if (mondoSporca || mondoBmp == null) MondoCalcola(dentro);
             else MondoGeometria(dentro);   // durante il ridimensionamento: stessa bitmap, allargata, fino al ricalcolo
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
@@ -87409,6 +87711,54 @@ namespace LunaCalc
                     if (mondoPol && mondoMeOk && eDx >= 0) codaDx += " · Dpol " + Math.Abs(Moon.PolOffset(mondoPolMe, Moon.PolAngle(dx.Lat, aDx, eDx))).ToString("0", c2) + "°";
                     EtichettaMappa(g, nomeDx + Locator.Da(dx.Lat, dx.Lon, 6), fb, codaDx, pd.X + S(10), pd.Y + S(4));
                 }
+                // 1.9.13: pallini con i punteggi di Stazioni da provare (banda e giorno della mappa)
+                mondoPallini.Clear();
+                StazProva sopra = null;
+                if (mondoPol)
+                {
+                    List<StazProva> lp = MondoPunteggi();
+                    List<StazProva> ord = new List<StazProva>(lp);
+                    ord.Sort((x, y) => x.Indice.CompareTo(y.Indice));   // i punteggi alti disegnati per ultimi, sopra
+                    double dMin = S(9);
+                    foreach (StazProva sp in ord)
+                    {
+                        PointF pp = MondoXY(sp.Lat, sp.Lon);
+                        if (!mondoRett.Contains(pp)) continue;
+                        float rr = S(4) + S(4) * Math.Max(0, sp.Indice) / 100f;
+                        using (Brush bp = new SolidBrush(ColorePunteggio(sp.Indice))) g.FillEllipse(bp, pp.X - rr, pp.Y - rr, 2 * rr, 2 * rr);
+                        using (Pen pw = new Pen(Color.White, S(1.2f))) g.DrawEllipse(pw, pp.X - rr, pp.Y - rr, 2 * rr, 2 * rr);
+                        mondoPallini.Add(new KeyValuePair<PointF, StazProva>(pp, sp));
+                        if (mondoMouse.X >= 0)
+                        {
+                            double dd = Math.Sqrt((pp.X - mondoMouse.X) * (pp.X - mondoMouse.X) + (pp.Y - mondoMouse.Y) * (pp.Y - mondoMouse.Y));
+                            if (dd <= dMin) { dMin = dd; sopra = sp; }
+                        }
+                    }
+                    // il punteggio scritto accanto ai pallini migliori, senza sovrapporre le scritte
+                    List<RectangleF> occ = new List<RectangleF>();
+                    using (Font fn = FontPx(Lang.FontUi, S(10), true))
+                    using (Brush bn = new SolidBrush(Tema.Fore))
+                        for (int i = mondoPallini.Count - 1, n = 0; i >= 0 && n < 20; i--)
+                        {
+                            StazProva sp = mondoPallini[i].Value;
+                            if (sp.Indice < 25) break;
+                            PointF pp = mondoPallini[i].Key;
+                            string tx = sp.Indice.ToString(c2);
+                            SizeF sz = g.MeasureString(tx, fn);
+                            RectangleF rt = new RectangleF(pp.X + S(7), pp.Y - sz.Height / 2, sz.Width, sz.Height);
+                            bool libero = true;
+                            foreach (RectangleF o in occ) if (o.IntersectsWith(rt)) { libero = false; break; }
+                            if (!libero) continue;
+                            occ.Add(rt); n++;
+                            using (Brush bf = new SolidBrush(Color.FromArgb(200, Tema.Carta))) g.FillRectangle(bf, rt);
+                            g.DrawString(tx, fn, bn, rt.X, rt.Y);
+                        }
+                    if (sopra != null)
+                    {
+                        PointF ps = MondoXY(sopra.Lat, sopra.Lon);
+                        using (Pen pk = new Pen(Tema.Fore, S(2f))) g.DrawEllipse(pk, ps.X - S(10), ps.Y - S(10), S(20), S(20));
+                    }
+                }
                 // la mia stazione: stella blu
                 if (mondoMeOk)
                 {
@@ -87437,17 +87787,35 @@ namespace LunaCalc
                         g.DrawEllipse(pk, pmz.X - S(5), pmz.Y - S(5), S(10), S(10));
                         g.DrawLine(pk, pmz.X - S(8), pmz.Y, pmz.X + S(8), pmz.Y); g.DrawLine(pk, pmz.X, pmz.Y - S(8), pmz.X, pmz.Y + S(8));
                     }
+                    if (sopra != null) { la = sopra.Lat; lo = sopra.Lon; }
                     double el, az;
                     MondoElAz(la, lo, out el, out az);
                     List<string> r = new List<string>();
-                    r.Add(Locator.Da(la, lo, 4) + " · " + Math.Abs(la).ToString("0.0", c2) + "° " + (la >= 0 ? "N" : "S") + " " + Math.Abs(lo).ToString("0.0", c2) + "° " + (lo >= 0 ? "E" : "W"));
-                    r.Add(el >= 0 ? Lang.T("Luna:") + " El " + el.ToString("0.0", c2) + "°   Az " + az.ToString("0", c2) + "°" : Lang.T("Luna sotto l'orizzonte"));
+                    int nGrassetto = 2;
+                    if (sopra != null)
+                    {
+                        // la stazione del pallino: nominativo, punteggio, finestra migliore e S/N (da Stazioni da provare)
+                        r.Add(sopra.Call + " · " + sopra.Loc + " · " + sopra.Dist.ToString("N0", c2) + " km");
+                        FinestraProva fm = null;
+                        foreach (FinestraProva x in sopra.Fin) if (fm == null || x.Indice > fm.Indice) fm = x;
+                        if (fm != null)
+                        {
+                            r.Add(string.Format(c2, Lang.T("Punteggio {0}/100 · finestra migliore {1}–{2} UTC"), sopra.Indice, fm.T1.ToString("HH:mm", c2), fm.T2.ToString("HH:mm", c2)));
+                            r.Add(string.Format(c2, Lang.T("S/N nel momento migliore: io → DX {0} dB · DX → io {1} dB"), fm.SnIoDx.ToString("0", c2).Replace("-", "−"), fm.SnDxIo.ToString("0", c2).Replace("-", "−")));
+                        }
+                        nGrassetto = 2;
+                    }
+                    else r.Add(Locator.Da(la, lo, 4) + " · " + Math.Abs(la).ToString("0.0", c2) + "° " + (la >= 0 ? "N" : "S") + " " + Math.Abs(lo).ToString("0.0", c2) + "° " + (lo >= 0 ? "E" : "W"));
                     if (mondoPol && mondoMeOk && el >= 0)
                     {
                         double dp = Math.Abs(Moon.PolOffset(mondoPolMe, Moon.PolAngle(la, az, el)));
-                        r.Insert(1, string.Format(c2, Lang.T("Dpol {0}° · perdita {1} dB (polarizzazione lineare)"), dp.ToString("0", c2), Moon.PolLoss(dp).ToString("0.0", c2)));
+                        string rp = stazBanda <= 500
+                            ? string.Format(c2, Lang.T("Dpol {0}° · MNR {1} dB (con la rotazione di Faraday uno dei due sensi può mancare)"), dp.ToString("0", c2), PerditaPolBanda(dp, stazBanda).ToString("0.0", c2))
+                            : string.Format(c2, Lang.T("Dpol {0}° · perdita {1} dB (polarizzazione lineare)"), dp.ToString("0", c2), Moon.PolLoss(dp).ToString("0.0", c2));
+                        if (sopra == null) { r.Add(rp); nGrassetto = 2; } else r.Add(rp);
                     }
-                    if (mondoMeOk) r.Add(Lang.T("Distanza da te:") + " " + GreatCircleKm(me.Lat, me.Lon, la, lo).ToString("N0", c2) + " km");
+                    r.Add(el >= 0 ? Lang.T("Luna:") + " El " + el.ToString("0.0", c2) + "°   Az " + az.ToString("0", c2) + "°" : Lang.T("Luna sotto l'orizzonte"));
+                    if (mondoMeOk && sopra == null) r.Add(Lang.T("Distanza da te:") + " " + GreatCircleKm(me.Lat, me.Lon, la, lo).ToString("N0", c2) + " km");
                     r.Add(Lang.T("clic: usa come stazione DX"));
                     float w = 0, h = S(8);
                     foreach (string x in r) { SizeF sz = g.MeasureString(x, fb); w = Math.Max(w, sz.Width); h += sz.Height; }
@@ -87465,7 +87833,7 @@ namespace LunaCalc
                     float yy = by + S(4);
                     for (int i = 0; i < r.Count; i++)
                     {
-                        Font f = i == 0 || i == 1 || (mondoPol && i == 2) ? fb : fl;
+                        Font f = i < nGrassetto ? fb : fl;
                         using (Brush bt = new SolidBrush(i == r.Count - 1 ? Tema.Muted : Tema.Fore)) g.DrawString(r[i], f, bt, bx + S(9), yy);
                         yy += g.MeasureString(r[i], f).Height;
                     }
@@ -87486,12 +87854,14 @@ namespace LunaCalc
                     foreach (double v in mondoPol ? MondoPolTappe : MondoTappe)
                     {
                         float x = barra.Left + (float)(v / 90.0 * barra.Width);
-                        string sv = v.ToString("0", c2) + "°";
+                        // nel modo polarizzazione la scala è in dB (stessa perdita qualunque sia la banda)
+                        string sv = !mondoPol ? v.ToString("0", c2) + "°" : (v >= 90 ? "∞" : Moon.PolLoss(v).ToString("0.#", c2) + " dB");
                         float ws = g.MeasureString(sv, fs).Width;
                         g.DrawString(sv, fs, tm, Math.Min(barra.Right - ws, Math.Max(barra.Left, x - ws / 2)), barra.Bottom + S(1));
                     }
                     float x2 = barra.Right + S(16);
-                    string t1 = mondoPol ? Lang.T("Offset di polarizzazione spaziale (Dpol) rispetto alla tua stazione") : Lang.T("Elevazione della Luna vista da ogni località");
+                    string t1 = !mondoPol ? Lang.T("Elevazione della Luna vista da ogni località")
+                        : (stazBanda <= 500 ? Lang.T("Rischio che uno dei due sensi manchi (MNR) rispetto alla tua stazione") : Lang.T("Offset di polarizzazione spaziale (Dpol) rispetto alla tua stazione")) + " · " + stazBanda.ToString(c2) + " MHz";
                     g.DrawString(t1, fl, tf, x2, ly - S(2)); x2 += g.MeasureString(t1, fl).Width + S(18);
                     Color sotto = Tema.Scuro ? Color.FromArgb(78, 86, 100) : Color.FromArgb(206, 211, 219);
                     Color mare = Tema.Scuro ? Color.FromArgb(30, 38, 52) : Color.FromArgb(234, 241, 248);
@@ -87501,11 +87871,35 @@ namespace LunaCalc
                     using (Pen p1 = new Pen(linea, S(2.5f))) g.DrawLine(p1, x2, ly + S(5), x2 + S(20), ly + S(5));
                     x2 += S(26); string t3 = Lang.T("orizzonte (0°)"); g.DrawString(t3, fl, tf, x2, ly - S(2)); x2 += g.MeasureString(t3, fl).Width + S(18);
                     using (Pen p2 = new Pen(linea, S(2.5f))) { p2.DashStyle = DashStyle.Dash; g.DrawLine(p2, x2, ly + S(5), x2 + S(20), ly + S(5)); }
-                    string t4 = mondoPol ? "45° (3 dB)" : "10°";
+                    string t4 = mondoPol ? "3 dB" : "10°";
                     x2 += S(26); g.DrawString(t4, fl, tf, x2, ly - S(2)); x2 += g.MeasureString(t4, fl).Width + S(18);
                     using (Brush b3 = new SolidBrush(mare)) g.FillRectangle(b3, x2, ly, S(20), S(11));
                     using (Pen pb = new Pen(Tema.Muted)) g.DrawRectangle(pb, x2, ly, S(20), S(11));
                     x2 += S(26); g.DrawString(Lang.T("mari (non colorati)"), fl, tf, x2, ly - S(2));
+                    if (mondoPol)
+                    {
+                        // seconda riga: banda, pallini dei punteggi e spiegazione del fumetto
+                        float ly2 = ly + S(32);
+                        if (cmbMondoBanda != null)
+                        {
+                            Point pc = new Point((int)barra.Left, (int)(ly2 - S(4)));
+                            if (cmbMondoBanda.Location != pc) cmbMondoBanda.Location = pc;
+                        }
+                        float x3 = barra.Left + (cmbMondoBanda != null ? cmbMondoBanda.Width + S(16) : 0);
+                        int[] cl = { 10, 40, 60, 90 };
+                        string[] ct = { "0–24", "25–49", "50–74", "75–100" };
+                        for (int i = 0; i < 4; i++)
+                        {
+                            float rr = S(4) + S(4) * cl[i] / 100f;
+                            using (Brush bp = new SolidBrush(ColorePunteggio(cl[i]))) g.FillEllipse(bp, x3, ly2 + S(6) - rr, 2 * rr, 2 * rr);
+                            using (Pen pw = new Pen(Tema.Muted)) g.DrawEllipse(pw, x3, ly2 + S(6) - rr, 2 * rr, 2 * rr);
+                            x3 += 2 * rr + S(4);
+                            g.DrawString(ct[i], fs, tm, x3, ly2 - S(1)); x3 += g.MeasureString(ct[i], fs).Width + S(10);
+                        }
+                        string t5 = mondoPunteggiNota.Length > 0 ? mondoPunteggiNota
+                            : string.Format(c2, Lang.T("Pallini: punteggi delle stazioni del {0}, da Stazioni da provare. Passa sopra un pallino per vedere la stazione; clic: diventa il DX."), MondoMomento().ToString("dd/MM/yyyy", c2));
+                        g.DrawString(t5, fl, tf, x3 + S(6), ly2 - S(2));
+                    }
                 }
             }
         }
@@ -87514,7 +87908,7 @@ namespace LunaCalc
         // in coordinate del pannello (servono anche al mouse), a pixel interi per la bitmap
         void MondoGeometria(Rectangle area)
         {
-            float leg = S(46), marg = S(8);
+            float leg = mondoPol ? S(74) : S(46), marg = S(8);
             float wDisp = area.Width - 2 * marg, hDisp = area.Height - leg - 2 * marg;
             float rapp = (float)(360.0 / (MondoLatN - MondoLatS));
             float wm = wDisp, hm = wm / rapp;
@@ -91734,7 +92128,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
-            Lang.T("1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API."),
+            Lang.T("1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API. Polarizzazione sul mondo: si sceglie la banda (144, 432 o 1296 MHz, la stessa di Stazioni da provare); fino a 432 MHz i colori mostrano il rischio che manchi uno dei due sensi (MNR, peggiore con Dpol a 45°), a 1296 MHz la perdita diretta (peggiore a 90°); i pallini sono le stazioni con il punteggio del giorno: passandoci sopra un fumetto mostra nominativo, punteggio, finestra migliore e S/N, con un clic la stazione diventa il DX."),
             Lang.T("1.9.12 - Meno CPU e meno memoria, con gli stessi calcoli: nella pagina In diretta le schede in alto e il pannello grande si ridisegnano solo quando cambia un valore visibile (l'orologio UTC ogni secondo), e in memoria si carica solo la lingua in uso; su Windows la CPU della pagina In diretta scende di circa il 60% e il picco di memoria all'avvio da circa 350 a circa 155 MB."),
             Lang.T("1.9.11 - Aggiornamento automatico silenzioso, come in YA-NEC: YAEC controlla GitHub all'avvio e ogni 30 minuti, scarica il pacchetto in background e ne controlla l'impronta SHA-256; su Windows si installa da solo quando chiudi il programma, su Linux, BSD e macOS la nuova versione parte al prossimo avvio, e un avviso dice da quale versione è stato aggiornato (i pacchetti .deb, .rpm, Arch e Slackware restano al gestore dei pacchetti). Il mio orizzonte: il riquadro viola della zona puntabile ha il minimo a scalini, grado per grado di azimut (il più alto fra il limite dell'antenna e il terreno), per la tua stazione e per il DX."),
             Lang.T("1.9.10 - Nuova linguetta Polarizzazione sul mondo (Pianificazione): mappa del mondo colorata secondo l'offset di polarizzazione spaziale (Dpol) tra la tua stazione e ogni località che vede la Luna, con la linea tratteggiata dei 45° (3 dB); Dpol e perdita al passaggio del mouse e sull'etichetta del DX."),
