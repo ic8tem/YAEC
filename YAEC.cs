@@ -1,7 +1,7 @@
 ﻿// YAEC - Yet Another EME Calc v14 (già LunaCalc) - a cura di Costantino IC8TEM - Calcolatore della posizione della Luna per EME
 // Effemeridi: J. Meeus, "Astronomical Algorithms", cap. 47 (ELP-2000/82 troncata),
 // con nutazione, tempo siderale apparente e correzione topocentrica (parallasse).
-// Tsky, Dgrd, offset di polarizzazione spaziale e MNR con le stesse formule di WSJT-X (lib/astro.f90).
+// Tsky lungo l'eclittica dalla mappa a 408 MHz di Haslam et al. (1982); angolo parallattico (Meeus cap. 14); Dgrd e MNR dalle formule pubblicate.
 // Compilabile con il csc.exe incluso in Windows (.NET Framework 4.x, C# 5).
 
 using System;
@@ -208,46 +208,68 @@ namespace LunaCalc
             return p;
         }
 
-        // ---- Grandezze EME, stesse formule di WSJT-X (lib/astro.f90) ----
+        // ---- Grandezze EME: rumore del cielo, degradazione, polarizzazione ----
 
-        // Temperatura del cielo a 144 MHz lungo l'eclittica, passo 2° (fonte: WSJT-X)
-        static readonly short[] NT144 = {
-             234, 246, 257, 267, 275, 280, 283, 286, 291, 298,
-             305, 313, 322, 331, 341, 351, 361, 369, 376, 381,
-             383, 382, 379, 374, 370, 366, 363, 361, 363, 368,
-             376, 388, 401, 415, 428, 440, 453, 467, 487, 512,
-             544, 579, 607, 618, 609, 588, 563, 539, 512, 482,
-             450, 422, 398, 379, 363, 349, 334, 319, 302, 282,
-             262, 242, 226, 213, 205, 200, 198, 197, 196, 197,
-             200, 202, 204, 205, 204, 203, 202, 201, 203, 206,
-             212, 218, 223, 227, 231, 236, 240, 243, 247, 257,
-             276, 301, 324, 339, 346, 344, 339, 331, 323, 316,
-             312, 310, 312, 317, 327, 341, 358, 375, 392, 407,
-             422, 437, 451, 466, 480, 494, 511, 530, 552, 579,
-             612, 653, 702, 768, 863,1008,1232,1557,1966,2385,
-            2719,2924,3018,3038,2986,2836,2570,2213,1823,1461,
-            1163, 939, 783, 677, 602, 543, 494, 452, 419, 392,
-             373, 360, 353, 350, 350, 350, 350, 350, 350, 348,
-             344, 337, 329, 319, 307, 295, 284, 276, 272, 272,
-             273, 274, 274, 271, 266, 260, 252, 245, 238, 231
+        // Parte galattica della temperatura del cielo a 144 MHz lungo l'eclittica (K), longitudine 2°, 4° ... 360°.
+        // Ricavata dalla mappa a 408 MHz di Haslam et al., A&AS 47, 1 (1982) (data/cielo/haslam1982_gal408.bin.gz,
+        // gia' senza la parte extragalattica), lisciata con un fascio gaussiano di 15° (Yagi EME tipica a 144 MHz)
+        // e portata a 144 MHz con indice spettrale 2,6. Si rigenera con tools/tsky_eclittica.py.
+        static readonly short[] TGAL144 = {
+              211,  214,  218,  223,  228,  233,  237,  242,  246,  252,
+              257,  264,  271,  278,  285,  292,  299,  305,  310,  314,
+              316,  316,  316,  314,  312,  311,  311,  313,  316,  322,
+              330,  340,  352,  365,  379,  395,  413,  433,  455,  475,
+              492,  505,  510,  508,  500,  486,  467,  446,  424,  401,
+              379,  357,  336,  316,  297,  278,  261,  243,  226,  210,
+              195,  181,  168,  158,  150,  145,  142,  140,  141,  143,
+              145,  148,  151,  153,  155,  157,  159,  161,  163,  167,
+              170,  174,  178,  182,  186,  191,  196,  203,  212,  222,
+              234,  247,  259,  269,  276,  280,  280,  279,  276,  273,
+              271,  271,  273,  278,  286,  296,  308,  322,  337,  353,
+              369,  385,  400,  415,  429,  443,  458,  475,  495,  520,
+              552,  592,  644,  710,  797,  912, 1066, 1264, 1509, 1793,
+             2096, 2386, 2624, 2772, 2805, 2717, 2524, 2255, 1951, 1646,
+             1369, 1134,  945,  799,  685,  598,  529,  475,  431,  397,
+              370,  350,  336,  326,  319,  314,  309,  305,  300,  293,
+              286,  278,  268,  258,  249,  241,  234,  230,  228,  227,
+              227,  227,  227,  226,  223,  220,  216,  213,  211,  210
         };
 
+        public const double IndiceTsky = 2.6;
+        // distanza di riferimento della Dgrd: perigeo minimo della Luna, circa 356 400 km (Meeus, cap. 50)
+        public const double DistRif = 356400.0;
+        // temperatura del ricevitore di riferimento della Dgrd: preamplificatore buono da 80 K
+        public const double TrRif = 80.0;
+
+        // temperatura del cielo dietro la Luna (K): parte galattica scalata con l'indice spettrale
+        // + fondo extragalattico e cosmico C(f) di Lawson et al. (1987), come nella linguetta Skynoise
         public static double Tsky(double lambdaDeg, double freqMHz)
         {
             int k = (int)Math.Round(lambdaDeg / 2.0, MidpointRounding.AwayFromZero);
             if (k < 1 || k > 180) k = 180;
-            double t144 = NT144[k - 1];
-            return (t144 - 2.7) * Math.Pow(144.0 / freqMHz, 2.6) + 2.7;
+            return TGAL144[k - 1] * Math.Pow(144.0 / freqMHz, IndiceTsky) + Skynoise.Cextra(freqMHz);
         }
 
-        // Degradazione rispetto alle condizioni ideali (Luna al perigeo, cielo freddo), dB <= 0 circa
+        // cielo piu' freddo incontrato dalla Luna lungo l'eclittica alla frequenza data (K)
+        public static double TskyMin(double freqMHz)
+        {
+            int m = int.MaxValue;
+            foreach (short t in TGAL144) if (t < m) m = t;
+            return m * Math.Pow(144.0 / freqMHz, IndiceTsky) + Skynoise.Cextra(freqMHz);
+        }
+
+        // perdita per la distanza della Luna rispetto al perigeo minimo (dB, <= 0 circa): eco proporzionale a 1/d^4
+        public static double DbDistanza(double distKm)
+        {
+            return -40.0 * Math.Log10(distKm / DistRif);
+        }
+
+        // Degradazione rispetto alle condizioni ideali (Luna al perigeo minimo, cielo piu' freddo dell'eclittica), dB <= 0 circa:
+        // rapporto dei rumori di sistema (Tsky + Tr) / (Tskymin + Tr) piu' la perdita per la distanza
         public static double Dgrd(double lambdaDeg, double distTopo, double freqMHz)
         {
-            const double tr = 80.0; // preamplificatore buono, come in WSJT-X
-            double tsky = Tsky(lambdaDeg, freqMHz);
-            double tskymin = 13.0 * Math.Pow(408.0 / freqMHz, 2.6);
-            double dbMoon = -40.0 * Math.Log10(distTopo / 356903.0);
-            return -10.0 * Math.Log10((tsky + tr) / (tskymin + tr)) + dbMoon;
+            double rumore = (Tsky(lambdaDeg, freqMHz) + TrRif) / (TskyMin(freqMHz) + TrRif);
+            return -10.0 * Math.Log10(rumore) + DbDistanza(distTopo);
         }
 
         // Posizione del Sole (Meeus cap. 25, precisione ~0,01°): az/el topocentrici, RA/Dec apparenti
@@ -323,13 +345,16 @@ namespace LunaCalc
             return 10.0 * Math.Log10(Math.Pow(4.0 * Math.PI, 3) * d1 * d1 * d2 * d2 / (sigma * lambda * lambda));
         }
 
-        // Angolo di polarizzazione locale (WSJT-X), gradi
+        // Angolo di polarizzazione locale (gradi): angolo parallattico della Luna (Meeus, cap. 14, eq. 14.1),
+        // con il segno opposto (positivo a est del meridiano). Da azimut/elevazione si ricavano angolo orario H e declinazione d.
         public static double PolAngle(double latDeg, double azDeg, double elDeg)
         {
-            double la = latDeg * DEG, az = azDeg * DEG, el = elDeg * DEG;
-            double xx = Math.Sin(la) * Math.Cos(el) - Math.Cos(la) * Math.Cos(az) * Math.Sin(el);
-            double yy = Math.Cos(la) * Math.Sin(az);
-            return Math.Atan2(yy, xx) / DEG;
+            double f = latDeg * DEG, A = azDeg * DEG, h = elDeg * DEG;
+            double sd = Math.Sin(f) * Math.Sin(h) + Math.Cos(f) * Math.Cos(h) * Math.Cos(A);
+            double d = Math.Asin(Math.Max(-1.0, Math.Min(1.0, sd)));
+            double H = Math.Atan2(-Math.Sin(A) * Math.Cos(h), Math.Cos(f) * Math.Sin(h) - Math.Sin(f) * Math.Cos(h) * Math.Cos(A));
+            double q = Math.Atan2(Math.Sin(H), Math.Tan(f) * Math.Cos(d) - Math.Sin(d) * Math.Cos(H));
+            return -q / DEG;
         }
 
         // Offset di polarizzazione spaziale DX rispetto a me, tra -90 e +90 gradi
@@ -348,7 +373,7 @@ namespace LunaCalc
             return -20.0 * Math.Log10(x);
         }
 
-        // Massima non reciprocità (MNR) tra i due sensi di trasmissione, dB (WSJT-X)
+        // Massima non reciprocità (MNR) tra i due sensi di trasmissione, dB: -20·log|cos 2·Dpol|, limitata a 25 dB
         public static double Mnr(double offDeg)
         {
             double x = Math.Abs(Math.Cos(2.0 * offDeg * DEG));
@@ -2112,7 +2137,7 @@ namespace LunaCalc
             "Dpol - offset di polarizzazione spaziale (da -90° a +90°).\nÈ l'angolo di cui appaiono ruotati, visti dalla Luna, i piani orizzontali\ndelle due stazioni (differenza degli angoli parallattici).\nRiguarda la polarizzazione lineare: a 0° le polarizzazioni coincidono, a ±90° sono incrociate.",
             "Perdita dovuta al solo Dpol con antenne lineari entrambe orizzontali: -20·log|cos Dpol|.\nNON comprende la rotazione di Faraday, che non è prevedibile\ne può peggiorare o migliorare la situazione.",
             "MNR - massima non reciprocità (come in WSJT-X).\nCon rotazione di Faraday sfavorevole un senso del collegamento\npuò risultare peggiore dell'altro fino a questo valore: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura del cielo dietro la Luna alla frequenza scelta (kelvin).\nTabella WSJT-X a 144 MHz lungo l'eclittica, scalata con indice spettrale 2,6.\nValori alti = Luna davanti alla Via Lattea (centro galattico, Sagittario): più rumore.",
+            "Tsky - temperatura del cielo dietro la Luna alla frequenza scelta (kelvin).\nDalla mappa a 408 MHz di Haslam (1982) lungo l'eclittica, scalata con indice spettrale 2,6.\nValori alti = Luna davanti alla Via Lattea (centro galattico, Sagittario): più rumore.",
             "Dgrd - degradazione rispetto alle condizioni ideali (formula WSJT-X).\nSomma l'effetto della distanza della Luna (40·log d, riferito al perigeo)\ne del rumore di cielo (Tsky + 80 K di ricevitore, rispetto al cielo freddo).\n0 dB = ideale; valori più negativi = peggio. Non include la polarizzazione.",
             "Dgrd del DX, calcolata come la tua ma dalla sua posizione.",
             "Doppler di sola andata tra te e la Luna (Hz) alla frequenza di lavoro.\nPositivo quando la Luna si avvicina (in salita), negativo quando si allontana.",
@@ -2392,7 +2417,7 @@ namespace LunaCalc
             "Differenza TT - UT (ΔT)",
             "Approssimazioni polinomiali di F. Espenak e J. Meeus (NASA).",
             "Tsky lungo l'eclittica, Dgrd, offset di polarizzazione spaziale (Dpol), MNR",
-            "WSJT-X di Joe Taylor K1JT e del WSJT Development Group, file lib/astro.f90 (licenza GNU GPL v3): tabella della temperatura del cielo a 144 MHz, formula della degradazione, angolo di polarizzazione e massima non reciprocità, riscritti in C#.",
+            "Mappa del cielo a 408 MHz di C. G. T. Haslam et al., A&AS 47, 1 (1982): tabella di Tsky lungo l'eclittica (fascio di 15°, indice spettrale 2,6); fondo extragalattico di Lawson et al. (1987); angolo parallattico da Meeus cap. 14. Dgrd e MNR dalle formule pubblicate; i valori si possono confrontare con quelli di WSJT-X.",
             "Doppler e metodo CFOM",
             "Doppler calcolato dalla velocità radiale topocentrica della Luna; schema CFOM (Constant Frequency On the Moon) come nelle modalità di Doppler tracking di WSJT-X.",
             "Equazione radar con riflettività lunare 0,065 (Evans & Hagfors 1966) e raggio lunare 1737,4 km (valori standard della letteratura EME).",
@@ -3480,7 +3505,7 @@ namespace LunaCalc
             "Rumore del ricevitore:",
             "solo il centro della Luna",
             "mediato sul fascio dell'antenna ({0}°)",
-            "Il rumore del cielo nel solo punto in cui si trova la Luna (tabella lungo l'eclittica, come WSJT-X).",
+            "Il rumore del cielo nel solo punto in cui si trova la Luna (tabella lungo l'eclittica dalla mappa di Haslam).",
             "Il rumore del cielo mediato su tutto il fascio dell'antenna, con la larghezza ricavata dal guadagno impostato nel Budget EME.",
             "Cielo:",
             "Clicca un giorno nel grafico per vedere come si forma il suo Dgrd e i valori sulle altre bande.",
@@ -4066,6 +4091,7 @@ namespace LunaCalc
             "S/N nel momento migliore: io → DX {0} dB · DX → io {1} dB",
             "Nessuna stazione con finestre comuni in questo giorno",
             "1.9.14 - macOS: YAEC non partiva per «libX11.dylib» non trovata (Mono 6.12 con XQuartz, anche su Apple Silicon): il lanciatore ora indica a Mono dove sono le librerie di XQuartz (/opt/X11/lib) e avvia direttamente il binario di Mono; se XQuartz è incompleto lo dice con un avviso.",
+            "1.9.15 - Tsky lungo l'eclittica ricavata dalla mappa a 408 MHz di Haslam (1982), mediata su un fascio di 15°, con il fondo extragalattico di Lawson (1987), al posto della tabella di WSJT-X; Dgrd riferita al perigeo minimo (356 400 km) e al cielo più freddo dell'eclittica: scarto medio dai valori di WSJT-X circa 0,2 dB, al massimo circa 1 dB vicino al centro galattico; angolo di polarizzazione dall'angolo parallattico di Meeus (valori identici). YAEC non contiene più codice di WSJT-X.",
         };
     }
     static class Testi_EN
@@ -4107,7 +4133,7 @@ namespace LunaCalc
             "Dpol - spatial polarization offset (from -90° to +90°).\nIt is the angle by which the horizontal planes of the two stations appear rotated\nas seen from the Moon (difference of the parallactic angles).\nIt concerns linear polarization: at 0° the polarizations match, at ±90° they are crossed.",
             "Loss due to Dpol alone with linear antennas, both horizontal: -20·log|cos Dpol|.\nIt does NOT include Faraday rotation, which is not predictable\nand may make things worse or better.",
             "MNR - maximum non-reciprocity (as in WSJT-X).\nWith unfavourable Faraday rotation one direction of the path\nmay be worse than the other by up to this value: -20·log|cos 2·Dpol|.",
-            "Tsky - sky temperature behind the Moon at the selected frequency (kelvin).\nWSJT-X table at 144 MHz along the ecliptic, scaled with spectral index 2.6.\nHigh values = Moon in front of the Milky Way (galactic centre, Sagittarius): more noise.",
+            "Tsky - sky temperature behind the Moon at the selected frequency (kelvin).\nFrom the 408 MHz Haslam (1982) map along the ecliptic, scaled with spectral index 2.6.\nHigh values = Moon in front of the Milky Way (galactic centre, Sagittarius): more noise.",
             "Dgrd - degradation relative to ideal conditions (WSJT-X formula).\nIt adds the effect of the Moon distance (40·log d, referred to perigee)\nand of sky noise (Tsky + 80 K receiver, relative to cold sky).\n0 dB = ideal; more negative values = worse. Polarization not included.",
             "Dgrd of the DX, computed like yours but from its position.",
             "One-way Doppler between you and the Moon (Hz) at the working frequency.\nPositive when the Moon approaches (rising), negative when it recedes.",
@@ -4387,7 +4413,7 @@ namespace LunaCalc
             "TT - UT difference (ΔT)",
             "Polynomial approximations by F. Espenak and J. Meeus (NASA).",
             "Tsky along the ecliptic, Dgrd, spatial polarization offset (Dpol), MNR",
-            "WSJT-X by Joe Taylor K1JT and the WSJT Development Group, file lib/astro.f90 (GNU GPL v3 licence): sky temperature table at 144 MHz, degradation formula, polarization angle and maximum non-reciprocity, rewritten in C#.",
+            "408 MHz sky map by C. G. T. Haslam et al., A&AS 47, 1 (1982): Tsky table along the ecliptic (15° beam, spectral index 2.6); extragalactic background by Lawson et al. (1987); parallactic angle from Meeus ch. 14. Dgrd and MNR from the published formulas; the values can be compared with those of WSJT-X.",
             "Doppler and CFOM method",
             "Doppler computed from the topocentric radial velocity of the Moon; CFOM scheme (Constant Frequency On the Moon) as in the WSJT-X Doppler tracking modes.",
             "Radar equation with lunar reflectivity 0.065 (Evans & Hagfors 1966) and lunar radius 1737.4 km (standard values of the EME literature).",
@@ -5475,7 +5501,7 @@ namespace LunaCalc
             "Receiver noise:",
             "Moon center only",
             "averaged over the antenna beam ({0}°)",
-            "Sky noise only at the Moon's position (table along the ecliptic, as in WSJT-X).",
+            "Sky noise only at the Moon's position (table along the ecliptic from the Haslam map).",
             "Sky noise averaged over the whole antenna beam, with the width derived from the gain set in the EME budget.",
             "Sky:",
             "Click a day in the chart to see how its Dgrd builds up and the values on the other bands.",
@@ -6061,6 +6087,7 @@ namespace LunaCalc
             "S/N at the best moment: me → DX {0} dB · DX → me {1} dB",
             "No station with common windows on this day",
             "1.9.14 - macOS: YAEC did not start because «libX11.dylib» was not found (Mono 6.12 with XQuartz, also on Apple Silicon): the launcher now tells Mono where the XQuartz libraries are (/opt/X11/lib) and starts the Mono binary directly; if XQuartz is incomplete a message says so.",
+            "1.9.15 - Tsky along the ecliptic now comes from the 408 MHz Haslam (1982) map, averaged over a 15° beam, with the extragalactic background of Lawson (1987), instead of the WSJT-X table; Dgrd is referred to the minimum perigee (356 400 km) and to the coldest sky on the ecliptic: average difference from WSJT-X about 0.2 dB, at most about 1 dB near the galactic centre; polarization angle from Meeus's parallactic angle (identical values). YAEC no longer contains WSJT-X code.",
         };
     }
     static class Testi_DE
@@ -6102,7 +6129,7 @@ namespace LunaCalc
             "Dpol - räumlicher Polarisationsversatz (von -90° bis +90°).\nEs ist der Winkel, um den die horizontalen Ebenen der beiden Stationen,\nvom Mond aus gesehen, gedreht erscheinen (Differenz der parallaktischen Winkel).\nBetrifft lineare Polarisation: bei 0° stimmen die Polarisationen überein, bei ±90° sind sie gekreuzt.",
             "Verlust allein durch Dpol bei linearen, beide horizontalen Antennen: -20·log|cos Dpol|.\nEnthält NICHT die Faraday-Drehung, die nicht vorhersagbar ist\nund die Lage verschlechtern oder verbessern kann.",
             "MNR - maximale Nicht-Reziprozität (wie in WSJT-X).\nBei ungünstiger Faraday-Drehung kann eine Richtung der Verbindung\nbis zu diesem Wert schlechter sein als die andere: -20·log|cos 2·Dpol|.",
-            "Tsky - Himmelstemperatur hinter dem Mond bei der gewählten Frequenz (Kelvin).\nWSJT-X-Tabelle bei 144 MHz entlang der Ekliptik, skaliert mit Spektralindex 2,6.\nHohe Werte = Mond vor der Milchstraße (galaktisches Zentrum, Schütze): mehr Rauschen.",
+            "Tsky - Himmelstemperatur hinter dem Mond bei der gewählten Frequenz (Kelvin).\nAus der 408-MHz-Karte von Haslam (1982) entlang der Ekliptik, skaliert mit Spektralindex 2,6.\nHohe Werte = Mond vor der Milchstraße (galaktisches Zentrum, Schütze): mehr Rauschen.",
             "Dgrd - Verschlechterung gegenüber idealen Bedingungen (WSJT-X-Formel).\nSumme aus dem Einfluss der Mondentfernung (40·log d, bezogen auf das Perigäum)\nund des Himmelsrauschens (Tsky + 80 K Empfänger, gegenüber kaltem Himmel).\n0 dB = ideal; negativere Werte = schlechter. Ohne Polarisation.",
             "Dgrd des DX, wie deine berechnet, aber von seiner Position aus.",
             "Einweg-Doppler zwischen dir und dem Mond (Hz) bei der Arbeitsfrequenz.\nPositiv, wenn der Mond sich nähert (steigend), negativ, wenn er sich entfernt.",
@@ -6382,7 +6409,7 @@ namespace LunaCalc
             "Differenz TT - UT (ΔT)",
             "Polynomnäherungen von F. Espenak und J. Meeus (NASA).",
             "Tsky entlang der Ekliptik, Dgrd, räumlicher Polarisationsversatz (Dpol), MNR",
-            "WSJT-X von Joe Taylor K1JT und der WSJT Development Group, Datei lib/astro.f90 (Lizenz GNU GPL v3): Himmelstemperaturtabelle bei 144 MHz, Formel der Verschlechterung, Polarisationswinkel und maximale Nicht-Reziprozität, in C# neu geschrieben.",
+            "Himmelskarte bei 408 MHz von C. G. T. Haslam et al., A&AS 47, 1 (1982): Tsky-Tabelle entlang der Ekliptik (15°-Strahl, Spektralindex 2,6); extragalaktischer Hintergrund nach Lawson et al. (1987); parallaktischer Winkel nach Meeus Kap. 14. Dgrd und MNR aus den veröffentlichten Formeln; die Werte sind mit denen von WSJT-X vergleichbar.",
             "Doppler und CFOM-Verfahren",
             "Doppler aus der topozentrischen Radialgeschwindigkeit des Mondes berechnet; CFOM-Schema (Constant Frequency On the Moon) wie in den Doppler-Tracking-Modi von WSJT-X.",
             "Radargleichung mit Mondreflexionsvermögen 0,065 (Evans & Hagfors 1966) und Mondradius 1737,4 km (Standardwerte der EME-Literatur).",
@@ -7470,7 +7497,7 @@ namespace LunaCalc
             "Empfängerrauschen:",
             "nur Mondmitte",
             "über die Antennenkeule gemittelt ({0}°)",
-            "Himmelsrauschen nur an der Stelle, an der der Mond steht (Tabelle entlang der Ekliptik, wie WSJT-X).",
+            "Himmelsrauschen nur an der Stelle, an der der Mond steht (Tabelle entlang der Ekliptik aus der Haslam-Karte).",
             "Himmelsrauschen über die gesamte Antennenkeule gemittelt; die Breite ergibt sich aus dem im EME-Budget eingestellten Gewinn.",
             "Himmel:",
             "Klicke im Diagramm auf einen Tag, um zu sehen, wie sich sein Dgrd zusammensetzt, und die Werte auf den anderen Bändern.",
@@ -8056,6 +8083,7 @@ namespace LunaCalc
             "S/N im besten Moment: ich → DX {0} dB · DX → ich {1} dB",
             "Keine Station mit gemeinsamen Fenstern an diesem Tag",
             "1.9.14 - macOS: YAEC startete nicht, weil «libX11.dylib» nicht gefunden wurde (Mono 6.12 mit XQuartz, auch auf Apple Silicon): Der Starter sagt Mono jetzt, wo die XQuartz-Bibliotheken liegen (/opt/X11/lib), und startet das Mono-Programm direkt; ist XQuartz unvollständig, erscheint ein Hinweis.",
+            "1.9.15 - Tsky entlang der Ekliptik stammt jetzt aus der 408-MHz-Karte von Haslam (1982), gemittelt über einen 15°-Strahl, mit dem extragalaktischen Hintergrund nach Lawson (1987), statt aus der WSJT-X-Tabelle; Dgrd bezieht sich auf das kleinste Perigäum (356 400 km) und den kältesten Himmel der Ekliptik: mittlere Abweichung von WSJT-X etwa 0,2 dB, höchstens etwa 1 dB nahe dem galaktischen Zentrum; Polarisationswinkel aus dem parallaktischen Winkel nach Meeus (gleiche Werte). YAEC enthält keinen WSJT-X-Code mehr.",
         };
     }
     static class Testi_FR
@@ -8097,7 +8125,7 @@ namespace LunaCalc
             "Dpol - décalage spatial de polarisation (de -90° à +90°).\nC'est l'angle dont paraissent tournés, vus depuis la Lune, les plans horizontaux\ndes deux stations (différence des angles parallactiques).\nConcerne la polarisation linéaire : à 0° les polarisations coïncident, à ±90° elles sont croisées.",
             "Perte due au seul Dpol avec des antennes linéaires toutes deux horizontales : -20·log|cos Dpol|.\nN'inclut PAS la rotation de Faraday, qui n'est pas prévisible\net peut aggraver ou améliorer la situation.",
             "MNR - non-réciprocité maximale (comme dans WSJT-X).\nAvec une rotation de Faraday défavorable, un sens de la liaison\npeut être pire que l'autre jusqu'à cette valeur : -20·log|cos 2·Dpol|.",
-            "Tsky - température du ciel derrière la Lune à la fréquence choisie (kelvin).\nTable WSJT-X à 144 MHz le long de l'écliptique, mise à l'échelle avec l'indice spectral 2,6.\nValeurs élevées = Lune devant la Voie lactée (centre galactique, Sagittaire) : plus de bruit.",
+            "Tsky - température du ciel derrière la Lune à la fréquence choisie (kelvin).\nD'après la carte à 408 MHz de Haslam (1982) le long de l'écliptique, mise à l'échelle avec l'indice spectral 2,6.\nValeurs élevées = Lune devant la Voie lactée (centre galactique, Sagittaire) : plus de bruit.",
             "Dgrd - dégradation par rapport aux conditions idéales (formule WSJT-X).\nSomme l'effet de la distance de la Lune (40·log d, rapporté au périgée)\net du bruit du ciel (Tsky + 80 K de récepteur, par rapport au ciel froid).\n0 dB = idéal ; valeurs plus négatives = pire. N'inclut pas la polarisation.",
             "Dgrd du DX, calculé comme le vôtre mais depuis sa position.",
             "Doppler aller simple entre vous et la Lune (Hz) à la fréquence de travail.\nPositif quand la Lune s'approche (montante), négatif quand elle s'éloigne.",
@@ -8377,7 +8405,7 @@ namespace LunaCalc
             "Différence TT - UT (ΔT)",
             "Approximations polynomiales de F. Espenak et J. Meeus (NASA).",
             "Tsky le long de l'écliptique, Dgrd, décalage spatial de polarisation (Dpol), MNR",
-            "WSJT-X de Joe Taylor K1JT et du WSJT Development Group, fichier lib/astro.f90 (licence GNU GPL v3) : table de température du ciel à 144 MHz, formule de la dégradation, angle de polarisation et non-réciprocité maximale, réécrits en C#.",
+            "Carte du ciel à 408 MHz de C. G. T. Haslam et al., A&AS 47, 1 (1982) : table de Tsky le long de l'écliptique (faisceau de 15°, indice spectral 2,6) ; fond extragalactique de Lawson et al. (1987) ; angle parallactique d'après Meeus chap. 14. Dgrd et MNR d'après les formules publiées ; les valeurs sont comparables à celles de WSJT-X.",
             "Doppler et méthode CFOM",
             "Doppler calculé à partir de la vitesse radiale topocentrique de la Lune ; schéma CFOM (Constant Frequency On the Moon) comme dans les modes de suivi Doppler de WSJT-X.",
             "Équation radar avec réflectivité lunaire 0,065 (Evans & Hagfors 1966) et rayon lunaire 1737,4 km (valeurs standard de la littérature EME).",
@@ -9465,7 +9493,7 @@ namespace LunaCalc
             "Bruit du récepteur :",
             "centre de la Lune seulement",
             "moyenné sur le lobe de l'antenne ({0}°)",
-            "Bruit du ciel uniquement au point où se trouve la Lune (table le long de l'écliptique, comme WSJT-X).",
+            "Bruit du ciel uniquement au point où se trouve la Lune (table le long de l'écliptique d'après la carte de Haslam).",
             "Bruit du ciel moyenné sur tout le lobe de l'antenne, dont la largeur est déduite du gain réglé dans le Bilan EME.",
             "Ciel :",
             "Clique sur un jour du graphique pour voir comment se forme son Dgrd et les valeurs sur les autres bandes.",
@@ -10051,6 +10079,7 @@ namespace LunaCalc
             "S/B au meilleur moment : moi → DX {0} dB · DX → moi {1} dB",
             "Aucune station avec des fenêtres communes ce jour-là",
             "1.9.14 - macOS : YAEC ne démarrait pas car «libX11.dylib» était introuvable (Mono 6.12 avec XQuartz, aussi sur Apple Silicon) : le lanceur indique maintenant à Mono où se trouvent les bibliothèques de XQuartz (/opt/X11/lib) et lance directement le binaire de Mono ; si XQuartz est incomplet, un message le signale.",
+            "1.9.15 - Tsky le long de l'écliptique provient désormais de la carte à 408 MHz de Haslam (1982), moyennée sur un faisceau de 15°, avec le fond extragalactique de Lawson (1987), au lieu de la table de WSJT-X ; Dgrd est rapportée au périgée minimal (356 400 km) et au ciel le plus froid de l'écliptique : écart moyen avec WSJT-X d'environ 0,2 dB, au plus environ 1 dB près du centre galactique ; angle de polarisation d'après l'angle parallactique de Meeus (valeurs identiques). YAEC ne contient plus de code de WSJT-X.",
         };
     }
     static class Testi_ES
@@ -10092,7 +10121,7 @@ namespace LunaCalc
             "Dpol - desplazamiento espacial de polarización (de -90° a +90°).\nEs el ángulo en que aparecen girados, vistos desde la Luna, los planos horizontales\nde las dos estaciones (diferencia de los ángulos paralácticos).\nAfecta a la polarización lineal: a 0° las polarizaciones coinciden, a ±90° están cruzadas.",
             "Pérdida debida solo al Dpol con antenas lineales ambas horizontales: -20·log|cos Dpol|.\nNO incluye la rotación de Faraday, que no es predecible\ny puede empeorar o mejorar la situación.",
             "MNR - máxima no reciprocidad (como en WSJT-X).\nCon rotación de Faraday desfavorable un sentido del enlace\npuede resultar peor que el otro hasta este valor: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura del cielo detrás de la Luna a la frecuencia elegida (kelvin).\nTabla WSJT-X a 144 MHz a lo largo de la eclíptica, escalada con índice espectral 2,6.\nValores altos = Luna delante de la Vía Láctea (centro galáctico, Sagitario): más ruido.",
+            "Tsky - temperatura del cielo detrás de la Luna a la frecuencia elegida (kelvin).\nDel mapa a 408 MHz de Haslam (1982) a lo largo de la eclíptica, escalado con índice espectral 2,6.\nValores altos = Luna delante de la Vía Láctea (centro galáctico, Sagitario): más ruido.",
             "Dgrd - degradación respecto a las condiciones ideales (fórmula WSJT-X).\nSuma el efecto de la distancia de la Luna (40·log d, referido al perigeo)\ny del ruido del cielo (Tsky + 80 K de receptor, respecto al cielo frío).\n0 dB = ideal; valores más negativos = peor. No incluye la polarización.",
             "Dgrd del DX, calculado como el tuyo pero desde su posición.",
             "Doppler de solo ida entre tú y la Luna (Hz) a la frecuencia de trabajo.\nPositivo cuando la Luna se acerca (subiendo), negativo cuando se aleja.",
@@ -10372,7 +10401,7 @@ namespace LunaCalc
             "Diferencia TT - UT (ΔT)",
             "Aproximaciones polinómicas de F. Espenak y J. Meeus (NASA).",
             "Tsky a lo largo de la eclíptica, Dgrd, desplazamiento espacial de polarización (Dpol), MNR",
-            "WSJT-X de Joe Taylor K1JT y del WSJT Development Group, archivo lib/astro.f90 (licencia GNU GPL v3): tabla de la temperatura del cielo a 144 MHz, fórmula de la degradación, ángulo de polarización y máxima no reciprocidad, reescritos en C#.",
+            "Mapa del cielo a 408 MHz de C. G. T. Haslam et al., A&AS 47, 1 (1982): tabla de Tsky a lo largo de la eclíptica (haz de 15°, índice espectral 2,6); fondo extragaláctico de Lawson et al. (1987); ángulo paraláctico según Meeus cap. 14. Dgrd y MNR con las fórmulas publicadas; los valores son comparables con los de WSJT-X.",
             "Doppler y método CFOM",
             "Doppler calculado a partir de la velocidad radial topocéntrica de la Luna; esquema CFOM (Constant Frequency On the Moon) como en los modos de seguimiento Doppler de WSJT-X.",
             "Ecuación radar con reflectividad lunar 0,065 (Evans & Hagfors 1966) y radio lunar 1737,4 km (valores estándar de la literatura EME).",
@@ -11460,7 +11489,7 @@ namespace LunaCalc
             "Ruido del receptor:",
             "solo el centro de la Luna",
             "promediado sobre el haz de la antena ({0}°)",
-            "Ruido del cielo solo en el punto donde está la Luna (tabla a lo largo de la eclíptica, como WSJT-X).",
+            "Ruido del cielo solo en el punto donde está la Luna (tabla a lo largo de la eclíptica del mapa de Haslam).",
             "Ruido del cielo promediado sobre todo el haz de la antena, con la anchura obtenida de la ganancia fijada en el Balance EME.",
             "Cielo:",
             "Haz clic en un día del gráfico para ver cómo se forma su Dgrd y los valores en las otras bandas.",
@@ -12046,6 +12075,7 @@ namespace LunaCalc
             "S/R en el mejor momento: yo → DX {0} dB · DX → yo {1} dB",
             "Ninguna estación con ventanas comunes este día",
             "1.9.14 - macOS: YAEC no arrancaba porque no encontraba «libX11.dylib» (Mono 6.12 con XQuartz, también en Apple Silicon): el lanzador ahora indica a Mono dónde están las bibliotecas de XQuartz (/opt/X11/lib) y arranca directamente el binario de Mono; si XQuartz está incompleto, un aviso lo dice.",
+            "1.9.15 - Tsky a lo largo de la eclíptica procede ahora del mapa a 408 MHz de Haslam (1982), promediado sobre un haz de 15°, con el fondo extragaláctico de Lawson (1987), en lugar de la tabla de WSJT-X; la Dgrd se refiere al perigeo mínimo (356 400 km) y al cielo más frío de la eclíptica: diferencia media con WSJT-X de unos 0,2 dB, como mucho 1 dB cerca del centro galáctico; ángulo de polarización a partir del ángulo paraláctico de Meeus (valores idénticos). YAEC ya no contiene código de WSJT-X.",
         };
     }
     static class Testi_PT
@@ -12087,7 +12117,7 @@ namespace LunaCalc
             "Dpol - desvio espacial de polarização (de -90° a +90°).\nÉ o ângulo em que parecem rodados, vistos da Lua, os planos horizontais\ndas duas estações (diferença dos ângulos paraláticos).\nDiz respeito à polarização linear: a 0° as polarizações coincidem, a ±90° estão cruzadas.",
             "Perda devida apenas ao Dpol com antenas lineares ambas horizontais: -20·log|cos Dpol|.\nNÃO inclui a rotação de Faraday, que não é previsível\ne pode piorar ou melhorar a situação.",
             "MNR - máxima não reciprocidade (como no WSJT-X).\nCom rotação de Faraday desfavorável um sentido da ligação\npode ser pior do que o outro até este valor: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura do céu atrás da Lua na frequência escolhida (kelvin).\nTabela WSJT-X a 144 MHz ao longo da eclíptica, escalada com índice espectral 2,6.\nValores altos = Lua em frente à Via Láctea (centro galáctico, Sagitário): mais ruído.",
+            "Tsky - temperatura do céu atrás da Lua na frequência escolhida (kelvin).\nDo mapa a 408 MHz de Haslam (1982) ao longo da eclíptica, escalado com índice espectral 2,6.\nValores altos = Lua em frente à Via Láctea (centro galáctico, Sagitário): mais ruído.",
             "Dgrd - degradação em relação às condições ideais (fórmula WSJT-X).\nSoma o efeito da distância da Lua (40·log d, referido ao perigeu)\ne do ruído do céu (Tsky + 80 K de recetor, em relação ao céu frio).\n0 dB = ideal; valores mais negativos = pior. Não inclui a polarização.",
             "Dgrd do DX, calculado como o seu mas a partir da posição dele.",
             "Doppler só de ida entre si e a Lua (Hz) na frequência de trabalho.\nPositivo quando a Lua se aproxima (a subir), negativo quando se afasta.",
@@ -12367,7 +12397,7 @@ namespace LunaCalc
             "Diferença TT - UT (ΔT)",
             "Aproximações polinomiais de F. Espenak e J. Meeus (NASA).",
             "Tsky ao longo da eclíptica, Dgrd, desvio espacial de polarização (Dpol), MNR",
-            "WSJT-X de Joe Taylor K1JT e do WSJT Development Group, ficheiro lib/astro.f90 (licença GNU GPL v3): tabela da temperatura do céu a 144 MHz, fórmula da degradação, ângulo de polarização e máxima não reciprocidade, reescritos em C#.",
+            "Mapa do céu a 408 MHz de C. G. T. Haslam et al., A&AS 47, 1 (1982): tabela de Tsky ao longo da eclíptica (feixe de 15°, índice espectral 2,6); fundo extragaláctico de Lawson et al. (1987); ângulo paraláctico segundo Meeus cap. 14. Dgrd e MNR com as fórmulas publicadas; os valores são comparáveis com os do WSJT-X.",
             "Doppler e método CFOM",
             "Doppler calculado a partir da velocidade radial topocêntrica da Lua; esquema CFOM (Constant Frequency On the Moon) como nos modos de seguimento Doppler do WSJT-X.",
             "Equação radar com refletividade lunar 0,065 (Evans & Hagfors 1966) e raio lunar 1737,4 km (valores padrão da literatura EME).",
@@ -13455,7 +13485,7 @@ namespace LunaCalc
             "Ruído do recetor:",
             "só o centro da Lua",
             "média sobre o feixe da antena ({0}°)",
-            "Ruído do céu apenas no ponto onde está a Lua (tabela ao longo da eclíptica, como o WSJT-X).",
+            "Ruído do céu apenas no ponto onde está a Lua (tabela ao longo da eclíptica a partir do mapa de Haslam).",
             "Ruído do céu em média sobre todo o feixe da antena, com a largura obtida a partir do ganho definido no Balanço EME.",
             "Céu:",
             "Clica num dia do gráfico para veres como se forma o seu Dgrd e os valores nas outras bandas.",
@@ -14041,6 +14071,7 @@ namespace LunaCalc
             "S/R no melhor momento: eu → DX {0} dB · DX → eu {1} dB",
             "Nenhuma estação com janelas comuns neste dia",
             "1.9.14 - macOS: o YAEC não arrancava porque não encontrava «libX11.dylib» (Mono 6.12 com XQuartz, também em Apple Silicon): o lançador indica agora ao Mono onde estão as bibliotecas do XQuartz (/opt/X11/lib) e arranca diretamente o binário do Mono; se o XQuartz estiver incompleto, um aviso indica-o.",
+            "1.9.15 - Tsky ao longo da eclíptica vem agora do mapa a 408 MHz de Haslam (1982), em média sobre um feixe de 15°, com o fundo extragaláctico de Lawson (1987), em vez da tabela do WSJT-X; a Dgrd refere-se ao perigeu mínimo (356 400 km) e ao céu mais frio da eclíptica: diferença média em relação ao WSJT-X de cerca de 0,2 dB, no máximo cerca de 1 dB perto do centro galáctico; ângulo de polarização a partir do ângulo paraláctico de Meeus (valores idênticos). O YAEC já não contém código do WSJT-X.",
         };
     }
     static class Testi_ZH
@@ -14082,7 +14113,7 @@ namespace LunaCalc
             "Dpol - 空间极化偏移（-90° 至 +90°）。\n即从月球看去两台站水平面之间的旋转角度\n（视差角之差）。\n适用于线极化：0° 时极化一致，±90° 时极化正交。",
             "两端均为水平线极化天线时仅由 Dpol 引起的损耗：-20·log|cos Dpol|。\n不包括无法预测的法拉第旋转，\n它可能使情况变差或变好。",
             "MNR - 最大非互易性（同 WSJT-X）。\n在不利的法拉第旋转下，链路的一个方向\n可能比另一个方向差最多此值：-20·log|cos 2·Dpol|。",
-            "Tsky - 所选频率下月球背后天空的温度（开尔文）。\nWSJT-X 沿黄道 144 MHz 的表格，以谱指数 2.6 换算。\n数值高 = 月球位于银河之前（银心，人马座）：噪声更大。",
+            "Tsky - 所选频率下月球背后天空的温度（开尔文）。\n取自沿黄道的 Haslam (1982) 408 MHz 天图，以谱指数 2.6 换算。\n数值高 = 月球位于银河之前（银心，人马座）：噪声更大。",
             "Dgrd - 相对于理想条件的劣化（WSJT-X 公式）。\n综合月球距离的影响（40·log d，以近地点为参考）\n以及天空噪声（Tsky + 80 K 接收机，相对于冷天空）。\n0 dB = 理想；越负 = 越差。不包括极化。",
             "DX 的 Dgrd，按您的方法但以其位置计算。",
             "您与月球之间的单程多普勒 (Hz)，在工作频率上。\n月球接近（上升）时为正，远离时为负。",
@@ -14362,7 +14393,7 @@ namespace LunaCalc
             "TT - UT 差值 (ΔT)",
             "F. Espenak 与 J. Meeus（NASA）的多项式近似。",
             "沿黄道的 Tsky、Dgrd、空间极化偏移 (Dpol)、MNR",
-            "Joe Taylor K1JT 及 WSJT 开发组的 WSJT-X，文件 lib/astro.f90（GNU GPL v3 许可）：144 MHz 天空温度表、劣化公式、极化角和最大非互易性，已用 C# 重写。",
+            "C. G. T. Haslam 等人的 408 MHz 天图，A&AS 47, 1 (1982)：沿黄道的 Tsky 表（15° 波束，谱指数 2.6）；河外背景取自 Lawson 等 (1987)；视差角取自 Meeus 第 14 章。Dgrd 和 MNR 按已发表的公式计算，数值可与 WSJT-X 比较。",
             "多普勒与 CFOM 方法",
             "多普勒由月球站心径向速度计算；CFOM（月面恒定频率）方案同 WSJT-X 的多普勒跟踪模式。",
             "雷达方程，月面反射率 0.065 (Evans & Hagfors 1966)，月球半径 1737.4 km（EME 文献中的标准值）。",
@@ -15450,7 +15481,7 @@ namespace LunaCalc
             "接收机噪声：",
             "仅月球中心",
             "天线波束内平均 ({0}°)",
-            "仅取月球所在点的天空噪声（沿黄道的数据表，同 WSJT-X）。",
+            "仅取月球所在点的天空噪声（沿黄道的数据表，取自 Haslam 天图）。",
             "在整个天线波束内平均的天空噪声，波束宽度由 EME 链路预算中设定的增益推算。",
             "天空：",
             "点击图表中的某一天，查看其 Dgrd 的构成及其他波段的数值。",
@@ -16036,6 +16067,7 @@ namespace LunaCalc
             "最佳时刻的信噪比：我 → DX {0} dB · DX → 我 {1} dB",
             "这一天没有共同窗口的电台",
             "1.9.14 - macOS：YAEC 因找不到“libX11.dylib”而无法启动（Mono 6.12 配合 XQuartz，Apple Silicon 上也一样）：启动器现在告诉 Mono XQuartz 库的位置（/opt/X11/lib），并直接启动 Mono 程序；如果 XQuartz 不完整会给出提示。",
+            "1.9.15 - 沿黄道的 Tsky 现取自 Haslam (1982) 408 MHz 天图，在 15° 波束上平均，并加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地点（356 400 km）和黄道上最冷的天空为参考：与 WSJT-X 的平均差约 0.2 dB，银河中心附近最多约 1 dB；极化角取自 Meeus 的视差角（数值相同）。YAEC 不再包含 WSJT-X 的代码。",
         };
     }
     static class Testi_JA
@@ -16077,7 +16109,7 @@ namespace LunaCalc
             "Dpol - 空間偏波オフセット（-90° ～ +90°）。\n月から見た両局の水平面の回転角度\n（パララクティック角の差）。\n直線偏波について：0° で偏波が一致、±90° で直交。",
             "両局とも水平直線偏波アンテナの場合の Dpol のみによる損失：-20·log|cos Dpol|。\n予測できないファラデー回転は含みません。\nファラデー回転は状況を悪化させることも改善することもあります。",
             "MNR - 最大非相反性（WSJT-X と同じ）。\n不利なファラデー回転では、リンクの一方向が\n他方向より最大この値だけ悪くなり得ます：-20·log|cos 2·Dpol|。",
-            "Tsky - 選択した周波数での月の背後の空の温度（ケルビン）。\nWSJT-X の黄道沿い 144 MHz の表をスペクトル指数 2.6 で換算。\n値が大きい = 月が天の川（銀河中心、いて座）の前：雑音が多い。",
+            "Tsky - 選択した周波数での月の背後の空の温度（ケルビン）。\n黄道沿いの Haslam (1982) 408 MHz 全天図から、スペクトル指数 2.6 で換算。\n値が大きい = 月が天の川（銀河中心、いて座）の前：雑音が多い。",
             "Dgrd - 理想条件に対する劣化（WSJT-X の式）。\n月までの距離の影響（40·log d、近地点基準）と\n空の雑音（Tsky + 受信機 80 K、冷たい空に対して）を合計。\n0 dB = 理想、負の値が大きいほど悪い。偏波は含みません。",
             "DX の Dgrd。自局と同じ方法で相手の位置から計算。",
             "運用周波数での自局と月の間の片道ドップラー (Hz)。\n月が近づく（昇る）とき正、遠ざかるとき負。",
@@ -16357,7 +16389,7 @@ namespace LunaCalc
             "TT - UT の差 (ΔT)",
             "F. Espenak と J. Meeus（NASA）による多項式近似。",
             "黄道沿いの Tsky、Dgrd、空間偏波オフセット (Dpol)、MNR",
-            "Joe Taylor K1JT と WSJT Development Group の WSJT-X、ファイル lib/astro.f90（GNU GPL v3 ライセンス）：144 MHz の空の温度表、劣化の式、偏波角、最大非相反性を C# で書き直し。",
+            "C. G. T. Haslam ほかの 408 MHz 全天図、A&AS 47, 1 (1982)：黄道沿いの Tsky 表（15° ビーム、スペクトル指数 2.6）。銀河系外背景は Lawson ほか (1987)、パララクティック角は Meeus 第 14 章。Dgrd と MNR は公表された式によるもので、値は WSJT-X と比較できます。",
             "ドップラーと CFOM 方式",
             "ドップラーは月の測心視線速度から計算。CFOM（月面一定周波数）方式は WSJT-X のドップラー追尾モードと同じ。",
             "月の反射率 0.065 (Evans & Hagfors 1966)、月の半径 1737.4 km のレーダー方程式（EME 文献の標準値）。",
@@ -17445,7 +17477,7 @@ namespace LunaCalc
             "受信機雑音：",
             "月の中心のみ",
             "アンテナビーム内で平均 ({0}°)",
-            "月のある一点だけの空の雑音（黄道に沿った表、WSJT-X と同じ）。",
+            "月のある一点だけの空の雑音（Haslam 全天図による黄道沿いの表）。",
             "アンテナビーム全体で平均した空の雑音。ビーム幅は EME 回線計算で設定した利得から求めます。",
             "空：",
             "グラフの日をクリックすると、その日の Dgrd の内訳と他バンドの値が表示されます。",
@@ -18031,6 +18063,7 @@ namespace LunaCalc
             "最良時点の S/N：自局 → DX {0} dB · DX → 自局 {1} dB",
             "この日に共通ウィンドウのある局はありません",
             "1.9.14 - macOS：「libX11.dylib」が見つからず YAEC が起動しなかった問題（Mono 6.12 と XQuartz、Apple Silicon でも）を修正。起動スクリプトが Mono に XQuartz のライブラリの場所（/opt/X11/lib）を伝え、Mono 本体を直接起動します。XQuartz が不完全な場合はメッセージで知らせます。",
+            "1.9.15 - 黄道沿いの Tsky は WSJT-X の表に代えて、15° ビームで平均した Haslam (1982) 408 MHz 全天図と Lawson (1987) の銀河系外背景から求めるようになりました。Dgrd は最小近地点（356 400 km）と黄道上で最も冷たい空を基準とし、WSJT-X との差は平均約 0.2 dB、銀河中心付近で最大約 1 dB です。偏波角は Meeus のパララクティック角から（値は同じ）。YAEC には WSJT-X のコードは含まれていません。",
         };
     }
     static class Testi_HI
@@ -18072,7 +18105,7 @@ namespace LunaCalc
             "Dpol - स्थानिक ध्रुवण विचलन (-90° से +90° तक)।\nयह वह कोण है जिससे चंद्रमा से देखने पर दोनों स्टेशनों के क्षैतिज तल घूमे हुए\nदिखते हैं (पैरालैक्टिक कोणों का अंतर)।\nयह रैखिक ध्रुवण से संबंधित है: 0° पर ध्रुवण मेल खाते हैं, ±90° पर क्रॉस होते हैं।",
             "दोनों क्षैतिज रैखिक एंटेना के साथ केवल Dpol के कारण हानि: -20·log|cos Dpol|।\nइसमें फैराडे घूर्णन शामिल नहीं है, जिसका पूर्वानुमान नहीं हो सकता\nऔर जो स्थिति को बिगाड़ या सुधार सकता है।",
             "MNR - अधिकतम अ-पारस्परिकता (WSJT-X की तरह)।\nप्रतिकूल फैराडे घूर्णन में लिंक की एक दिशा\nदूसरी से इस मान तक खराब हो सकती है: -20·log|cos 2·Dpol|।",
-            "Tsky - चुनी गई आवृत्ति पर चंद्रमा के पीछे आकाश का तापमान (केल्विन)।\nक्रांतिवृत्त के साथ 144 MHz पर WSJT-X तालिका, स्पेक्ट्रल सूचकांक 2.6 से स्केल की गई।\nउच्च मान = चंद्रमा आकाशगंगा के सामने (गैलेक्टिक केंद्र, धनु): अधिक शोर।",
+            "Tsky - चुनी गई आवृत्ति पर चंद्रमा के पीछे आकाश का तापमान (केल्विन)।\nक्रांतिवृत्त के साथ Haslam (1982) के 408 MHz मानचित्र से, स्पेक्ट्रल सूचकांक 2.6 से स्केल किया गया।\nउच्च मान = चंद्रमा आकाशगंगा के सामने (गैलेक्टिक केंद्र, धनु): अधिक शोर।",
             "Dgrd - आदर्श स्थिति की तुलना में गिरावट (WSJT-X सूत्र)।\nयह चंद्रमा की दूरी का प्रभाव (40·log d, उपभू के सापेक्ष)\nऔर आकाश शोर (Tsky + 80 K रिसीवर, ठंडे आकाश के सापेक्ष) जोड़ता है।\n0 dB = आदर्श; अधिक ऋणात्मक मान = खराब। ध्रुवण शामिल नहीं।",
             "DX का Dgrd, आपके जैसे ही लेकिन उसकी स्थिति से गणना किया गया।",
             "कार्य आवृत्ति पर आपके और चंद्रमा के बीच एकतरफा Doppler (Hz)।\nचंद्रमा पास आने (उगने) पर धनात्मक, दूर जाने पर ऋणात्मक।",
@@ -18352,7 +18385,7 @@ namespace LunaCalc
             "TT - UT अंतर (ΔT)",
             "F. Espenak और J. Meeus (NASA) के बहुपद सन्निकटन।",
             "क्रांतिवृत्त के साथ Tsky, Dgrd, स्थानिक ध्रुवण विचलन (Dpol), MNR",
-            "Joe Taylor K1JT और WSJT Development Group का WSJT-X, फ़ाइल lib/astro.f90 (GNU GPL v3 लाइसेंस): 144 MHz पर आकाश तापमान तालिका, गिरावट सूत्र, ध्रुवण कोण और अधिकतम अ-पारस्परिकता, C# में फिर से लिखे गए।",
+            "C. G. T. Haslam आदि का 408 MHz आकाश मानचित्र, A&AS 47, 1 (1982): क्रांतिवृत्त के साथ Tsky तालिका (15° बीम, स्पेक्ट्रल सूचकांक 2.6); बाह्य-आकाशगंगीय पृष्ठभूमि Lawson आदि (1987) से; पैरालैक्टिक कोण Meeus अध्याय 14 से। Dgrd और MNR प्रकाशित सूत्रों से; मानों की तुलना WSJT-X से की जा सकती है।",
             "Doppler और CFOM विधि",
             "Doppler चंद्रमा के टोपोसेंट्रिक रेडियल वेग से गणना किया गया; CFOM (Constant Frequency On the Moon) योजना WSJT-X के Doppler ट्रैकिंग मोड जैसी।",
             "चंद्र परावर्तकता 0.065 (Evans & Hagfors 1966) और चंद्र त्रिज्या 1737.4 km के साथ रडार समीकरण (EME साहित्य के मानक मान)।",
@@ -19440,7 +19473,7 @@ namespace LunaCalc
             "रिसीवर शोर:",
             "केवल चंद्रमा का केंद्र",
             "एंटेना बीम पर औसत ({0}°)",
-            "केवल उस बिंदु का आकाश शोर जहाँ चंद्रमा है (क्रांतिवृत्त के साथ तालिका, WSJT-X की तरह)।",
+            "केवल उस बिंदु का आकाश शोर जहाँ चंद्रमा है (Haslam मानचित्र से क्रांतिवृत्त के साथ तालिका)।",
             "पूरे एंटेना बीम पर औसत आकाश शोर; बीम की चौड़ाई EME बजट में सेट गेन से निकाली जाती है।",
             "आकाश:",
             "ग्राफ़ में किसी दिन पर क्लिक करें और देखें कि उसका Dgrd कैसे बनता है तथा अन्य बैंडों पर मान।",
@@ -20026,6 +20059,7 @@ namespace LunaCalc
             "सबसे अच्छे क्षण पर S/N: मैं → DX {0} dB · DX → मैं {1} dB",
             "इस दिन साझा खिड़की वाला कोई स्टेशन नहीं",
             "1.9.14 - macOS: «libX11.dylib» न मिलने से YAEC शुरू नहीं होता था (XQuartz के साथ Mono 6.12, Apple Silicon पर भी): लॉन्चर अब Mono को बताता है कि XQuartz की लाइब्रेरी कहाँ हैं (/opt/X11/lib) और Mono प्रोग्राम को सीधे चलाता है; XQuartz अधूरा हो तो एक संदेश बताता है।",
+            "1.9.15 - क्रांतिवृत्त के साथ Tsky अब WSJT-X तालिका के स्थान पर Haslam (1982) के 408 MHz मानचित्र से आता है, 15° बीम पर औसत, Lawson (1987) की बाह्य-आकाशगंगीय पृष्ठभूमि के साथ; Dgrd न्यूनतम उपभू (356 400 km) और क्रांतिवृत्त के सबसे ठंडे आकाश के सापेक्ष है: WSJT-X से औसत अंतर लगभग 0.2 dB, आकाशगंगा केंद्र के पास अधिकतम लगभग 1 dB; ध्रुवण कोण Meeus के पैरालैक्टिक कोण से (मान समान)। YAEC में अब WSJT-X का कोड नहीं है।",
         };
     }
     static class Testi_KO
@@ -20067,7 +20101,7 @@ namespace LunaCalc
             "Dpol - 공간 편파 오프셋 (-90° ~ +90°).\n달에서 볼 때 두 국의 수평면이 회전되어 보이는 각도\n(시차각의 차이).\n직선 편파에 해당: 0°에서 편파 일치, ±90°에서 직교.",
             "두 국 모두 수평 직선 편파 안테나일 때 Dpol만에 의한 손실: -20·log|cos Dpol|.\n예측할 수 없는 패러데이 회전은 포함하지 않으며,\n패러데이 회전은 상황을 악화시키거나 개선할 수 있습니다.",
             "MNR - 최대 비상반성 (WSJT-X와 동일).\n불리한 패러데이 회전에서는 링크의 한 방향이\n다른 방향보다 이 값만큼 나빠질 수 있습니다: -20·log|cos 2·Dpol|.",
-            "Tsky - 선택한 주파수에서 달 뒤 하늘의 온도 (켈빈).\n황도를 따른 144 MHz WSJT-X 표, 스펙트럼 지수 2.6으로 환산.\n값이 높음 = 달이 은하수 앞(은하 중심, 궁수자리): 잡음 증가.",
+            "Tsky - 선택한 주파수에서 달 뒤 하늘의 온도 (켈빈).\n황도를 따른 Haslam (1982) 408 MHz 지도에서, 스펙트럼 지수 2.6으로 환산.\n값이 높음 = 달이 은하수 앞(은하 중심, 궁수자리): 잡음 증가.",
             "Dgrd - 이상적 조건 대비 열화 (WSJT-X 공식).\n달 거리의 영향(40·log d, 근지점 기준)과\n하늘 잡음(Tsky + 수신기 80 K, 차가운 하늘 기준)을 합산.\n0 dB = 이상적; 더 음수일수록 나쁨. 편파는 포함되지 않음.",
             "DX의 Dgrd, 내 것과 같은 방식으로 DX 위치에서 계산.",
             "운용 주파수에서 나와 달 사이의 편도 도플러 (Hz).\n달이 다가올 때(상승) 양수, 멀어질 때 음수.",
@@ -20347,7 +20381,7 @@ namespace LunaCalc
             "TT - UT 차이 (ΔT)",
             "F. Espenak와 J. Meeus(NASA)의 다항식 근사.",
             "황도를 따른 Tsky, Dgrd, 공간 편파 오프셋 (Dpol), MNR",
-            "Joe Taylor K1JT와 WSJT Development Group의 WSJT-X, 파일 lib/astro.f90 (GNU GPL v3 라이선스): 144 MHz 하늘 온도 표, 열화 공식, 편파각과 최대 비상반성을 C#으로 재작성.",
+            "C. G. T. Haslam 외의 408 MHz 하늘 지도, A&AS 47, 1 (1982): 황도를 따른 Tsky 표 (15° 빔, 스펙트럼 지수 2.6); 은하 외 배경은 Lawson 외 (1987); 시차각은 Meeus 14장. Dgrd와 MNR은 공개된 공식으로 계산하며, 값은 WSJT-X와 비교할 수 있습니다.",
             "도플러와 CFOM 방식",
             "도플러는 달의 지표 기준 시선 속도로 계산; CFOM(Constant Frequency On the Moon) 방식은 WSJT-X의 도플러 추적 모드와 동일.",
             "달 반사율 0.065 (Evans & Hagfors 1966), 달 반지름 1737.4 km의 레이더 방정식 (EME 문헌의 표준값).",
@@ -21435,7 +21469,7 @@ namespace LunaCalc
             "수신기 잡음:",
             "달 중심만",
             "안테나 빔 평균 ({0}°)",
-            "달이 있는 한 지점의 하늘 잡음만 사용 (황도를 따른 표, WSJT-X와 동일).",
+            "달이 있는 한 지점의 하늘 잡음만 사용 (Haslam 지도에서 얻은 황도를 따른 표).",
             "안테나 빔 전체에 걸쳐 평균한 하늘 잡음. 빔폭은 EME 링크 버짓에서 설정한 이득으로 구합니다.",
             "하늘:",
             "그래프에서 날짜를 클릭하면 해당 Dgrd의 구성과 다른 밴드의 값을 볼 수 있습니다.",
@@ -22021,6 +22055,7 @@ namespace LunaCalc
             "최적 시점의 S/N: 나 → DX {0} dB · DX → 나 {1} dB",
             "이날 공통 창이 있는 국이 없습니다",
             "1.9.14 - macOS: «libX11.dylib»을 찾지 못해 YAEC가 시작되지 않던 문제(XQuartz와 Mono 6.12, Apple Silicon 포함)를 고쳤습니다. 실행기가 Mono에 XQuartz 라이브러리 위치(/opt/X11/lib)를 알려 주고 Mono 실행 파일을 직접 시작하며, XQuartz가 불완전하면 메시지로 알려 줍니다.",
+            "1.9.15 - 황도를 따른 Tsky는 이제 WSJT-X 표 대신 15° 빔으로 평균한 Haslam (1982) 408 MHz 지도와 Lawson (1987)의 은하 외 배경에서 구합니다. Dgrd는 최소 근지점(356 400 km)과 황도에서 가장 차가운 하늘을 기준으로 하며, WSJT-X와의 차이는 평균 약 0.2 dB, 은하 중심 근처에서 최대 약 1 dB입니다. 편파각은 Meeus의 시차각에서 구합니다(값은 동일). YAEC에는 더 이상 WSJT-X 코드가 없습니다.",
         };
     }
     static class Testi_ID
@@ -22062,7 +22097,7 @@ namespace LunaCalc
             "Dpol - pergeseran polarisasi spasial (dari -90° sampai +90°).\nSudut perputaran bidang horizontal kedua stasiun bila dilihat\ndari Bulan (selisih sudut paralaktik).\nBerlaku untuk polarisasi linear: pada 0° polarisasi sama, pada ±90° bersilangan.",
             "Rugi akibat Dpol saja dengan antena linear yang keduanya horizontal: -20·log|cos Dpol|.\nTIDAK termasuk rotasi Faraday, yang tidak dapat diprediksi\ndan dapat memperburuk atau memperbaiki keadaan.",
             "MNR - non-resiprositas maksimum (seperti di WSJT-X).\nDengan rotasi Faraday yang tidak menguntungkan satu arah lintasan\nbisa lebih buruk daripada arah lainnya hingga nilai ini: -20·log|cos 2·Dpol|.",
-            "Tsky - suhu langit di belakang Bulan pada frekuensi yang dipilih (kelvin).\nTabel WSJT-X 144 MHz di sepanjang ekliptika, diskalakan dengan indeks spektral 2,6.\nNilai tinggi = Bulan di depan Bima Sakti (pusat galaksi, Sagitarius): lebih banyak derau.",
+            "Tsky - suhu langit di belakang Bulan pada frekuensi yang dipilih (kelvin).\nDari peta 408 MHz Haslam (1982) di sepanjang ekliptika, diskalakan dengan indeks spektral 2,6.\nNilai tinggi = Bulan di depan Bima Sakti (pusat galaksi, Sagitarius): lebih banyak derau.",
             "Dgrd - degradasi terhadap kondisi ideal (rumus WSJT-X).\nMenjumlahkan efek jarak Bulan (40·log d, terhadap perigee)\ndan derau langit (Tsky + penerima 80 K, terhadap langit dingin).\n0 dB = ideal; makin negatif = makin buruk. Polarisasi tidak termasuk.",
             "Dgrd DX, dihitung seperti milik Anda tetapi dari posisinya.",
             "Doppler satu arah antara Anda dan Bulan (Hz) pada frekuensi kerja.\nPositif saat Bulan mendekat (naik), negatif saat menjauh.",
@@ -22342,7 +22377,7 @@ namespace LunaCalc
             "Selisih TT - UT (ΔT)",
             "Pendekatan polinomial oleh F. Espenak dan J. Meeus (NASA).",
             "Tsky di sepanjang ekliptika, Dgrd, pergeseran polarisasi spasial (Dpol), MNR",
-            "WSJT-X oleh Joe Taylor K1JT dan WSJT Development Group, file lib/astro.f90 (lisensi GNU GPL v3): tabel suhu langit 144 MHz, rumus degradasi, sudut polarisasi dan non-resiprositas maksimum, ditulis ulang dalam C#.",
+            "Peta langit 408 MHz oleh C. G. T. Haslam dkk., A&AS 47, 1 (1982): tabel Tsky di sepanjang ekliptika (berkas 15°, indeks spektral 2,6); latar ekstragalaksi dari Lawson dkk. (1987); sudut paralaktik dari Meeus bab 14. Dgrd dan MNR dari rumus yang diterbitkan; nilainya dapat dibandingkan dengan WSJT-X.",
             "Doppler dan metode CFOM",
             "Doppler dihitung dari kecepatan radial topocentrik Bulan; skema CFOM (Constant Frequency On the Moon) seperti pada mode pelacakan Doppler WSJT-X.",
             "Persamaan radar dengan reflektivitas Bulan 0,065 (Evans & Hagfors 1966) dan jari-jari Bulan 1737,4 km (nilai standar literatur EME).",
@@ -23430,7 +23465,7 @@ namespace LunaCalc
             "Derau penerima:",
             "hanya pusat Bulan",
             "dirata-rata pada berkas antena ({0}°)",
-            "Derau langit hanya di titik tempat Bulan berada (tabel sepanjang ekliptika, seperti WSJT-X).",
+            "Derau langit hanya di titik tempat Bulan berada (tabel sepanjang ekliptika dari peta Haslam).",
             "Derau langit dirata-rata pada seluruh berkas antena, dengan lebar berkas diturunkan dari penguatan yang diatur di Anggaran EME.",
             "Langit:",
             "Klik satu hari di grafik untuk melihat bagaimana Dgrd-nya terbentuk dan nilainya di pita lain.",
@@ -24016,6 +24051,7 @@ namespace LunaCalc
             "S/N pada saat terbaik: saya → DX {0} dB · DX → saya {1} dB",
             "Tidak ada stasiun dengan jendela bersama pada hari ini",
             "1.9.14 - macOS: YAEC tidak mau mulai karena «libX11.dylib» tidak ditemukan (Mono 6.12 dengan XQuartz, juga di Apple Silicon): peluncur kini memberi tahu Mono letak pustaka XQuartz (/opt/X11/lib) dan menjalankan biner Mono secara langsung; jika XQuartz tidak lengkap, sebuah pesan memberitahukannya.",
+            "1.9.15 - Tsky di sepanjang ekliptika kini berasal dari peta 408 MHz Haslam (1982), dirata-ratakan pada berkas 15°, dengan latar ekstragalaksi Lawson (1987), menggantikan tabel WSJT-X; Dgrd mengacu pada perigee minimum (356 400 km) dan langit terdingin di ekliptika: selisih rata-rata dengan WSJT-X sekitar 0,2 dB, paling banyak sekitar 1 dB dekat pusat galaksi; sudut polarisasi dari sudut paralaktik Meeus (nilai sama). YAEC tidak lagi berisi kode WSJT-X.",
         };
 
     }
@@ -24058,7 +24094,7 @@ namespace LunaCalc
             "Dpol - пространственное смещение поляризации (от -90° до +90°).\nЭто угол, на который горизонтальные плоскости двух станций кажутся повёрнутыми\nпри взгляде с Луны (разность параллактических углов).\nОтносится к линейной поляризации: при 0° поляризации совпадают, при ±90° они скрещены.",
             "Потери только из-за Dpol для линейных антенн, обе горизонтальные: -20·log|cos Dpol|.\nНЕ включает фарадеевское вращение, которое непредсказуемо\nи может ухудшить или улучшить ситуацию.",
             "MNR - максимальная невзаимность (как в WSJT-X).\nПри неблагоприятном фарадеевском вращении одно направление трассы\nможет быть хуже другого на величину до: -20·log|cos 2·Dpol|.",
-            "Tsky - температура неба за Луной на выбранной частоте (кельвины).\nТаблица WSJT-X на 144 МГц вдоль эклиптики, пересчитанная со спектральным индексом 2,6.\nВысокие значения = Луна на фоне Млечного Пути (центр Галактики, Стрелец): больше шума.",
+            "Tsky - температура неба за Луной на выбранной частоте (кельвины).\nПо карте Haslam (1982) на 408 МГц вдоль эклиптики, пересчитанной со спектральным индексом 2,6.\nВысокие значения = Луна на фоне Млечного Пути (центр Галактики, Стрелец): больше шума.",
             "Dgrd - ухудшение относительно идеальных условий (формула WSJT-X).\nСкладывает влияние расстояния до Луны (40·log d, относительно перигея)\nи шума неба (Tsky + 80 K приёмника, относительно холодного неба).\n0 дБ = идеально; более отрицательные значения = хуже. Поляризация не учитывается.",
             "Dgrd DX, рассчитанный как ваш, но для его местоположения.",
             "Доплер в одну сторону между вами и Луной (Гц) на рабочей частоте.\nПоложительный, когда Луна приближается (восходит), отрицательный, когда удаляется.",
@@ -24338,7 +24374,7 @@ namespace LunaCalc
             "Разность TT - UT (ΔT)",
             "Полиномиальные приближения F. Espenak и J. Meeus (NASA).",
             "Tsky вдоль эклиптики, Dgrd, пространственное смещение поляризации (Dpol), MNR",
-            "WSJT-X Джо Тейлора K1JT и WSJT Development Group, файл lib/astro.f90 (лицензия GNU GPL v3): таблица температуры неба на 144 МГц, формула ухудшения, угол поляризации и максимальная невзаимность, переписаны на C#.",
+            "Карта неба на 408 МГц C. G. T. Haslam и др., A&AS 47, 1 (1982): таблица Tsky вдоль эклиптики (луч 15°, спектральный индекс 2,6); внегалактический фон по Lawson и др. (1987); параллактический угол по Meeus, гл. 14. Dgrd и MNR по опубликованным формулам; значения можно сравнивать с WSJT-X.",
             "Доплер и метод CFOM",
             "Доплер рассчитывается по топоцентрической лучевой скорости Луны; схема CFOM (Constant Frequency On the Moon) как в режимах слежения за Доплером в WSJT-X.",
             "Радарное уравнение с отражательной способностью Луны 0,065 (Evans & Hagfors 1966) и радиусом Луны 1737,4 км (стандартные значения литературы по EME).",
@@ -25426,7 +25462,7 @@ namespace LunaCalc
             "Шум приёмника:",
             "только центр Луны",
             "усреднено по лучу антенны ({0}°)",
-            "Шум неба только в точке, где находится Луна (таблица вдоль эклиптики, как в WSJT-X).",
+            "Шум неба только в точке, где находится Луна (таблица вдоль эклиптики по карте Haslam).",
             "Шум неба, усреднённый по всему лучу антенны; ширина луча определяется по усилению, заданному в Бюджете EME.",
             "Небо:",
             "Щёлкните по дню на графике, чтобы увидеть, из чего складывается его Dgrd, и значения на других диапазонах.",
@@ -26012,6 +26048,7 @@ namespace LunaCalc
             "С/Ш в лучший момент: я → DX {0} дБ · DX → я {1} дБ",
             "В этот день нет станций с общими окнами",
             "1.9.14 - macOS: YAEC не запускался, потому что не находилась «libX11.dylib» (Mono 6.12 с XQuartz, в том числе на Apple Silicon): запускатель теперь сообщает Mono, где лежат библиотеки XQuartz (/opt/X11/lib), и запускает программу Mono напрямую; если XQuartz неполный, об этом сообщает окно.",
+            "1.9.15 - Tsky вдоль эклиптики теперь берётся из карты Haslam (1982) на 408 МГц, усреднённой по лучу 15°, с внегалактическим фоном Lawson (1987), вместо таблицы WSJT-X; Dgrd отсчитывается от минимального перигея (356 400 км) и самого холодного неба на эклиптике: среднее отличие от WSJT-X около 0,2 дБ, не более 1 дБ вблизи центра Галактики; угол поляризации по параллактическому углу Meeus (значения те же). YAEC больше не содержит кода WSJT-X.",
         };
 
     }
@@ -26054,7 +26091,7 @@ namespace LunaCalc
             "Dpol - просторове зміщення поляризації (від -90° до +90°).\nЦе кут, на який горизонтальні площини двох станцій здаються повернутими\nпри погляді з Місяця (різниця паралактичних кутів).\nСтосується лінійної поляризації: при 0° поляризації збігаються, при ±90° вони схрещені.",
             "Втрати лише через Dpol для лінійних антен, обидві горизонтальні: -20·log|cos Dpol|.\nНЕ враховує фарадеївське обертання, яке непередбачуване\nі може погіршити або покращити ситуацію.",
             "MNR - максимальна невзаємність (як у WSJT-X).\nЗа несприятливого фарадеївського обертання один напрям траси\nможе бути гіршим за інший на величину до: -20·log|cos 2·Dpol|.",
-            "Tsky - температура неба за Місяцем на вибраній частоті (кельвіни).\nТаблиця WSJT-X на 144 МГц уздовж екліптики, перерахована зі спектральним індексом 2,6.\nВисокі значення = Місяць на тлі Чумацького Шляху (центр Галактики, Стрілець): більше шуму.",
+            "Tsky - температура неба за Місяцем на вибраній частоті (кельвіни).\nЗа картою Haslam (1982) на 408 МГц уздовж екліптики, перерахованою зі спектральним індексом 2,6.\nВисокі значення = Місяць на тлі Чумацького Шляху (центр Галактики, Стрілець): більше шуму.",
             "Dgrd - погіршення відносно ідеальних умов (формула WSJT-X).\nДодає вплив відстані до Місяця (40·log d, відносно перигею)\nі шуму неба (Tsky + 80 K приймача, відносно холодного неба).\n0 дБ = ідеально; більш від'ємні значення = гірше. Поляризація не врахована.",
             "Dgrd DX, розрахований як ваш, але для його місця.",
             "Доплер в один бік між вами і Місяцем (Гц) на робочій частоті.\nДодатний, коли Місяць наближається (сходить), від'ємний, коли віддаляється.",
@@ -26334,7 +26371,7 @@ namespace LunaCalc
             "Різниця TT - UT (ΔT)",
             "Поліноміальні наближення F. Espenak і J. Meeus (NASA).",
             "Tsky уздовж екліптики, Dgrd, просторове зміщення поляризації (Dpol), MNR",
-            "WSJT-X Джо Тейлора K1JT і WSJT Development Group, файл lib/astro.f90 (ліцензія GNU GPL v3): таблиця температури неба на 144 МГц, формула погіршення, кут поляризації і максимальна невзаємність, переписані на C#.",
+            "Карта неба на 408 МГц C. G. T. Haslam та ін., A&AS 47, 1 (1982): таблиця Tsky уздовж екліптики (промінь 15°, спектральний індекс 2,6); позагалактичний фон за Lawson та ін. (1987); паралактичний кут за Meeus, розд. 14. Dgrd і MNR за опублікованими формулами; значення можна порівнювати з WSJT-X.",
             "Доплер і метод CFOM",
             "Доплер розраховується за топоцентричною променевою швидкістю Місяця; схема CFOM (Constant Frequency On the Moon) як у режимах стеження за Доплером у WSJT-X.",
             "Радарне рівняння з відбивною здатністю Місяця 0,065 (Evans & Hagfors 1966) і радіусом Місяця 1737,4 км (стандартні значення літератури з EME).",
@@ -27422,7 +27459,7 @@ namespace LunaCalc
             "Шум приймача:",
             "лише центр Місяця",
             "усереднено по променю антени ({0}°)",
-            "Шум неба лише в точці, де перебуває Місяць (таблиця вздовж екліптики, як у WSJT-X).",
+            "Шум неба лише в точці, де перебуває Місяць (таблиця вздовж екліптики за картою Haslam).",
             "Шум неба, усереднений по всьому променю антени; ширина променя визначається з підсилення, заданого в Бюджеті EME.",
             "Небо:",
             "Клацніть день на графіку, щоб побачити, з чого складається його Dgrd, і значення на інших діапазонах.",
@@ -28008,6 +28045,7 @@ namespace LunaCalc
             "С/Ш у найкращий момент: я → DX {0} дБ · DX → я {1} дБ",
             "Цього дня немає станцій зі спільними вікнами",
             "1.9.14 - macOS: YAEC не запускався, бо не знаходилася «libX11.dylib» (Mono 6.12 з XQuartz, зокрема на Apple Silicon): запускач тепер повідомляє Mono, де лежать бібліотеки XQuartz (/opt/X11/lib), і запускає програму Mono напряму; якщо XQuartz неповний, про це повідомляє вікно.",
+            "1.9.15 - Tsky уздовж екліптики тепер береться з карти Haslam (1982) на 408 МГц, усередненої по променю 15°, з позагалактичним фоном Lawson (1987), замість таблиці WSJT-X; Dgrd відраховується від мінімального перигею (356 400 км) і найхолоднішого неба на екліптиці: середня відмінність від WSJT-X близько 0,2 дБ, не більше 1 дБ поблизу центру Галактики; кут поляризації за паралактичним кутом Meeus (значення ті самі). YAEC більше не містить коду WSJT-X.",
         };
 
     }
@@ -28050,7 +28088,7 @@ namespace LunaCalc
             "Dpol - ruimtelike polarisasieverskuiwing (van -90° tot +90°).\nDit is die hoek waarmee die horisontale vlakke van die twee stasies gedraai lyk\ngesien vanaf die Maan (verskil van die parallaktiese hoeke).\nDit geld vir lineêre polarisasie: by 0° stem die polarisasies ooreen, by ±90° is hulle gekruis.",
             "Verlies as gevolg van Dpol alleen met lineêre antennas, albei horisontaal: -20·log|cos Dpol|.\nDit sluit NIE Faraday-rotasie in nie, wat nie voorspelbaar is nie\nen dinge kan vererger of verbeter.",
             "MNR - maksimum nie-wederkerigheid (soos in WSJT-X).\nMet ongunstige Faraday-rotasie kan een rigting van die pad\ntot hierdie waarde swakker wees as die ander: -20·log|cos 2·Dpol|.",
-            "Tsky - lugtemperatuur agter die Maan by die gekose frekwensie (kelvin).\nWSJT-X-tabel by 144 MHz langs die ekliptika, geskaal met spektrale indeks 2,6.\nHoë waardes = Maan voor die Melkweg (galaktiese middelpunt, Boogskutter): meer geraas.",
+            "Tsky - lugtemperatuur agter die Maan by die gekose frekwensie (kelvin).\nUit die 408 MHz-kaart van Haslam (1982) langs die ekliptika, geskaal met spektrale indeks 2,6.\nHoë waardes = Maan voor die Melkweg (galaktiese middelpunt, Boogskutter): meer geraas.",
             "Dgrd - agteruitgang relatief tot ideale toestande (WSJT-X-formule).\nDit tel die effek van die Maanafstand (40·log d, relatief tot perigee)\nen van luggeraas (Tsky + 80 K ontvanger, relatief tot koue lug) bymekaar.\n0 dB = ideaal; meer negatiewe waardes = swakker. Polarisasie nie ingesluit nie.",
             "Dgrd van die DX, bereken soos joune maar vanaf sy posisie.",
             "Eenrigting-Doppler tussen jou en die Maan (Hz) by die werksfrekwensie.\nPositief wanneer die Maan nader kom (opkom), negatief wanneer dit wegbeweeg.",
@@ -28330,7 +28368,7 @@ namespace LunaCalc
             "TT - UT-verskil (ΔT)",
             "Polinoombenaderings deur F. Espenak en J. Meeus (NASA).",
             "Tsky langs die ekliptika, Dgrd, ruimtelike polarisasieverskuiwing (Dpol), MNR",
-            "WSJT-X deur Joe Taylor K1JT en die WSJT Development Group, lêer lib/astro.f90 (GNU GPL v3-lisensie): lugtemperatuurtabel by 144 MHz, agteruitgangsformule, polarisasiehoek en maksimum nie-wederkerigheid, in C# herskryf.",
+            "Hemelkaart by 408 MHz van C. G. T. Haslam et al., A&AS 47, 1 (1982): Tsky-tabel langs die ekliptika (15°-bundel, spektrale indeks 2,6); ekstragalaktiese agtergrond volgens Lawson et al. (1987); paralaktiese hoek volgens Meeus hfst. 14. Dgrd en MNR uit die gepubliseerde formules; die waardes kan met dié van WSJT-X vergelyk word.",
             "Doppler en CFOM-metode",
             "Doppler bereken uit die topo-sentriese radiale snelheid van die Maan; CFOM-skema (Constant Frequency On the Moon) soos in die WSJT-X Doppler-volgmodusse.",
             "Radarvergelyking met maanweerkaatsingsvermoë 0,065 (Evans & Hagfors 1966) en maanradius 1737,4 km (standaardwaardes van die EME-literatuur).",
@@ -29418,7 +29456,7 @@ namespace LunaCalc
             "Ontvangerruis:",
             "slegs die middel van die Maan",
             "gemiddeld oor die antennabundel ({0}°)",
-            "Die lugruis slegs by die punt waar die Maan is (tabel langs die ekliptika, soos WSJT-X).",
+            "Die lugruis slegs by die punt waar die Maan is (tabel langs die ekliptika uit die Haslam-kaart).",
             "Die lugruis gemiddeld oor die hele antennabundel, met die breedte afgelei van die wins wat in die EME-begroting ingestel is.",
             "Lug:",
             "Klik op 'n dag in die grafiek om te sien hoe sy Dgrd opgebou word en wat die waardes op die ander bande is.",
@@ -30004,6 +30042,7 @@ namespace LunaCalc
             "S/N op die beste oomblik: ek → DX {0} dB · DX → ek {1} dB",
             "Geen stasie met gemeenskaplike vensters op hierdie dag nie",
             "1.9.14 - macOS: YAEC het nie begin nie omdat «libX11.dylib» nie gevind is nie (Mono 6.12 met XQuartz, ook op Apple Silicon): die lanseerder sê nou vir Mono waar die XQuartz-biblioteke is (/opt/X11/lib) en begin die Mono-program direk; as XQuartz onvolledig is, sê 'n boodskap so.",
+            "1.9.15 - Tsky langs die ekliptika kom nou uit die 408 MHz-kaart van Haslam (1982), gemiddeld oor 'n 15°-bundel, met die ekstragalaktiese agtergrond van Lawson (1987), in plaas van die WSJT-X-tabel; Dgrd verwys na die kleinste perigeum (356 400 km) en die koudste lug op die ekliptika: gemiddelde verskil met WSJT-X sowat 0,2 dB, hoogstens sowat 1 dB naby die galaktiese middelpunt; polarisasiehoek uit Meeus se paralaktiese hoek (dieselfde waardes). YAEC bevat nie meer WSJT-X-kode nie.",
         };
 
     }
@@ -30046,7 +30085,7 @@ namespace LunaCalc
             "Dpol - স্থানিক পোলারাইজেশন বিচ্যুতি (-90° থেকে +90°)।\nএটি সেই কোণ যাতে দুই স্টেশনের অনুভূমিক তল\nচাঁদ থেকে দেখলে ঘুরানো মনে হয় (প্যারালাক্টিক কোণের পার্থক্য)।\nএটি রৈখিক পোলারাইজেশনের ব্যাপার: 0°-তে পোলারাইজেশন মেলে, ±90°-তে আড়াআড়ি।",
             "কেবল Dpol-এর কারণে ক্ষতি, দুটিই অনুভূমিক রৈখিক অ্যান্টেনায়: -20·log|cos Dpol|।\nএতে ফ্যারাডে ঘূর্ণন ধরা নেই, যা অনুমানযোগ্য নয়\nএবং অবস্থা খারাপ বা ভালো করতে পারে।",
             "MNR - সর্বোচ্চ অ-পারস্পরিকতা (WSJT-X-এর মতো)।\nপ্রতিকূল ফ্যারাডে ঘূর্ণনে পথের একটি দিক\nঅন্যটির চেয়ে এই মান পর্যন্ত খারাপ হতে পারে: -20·log|cos 2·Dpol|।",
-            "Tsky - নির্বাচিত কম্পাঙ্কে চাঁদের পেছনের আকাশের তাপমাত্রা (কেলভিন)।\n144 MHz-এ ক্রান্তিবৃত্ত বরাবর WSJT-X টেবিল, বর্ণালি সূচক 2.6 দিয়ে মাপানো।\nউচ্চ মান = চাঁদ আকাশগঙ্গার সামনে (ছায়াপথ কেন্দ্র, ধনু): বেশি নয়েজ।",
+            "Tsky - নির্বাচিত কম্পাঙ্কে চাঁদের পেছনের আকাশের তাপমাত্রা (কেলভিন)।\nক্রান্তিবৃত্ত বরাবর Haslam (1982)-এর 408 MHz মানচিত্র থেকে, বর্ণালি সূচক 2.6 দিয়ে মাপানো।\nউচ্চ মান = চাঁদ আকাশগঙ্গার সামনে (ছায়াপথ কেন্দ্র, ধনু): বেশি নয়েজ।",
             "Dgrd - আদর্শ অবস্থার তুলনায় অবনতি (WSJT-X সূত্র)।\nএতে চাঁদের দূরত্বের প্রভাব (40·log d, অনুভূর সাপেক্ষে)\nও আকাশের নয়েজ (Tsky + 80 K রিসিভার, ঠান্ডা আকাশের সাপেক্ষে) যোগ হয়।\n0 dB = আদর্শ; আরও ঋণাত্মক মান = খারাপ। পোলারাইজেশন ধরা নেই।",
             "DX-এর Dgrd, আপনারটির মতোই কিন্তু তার অবস্থান থেকে হিসাব করা।",
             "আপনার ও চাঁদের মধ্যে একমুখী ডপলার (Hz), কাজের কম্পাঙ্কে।\nচাঁদ কাছে এলে (উঠলে) ধনাত্মক, দূরে গেলে ঋণাত্মক।",
@@ -30326,7 +30365,7 @@ namespace LunaCalc
             "TT - UT পার্থক্য (ΔT)",
             "F. Espenak ও J. Meeus (NASA)-এর বহুপদী আসন্নীকরণ।",
             "ক্রান্তিবৃত্ত বরাবর Tsky, Dgrd, স্থানিক পোলারাইজেশন বিচ্যুতি (Dpol), MNR",
-            "Joe Taylor K1JT ও WSJT Development Group-এর WSJT-X, ফাইল lib/astro.f90 (GNU GPL v3 লাইসেন্স): 144 MHz-এ আকাশের তাপমাত্রার টেবিল, অবনতির সূত্র, পোলারাইজেশন কোণ ও সর্বোচ্চ অ-পারস্পরিকতা, C#-এ নতুন করে লেখা।",
+            "C. G. T. Haslam ও অন্যান্যদের 408 MHz আকাশ মানচিত্র, A&AS 47, 1 (1982): ক্রান্তিবৃত্ত বরাবর Tsky সারণি (15° বিম, বর্ণালি সূচক 2.6); ছায়াপথ-বহির্ভূত পটভূমি Lawson ও অন্যান্য (1987) থেকে; প্যারালাকটিক কোণ Meeus অধ্যায় 14 থেকে। Dgrd ও MNR প্রকাশিত সূত্র থেকে; মানগুলি WSJT-X-এর সঙ্গে তুলনা করা যায়।",
             "ডপলার ও CFOM পদ্ধতি",
             "চাঁদের টপোসেন্ট্রিক অরীয় বেগ থেকে হিসাব করা ডপলার; CFOM বিন্যাস (চাঁদে স্থির কম্পাঙ্ক) WSJT-X-এর ডপলার ট্র্যাকিং মোডের মতো।",
             "চান্দ্র প্রতিফলনক্ষমতা 0.065 (Evans & Hagfors 1966) ও চাঁদের ব্যাসার্ধ 1737.4 km নিয়ে রাডার সমীকরণ (EME সাহিত্যের প্রমিত মান)।",
@@ -31413,7 +31452,7 @@ namespace LunaCalc
             "রিসিভারের নয়েজ:",
             "শুধু চাঁদের কেন্দ্র",
             "অ্যান্টেনার বিমের ওপর গড় ({0}°)",
-            "শুধু চাঁদ যে বিন্দুতে আছে সেখানকার আকাশের নয়েজ (ক্রান্তিবৃত্ত বরাবর সারণি, WSJT-X-এর মতো)।",
+            "শুধু চাঁদ যে বিন্দুতে আছে সেখানকার আকাশের নয়েজ (Haslam মানচিত্র থেকে ক্রান্তিবৃত্ত বরাবর সারণি)।",
             "অ্যান্টেনার পুরো বিমের ওপর গড় করা আকাশের নয়েজ; বিমের প্রস্থ EME বাজেটে দেওয়া গেইন থেকে নির্ণয় করা হয়।",
             "আকাশ:",
             "সেই দিনের Dgrd কীভাবে গঠিত হয় এবং অন্য ব্যান্ডের মান দেখতে গ্রাফে একটি দিনে ক্লিক করুন।",
@@ -31999,6 +32038,7 @@ namespace LunaCalc
             "সেরা মুহূর্তে S/N: আমি → DX {0} dB · DX → আমি {1} dB",
             "এই দিনে সাধারণ জানালাসহ কোনো স্টেশন নেই",
             "1.9.14 - macOS: «libX11.dylib» না পাওয়ায় YAEC চালু হচ্ছিল না (XQuartz-সহ Mono 6.12, Apple Silicon-এও): লঞ্চার এখন Mono-কে জানায় XQuartz-এর লাইব্রেরি কোথায় (/opt/X11/lib) এবং সরাসরি Mono প্রোগ্রাম চালায়; XQuartz অসম্পূর্ণ হলে একটি বার্তা তা জানায়।",
+            "1.9.15 - ক্রান্তিবৃত্ত বরাবর Tsky এখন WSJT-X সারণির বদলে Haslam (1982)-এর 408 MHz মানচিত্র থেকে আসে, 15° বিমে গড় করা, Lawson (1987)-এর ছায়াপথ-বহির্ভূত পটভূমিসহ; Dgrd ন্যূনতম অনুভূ (356 400 km) ও ক্রান্তিবৃত্তের সবচেয়ে ঠান্ডা আকাশের সাপেক্ষে: WSJT-X থেকে গড় পার্থক্য প্রায় 0.2 dB, ছায়াপথের কেন্দ্রের কাছে সর্বোচ্চ প্রায় 1 dB; পোলারাইজেশন কোণ Meeus-এর প্যারালাকটিক কোণ থেকে (মান একই)। YAEC-এ আর WSJT-X-এর কোড নেই।",
         };
 
     }
@@ -32041,7 +32081,7 @@ namespace LunaCalc
             "Dpol - إزاحة الاستقطاب المكانية (من -90° إلى +90°).\nهي الزاوية التي تبدو بها المستويات الأفقية للمحطتين مُدارة\nكما تُرى من القمر (فرق الزوايا البارالاكتيكية).\nتخص الاستقطاب الخطي: عند 0° يتطابق الاستقطابان، وعند ±90° يتعامدان.",
             "الخسارة الناتجة عن Dpol وحدها مع هوائيات خطية أفقية كلاهما: -20·log|cos Dpol|.\nلا تشمل دوران فاراداي، فهو غير قابل للتنبؤ\nوقد يسوء الوضع أو يحسّنه.",
             "MNR - أقصى لاتبادلية (كما في WSJT-X).\nمع دوران فاراداي غير المواتي قد يكون أحد اتجاهي المسار\nأسوأ من الآخر بما يصل إلى هذه القيمة: -20·log|cos 2·Dpol|.",
-            "Tsky - حرارة السماء خلف القمر عند التردد المختار (كلفن).\nجدول WSJT-X عند 144 MHz على طول دائرة البروج، مُدرَّج بمؤشر طيفي 2.6.\nالقيم العالية = القمر أمام درب التبانة (المركز المجري، القوس): ضجيج أكثر.",
+            "Tsky - حرارة السماء خلف القمر عند التردد المختار (كلفن).\nمن خريطة Haslam (1982) عند 408 MHz على طول دائرة البروج، مُدرَّجة بمؤشر طيفي 2.6.\nالقيم العالية = القمر أمام درب التبانة (المركز المجري، القوس): ضجيج أكثر.",
             "Dgrd - التدهور مقارنة بالظروف المثالية (صيغة WSJT-X).\nتجمع أثر مسافة القمر (40·log d، منسوبًا إلى الحضيض)\nوضجيج السماء (Tsky + مستقبل 80 K، مقارنة بالسماء الباردة).\n0 dB = مثالي؛ القيم الأكثر سلبية = أسوأ. الاستقطاب غير محسوب.",
             "Dgrd لـ DX، محسوب مثل قيمتك لكن من موقعه.",
             "دوبلر باتجاه واحد بينك وبين القمر (Hz) عند تردد العمل.\nموجب عند اقتراب القمر (صعوده)، وسالب عند ابتعاده.",
@@ -32321,7 +32361,7 @@ namespace LunaCalc
             "الفرق TT - UT (ΔT)",
             "تقريبات متعددة الحدود لـ F. Espenak وJ. Meeus (NASA).",
             "Tsky على طول دائرة البروج، Dgrd، إزاحة الاستقطاب المكانية (Dpol)، MNR",
-            "WSJT-X من Joe Taylor K1JT وWSJT Development Group، الملف lib/astro.f90 (ترخيص GNU GPL v3): جدول حرارة السماء عند 144 MHz، صيغة التدهور، زاوية الاستقطاب وأقصى لاتبادلية، أُعيدت كتابتها بلغة C#.",
+            "خريطة السماء عند 408 MHz لـ C. G. T. Haslam وآخرين، A&AS 47, 1 (1982): جدول Tsky على امتداد دائرة البروج (حزمة 15°، مؤشر طيفي 2.6)؛ الخلفية خارج المجرة حسب Lawson وآخرين (1987)؛ الزاوية التزيُّحية من Meeus الفصل 14. Dgrd وMNR من الصيغ المنشورة، ويمكن مقارنة القيم بقيم WSJT-X.",
             "طريقة دوبلر وCFOM",
             "دوبلر محسوب من السرعة الشعاعية الطوبوغرافية للقمر؛ مخطط CFOM (تردد ثابت على القمر) كما في أنماط تتبع دوبلر في WSJT-X.",
             "معادلة الرادار بانعكاسية قمرية 0.065 (Evans & Hagfors 1966) ونصف قطر قمري 1737.4 km (قيم قياسية في أدبيات EME).",
@@ -33408,7 +33448,7 @@ namespace LunaCalc
             "ضجيج المستقبِل:",
             "مركز القمر فقط",
             "متوسط على حزمة الهوائي ({0}°)",
-            "ضجيج السماء في النقطة التي يوجد فيها القمر فقط (جدول على امتداد دائرة البروج، كما في WSJT-X).",
+            "ضجيج السماء في النقطة التي يوجد فيها القمر فقط (جدول على امتداد دائرة البروج من خريطة Haslam).",
             "ضجيج السماء بمتوسط على كامل حزمة الهوائي، مع عرض مستنتج من الكسب المضبوط في ميزانية EME.",
             "السماء:",
             "انقر على يوم في الرسم البياني لترى كيف يتكوّن Dgrd الخاص به وقيمه على النطاقات الأخرى.",
@@ -33994,6 +34034,7 @@ namespace LunaCalc
             "S/N في أفضل لحظة: أنا → DX {0} dB · DX → أنا {1} dB",
             "لا توجد محطة ذات نوافذ مشتركة في هذا اليوم",
             "1.9.14 - macOS: لم يكن YAEC يبدأ لعدم العثور على «libX11.dylib» (Mono 6.12 مع XQuartz، وعلى Apple Silicon أيضًا): أصبح المشغّل يخبر Mono بمكان مكتبات XQuartz (‎/opt/X11/lib) ويشغّل برنامج Mono مباشرة؛ وإذا كان XQuartz ناقصًا تظهر رسالة بذلك.",
+            "1.9.15 - أصبحت Tsky على امتداد دائرة البروج تُؤخذ من خريطة Haslam (1982) عند 408 MHz، بمتوسط على حزمة 15°، مع الخلفية خارج المجرة حسب Lawson (1987)، بدلاً من جدول WSJT-X؛ وتُنسب Dgrd إلى الحضيض الأدنى (356 400 km) وإلى أبرد سماء على دائرة البروج: متوسط الفرق عن WSJT-X نحو 0.2 dB، وحتى نحو 1 dB قرب مركز المجرة؛ زاوية الاستقطاب من الزاوية التزيُّحية لـ Meeus (قيم مطابقة). لم يعد YAEC يحتوي على شيفرة من WSJT-X.",
         };
 
     }
@@ -34036,7 +34077,7 @@ namespace LunaCalc
             "Dpol - uzaysal polarizasyon kayması (-90° ile +90° arası).\nİki istasyonun yatay düzlemlerinin Ay'dan bakıldığında\ndöndürülmüş göründüğü açıdır (paralaktik açıların farkı).\nDoğrusal polarizasyonla ilgilidir: 0°'de polarizasyonlar uyuşur, ±90°'de çaprazdır.",
             "Yalnızca Dpol'den kaynaklanan kayıp, ikisi de yatay doğrusal antenlerle: -20·log|cos Dpol|.\nFaraday dönmesini İÇERMEZ; bu öngörülemez\nve durumu kötüleştirebilir ya da iyileştirebilir.",
             "MNR - en büyük karşılıklı olmama (WSJT-X'teki gibi).\nOlumsuz Faraday dönmesiyle yolun bir yönü\ndiğerinden bu değere kadar kötü olabilir: -20·log|cos 2·Dpol|.",
-            "Tsky - seçilen frekansta Ay'ın arkasındaki gökyüzü sıcaklığı (kelvin).\n144 MHz'de ekliptik boyunca WSJT-X tablosu, 2,6 spektral indeksle ölçeklenmiş.\nYüksek değerler = Ay Samanyolu'nun önünde (galaktik merkez, Yay): daha çok gürültü.",
+            "Tsky - seçilen frekansta Ay'ın arkasındaki gökyüzü sıcaklığı (kelvin).\nEkliptik boyunca Haslam (1982) 408 MHz haritasından, 2,6 spektral indeksle ölçeklenmiş.\nYüksek değerler = Ay Samanyolu'nun önünde (galaktik merkez, Yay): daha çok gürültü.",
             "Dgrd - ideal koşullara göre bozulma (WSJT-X formülü).\nAy uzaklığının etkisini (40·log d, yerberiye göre)\nve gökyüzü gürültüsünü (Tsky + 80 K alıcı, soğuk gökyüzüne göre) toplar.\n0 dB = ideal; daha negatif değerler = daha kötü. Polarizasyon dahil değildir.",
             "DX'in Dgrd'si, sizinki gibi ama onun konumundan hesaplanır.",
             "Siz ile Ay arasındaki tek yönlü Doppler (Hz), çalışma frekansında.\nAy yaklaşırken (yükselirken) pozitif, uzaklaşırken negatiftir.",
@@ -34316,7 +34357,7 @@ namespace LunaCalc
             "TT - UT farkı (ΔT)",
             "F. Espenak ve J. Meeus'un (NASA) polinom yaklaşımları.",
             "Ekliptik boyunca Tsky, Dgrd, uzaysal polarizasyon kayması (Dpol), MNR",
-            "Joe Taylor K1JT ve WSJT Development Group'un WSJT-X'i, lib/astro.f90 dosyası (GNU GPL v3 lisansı): 144 MHz'de gökyüzü sıcaklığı tablosu, bozulma formülü, polarizasyon açısı ve en büyük karşılıklı olmama, C# ile yeniden yazıldı.",
+            "C. G. T. Haslam ve ark. 408 MHz gökyüzü haritası, A&AS 47, 1 (1982): ekliptik boyunca Tsky tablosu (15° hüzme, spektral indeks 2,6); galaksi dışı arka plan Lawson ve ark. (1987); paralaktik açı Meeus bölüm 14. Dgrd ve MNR yayımlanmış formüllerden; değerler WSJT-X ile karşılaştırılabilir.",
             "Doppler ve CFOM yöntemi",
             "Doppler, Ay'ın topo-merkezli radyal hızından hesaplanır; CFOM düzeni (Ay'da Sabit Frekans) WSJT-X Doppler izleme modlarındaki gibidir.",
             "0,065 (Evans & Hagfors 1966) ay yansıtıcılığı ve 1737,4 km Ay yarıçapıyla radar denklemi (EME literatürünün standart değerleri).",
@@ -35403,7 +35444,7 @@ namespace LunaCalc
             "Alıcı gürültüsü:",
             "yalnızca Ay'ın merkezi",
             "anten hüzmesi üzerinden ortalama ({0}°)",
-            "Gökyüzü gürültüsü yalnızca Ay'ın bulunduğu noktada (ekliptik boyunca tablo, WSJT-X gibi).",
+            "Gökyüzü gürültüsü yalnızca Ay'ın bulunduğu noktada (Haslam haritasından ekliptik boyunca tablo).",
             "Gökyüzü gürültüsü tüm anten hüzmesi üzerinden ortalanır; hüzme genişliği EME bütçesinde ayarlanan kazançtan hesaplanır.",
             "Gökyüzü:",
             "Dgrd'sinin nasıl oluştuğunu ve diğer bantlardaki değerleri görmek için grafikte bir güne tıkla.",
@@ -35989,6 +36030,7 @@ namespace LunaCalc
             "En iyi anda S/N: ben → DX {0} dB · DX → ben {1} dB",
             "Bu gün ortak penceresi olan istasyon yok",
             "1.9.14 - macOS: «libX11.dylib» bulunamadığı için YAEC açılmıyordu (XQuartz ile Mono 6.12, Apple Silicon'da da): başlatıcı artık Mono'ya XQuartz kitaplıklarının yerini (/opt/X11/lib) söylüyor ve Mono programını doğrudan başlatıyor; XQuartz eksikse bir ileti bunu bildiriyor.",
+            "1.9.15 - Ekliptik boyunca Tsky artık WSJT-X tablosu yerine 15° hüzme üzerinden ortalanan Haslam (1982) 408 MHz haritasından ve Lawson (1987) galaksi dışı arka planından gelir; Dgrd en küçük yerberi (356 400 km) ve ekliptikteki en soğuk gökyüzüne göre hesaplanır: WSJT-X'ten ortalama fark yaklaşık 0,2 dB, galaksi merkezi yakınında en fazla yaklaşık 1 dB; polarizasyon açısı Meeus'un paralaktik açısından (aynı değerler). YAEC artık WSJT-X kodu içermiyor.",
         };
 
     }
@@ -36031,7 +36073,7 @@ namespace LunaCalc
             "Dpol - ruimtelijke polarisatie-offset (van -90° tot +90°).\nDit is de hoek waarover de horizontale vlakken van de twee stations,\ngezien vanaf de Maan, gedraaid lijken (verschil van de parallactische hoeken).\nHet betreft lineaire polarisatie: bij 0° vallen de polarisaties samen, bij ±90° staan ze gekruist.",
             "Verlies door alleen Dpol met lineaire antennes, beide horizontaal: -20·log|cos Dpol|.\nDe Faraday-rotatie is NIET inbegrepen; die is niet voorspelbaar\nen kan de situatie verslechteren of verbeteren.",
             "MNR - maximale niet-reciprociteit (zoals in WSJT-X).\nBij ongunstige Faraday-rotatie kan één richting van de verbinding\ntot deze waarde slechter zijn dan de andere: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatuur van de hemel achter de Maan op de gekozen frequentie (kelvin).\nWSJT-X-tabel op 144 MHz langs de ecliptica, geschaald met spectrale index 2,6.\nHoge waarden = Maan vóór de Melkweg (galactisch centrum, Boogschutter): meer ruis.",
+            "Tsky - temperatuur van de hemel achter de Maan op de gekozen frequentie (kelvin).\nUit de 408 MHz-kaart van Haslam (1982) langs de ecliptica, geschaald met spectrale index 2,6.\nHoge waarden = Maan vóór de Melkweg (galactisch centrum, Boogschutter): meer ruis.",
             "Dgrd - degradatie ten opzichte van ideale omstandigheden (WSJT-X-formule).\nTelt het effect op van de maanafstand (40·log d, betrokken op het perigeum)\nen van de hemelruis (Tsky + 80 K ontvanger, ten opzichte van koude hemel).\n0 dB = ideaal; negatievere waarden = slechter. Polarisatie niet inbegrepen.",
             "Dgrd van de DX, berekend zoals de jouwe maar vanaf zijn positie.",
             "Enkele-reis-doppler tussen jou en de Maan (Hz) op de werkfrequentie.\nPositief als de Maan nadert (stijgend), negatief als ze zich verwijdert.",
@@ -36311,7 +36353,7 @@ namespace LunaCalc
             "Verschil TT - UT (ΔT)",
             "Polynoombenaderingen van F. Espenak en J. Meeus (NASA).",
             "Tsky langs de ecliptica, Dgrd, ruimtelijke polarisatie-offset (Dpol), MNR",
-            "WSJT-X van Joe Taylor K1JT en de WSJT Development Group, bestand lib/astro.f90 (licentie GNU GPL v3): tabel van de hemeltemperatuur op 144 MHz, formule van de degradatie, polarisatiehoek en maximale niet-reciprociteit, herschreven in C#.",
+            "Hemelkaart op 408 MHz van C. G. T. Haslam et al., A&AS 47, 1 (1982): Tsky-tabel langs de ecliptica (bundel van 15°, spectrale index 2,6); extragalactische achtergrond volgens Lawson et al. (1987); parallactische hoek volgens Meeus hfst. 14. Dgrd en MNR uit de gepubliceerde formules; de waarden zijn vergelijkbaar met die van WSJT-X.",
             "Doppler en CFOM-methode",
             "Doppler berekend uit de topocentrische radiale snelheid van de Maan; CFOM-schema (Constant Frequency On the Moon) zoals in de Doppler-trackingmodi van WSJT-X.",
             "Radarvergelijking met maanreflectiviteit 0,065 (Evans & Hagfors 1966) en maanstraal 1737,4 km (standaardwaarden uit de EME-literatuur).",
@@ -37398,7 +37440,7 @@ namespace LunaCalc
             "Ontvangerruis:",
             "alleen het midden van de Maan",
             "gemiddeld over de antennebundel ({0}°)",
-            "De hemelruis alleen op het punt waar de Maan staat (tabel langs de ecliptica, zoals WSJT-X).",
+            "De hemelruis alleen op het punt waar de Maan staat (tabel langs de ecliptica uit de Haslam-kaart).",
             "De hemelruis gemiddeld over de hele antennebundel, met de breedte afgeleid uit de winst die in het EME-budget is ingesteld.",
             "Hemel:",
             "Klik op een dag in de grafiek om te zien hoe de Dgrd ervan ontstaat en wat de waarden op de andere banden zijn.",
@@ -37984,6 +38026,7 @@ namespace LunaCalc
             "S/R op het beste moment: ik → DX {0} dB · DX → ik {1} dB",
             "Geen station met gemeenschappelijke vensters op deze dag",
             "1.9.14 - macOS: YAEC startte niet omdat «libX11.dylib» niet werd gevonden (Mono 6.12 met XQuartz, ook op Apple Silicon): de starter vertelt Mono nu waar de XQuartz-bibliotheken staan (/opt/X11/lib) en start het Mono-programma direct; is XQuartz onvolledig, dan meldt een bericht dat.",
+            "1.9.15 - Tsky langs de ecliptica komt nu uit de 408 MHz-kaart van Haslam (1982), gemiddeld over een bundel van 15°, met de extragalactische achtergrond van Lawson (1987), in plaats van de WSJT-X-tabel; Dgrd is betrokken op het kleinste perigeum (356 400 km) en de koudste hemel op de ecliptica: gemiddeld verschil met WSJT-X ongeveer 0,2 dB, hooguit ongeveer 1 dB bij het galactisch centrum; polarisatiehoek uit de parallactische hoek van Meeus (zelfde waarden). YAEC bevat geen WSJT-X-code meer.",
         };
 
     }
@@ -38026,7 +38069,7 @@ namespace LunaCalc
             "Dpol – ruumilise polarisatsiooni nihe (vahemikus -90° kuni +90°).\nSee on nurk, mille võrra paistavad Kuult vaadates pööratuna kahe jaama\nhorisontaaltasandid (parallaktiliste nurkade vahe).\nPuudutab lineaarset polarisatsiooni: 0° juures polarisatsioonid ühtivad, ±90° juures on need ristis.",
             "Ainult Dpol-ist tingitud kadu, kui mõlemad lineaarsed antennid on horisontaalsed: -20·log|cos Dpol|.\nEI sisalda Faraday pööret, mis ei ole ennustatav\nja võib olukorda halvendada või parandada.",
             "MNR – maksimaalne mittevastastikusus (nagu WSJT-X-is).\nEbasoodsa Faraday pöörde korral võib side üks suund\nolla teisest halvem kuni selle väärtuseni: -20·log|cos 2·Dpol|.",
-            "Tsky – taeva temperatuur Kuu taga valitud sagedusel (kelvinites).\nWSJT-X-i tabel 144 MHz jaoks piki ekliptikat, skaleeritud spektraalindeksiga 2,6.\nSuured väärtused = Kuu on Linnutee ees (galaktika kese, Ambur): rohkem müra.",
+            "Tsky – taeva temperatuur Kuu taga valitud sagedusel (kelvinites).\nHaslami (1982) 408 MHz kaardilt piki ekliptikat, skaleeritud spektraalindeksiga 2,6.\nSuured väärtused = Kuu on Linnutee ees (galaktika kese, Ambur): rohkem müra.",
             "Dgrd – halvenemine võrreldes ideaalsete tingimustega (WSJT-X-i valem).\nLiidab Kuu kauguse mõju (40·log d, perigee suhtes)\nja taevamüra mõju (Tsky + 80 K vastuvõtja, külma taeva suhtes).\n0 dB = ideaalne; negatiivsemad väärtused = halvem. Polarisatsiooni ei sisalda.",
             "DX-i Dgrd, arvutatud nagu sinu oma, kuid tema asukohast.",
             "Ühesuunaline Doppler sinu ja Kuu vahel (Hz) töösagedusel.\nPositiivne, kui Kuu läheneb (tõuseb), negatiivne, kui eemaldub.",
@@ -38306,7 +38349,7 @@ namespace LunaCalc
             "TT - UT vahe (ΔT)",
             "F. Espenaki ja J. Meeusi polünoomlähendused (NASA).",
             "Tsky piki ekliptikat, Dgrd, ruumilise polarisatsiooni nihe (Dpol), MNR",
-            "Joe Taylori K1JT ja WSJT Development Groupi WSJT-X, fail lib/astro.f90 (litsents GNU GPL v3): taeva temperatuuri tabel 144 MHz jaoks, halvenemise valem, polarisatsiooninurk ja maksimaalne mittevastastikusus, ümber kirjutatud C#-s.",
+            "C. G. T. Haslami jt 408 MHz taevakaart, A&AS 47, 1 (1982): Tsky tabel piki ekliptikat (15° kiir, spektraalindeks 2,6); galaktikaväline taust Lawsoni jt (1987) järgi; parallaktiline nurk Meeusi ptk 14 järgi. Dgrd ja MNR avaldatud valemitest; väärtusi saab võrrelda WSJT-X-iga.",
             "Doppler ja CFOM-meetod",
             "Doppler arvutatakse Kuu topotsentrilisest radiaalkiirusest; CFOM-skeem (Constant Frequency On the Moon) nagu WSJT-X-i Doppler tracking režiimides.",
             "Radarivõrrand Kuu peegeldusteguriga 0,065 (Evans & Hagfors 1966) ja Kuu raadiusega 1737,4 km (EME-kirjanduse standardväärtused).",
@@ -39393,7 +39436,7 @@ namespace LunaCalc
             "Vastuvõtja müra:",
             "ainult Kuu keskpunkt",
             "antenni kiire ulatuses keskmistatud ({0}°)",
-            "Taevamüra ainult selles punktis, kus Kuu asub (tabel piki ekliptikat, nagu WSJT-X).",
+            "Taevamüra ainult selles punktis, kus Kuu asub (tabel piki ekliptikat Haslami kaardilt).",
             "Taevamüra keskmistatud kogu antenni kiire ulatuses; kiire laius tuletatakse EME eelarves määratud võimendusest.",
             "Taevas:",
             "Klõpsa graafikul mõnel päeval, et näha, kuidas selle Dgrd kujuneb, ja väärtusi teistel ribadel.",
@@ -39979,6 +40022,7 @@ namespace LunaCalc
             "S/N parimal hetkel: mina → DX {0} dB · DX → mina {1} dB",
             "Sel päeval pole ühegi jaamaga ühist akent",
             "1.9.14 - macOS: YAEC ei käivitunud, sest «libX11.dylib» ei leitud (Mono 6.12 koos XQuartziga, ka Apple Siliconil): käivitaja ütleb nüüd Monole, kus on XQuartzi teegid (/opt/X11/lib), ja käivitab Mono programmi otse; kui XQuartz on puudulik, annab sellest teada teade.",
+            "1.9.15 - Tsky piki ekliptikat tuleb nüüd WSJT-X-i tabeli asemel Haslami (1982) 408 MHz kaardilt, keskmistatud 15° kiirele, koos Lawsoni (1987) galaktikavälise taustaga; Dgrd on seotud väikseima perigeega (356 400 km) ja ekliptika kõige külmema taevaga: keskmine erinevus WSJT-X-ist umbes 0,2 dB, galaktika keskme lähedal kõige rohkem umbes 1 dB; polarisatsiooninurk Meeusi parallaktilisest nurgast (samad väärtused). YAEC ei sisalda enam WSJT-X-i koodi.",
         };
 
     }
@@ -40021,7 +40065,7 @@ namespace LunaCalc
             "Dpol – telpiskās polarizācijas nobīde (no -90° līdz +90°).\nTas ir leņķis, par kādu, skatoties no Mēness, šķiet pagrieztas\nabu staciju horizontālās plaknes (paralaktisko leņķu starpība).\nAttiecas uz lineāro polarizāciju: pie 0° polarizācijas sakrīt, pie ±90° tās ir krustotas.",
             "Zudumi tikai Dpol dēļ, ja abas lineārās antenas ir horizontālas: -20·log|cos Dpol|.\nNEIETVER Faradeja rotāciju, kas nav paredzama\nun var situāciju pasliktināt vai uzlabot.",
             "MNR – maksimālā nesavstarpība (kā WSJT-X).\nNelabvēlīgas Faradeja rotācijas gadījumā viens sakara virziens\nvar būt sliktāks par otru līdz šai vērtībai: -20·log|cos 2·Dpol|.",
-            "Tsky – debess temperatūra aiz Mēness izvēlētajā frekvencē (kelvini).\nWSJT-X tabula 144 MHz gar ekliptiku, mērogota ar spektrālo indeksu 2,6.\nAugstas vērtības = Mēness ir Piena Ceļa priekšā (galaktikas centrs, Strēlnieks): vairāk trokšņu.",
+            "Tsky – debess temperatūra aiz Mēness izvēlētajā frekvencē (kelvini).\nNo Haslam (1982) 408 MHz kartes gar ekliptiku, mērogota ar spektrālo indeksu 2,6.\nAugstas vērtības = Mēness ir Piena Ceļa priekšā (galaktikas centrs, Strēlnieks): vairāk trokšņu.",
             "Dgrd – pasliktinājums salīdzinājumā ar ideāliem apstākļiem (WSJT-X formula).\nSummē Mēness attāluma ietekmi (40·log d attiecībā pret perigeju)\nun debess trokšņa ietekmi (Tsky + 80 K uztvērēja, attiecībā pret auksto debesi).\n0 dB = ideāli; negatīvākas vērtības = sliktāk. Neietver polarizāciju.",
             "DX Dgrd, aprēķināts tāpat kā jūsējais, bet no tā atrašanās vietas.",
             "Vienvirziena Doplera nobīde starp jums un Mēnesi (Hz) darba frekvencē.\nPozitīva, kad Mēness tuvojas (kāpj), negatīva, kad attālinās.",
@@ -40301,7 +40345,7 @@ namespace LunaCalc
             "Starpība TT - UT (ΔT)",
             "F. Espenak un J. Meeus (NASA) polinomiālās aproksimācijas.",
             "Tsky gar ekliptiku, Dgrd, telpiskās polarizācijas nobīde (Dpol), MNR",
-            "Joe Taylor K1JT un WSJT Development Group WSJT-X, fails lib/astro.f90 (licence GNU GPL v3): debess temperatūras tabula 144 MHz, pasliktinājuma formula, polarizācijas leņķis un maksimālā nesavstarpība, pārrakstīti C# valodā.",
+            "C. G. T. Haslam u. c. debess karte 408 MHz, A&AS 47, 1 (1982): Tsky tabula gar ekliptiku (15° kūlis, spektrālais indekss 2,6); ārpusgalaktikas fons pēc Lawson u. c. (1987); paralaktiskais leņķis pēc Meeus 14. nod. Dgrd un MNR pēc publicētajām formulām; vērtības var salīdzināt ar WSJT-X.",
             "Doplera nobīde un CFOM metode",
             "Doplera nobīde aprēķināta no Mēness topocentriskā radiālā ātruma; CFOM (Constant Frequency On the Moon) shēma kā WSJT-X Doplera sekošanas režīmos.",
             "Radara vienādojums ar Mēness atstarošanas koeficientu 0,065 (Evans & Hagfors 1966) un Mēness rādiusu 1737,4 km (EME literatūras standarta vērtības).",
@@ -41388,7 +41432,7 @@ namespace LunaCalc
             "Uztvērēja troksnis:",
             "tikai Mēness centrs",
             "vidējots pa antenas kūli ({0}°)",
-            "Debess troksnis tikai tajā punktā, kur atrodas Mēness (tabula gar ekliptiku, kā WSJT-X).",
+            "Debess troksnis tikai tajā punktā, kur atrodas Mēness (tabula gar ekliptiku no Haslam kartes).",
             "Debess troksnis, vidējots pa visu antenas kūli; kūļa platums iegūts no EME budžetā iestatītā pastiprinājuma.",
             "Debess:",
             "Noklikšķini uz dienas grafikā, lai redzētu, kā veidojas tās Dgrd, un vērtības citās joslās.",
@@ -41974,6 +42018,7 @@ namespace LunaCalc
             "S/N labākajā brīdī: es → DX {0} dB · DX → es {1} dB",
             "Šajā dienā nav stacijas ar kopīgiem logiem",
             "1.9.14 - macOS: YAEC nestartēja, jo netika atrasta «libX11.dylib» (Mono 6.12 ar XQuartz, arī Apple Silicon): palaidējs tagad norāda Mono, kur atrodas XQuartz bibliotēkas (/opt/X11/lib), un palaiž Mono programmu tieši; ja XQuartz ir nepilnīgs, par to ziņo paziņojums.",
+            "1.9.15 - Tsky gar ekliptiku tagad iegūst no Haslam (1982) 408 MHz kartes, vidējotas pa 15° kūli, ar Lawson (1987) ārpusgalaktikas fonu, nevis no WSJT-X tabulas; Dgrd attiecas pret mazāko perigeju (356 400 km) un aukstākajām debesīm uz ekliptikas: vidējā atšķirība no WSJT-X ap 0,2 dB, galaktikas centra tuvumā ne vairāk kā ap 1 dB; polarizācijas leņķis no Meeus paralaktiskā leņķa (vienādas vērtības). YAEC vairs nesatur WSJT-X kodu.",
         };
 
     }
@@ -42016,7 +42061,7 @@ namespace LunaCalc
             "Dpol – erdvinės poliarizacijos poslinkis (nuo -90° iki +90°).\nTai kampas, kuriuo, žiūrint iš Mėnulio, atrodo pasuktos\nabiejų stočių horizontalios plokštumos (paralaktinių kampų skirtumas).\nTaikoma tiesinei poliarizacijai: ties 0° poliarizacijos sutampa, ties ±90° jos sukryžiuotos.",
             "Nuostoliai vien dėl Dpol, kai abi tiesinės antenos horizontalios: -20·log|cos Dpol|.\nNEĮSKAIČIUOTAS Faradėjaus sukimasis, kurio negalima numatyti\nir kuris gali situaciją pabloginti arba pagerinti.",
             "MNR – didžiausias nesimetriškumas (kaip WSJT-X).\nEsant nepalankiam Faradėjaus sukimuisi, viena ryšio kryptis\ngali būti blogesnė už kitą iki šios vertės: -20·log|cos 2·Dpol|.",
-            "Tsky – dangaus už Mėnulio temperatūra pasirinktu dažniu (kelvinais).\nWSJT-X lentelė 144 MHz dažniui išilgai ekliptikos, perskaičiuota su spektriniu indeksu 2,6.\nDidelės vertės = Mėnulis priešais Paukščių Taką (Galaktikos centras, Šaulys): daugiau triukšmo.",
+            "Tsky – dangaus už Mėnulio temperatūra pasirinktu dažniu (kelvinais).\nIš Haslam (1982) 408 MHz žemėlapio išilgai ekliptikos, perskaičiuota su spektriniu indeksu 2,6.\nDidelės vertės = Mėnulis priešais Paukščių Taką (Galaktikos centras, Šaulys): daugiau triukšmo.",
             "Dgrd – pablogėjimas, palyginti su idealiomis sąlygomis (WSJT-X formulė).\nSudeda Mėnulio atstumo įtaką (40·log d, perigėjaus atžvilgiu)\nir dangaus triukšmo įtaką (Tsky + 80 K imtuvo, palyginti su šaltu dangumi).\n0 dB = idealu; neigiamesnės vertės = blogiau. Poliarizacija neįskaičiuota.",
             "DX Dgrd, apskaičiuotas kaip jūsų, bet iš jo padėties.",
             "Vienos krypties Doplerio poslinkis tarp jūsų ir Mėnulio (Hz) darbo dažniu.\nTeigiamas, kai Mėnulis artėja (kyla), neigiamas, kai tolsta.",
@@ -42296,7 +42341,7 @@ namespace LunaCalc
             "Skirtumas TT - UT (ΔT)",
             "F. Espenako ir J. Meeus (NASA) polinominės aproksimacijos.",
             "Tsky išilgai ekliptikos, Dgrd, erdvinės poliarizacijos poslinkis (Dpol), MNR",
-            "Joe Taylor K1JT ir WSJT Development Group WSJT-X, failas lib/astro.f90 (GNU GPL v3 licencija): dangaus temperatūros lentelė 144 MHz dažniui, pablogėjimo formulė, poliarizacijos kampas ir didžiausias nesimetriškumas, perrašyti C# kalba.",
+            "C. G. T. Haslam ir kt. 408 MHz dangaus žemėlapis, A&AS 47, 1 (1982): Tsky lentelė išilgai ekliptikos (15° pluoštas, spektrinis indeksas 2,6); užgalaktinis fonas pagal Lawson ir kt. (1987); paralaktinis kampas pagal Meeus 14 sk. Dgrd ir MNR pagal paskelbtas formules; vertes galima palyginti su WSJT-X.",
             "Doppler ir CFOM metodas",
             "Doplerio poslinkis apskaičiuojamas pagal topocentrinį Mėnulio radialinį greitį; CFOM (Constant Frequency On the Moon) schema – kaip WSJT-X Doppler tracking režimuose.",
             "Radaro lygtis su Mėnulio atspindžio koeficientu 0,065 (Evans & Hagfors 1966) ir Mėnulio spinduliu 1737,4 km (standartinės EME literatūros vertės).",
@@ -43383,7 +43428,7 @@ namespace LunaCalc
             "Imtuvo triukšmas:",
             "tik Mėnulio centras",
             "suvidurkinta per antenos pluoštą ({0}°)",
-            "Dangaus triukšmas tik tame taške, kuriame yra Mėnulis (lentelė išilgai ekliptikos, kaip WSJT-X).",
+            "Dangaus triukšmas tik tame taške, kuriame yra Mėnulis (lentelė išilgai ekliptikos iš Haslam žemėlapio).",
             "Dangaus triukšmas, suvidurkintas per visą antenos pluoštą; plotis gaunamas iš EME biudžete nustatyto stiprinimo.",
             "Dangus:",
             "Spustelėk dieną grafike, kad pamatytum, kaip susidaro jos Dgrd, ir reikšmes kitose juostose.",
@@ -43969,6 +44014,7 @@ namespace LunaCalc
             "S/N geriausiu momentu: aš → DX {0} dB · DX → aš {1} dB",
             "Šią dieną nėra stočių su bendrais langais",
             "1.9.14 - macOS: YAEC nepasileisdavo, nes nerasta «libX11.dylib» (Mono 6.12 su XQuartz, taip pat Apple Silicon): paleidiklis dabar nurodo Mono, kur yra XQuartz bibliotekos (/opt/X11/lib), ir paleidžia Mono programą tiesiogiai; jei XQuartz nepilnas, apie tai praneša pranešimas.",
+            "1.9.15 - Tsky išilgai ekliptikos dabar imama iš Haslam (1982) 408 MHz žemėlapio, suvidurkinto per 15° pluoštą, su Lawson (1987) užgalaktiniu fonu, vietoj WSJT-X lentelės; Dgrd skaičiuojama mažiausio perigėjaus (356 400 km) ir šalčiausio ekliptikos dangaus atžvilgiu: vidutinis skirtumas nuo WSJT-X apie 0,2 dB, prie galaktikos centro ne daugiau kaip apie 1 dB; poliarizacijos kampas iš Meeus paralaktinio kampo (vertės tos pačios). YAEC nebeturi WSJT-X kodo.",
         };
 
     }
@@ -44011,7 +44057,7 @@ namespace LunaCalc
             "Dpol - rumslig polarisationsförskjutning (från -90° till +90°).\nDet är vinkeln med vilken de två stationernas horisontalplan, sedda från Månen,\nverkar vridna (skillnaden mellan de parallaktiska vinklarna).\nDet gäller linjär polarisation: vid 0° sammanfaller polarisationerna, vid ±90° är de korsade.",
             "Förlust enbart p.g.a. Dpol med linjära antenner, båda horisontella: -20·log|cos Dpol|.\nInkluderar INTE Faradayrotationen, som inte går att förutsäga\noch kan försämra eller förbättra läget.",
             "MNR - maximal icke-reciprocitet (som i WSJT-X).\nMed ogynnsam Faradayrotation kan den ena riktningen av förbindelsen\nbli sämre än den andra med upp till detta värde: -20·log|cos 2·Dpol|.",
-            "Tsky - himmelstemperaturen bakom Månen på vald frekvens (kelvin).\nWSJT-X-tabell på 144 MHz längs ekliptikan, skalad med spektralindex 2,6.\nHöga värden = Månen framför Vintergatan (galaxens centrum, Skytten): mer brus.",
+            "Tsky - himmelstemperaturen bakom Månen på vald frekvens (kelvin).\nFrån Haslams (1982) karta på 408 MHz längs ekliptikan, skalad med spektralindex 2,6.\nHöga värden = Månen framför Vintergatan (galaxens centrum, Skytten): mer brus.",
             "Dgrd - degradering jämfört med ideala förhållanden (WSJT-X-formel).\nSummerar effekten av Månens avstånd (40·log d, relativt perigeum)\noch himmelsbruset (Tsky + 80 K mottagare, jämfört med kall himmel).\n0 dB = idealt; mer negativa värden = sämre. Polarisationen ingår inte.",
             "DX-stationens Dgrd, beräknad som din men från dess position.",
             "Enkelriktad Doppler mellan dig och Månen (Hz) på arbetsfrekvensen.\nPositiv när Månen närmar sig (stigande), negativ när den avlägsnar sig.",
@@ -44291,7 +44337,7 @@ namespace LunaCalc
             "Skillnaden TT - UT (ΔT)",
             "Polynomapproximationer av F. Espenak och J. Meeus (NASA).",
             "Tsky längs ekliptikan, Dgrd, rumslig polarisationsförskjutning (Dpol), MNR",
-            "WSJT-X av Joe Taylor K1JT och WSJT Development Group, filen lib/astro.f90 (licens GNU GPL v3): tabell över himmelstemperaturen på 144 MHz, formeln för degraderingen, polarisationsvinkeln och maximal icke-reciprocitet, omskrivna i C#.",
+            "Himmelskarta på 408 MHz av C. G. T. Haslam m.fl., A&AS 47, 1 (1982): Tsky-tabell längs ekliptikan (15° lob, spektralindex 2,6); extragalaktisk bakgrund enligt Lawson m.fl. (1987); parallaktisk vinkel enligt Meeus kap. 14. Dgrd och MNR från de publicerade formlerna; värdena kan jämföras med WSJT-X.",
             "Doppler och CFOM-metoden",
             "Doppler beräknad från Månens topocentriska radialhastighet; CFOM-schema (Constant Frequency On the Moon) som i WSJT-X:s lägen för Doppler tracking.",
             "Radarekvationen med Månens reflektivitet 0,065 (Evans & Hagfors 1966) och Månens radie 1737,4 km (standardvärden i EME-litteraturen).",
@@ -45378,7 +45424,7 @@ namespace LunaCalc
             "Mottagarbrus:",
             "bara Månens centrum",
             "medelvärde över antennloben ({0}°)",
-            "Himmelsbruset bara i den punkt där Månen står (tabell längs ekliptikan, som WSJT-X).",
+            "Himmelsbruset bara i den punkt där Månen står (tabell längs ekliptikan från Haslams karta).",
             "Himmelsbruset som medelvärde över hela antennloben, med bredden härledd från förstärkningen i EME-budget.",
             "Himmel:",
             "Klicka på en dag i diagrammet för att se hur dess Dgrd uppstår och värdena på de andra banden.",
@@ -45964,6 +46010,7 @@ namespace LunaCalc
             "S/N i bästa ögonblicket: jag → DX {0} dB · DX → jag {1} dB",
             "Ingen station med gemensamma fönster den här dagen",
             "1.9.14 - macOS: YAEC startade inte eftersom «libX11.dylib» inte hittades (Mono 6.12 med XQuartz, även på Apple Silicon): startprogrammet talar nu om för Mono var XQuartz-biblioteken finns (/opt/X11/lib) och startar Mono-programmet direkt; om XQuartz är ofullständigt säger ett meddelande det.",
+            "1.9.15 - Tsky längs ekliptikan kommer nu från Haslams (1982) karta på 408 MHz, medelvärdesbildad över en lob på 15°, med Lawsons (1987) extragalaktiska bakgrund, i stället för WSJT-X-tabellen; Dgrd räknas mot minsta perigeum (356 400 km) och den kallaste himlen på ekliptikan: genomsnittlig skillnad mot WSJT-X cirka 0,2 dB, högst cirka 1 dB nära galaxens centrum; polarisationsvinkel från Meeus parallaktiska vinkel (samma värden). YAEC innehåller inte längre någon WSJT-X-kod.",
         };
 
     }
@@ -46006,7 +46053,7 @@ namespace LunaCalc
             "Dpol - romlig polarisasjonsforskyvning (fra -90° til +90°).\nDet er vinkelen som de horisontale planene til de to stasjonene\nser ut til å være dreid, sett fra Månen (forskjellen mellom de parallaktiske vinklene).\nGjelder lineær polarisasjon: ved 0° faller polarisasjonene sammen, ved ±90° er de kryssede.",
             "Tap som skyldes bare Dpol med lineære antenner, begge horisontale: -20·log|cos Dpol|.\nInkluderer IKKE Faraday-rotasjon, som ikke kan forutsies\nog kan gjøre situasjonen verre eller bedre.",
             "MNR - maksimal ikke-resiprositet (som i WSJT-X).\nMed ugunstig Faraday-rotasjon kan den ene retningen av forbindelsen\nbli dårligere enn den andre med opptil denne verdien: -20·log|cos 2·Dpol|.",
-            "Tsky - himmeltemperaturen bak Månen på valgt frekvens (kelvin).\nWSJT-X-tabell på 144 MHz langs ekliptikken, skalert med spektralindeks 2,6.\nHøye verdier = Månen foran Melkeveien (det galaktiske sentrum, Skytten): mer støy.",
+            "Tsky - himmeltemperaturen bak Månen på valgt frekvens (kelvin).\nFra Haslams (1982) kart på 408 MHz langs ekliptikken, skalert med spektralindeks 2,6.\nHøye verdier = Månen foran Melkeveien (det galaktiske sentrum, Skytten): mer støy.",
             "Dgrd - degradering i forhold til ideelle forhold (WSJT-X-formel).\nSummerer virkningen av Månens avstand (40·log d, referert til perigeum)\nog himmelstøyen (Tsky + 80 K for mottakeren, i forhold til kald himmel).\n0 dB = ideelt; mer negative verdier = verre. Inkluderer ikke polarisasjonen.",
             "DX-stasjonens Dgrd, beregnet som din, men fra dens posisjon.",
             "Enveis Doppler mellom deg og Månen (Hz) på arbeidsfrekvensen.\nPositiv når Månen nærmer seg (stigende), negativ når den fjerner seg.",
@@ -46286,7 +46333,7 @@ namespace LunaCalc
             "Forskjell TT - UT (ΔT)",
             "Polynomtilnærminger av F. Espenak og J. Meeus (NASA).",
             "Tsky langs ekliptikken, Dgrd, romlig polarisasjonsforskyvning (Dpol), MNR",
-            "WSJT-X av Joe Taylor K1JT og WSJT Development Group, filen lib/astro.f90 (lisens GNU GPL v3): tabell over himmeltemperaturen på 144 MHz, degraderingsformelen, polarisasjonsvinkel og maksimal ikke-resiprositet, skrevet om i C#.",
+            "Himmelkart på 408 MHz av C. G. T. Haslam m.fl., A&AS 47, 1 (1982): Tsky-tabell langs ekliptikken (15° lobe, spektralindeks 2,6); ekstragalaktisk bakgrunn etter Lawson m.fl. (1987); parallaktisk vinkel etter Meeus kap. 14. Dgrd og MNR fra de publiserte formlene; verdiene kan sammenlignes med WSJT-X.",
             "Doppler og CFOM-metoden",
             "Doppler beregnet fra Månens topsentriske radialhastighet; CFOM-skjema (Constant Frequency On the Moon) som i Doppler tracking-modusene i WSJT-X.",
             "Radarligningen med månerefleksjonsevne 0,065 (Evans & Hagfors 1966) og måneradius 1737,4 km (standardverdier i EME-litteraturen).",
@@ -47373,7 +47420,7 @@ namespace LunaCalc
             "Mottakerstøy:",
             "bare Månens sentrum",
             "middelverdi over antennens lobe ({0}°)",
-            "Himmelstøyen bare i punktet der Månen står (tabell langs ekliptikken, som WSJT-X).",
+            "Himmelstøyen bare i punktet der Månen står (tabell langs ekliptikken fra Haslams kart).",
             "Himmelstøyen som middelverdi over hele antennens lobe, med bredden utledet fra forsterkningen satt i EME-budsjett.",
             "Himmel:",
             "Klikk på en dag i grafen for å se hvordan dens Dgrd oppstår, og verdiene på de andre båndene.",
@@ -47959,6 +48006,7 @@ namespace LunaCalc
             "S/N i beste øyeblikk: jeg → DX {0} dB · DX → jeg {1} dB",
             "Ingen stasjon med felles vinduer denne dagen",
             "1.9.14 - macOS: YAEC startet ikke fordi «libX11.dylib» ikke ble funnet (Mono 6.12 med XQuartz, også på Apple Silicon): oppstarteren forteller nå Mono hvor XQuartz-bibliotekene ligger (/opt/X11/lib) og starter Mono-programmet direkte; er XQuartz ufullstendig, sier en melding fra.",
+            "1.9.15 - Tsky langs ekliptikken kommer nå fra Haslams (1982) kart på 408 MHz, midlet over en lobe på 15°, med Lawsons (1987) ekstragalaktiske bakgrunn, i stedet for WSJT-X-tabellen; Dgrd regnes mot minste perigeum (356 400 km) og den kaldeste himmelen på ekliptikken: gjennomsnittlig forskjell fra WSJT-X omkring 0,2 dB, høyst omkring 1 dB nær det galaktiske sentrum; polarisasjonsvinkel fra Meeus' parallaktiske vinkel (samme verdier). YAEC inneholder ikke lenger WSJT-X-kode.",
         };
 
     }
@@ -48001,7 +48049,7 @@ namespace LunaCalc
             "Dpol - rúmfræðileg skautunarskekkja (frá -90° til +90°).\nÞetta er hornið sem láréttir fletir stöðvanna tveggja virðast snúnir um,\nséð frá tunglinu (mismunur sýndarhornanna).\nÁ við línulega skautun: við 0° fara skautanirnar saman, við ±90° eru þær krossaðar.",
             "Tap vegna Dpol eingöngu með línuleg loftnet, bæði lárétt: -20·log|cos Dpol|.\nInniheldur EKKI Faraday-snúning, sem er ekki fyrirsjáanlegur\nog getur gert ástandið verra eða betra.",
             "MNR - hámarks ósamhverfa (eins og í WSJT-X).\nMeð óhagstæðum Faraday-snúningi getur önnur stefna sambandsins\norðið verri en hin, allt að þessu gildi: -20·log|cos 2·Dpol|.",
-            "Tsky - hitastig himinsins á bak við tunglið á valinni tíðni (kelvin).\nTafla WSJT-X á 144 MHz eftir sólbaugnum, kvörðuð með rófstuðli 2,6.\nHá gildi = tunglið fyrir framan Vetrarbrautina (miðja vetrarbrautarinnar, Bogmaðurinn): meira suð.",
+            "Tsky - hitastig himinsins á bak við tunglið á valinni tíðni (kelvin).\nÚr 408 MHz korti Haslam (1982) eftir sólbaugnum, kvarðað með rófstuðli 2,6.\nHá gildi = tunglið fyrir framan Vetrarbrautina (miðja vetrarbrautarinnar, Bogmaðurinn): meira suð.",
             "Dgrd - rýrnun miðað við kjöraðstæður (formúla WSJT-X).\nLeggur saman áhrif fjarlægðar tunglsins (40·log d, miðað við jarðnánd)\nog himinsuðs (Tsky + 80 K viðtækis, miðað við kaldan himin).\n0 dB = kjöraðstæður; neikvæðari gildi = verra. Skautun ekki meðtalin.",
             "Dgrd DX-stöðvarinnar, reiknað eins og þitt en frá staðsetningu hennar.",
             "Doppler aðra leiðina milli þín og tunglsins (Hz) á vinnutíðninni.\nJákvætt þegar tunglið nálgast (rís), neikvætt þegar það fjarlægist.",
@@ -48281,7 +48329,7 @@ namespace LunaCalc
             "Mismunur TT - UT (ΔT)",
             "Margliðunálganir F. Espenak og J. Meeus (NASA).",
             "Tsky eftir sólbaugnum, Dgrd, rúmfræðileg skautunarskekkja (Dpol), MNR",
-            "WSJT-X eftir Joe Taylor K1JT og WSJT Development Group, skráin lib/astro.f90 (leyfi GNU GPL v3): tafla yfir himinhita á 144 MHz, formúla rýrnunar, skautunarhorn og hámarks ósamhverfa, endurskrifað í C#.",
+            "Himinkort á 408 MHz eftir C. G. T. Haslam o.fl., A&AS 47, 1 (1982): Tsky-tafla eftir sólbaugnum (15° geisli, rófstuðull 2,6); bakgrunnur utan vetrarbrautar samkvæmt Lawson o.fl. (1987); hliðrunarhorn samkvæmt Meeus 14. kafla. Dgrd og MNR úr birtum formúlum; gildin má bera saman við WSJT-X.",
             "Doppler og CFOM-aðferðin",
             "Doppler reiknaður út frá staðbundnum geislahraða tunglsins; CFOM-fyrirkomulag (Constant Frequency On the Moon) eins og í Doppler tracking-hömum WSJT-X.",
             "Ratsjárjafnan með endurskinsstuðli tunglsins 0,065 (Evans & Hagfors 1966) og radíus tunglsins 1737,4 km (hefðbundin gildi í EME-fræðum).",
@@ -49368,7 +49416,7 @@ namespace LunaCalc
             "Suð viðtækis:",
             "aðeins miðja tunglsins",
             "meðaltal yfir geisla loftnetsins ({0}°)",
-            "Himinsuðið aðeins í þeim punkti þar sem tunglið er (tafla eftir sólbaugnum, eins og WSJT-X).",
+            "Himinsuðið aðeins í þeim punkti þar sem tunglið er (tafla eftir sólbaugnum úr korti Haslam).",
             "Himinsuðið sem meðaltal yfir allan geisla loftnetsins, með breidd sem fæst af ávinningnum sem stilltur er í EME-aflreikningi.",
             "Himinn:",
             "Smelltu á dag í grafinu til að sjá hvernig Dgrd hans myndast og gildin á hinum böndunum.",
@@ -49954,6 +50002,7 @@ namespace LunaCalc
             "S/N á besta augnabliki: ég → DX {0} dB · DX → ég {1} dB",
             "Engin stöð með sameiginlega glugga þennan dag",
             "1.9.14 - macOS: YAEC ræstist ekki því «libX11.dylib» fannst ekki (Mono 6.12 með XQuartz, líka á Apple Silicon): ræsirinn segir nú Mono hvar söfn XQuartz eru (/opt/X11/lib) og ræsir Mono-forritið beint; ef XQuartz er ófullkomið segja skilaboð frá því.",
+            "1.9.15 - Tsky eftir sólbaugnum kemur nú úr 408 MHz korti Haslam (1982), meðaltali yfir 15° geisla, með bakgrunni utan vetrarbrautar samkvæmt Lawson (1987), í stað töflu WSJT-X; Dgrd miðast við minnstu jarðnánd (356 400 km) og kaldasta himininn á sólbaugnum: meðalmunur frá WSJT-X um 0,2 dB, mest um 1 dB nálægt miðju vetrarbrautarinnar; skautunarhorn úr hliðrunarhorni Meeus (sömu gildi). YAEC inniheldur ekki lengur kóða úr WSJT-X.",
         };
 
     }
@@ -49996,7 +50045,7 @@ namespace LunaCalc
             "Dpol - היסט קיטוב מרחבי (מ--90° עד +90°).\nזו הזווית שבה נראים מסובבים, במבט מהירח, המישורים האופקיים\nשל שתי התחנות (הפרש הזוויות הפרלקטיות).\nנוגע לקיטוב קווי: ב-0° הקיטובים מתלכדים, ב-±90° הם מוצלבים.",
             "הפסד הנובע מ-Dpol בלבד עם אנטנות קוויות, שתיהן אופקיות: -20·log|cos Dpol|.\nאינו כולל את סיבוב פאראדיי, שאינו ניתן לחיזוי\nועלול להחמיר או לשפר את המצב.",
             "MNR - אי-הדדיות מרבית (כמו ב-WSJT-X).\nעם סיבוב פאראדיי לא נוח, כיוון אחד של הקשר\nעלול להיות גרוע מהשני עד ערך זה: -20·log|cos 2·Dpol|.",
-            "Tsky - טמפרטורת השמיים מאחורי הירח בתדר הנבחר (קלווין).\nטבלת WSJT-X ב-144 MHz לאורך המילקה, מותאמת עם מדד ספקטרלי 2.6.\nערכים גבוהים = הירח מול שביל החלב (מרכז הגלקסיה, קשת): יותר רעש.",
+            "Tsky - טמפרטורת השמיים מאחורי הירח בתדר הנבחר (קלווין).\nממפת 408 MHz של Haslam (1982) לאורך המילקה, מותאמת עם מדד ספקטרלי 2.6.\nערכים גבוהים = הירח מול שביל החלב (מרכז הגלקסיה, קשת): יותר רעש.",
             "Dgrd - הידרדרות ביחס לתנאים האידיאליים (נוסחת WSJT-X).\nמחבר את השפעת מרחק הירח (40·log d, ביחס לפריגיאה)\nואת רעש השמיים (Tsky + 80 K של המקלט, ביחס לשמיים קרים).\n0 dB = אידיאלי; ערכים שליליים יותר = גרוע יותר. אינו כולל את הקיטוב.",
             "Dgrd של ה-DX, מחושב כמו שלך אך ממיקומו.",
             "דופלר בכיוון אחד בינך לבין הירח (Hz) בתדר העבודה.\nחיובי כשהירח מתקרב (בעלייה), שלילי כשהוא מתרחק.",
@@ -50276,7 +50325,7 @@ namespace LunaCalc
             "הפרש TT - UT (ΔT)",
             "קירובים פולינומיים של F. Espenak ו-J. Meeus (NASA).",
             "Tsky לאורך המילקה, Dgrd, היסט קיטוב מרחבי (Dpol), MNR",
-            "WSJT-X של Joe Taylor K1JT ו-WSJT Development Group, הקובץ lib/astro.f90 (רישיון GNU GPL v3): טבלת טמפרטורת השמיים ב-144 MHz, נוסחת ההידרדרות, זווית הקיטוב ואי-ההדדיות המרבית, שנכתבו מחדש ב-C#.",
+            "מפת שמיים ב-408 MHz של C. G. T. Haslam ואחרים, A&AS 47, 1 (1982): טבלת Tsky לאורך המילקה (אלומה של 15°, מדד ספקטרלי 2.6); רקע חוץ-גלקטי לפי Lawson ואחרים (1987); זווית פרלקטית לפי Meeus פרק 14. Dgrd ו-MNR לפי הנוסחאות שפורסמו; אפשר להשוות את הערכים לאלה של WSJT-X.",
             "דופלר ושיטת CFOM",
             "הדופלר מחושב ממהירות הירח הרדיאלית הטופוצנטרית; תוכנית CFOM (Constant Frequency On the Moon) כמו במצבי ה-Doppler tracking של WSJT-X.",
             "משוואת המכ\"ם עם מקדם החזרה של הירח 0.065 (Evans & Hagfors 1966) ורדיוס הירח 1737.4 km (ערכים סטנדרטיים בספרות ה-EME).",
@@ -51363,7 +51412,7 @@ namespace LunaCalc
             "רעש המקלט:",
             "רק מרכז הירח",
             "ממוצע על אלומת האנטנה ({0}°)",
-            "רעש השמיים רק בנקודה שבה נמצא הירח (טבלה לאורך המילקה, כמו WSJT-X).",
+            "רעש השמיים רק בנקודה שבה נמצא הירח (טבלה לאורך המילקה ממפת Haslam).",
             "רעש השמיים בממוצע על כל אלומת האנטנה, כשהרוחב נגזר מההגבר שהוגדר בתקציב EME.",
             "שמיים:",
             "לחץ על יום בגרף כדי לראות איך נוצר ה-Dgrd שלו ואת הערכים בפסים האחרים.",
@@ -51949,6 +51998,7 @@ namespace LunaCalc
             "S/N ברגע הטוב ביותר: אני → DX {0} dB · DX → אני {1} dB",
             "אין ביום זה תחנה עם חלונות משותפים",
             "1.9.14 - macOS: YAEC לא עלה כי «libX11.dylib» לא נמצאה (Mono 6.12 עם XQuartz, גם ב־Apple Silicon): המפעיל מציין עכשיו ל־Mono היכן ספריות XQuartz (‎/opt/X11/lib) ומפעיל את תוכנת Mono ישירות; אם XQuartz חסר, הודעה מציינת זאת.",
+            "1.9.15 - Tsky לאורך המילקה נלקח כעת ממפת 408 MHz של Haslam (1982), בממוצע על אלומה של 15°, עם הרקע החוץ-גלקטי של Lawson (1987), במקום הטבלה של WSJT-X; Dgrd מתייחס לפריגיאום המינימלי (356 400 km) ולשמיים הקרים ביותר במילקה: הפרש ממוצע מ-WSJT-X כ-0.2 dB, לכל היותר כ-1 dB ליד מרכז הגלקסיה; זווית הקיטוב מהזווית הפרלקטית של Meeus (ערכים זהים). YAEC כבר אינו מכיל קוד של WSJT-X.",
         };
 
     }
@@ -51991,7 +52041,7 @@ namespace LunaCalc
             "Dpol - مکانی پولرائزیشن آفسیٹ (-90° سے +90° تک)۔\nیہ وہ زاویہ ہے جس سے دونوں اسٹیشنوں کے افقی مستوی، چاند سے دیکھنے پر،\nگھومے ہوئے نظر آتے ہیں (پیرالیکٹک زاویوں کا فرق)۔\nیہ خطی پولرائزیشن سے متعلق ہے: 0° پر پولرائزیشنیں یکساں ہوتی ہیں، ±90° پر ایک دوسرے کے عمودی (کراس) ہوتی ہیں۔",
             "صرف Dpol کی وجہ سے نقصان، جب دونوں خطی اینٹینا افقی ہوں: -20·log|cos Dpol|۔\nاس میں فیراڈے گردش شامل نہیں، جس کی پیش گوئی نہیں کی جا سکتی\nاور جو صورتحال کو بدتر یا بہتر کر سکتی ہے۔",
             "MNR - زیادہ سے زیادہ غیر باہمیت (non-reciprocity) (جیسے WSJT-X میں)۔\nنامواف فیراڈے گردش کے ساتھ رابطے کی ایک سمت\nدوسری سے اس قدر تک بدتر ہو سکتی ہے: -20·log|cos 2·Dpol|۔",
-            "Tsky - منتخب فریکوئنسی پر چاند کے پیچھے آسمان کا درجۂ حرارت (کیلون)۔\nدائرۃ البروج کے ساتھ 144 MHz پر WSJT-X کا جدول، طیفی اشاریہ 2.6 کے ساتھ اسکیل کیا گیا۔\nزیادہ قدریں = چاند کہکشاں (Milky Way) کے سامنے (کہکشانی مرکز، قوس): زیادہ شور۔",
+            "Tsky - منتخب فریکوئنسی پر چاند کے پیچھے آسمان کا درجۂ حرارت (کیلون)۔\nدائرۃ البروج کے ساتھ Haslam (1982) کے 408 MHz نقشے سے، طیفی اشاریہ 2.6 کے ساتھ اسکیل کیا گیا۔\nزیادہ قدریں = چاند کہکشاں (Milky Way) کے سامنے (کہکشانی مرکز، قوس): زیادہ شور۔",
             "Dgrd - مثالی حالات کے مقابلے میں تنزلی (WSJT-X فارمولا)۔\nیہ چاند کے فاصلے (40·log d، حضیض کے حوالے سے)\nاور آسمانی شور (Tsky + 80 K ریسیور، ٹھنڈے آسمان کے مقابلے میں) کے اثر کو جمع کرتا ہے۔\n0 dB = مثالی؛ زیادہ منفی قدریں = بدتر۔ اس میں پولرائزیشن شامل نہیں۔",
             "DX کا Dgrd، آپ کے والے کی طرح لیکن اس کے مقام سے حساب کیا گیا۔",
             "آپ اور چاند کے درمیان یک طرفہ ڈوپلر (Hz) کام کی فریکوئنسی پر۔\nجب چاند قریب آ رہا ہو (طلوع ہوتے ہوئے) تو مثبت، دور جا رہا ہو تو منفی۔",
@@ -52271,7 +52321,7 @@ namespace LunaCalc
             "فرق TT - UT (ΔT)",
             "F. Espenak اور J. Meeus (NASA) کے کثیر رقمی تخمینے۔",
             "دائرۃ البروج کے ساتھ Tsky، Dgrd، مکانی پولرائزیشن آفسیٹ (Dpol)، MNR",
-            "Joe Taylor K1JT اور WSJT Development Group کا WSJT-X، فائل lib/astro.f90 (لائسنس GNU GPL v3): 144 MHz پر آسمان کے درجۂ حرارت کا جدول، تنزلی کا فارمولا، پولرائزیشن زاویہ اور زیادہ سے زیادہ غیر باہمیت، C# میں دوبارہ لکھے گئے۔",
+            "C. G. T. Haslam وغیرہ کا 408 MHz آسمانی نقشہ، A&AS 47, 1 (1982): دائرۃ البروج کے ساتھ Tsky جدول (15° بیم، طیفی اشاریہ 2.6)؛ کہکشاں سے باہر کا پس منظر Lawson وغیرہ (1987) سے؛ پیرالیکٹک زاویہ Meeus باب 14 سے۔ Dgrd اور MNR شائع شدہ فارمولوں سے؛ اقدار کا WSJT-X سے موازنہ کیا جا سکتا ہے۔",
             "ڈوپلر اور CFOM طریقہ",
             "چاند کی ٹوپوسینٹرک شعاعی رفتار سے حساب کیا گیا ڈوپلر؛ CFOM (Constant Frequency On the Moon) اسکیم، WSJT-X کے ڈوپلر ٹریکنگ موڈز کی طرح۔",
             "ریڈار مساوات، چاند کی انعکاسیت 0.065 (Evans & Hagfors 1966) اور چاند کا رداس 1737.4 km کے ساتھ (EME ادب کی معیاری قدریں)۔",
@@ -53358,7 +53408,7 @@ namespace LunaCalc
             "ریسیور کا شور:",
             "صرف چاند کا مرکز",
             "اینٹینا کی بیم پر اوسط ({0}°)",
-            "آسمانی شور صرف اس نقطے پر جہاں چاند ہے (دائرۃ البروج کے ساتھ جدول، WSJT-X کی طرح)۔",
+            "آسمانی شور صرف اس نقطے پر جہاں چاند ہے (Haslam نقشے سے دائرۃ البروج کے ساتھ جدول)۔",
             "اینٹینا کی پوری بیم پر اوسط آسمانی شور، جس کی چوڑائی EME بجٹ میں مقرر کردہ گین سے نکالی جاتی ہے۔",
             "آسمان:",
             "گراف میں کسی دن پر کلک کریں تاکہ دیکھ سکیں کہ اس کا Dgrd کیسے بنتا ہے اور دوسرے بینڈز پر قدریں کیا ہیں۔",
@@ -53944,6 +53994,7 @@ namespace LunaCalc
             "بہترین لمحے پر S/N: میں → DX {0} dB · DX → میں {1} dB",
             "اس دن مشترکہ کھڑکی والا کوئی اسٹیشن نہیں",
             "1.9.14 - macOS: «libX11.dylib» نہ ملنے سے YAEC شروع نہیں ہوتا تھا (XQuartz کے ساتھ Mono 6.12، Apple Silicon پر بھی): لانچر اب Mono کو بتاتا ہے کہ XQuartz کی لائبریریاں کہاں ہیں (‎/opt/X11/lib) اور Mono پروگرام براہِ راست چلاتا ہے؛ اگر XQuartz نامکمل ہو تو ایک پیغام بتاتا ہے۔",
+            "1.9.15 - دائرۃ البروج کے ساتھ Tsky اب WSJT-X جدول کے بجائے Haslam (1982) کے 408 MHz نقشے سے آتا ہے، 15° بیم پر اوسط، Lawson (1987) کے کہکشاں سے باہر کے پس منظر کے ساتھ؛ Dgrd کم سے کم حضیض (356 400 km) اور دائرۃ البروج کے سب سے ٹھنڈے آسمان کے حوالے سے ہے: WSJT-X سے اوسط فرق تقریباً 0.2 dB، کہکشاں کے مرکز کے قریب زیادہ سے زیادہ تقریباً 1 dB؛ پولرائزیشن زاویہ Meeus کے پیرالیکٹک زاویے سے (اقدار یکساں)۔ YAEC میں اب WSJT-X کا کوڈ نہیں ہے۔",
         };
     }
     static class Testi_DA
@@ -53985,7 +54036,7 @@ namespace LunaCalc
             "Dpol - rumlig polarisationsforskydning (fra -90° til +90°).\nDet er den vinkel, som de to stationers vandrette planer, set fra Månen,\nser ud til at være drejet i forhold til hinanden (forskellen mellem de parallaktiske vinkler).\nDet gælder lineær polarisation: ved 0° falder polarisationerne sammen, ved ±90° er de krydsede.",
             "Tab alene på grund af Dpol med lineære antenner, begge vandrette: -20·log|cos Dpol|.\nFaraday-rotationen er IKKE medregnet; den kan ikke forudsiges\nog kan gøre situationen både værre og bedre.",
             "MNR - maksimal ikke-reciprocitet (som i WSJT-X).\nMed ugunstig Faraday-rotation kan den ene retning af forbindelsen\nvære op til denne værdi dårligere end den anden: -20·log|cos 2·Dpol|.",
-            "Tsky - himmeltemperaturen bag Månen på den valgte frekvens (kelvin).\nWSJT-X-tabel for 144 MHz langs ekliptika, skaleret med spektralindeks 2,6.\nHøje værdier = Månen foran Mælkevejen (det galaktiske centrum, Skytten): mere støj.",
+            "Tsky - himmeltemperaturen bag Månen på den valgte frekvens (kelvin).\nFra Haslams (1982) kort på 408 MHz langs ekliptika, skaleret med spektralindeks 2,6.\nHøje værdier = Månen foran Mælkevejen (det galaktiske centrum, Skytten): mere støj.",
             "Dgrd - forringelse i forhold til ideelle forhold (WSJT-X-formel).\nSummerer virkningen af Månens afstand (40·log d, i forhold til perigæum)\nog af himmelstøjen (Tsky + 80 K fra modtageren, i forhold til kold himmel).\n0 dB = ideelt; mere negative værdier = dårligere. Polarisationen er ikke medregnet.",
             "DX'ens Dgrd, beregnet som din, men fra dens position.",
             "Envejs-Doppler mellem dig og Månen (Hz) på arbejdsfrekvensen.\nPositiv når Månen nærmer sig (stigende), negativ når den fjerner sig.",
@@ -54265,7 +54316,7 @@ namespace LunaCalc
             "Forskellen TT - UT (ΔT)",
             "Polynomielle tilnærmelser af F. Espenak og J. Meeus (NASA).",
             "Tsky langs ekliptika, Dgrd, rumlig polarisationsforskydning (Dpol), MNR",
-            "WSJT-X af Joe Taylor K1JT og WSJT Development Group, filen lib/astro.f90 (licens GNU GPL v3): tabellen over himmeltemperaturen ved 144 MHz, formlen for forringelsen, polarisationsvinklen og den maksimale ikke-reciprocitet, skrevet om i C#.",
+            "Himmelkort på 408 MHz af C. G. T. Haslam m.fl., A&AS 47, 1 (1982): Tsky-tabel langs ekliptika (15° lobe, spektralindeks 2,6); ekstragalaktisk baggrund efter Lawson m.fl. (1987); parallaktisk vinkel efter Meeus kap. 14. Dgrd og MNR fra de publicerede formler; værdierne kan sammenlignes med WSJT-X.",
             "Doppler og CFOM-metoden",
             "Doppler beregnet ud fra Månens topocentriske radialhastighed; CFOM-skema (Constant Frequency On the Moon) som i WSJT-X' Doppler tracking-tilstande.",
             "Radarligningen med Månens refleksionsevne 0,065 (Evans & Hagfors 1966) og Månens radius 1737,4 km (standardværdier i EME-litteraturen).",
@@ -55352,7 +55403,7 @@ namespace LunaCalc
             "Modtagerstøj:",
             "kun Månens centrum",
             "middelværdi over antennens lobe ({0}°)",
-            "Himmelstøjen kun i det punkt, hvor Månen står (tabel langs ekliptika, som WSJT-X).",
+            "Himmelstøjen kun i det punkt, hvor Månen står (tabel langs ekliptika fra Haslams kort).",
             "Himmelstøjen som middelværdi over hele antennens lobe, med bredden udledt af den forstærkning, der er sat i EME-budget.",
             "Himmel:",
             "Klik på en dag i grafen for at se, hvordan dens Dgrd opstår, og værdierne på de andre bånd.",
@@ -55938,6 +55989,7 @@ namespace LunaCalc
             "S/N i bedste øjeblik: mig → DX {0} dB · DX → mig {1} dB",
             "Ingen station med fælles vinduer denne dag",
             "1.9.14 - macOS: YAEC startede ikke, fordi «libX11.dylib» ikke blev fundet (Mono 6.12 med XQuartz, også på Apple Silicon): starteren fortæller nu Mono, hvor XQuartz-bibliotekerne ligger (/opt/X11/lib), og starter Mono-programmet direkte; er XQuartz ufuldstændigt, siger en besked det.",
+            "1.9.15 - Tsky langs ekliptika kommer nu fra Haslams (1982) kort på 408 MHz, midlet over en lobe på 15°, med Lawsons (1987) ekstragalaktiske baggrund, i stedet for WSJT-X-tabellen; Dgrd regnes mod mindste perigæum (356 400 km) og den koldeste himmel på ekliptika: gennemsnitlig forskel fra WSJT-X omkring 0,2 dB, højst omkring 1 dB nær det galaktiske centrum; polarisationsvinkel fra Meeus' parallaktiske vinkel (samme værdier). YAEC indeholder ikke længere WSJT-X-kode.",
         };
     }
     static class Testi_TL
@@ -55979,7 +56031,7 @@ namespace LunaCalc
             "Dpol - spatial polarization offset (mula -90° hanggang +90°).\nIto ang anggulo ng pagkaikot ng mga pahalang na plane ng dalawang istasyon\nkapag tiningnan mula sa Buwan (pagkakaiba ng mga parallactic angle).\nTungkol ito sa linear polarization: sa 0° magkatugma ang mga polarization, sa ±90° magkakrus ang mga ito.",
             "Pagkawala dahil sa Dpol lamang, kapag parehong pahalang ang mga linear na antena: -20·log|cos Dpol|.\nHINDI kasama ang Faraday rotation, na hindi mahuhulaan\nat maaaring magpalala o magpabuti ng sitwasyon.",
             "MNR - maximum non-reciprocity (gaya sa WSJT-X).\nKapag hindi paborable ang Faraday rotation, ang isang direksyon ng link\nay maaaring mas masama kaysa sa kabila nang hanggang sa halagang ito: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura ng langit sa likod ng Buwan sa napiling frequency (kelvin).\nTalaan ng WSJT-X sa 144 MHz kasama ng ecliptic, iniskala gamit ang spectral index na 2.6.\nMataas na halaga = nasa harap ng Milky Way ang Buwan (sentro ng galaxy, Sagittarius): mas maraming ingay.",
+            "Tsky - temperatura ng langit sa likod ng Buwan sa napiling frequency (kelvin).\nMula sa 408 MHz na mapa ni Haslam (1982) kasama ng ecliptic, iniskala gamit ang spectral index na 2.6.\nMataas na halaga = nasa harap ng Milky Way ang Buwan (sentro ng galaxy, Sagittarius): mas maraming ingay.",
             "Dgrd - degradation kumpara sa ideal na kondisyon (formula ng WSJT-X).\nPinagsasama nito ang epekto ng layo ng Buwan (40·log d, batay sa perigee)\nat ng ingay ng langit (Tsky + 80 K ng receiver, kumpara sa malamig na langit).\n0 dB = ideal; mas negatibong halaga = mas masama. Hindi kasama ang polarization.",
             "Dgrd ng DX, kinuwenta gaya ng sa iyo pero mula sa posisyon nito.",
             "One-way na Doppler sa pagitan mo at ng Buwan (Hz) sa working frequency.\nPositibo kapag papalapit ang Buwan (paakyat), negatibo kapag papalayo.",
@@ -56259,7 +56311,7 @@ namespace LunaCalc
             "Pagkakaiba ng TT - UT (ΔT)",
             "Mga polynomial approximation nina F. Espenak at J. Meeus (NASA).",
             "Tsky kasama ng ecliptic, Dgrd, spatial polarization offset (Dpol), MNR",
-            "WSJT-X nina Joe Taylor K1JT at ng WSJT Development Group, file lib/astro.f90 (lisensyang GNU GPL v3): talaan ng temperatura ng langit sa 144 MHz, formula ng degradation, polarization angle at maximum non-reciprocity, muling isinulat sa C#.",
+            "Mapa ng langit sa 408 MHz ni C. G. T. Haslam et al., A&AS 47, 1 (1982): talahanayan ng Tsky sa kahabaan ng ecliptic (15° na beam, spectral index na 2.6); extragalactic na background mula kay Lawson et al. (1987); parallactic angle mula sa Meeus kab. 14. Ang Dgrd at MNR ay mula sa mga nailathalang formula; maihahambing ang mga halaga sa WSJT-X.",
             "Doppler at paraang CFOM",
             "Doppler na kinuwenta mula sa topocentric na radial velocity ng Buwan; scheme ng CFOM (Constant Frequency On the Moon) gaya sa mga Doppler tracking mode ng WSJT-X.",
             "Radar equation na may lunar reflectivity na 0.065 (Evans & Hagfors 1966) at lunar radius na 1737.4 km (mga karaniwang halaga sa literatura ng EME).",
@@ -57346,7 +57398,7 @@ namespace LunaCalc
             "Ingay ng receiver:",
             "gitna lang ng Buwan",
             "average sa beam ng antenna ({0}°)",
-            "Ang ingay ng langit sa puntong kinaroroonan lang ng Buwan (talahanayan sa kahabaan ng ecliptic, gaya ng WSJT-X).",
+            "Ang ingay ng langit sa puntong kinaroroonan lang ng Buwan (talahanayan sa kahabaan ng ecliptic mula sa mapa ni Haslam).",
             "Ang ingay ng langit na ina-average sa buong beam ng antenna, na ang lapad ay hinango mula sa gain na itinakda sa EME budget.",
             "Langit:",
             "I-click ang isang araw sa graph para makita kung paano nabubuo ang Dgrd nito at ang mga value sa ibang band.",
@@ -57932,6 +57984,7 @@ namespace LunaCalc
             "S/N sa pinakamagandang sandali: ako → DX {0} dB · DX → ako {1} dB",
             "Walang istasyong may magkasabay na window sa araw na ito",
             "1.9.14 - macOS: hindi nagsisimula ang YAEC dahil hindi makita ang «libX11.dylib» (Mono 6.12 kasama ang XQuartz, pati sa Apple Silicon): sinasabi na ngayon ng launcher sa Mono kung nasaan ang mga library ng XQuartz (/opt/X11/lib) at direktang pinapatakbo ang Mono; kapag kulang ang XQuartz, may mensaheng nagsasabi nito.",
+            "1.9.15 - Ang Tsky sa kahabaan ng ecliptic ay mula na ngayon sa 408 MHz na mapa ni Haslam (1982), ina-average sa 15° na beam, kasama ang extragalactic na background ni Lawson (1987), sa halip na ang talahanayan ng WSJT-X; ang Dgrd ay batay sa pinakamaliit na perigee (356 400 km) at sa pinakamalamig na langit sa ecliptic: karaniwang pagkakaiba sa WSJT-X na mga 0.2 dB, hanggang mga 1 dB malapit sa sentro ng galaxy; ang polarization angle ay mula sa parallactic angle ni Meeus (parehong mga halaga). Wala nang code ng WSJT-X ang YAEC.",
         };
     }
     static class Testi_BR
@@ -57973,7 +58026,7 @@ namespace LunaCalc
             "Dpol - desvio espacial de polarização (de -90° a +90°).\nÉ o ângulo em que parecem girados, vistos da Lua, os planos horizontais\ndas duas estações (diferença dos ângulos paraláticos).\nDiz respeito à polarização linear: a 0° as polarizações coincidem, a ±90° estão cruzadas.",
             "Perda devida apenas ao Dpol com antenas lineares ambas horizontais: -20·log|cos Dpol|.\nNÃO inclui a rotação de Faraday, que não é previsível\ne pode piorar ou melhorar a situação.",
             "MNR - máxima não reciprocidade (como no WSJT-X).\nCom rotação de Faraday desfavorável um sentido do enlace\npode ser pior do que o outro até este valor: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura do céu atrás da Lua na frequência escolhida (kelvin).\nTabela WSJT-X a 144 MHz ao longo da eclíptica, escalonada com índice espectral 2,6.\nValores altos = Lua em frente à Via Láctea (centro galáctico, Sagitário): mais ruído.",
+            "Tsky - temperatura do céu atrás da Lua na frequência escolhida (kelvin).\nDo mapa de 408 MHz de Haslam (1982) ao longo da eclíptica, escalonado com índice espectral 2,6.\nValores altos = Lua em frente à Via Láctea (centro galáctico, Sagitário): mais ruído.",
             "Dgrd - degradação em relação às condições ideais (fórmula WSJT-X).\nSoma o efeito da distância da Lua (40·log d, referido ao perigeu)\ne do ruído do céu (Tsky + 80 K de receptor, em relação ao céu frio).\n0 dB = ideal; valores mais negativos = pior. Não inclui a polarização.",
             "Dgrd do DX, calculado como o seu mas a partir da posição dele.",
             "Doppler só de ida entre você e a Lua (Hz) na frequência de trabalho.\nPositivo quando a Lua se aproxima (subindo), negativo quando se afasta.",
@@ -58253,7 +58306,7 @@ namespace LunaCalc
             "Diferença TT - UT (ΔT)",
             "Aproximações polinomiais de F. Espenak e J. Meeus (NASA).",
             "Tsky ao longo da eclíptica, Dgrd, desvio espacial de polarização (Dpol), MNR",
-            "WSJT-X de Joe Taylor K1JT e do WSJT Development Group, arquivo lib/astro.f90 (licença GNU GPL v3): tabela da temperatura do céu a 144 MHz, fórmula da degradação, ângulo de polarização e máxima não reciprocidade, reescritos em C#.",
+            "Mapa do céu a 408 MHz de C. G. T. Haslam et al., A&AS 47, 1 (1982): tabela de Tsky ao longo da eclíptica (feixe de 15°, índice espectral 2,6); fundo extragaláctico de Lawson et al. (1987); ângulo paralático segundo Meeus cap. 14. Dgrd e MNR com as fórmulas publicadas; os valores podem ser comparados com os do WSJT-X.",
             "Doppler e método CFOM",
             "Doppler calculado a partir da velocidade radial topocêntrica da Lua; esquema CFOM (Constant Frequency On the Moon) como nos modos de rastreamento Doppler do WSJT-X.",
             "Equação radar com refletividade lunar 0,065 (Evans & Hagfors 1966) e raio lunar 1737,4 km (valores padrão da literatura EME).",
@@ -59340,7 +59393,7 @@ namespace LunaCalc
             "Ruído do receptor:",
             "só o centro da Lua",
             "média sobre o feixe da antena ({0}°)",
-            "Ruído do céu apenas no ponto onde está a Lua (tabela ao longo da eclíptica, como o WSJT-X).",
+            "Ruído do céu apenas no ponto onde está a Lua (tabela ao longo da eclíptica a partir do mapa de Haslam).",
             "Ruído do céu em média sobre todo o feixe da antena, com a largura obtida a partir do ganho definido no Balanço EME.",
             "Céu:",
             "Clique em um dia no gráfico para ver como se forma o Dgrd desse dia e os valores nas outras bandas.",
@@ -59926,6 +59979,7 @@ namespace LunaCalc
             "S/R no melhor momento: eu → DX {0} dB · DX → eu {1} dB",
             "Nenhuma estação com janelas em comum neste dia",
             "1.9.14 - macOS: o YAEC não iniciava porque não encontrava «libX11.dylib» (Mono 6.12 com XQuartz, também em Apple Silicon): o inicializador agora indica ao Mono onde estão as bibliotecas do XQuartz (/opt/X11/lib) e inicia diretamente o binário do Mono; se o XQuartz estiver incompleto, um aviso informa.",
+            "1.9.15 - Tsky ao longo da eclíptica agora vem do mapa de 408 MHz de Haslam (1982), em média sobre um feixe de 15°, com o fundo extragaláctico de Lawson (1987), em vez da tabela do WSJT-X; a Dgrd é referida ao perigeu mínimo (356 400 km) e ao céu mais frio da eclíptica: diferença média em relação ao WSJT-X de cerca de 0,2 dB, no máximo cerca de 1 dB perto do centro galáctico; ângulo de polarização a partir do ângulo paralático de Meeus (valores idênticos). O YAEC não contém mais código do WSJT-X.",
         };
     }
     static class Testi_TH
@@ -59967,7 +60021,7 @@ namespace LunaCalc
             "Dpol - ออฟเซ็ตโพลาไรเซชันเชิงพื้นที่ (ตั้งแต่ -90° ถึง +90°)\nคือมุมที่ระนาบแนวนอนของทั้งสองสถานีปรากฏว่าหมุนไป เมื่อมองจากดวงจันทร์\n(ผลต่างของมุมพารัลแลกติก)\nเกี่ยวข้องกับโพลาไรเซชันเชิงเส้น: ที่ 0° โพลาไรเซชันตรงกัน ที่ ±90° ตั้งฉากกัน",
             "การสูญเสียจาก Dpol เพียงอย่างเดียว เมื่อสายอากาศเชิงเส้นทั้งสองเป็นแนวนอน: -20·log|cos Dpol|\nไม่รวมการหมุนฟาราเดย์ ซึ่งคาดการณ์ไม่ได้\nและอาจทำให้สถานการณ์แย่ลงหรือดีขึ้น",
             "MNR - ความไม่สมมาตรสูงสุด (เหมือนใน WSJT-X)\nเมื่อการหมุนฟาราเดย์ไม่เอื้ออำนวย ทิศทางหนึ่งของการติดต่อ\nอาจแย่กว่าอีกทิศทางได้ถึงค่านี้: -20·log|cos 2·Dpol|",
-            "Tsky - อุณหภูมิท้องฟ้าด้านหลังดวงจันทร์ที่ความถี่ที่เลือก (เคลวิน)\nตาราง WSJT-X ที่ 144 MHz ตามแนวสุริยวิถี ปรับสเกลด้วยดัชนีสเปกตรัม 2.6\nค่าสูง = ดวงจันทร์อยู่หน้าทางช้างเผือก (ใจกลางดาราจักร กลุ่มดาวคนยิงธนู): สัญญาณรบกวนมากขึ้น",
+            "Tsky - อุณหภูมิท้องฟ้าด้านหลังดวงจันทร์ที่ความถี่ที่เลือก (เคลวิน)\nจากแผนที่ 408 MHz ของ Haslam (1982) ตามแนวสุริยวิถี ปรับสเกลด้วยดัชนีสเปกตรัม 2.6\nค่าสูง = ดวงจันทร์อยู่หน้าทางช้างเผือก (ใจกลางดาราจักร กลุ่มดาวคนยิงธนู): สัญญาณรบกวนมากขึ้น",
             "Dgrd - การลดทอนเทียบกับสภาวะอุดมคติ (สูตร WSJT-X)\nรวมผลของระยะทางดวงจันทร์ (40·log d อ้างอิงจุดใกล้โลกที่สุด)\nและสัญญาณรบกวนจากท้องฟ้า (Tsky + 80 K ของเครื่องรับ เทียบกับท้องฟ้าเย็น)\n0 dB = อุดมคติ; ค่าติดลบมากขึ้น = แย่ลง ไม่รวมโพลาไรเซชัน",
             "Dgrd ของ DX คำนวณเหมือนของคุณ แต่จากตำแหน่งของเขา",
             "ดอปเพลอร์ทางเดียวระหว่างคุณกับดวงจันทร์ (Hz) ที่ความถี่ใช้งาน\nเป็นบวกเมื่อดวงจันทร์เคลื่อนเข้าใกล้ (กำลังขึ้น) เป็นลบเมื่อเคลื่อนออกห่าง",
@@ -60247,7 +60301,7 @@ namespace LunaCalc
             "ผลต่าง TT - UT (ΔT)",
             "การประมาณด้วยพหุนามของ F. Espenak และ J. Meeus (NASA)",
             "Tsky ตามแนวสุริยวิถี, Dgrd, ออฟเซ็ตโพลาไรเซชันเชิงพื้นที่ (Dpol), MNR",
-            "WSJT-X ของ Joe Taylor K1JT และ WSJT Development Group ไฟล์ lib/astro.f90 (สัญญาอนุญาต GNU GPL v3): ตารางอุณหภูมิท้องฟ้าที่ 144 MHz สูตรการลดทอน มุมโพลาไรเซชัน และความไม่สมมาตรสูงสุด เขียนใหม่ด้วย C#",
+            "แผนที่ท้องฟ้า 408 MHz ของ C. G. T. Haslam และคณะ, A&AS 47, 1 (1982): ตาราง Tsky ตามแนวสุริยวิถี (ลำคลื่น 15°, ดัชนีสเปกตรัม 2.6); พื้นหลังนอกดาราจักรจาก Lawson และคณะ (1987); มุมพาราแลกติกจาก Meeus บทที่ 14 Dgrd และ MNR จากสูตรที่ตีพิมพ์ ค่าที่ได้เทียบกับ WSJT-X ได้",
             "ดอปเพลอร์และวิธี CFOM",
             "ดอปเพลอร์คำนวณจากความเร็วตามแนวเล็งแบบโทโพเซนทริกของดวงจันทร์; รูปแบบ CFOM (Constant Frequency On the Moon) เหมือนโหมดติดตามดอปเพลอร์ของ WSJT-X",
             "สมการเรดาร์ด้วยสัมประสิทธิ์การสะท้อนของดวงจันทร์ 0.065 (Evans & Hagfors 1966) และรัศมีดวงจันทร์ 1737.4 km (ค่ามาตรฐานในเอกสาร EME)",
@@ -61334,7 +61388,7 @@ namespace LunaCalc
             "สัญญาณรบกวนของเครื่องรับ:",
             "เฉพาะกึ่งกลางดวงจันทร์",
             "เฉลี่ยตลอดลำคลื่นของสายอากาศ ({0}°)",
-            "สัญญาณรบกวนจากท้องฟ้าเฉพาะที่จุดที่ดวงจันทร์อยู่ (ตารางตามแนวสุริยวิถี เหมือน WSJT-X)",
+            "สัญญาณรบกวนจากท้องฟ้าเฉพาะที่จุดที่ดวงจันทร์อยู่ (ตารางตามแนวสุริยวิถีจากแผนที่ของ Haslam)",
             "สัญญาณรบกวนจากท้องฟ้าเฉลี่ยตลอดลำคลื่นของสายอากาศ โดยความกว้างคำนวณจากอัตราขยายที่ตั้งไว้ในบัดเจ็ต EME",
             "ท้องฟ้า:",
             "คลิกที่วันในกราฟเพื่อดูว่า Dgrd ของวันนั้นเกิดขึ้นอย่างไร และค่าในแบนด์อื่น",
@@ -61920,6 +61974,7 @@ namespace LunaCalc
             "S/N ในช่วงที่ดีที่สุด: ฉัน → DX {0} dB · DX → ฉัน {1} dB",
             "ไม่มีสถานีที่มีหน้าต่างร่วมกันในวันนี้",
             "1.9.14 - macOS: YAEC เปิดไม่ได้เพราะหา «libX11.dylib» ไม่พบ (Mono 6.12 กับ XQuartz รวมถึงบน Apple Silicon) ตอนนี้ตัวเปิดโปรแกรมบอก Mono ว่าไลบรารีของ XQuartz อยู่ที่ใด (/opt/X11/lib) และเปิดโปรแกรม Mono โดยตรง หาก XQuartz ไม่ครบจะมีข้อความแจ้ง",
+            "1.9.15 - Tsky ตามแนวสุริยวิถีตอนนี้ได้จากแผนที่ 408 MHz ของ Haslam (1982) เฉลี่ยบนลำคลื่น 15° พร้อมพื้นหลังนอกดาราจักรของ Lawson (1987) แทนตารางของ WSJT-X; Dgrd อ้างอิงกับจุดใกล้โลกที่สุดที่น้อยที่สุด (356 400 km) และท้องฟ้าที่เย็นที่สุดบนสุริยวิถี: ต่างจาก WSJT-X โดยเฉลี่ยราว 0.2 dB สูงสุดราว 1 dB ใกล้ใจกลางดาราจักร; มุมโพลาไรเซชันจากมุมพาราแลกติกของ Meeus (ค่าเท่าเดิม) YAEC ไม่มีโค้ดของ WSJT-X อีกต่อไป",
         };
     }
     static class Testi_TW
@@ -61961,7 +62016,7 @@ namespace LunaCalc
             "Dpol - 空間極化偏移（-90° 至 +90°）。\n即從月球看去兩台站水平面之間的旋轉角度\n（視差角之差）。\n適用於線極化：0° 時極化一致，±90° 時極化正交。",
             "兩端均為水平線極化天線時僅由 Dpol 引起的損耗：-20·log|cos Dpol|。\n不包括無法預測的法拉第旋轉，\n它可能使情況變差或變好。",
             "MNR - 最大非互易性（同 WSJT-X）。\n在不利的法拉第旋轉下，鏈路的一個方向\n可能比另一個方向差最多此值：-20·log|cos 2·Dpol|。",
-            "Tsky - 所選頻率下月球背後天空的溫度（克耳文）。\nWSJT-X 沿黃道 144 MHz 的表格，以譜指數 2.6 換算。\n數值高 = 月球位於銀河之前（銀心，人馬座）：雜訊更大。",
+            "Tsky - 所選頻率下月球背後天空的溫度（克耳文）。\n取自沿黃道的 Haslam (1982) 408 MHz 天圖，以譜指數 2.6 換算。\n數值高 = 月球位於銀河之前（銀心，人馬座）：雜訊更大。",
             "Dgrd - 相對於理想條件的劣化（WSJT-X 公式）。\n綜合月球距離的影響（40·log d，以近地點為參考）\n以及天空雜訊（Tsky + 80 K 接收機，相對於冷天空）。\n0 dB = 理想；越負 = 越差。不包括極化。",
             "DX 的 Dgrd，按您的方法但以其位置計算。",
             "您與月球之間的單程都卜勒 (Hz)，在工作頻率上。\n月球接近（上升）時為正，遠離時為負。",
@@ -62241,7 +62296,7 @@ namespace LunaCalc
             "TT - UT 差值 (ΔT)",
             "F. Espenak 與 J. Meeus（NASA）的多項式近似。",
             "沿黃道的 Tsky、Dgrd、空間極化偏移 (Dpol)、MNR",
-            "Joe Taylor K1JT 及 WSJT 開發組的 WSJT-X，檔案 lib/astro.f90（GNU GPL v3 授權）：144 MHz 天空溫度表、劣化公式、極化角和最大非互易性，已用 C# 重寫。",
+            "C. G. T. Haslam 等人的 408 MHz 天圖，A&AS 47, 1 (1982)：沿黃道的 Tsky 表（15° 波束，譜指數 2.6）；河外背景取自 Lawson 等 (1987)；視差角取自 Meeus 第 14 章。Dgrd 和 MNR 依已發表的公式計算，數值可與 WSJT-X 比較。",
             "都卜勒與 CFOM 方法",
             "都卜勒由月球站心徑向速度計算；CFOM（月面恆定頻率）方案同 WSJT-X 的都卜勒追蹤模式。",
             "雷達方程，月面反射率 0.065 (Evans & Hagfors 1966)，月球半徑 1737.4 km（EME 文獻中的標準值）。",
@@ -63328,7 +63383,7 @@ namespace LunaCalc
             "接收機雜訊：",
             "僅月球中心",
             "天線波束內平均 ({0}°)",
-            "僅取月球所在點的天空雜訊（沿黃道的資料表，同 WSJT-X）。",
+            "僅取月球所在點的天空雜訊（沿黃道的資料表，取自 Haslam 天圖）。",
             "在整個天線波束內平均的天空雜訊，波束寬度由 EME 鏈路預算中設定的增益推算。",
             "天空：",
             "點選圖表中的某一天，檢視其 Dgrd 的構成及其他波段的數值。",
@@ -63914,6 +63969,7 @@ namespace LunaCalc
             "最佳時刻的信噪比：我 → DX {0} dB · DX → 我 {1} dB",
             "這一天沒有共同窗口的電台",
             "1.9.14 - macOS：YAEC 因找不到「libX11.dylib」而無法啟動（Mono 6.12 搭配 XQuartz，Apple Silicon 上也一樣）：啟動器現在告訴 Mono XQuartz 函式庫的位置（/opt/X11/lib），並直接啟動 Mono 程式；若 XQuartz 不完整會顯示提示。",
+            "1.9.15 - 沿黃道的 Tsky 現取自 Haslam (1982) 408 MHz 天圖，在 15° 波束上平均，並加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地點（356 400 km）和黃道上最冷的天空為參考：與 WSJT-X 的平均差約 0.2 dB，銀河中心附近最多約 1 dB；極化角取自 Meeus 的視差角（數值相同）。YAEC 不再包含 WSJT-X 的程式碼。",
         };
     }
     static class Testi_PL
@@ -63955,7 +64011,7 @@ namespace LunaCalc
             "Dpol - przestrzenne przesunięcie polaryzacji (od -90° do +90°).\nJest to kąt, o jaki widziane z Księżyca płaszczyzny poziome\nobu stacji wydają się obrócone (różnica kątów paralaktycznych).\nDotyczy polaryzacji liniowej: przy 0° polaryzacje się pokrywają, przy ±90° są skrzyżowane.",
             "Strata wynikająca wyłącznie z Dpol przy antenach liniowych, obu poziomych: -20·log|cos Dpol|.\nNIE uwzględnia rotacji Faradaya, która jest nieprzewidywalna\ni może pogorszyć lub poprawić sytuację.",
             "MNR - maksymalna niewzajemność (jak w WSJT-X).\nPrzy niekorzystnej rotacji Faradaya jeden kierunek łączności\nmoże być gorszy od drugiego aż o tę wartość: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura nieba za Księżycem na wybranej częstotliwości (kelwiny).\nTabela WSJT-X dla 144 MHz wzdłuż ekliptyki, przeskalowana ze wskaźnikiem widmowym 2,6.\nWysokie wartości = Księżyc na tle Drogi Mlecznej (centrum Galaktyki, Strzelec): więcej szumu.",
+            "Tsky - temperatura nieba za Księżycem na wybranej częstotliwości (kelwiny).\nZ mapy Haslama (1982) na 408 MHz wzdłuż ekliptyki, przeskalowana ze wskaźnikiem widmowym 2,6.\nWysokie wartości = Księżyc na tle Drogi Mlecznej (centrum Galaktyki, Strzelec): więcej szumu.",
             "Dgrd - degradacja względem warunków idealnych (wzór WSJT-X).\nSumuje wpływ odległości Księżyca (40·log d, względem perygeum)\ni szumu nieba (Tsky + 80 K odbiornika, względem zimnego nieba).\n0 dB = idealnie; wartości bardziej ujemne = gorzej. Nie uwzględnia polaryzacji.",
             "Dgrd stacji DX, obliczona jak twoja, ale z jej położenia.",
             "Doppler w jedną stronę między tobą a Księżycem (Hz) na częstotliwości pracy.\nDodatni, gdy Księżyc się zbliża (wschodzi), ujemny, gdy się oddala.",
@@ -64235,7 +64291,7 @@ namespace LunaCalc
             "Różnica TT - UT (ΔT)",
             "Przybliżenia wielomianowe F. Espenaka i J. Meeusa (NASA).",
             "Tsky wzdłuż ekliptyki, Dgrd, przestrzenne przesunięcie polaryzacji (Dpol), MNR",
-            "WSJT-X autorstwa Joe Taylora K1JT i WSJT Development Group, plik lib/astro.f90 (licencja GNU GPL v3): tabela temperatury nieba dla 144 MHz, wzór na degradację, kąt polaryzacji i maksymalna niewzajemność, przepisane w C#.",
+            "Mapa nieba na 408 MHz C. G. T. Haslama i in., A&AS 47, 1 (1982): tabela Tsky wzdłuż ekliptyki (wiązka 15°, wskaźnik widmowy 2,6); tło pozagalaktyczne wg Lawsona i in. (1987); kąt paralaktyczny wg Meeusa, rozdz. 14. Dgrd i MNR z opublikowanych wzorów; wartości można porównywać z WSJT-X.",
             "Doppler i metoda CFOM",
             "Doppler obliczany z topocentrycznej prędkości radialnej Księżyca; schemat CFOM (Constant Frequency On the Moon) jak w trybach Doppler tracking programu WSJT-X.",
             "Równanie radarowe ze współczynnikiem odbicia Księżyca 0,065 (Evans & Hagfors 1966) i promieniem Księżyca 1737,4 km (standardowe wartości z literatury EME).",
@@ -65322,7 +65378,7 @@ namespace LunaCalc
             "Szum odbiornika:",
             "tylko środek Księżyca",
             "uśredniony w wiązce anteny ({0}°)",
-            "Szum nieba tylko w punkcie, w którym znajduje się Księżyc (tabela wzdłuż ekliptyki, jak WSJT-X).",
+            "Szum nieba tylko w punkcie, w którym znajduje się Księżyc (tabela wzdłuż ekliptyki z mapy Haslama).",
             "Szum nieba uśredniony w całej wiązce anteny, której szerokość wyznaczana jest z zysku ustawionego w Bilansie EME.",
             "Niebo:",
             "Kliknij dzień na wykresie, aby zobaczyć, jak powstaje jego Dgrd, i wartości na innych pasmach.",
@@ -65908,6 +65964,7 @@ namespace LunaCalc
             "S/N w najlepszym momencie: ja → DX {0} dB · DX → ja {1} dB",
             "Brak stacji ze wspólnymi oknami tego dnia",
             "1.9.14 - macOS: YAEC nie uruchamiał się, bo nie znajdował «libX11.dylib» (Mono 6.12 z XQuartz, także na Apple Silicon): program startowy wskazuje teraz Mono, gdzie są biblioteki XQuartz (/opt/X11/lib), i uruchamia program Mono bezpośrednio; jeśli XQuartz jest niekompletny, informuje o tym komunikat.",
+            "1.9.15 - Tsky wzdłuż ekliptyki pochodzi teraz z mapy Haslama (1982) na 408 MHz, uśrednionej w wiązce 15°, z tłem pozagalaktycznym wg Lawsona (1987), zamiast z tabeli WSJT-X; Dgrd odnosi się do najmniejszego perygeum (356 400 km) i najzimniejszego nieba na ekliptyce: średnia różnica względem WSJT-X około 0,2 dB, najwyżej około 1 dB w pobliżu centrum Galaktyki; kąt polaryzacji z kąta paralaktycznego Meeusa (te same wartości). YAEC nie zawiera już kodu WSJT-X.",
         };
     }
     static class Testi_CS
@@ -65949,7 +66006,7 @@ namespace LunaCalc
             "Dpol - prostorový posun polarizace (od -90° do +90°).\nJe to úhel, o který se při pohledu z Měsíce jeví pootočené vodorovné roviny\nobou stanic (rozdíl paralaktických úhlů).\nTýká se lineární polarizace: při 0° se polarizace shodují, při ±90° jsou zkřížené.",
             "Ztráta způsobená samotným Dpol u lineárních antén, obou vodorovných: -20·log|cos Dpol|.\nNEZAHRNUJE Faradayovu rotaci, která není předvídatelná\na může situaci zhoršit i zlepšit.",
             "MNR - maximální nereciprocita (jako ve WSJT-X).\nPři nepříznivé Faradayově rotaci může být jeden směr spojení\nhorší než druhý až o tuto hodnotu: -20·log|cos 2·Dpol|.",
-            "Tsky - teplota oblohy za Měsícem na zvoleném kmitočtu (kelviny).\nTabulka WSJT-X na 144 MHz podél ekliptiky, přepočtená se spektrálním indexem 2,6.\nVysoké hodnoty = Měsíc před Mléčnou dráhou (střed Galaxie, Střelec): více šumu.",
+            "Tsky - teplota oblohy za Měsícem na zvoleném kmitočtu (kelviny).\nZ mapy Haslam (1982) na 408 MHz podél ekliptiky, přepočtená se spektrálním indexem 2,6.\nVysoké hodnoty = Měsíc před Mléčnou dráhou (střed Galaxie, Střelec): více šumu.",
             "Dgrd - degradace oproti ideálním podmínkám (vzorec WSJT-X).\nSčítá vliv vzdálenosti Měsíce (40·log d, vztaženo k perigeu)\na šumu oblohy (Tsky + 80 K přijímače, oproti studené obloze).\n0 dB = ideál; zápornější hodnoty = horší. Nezahrnuje polarizaci.",
             "Dgrd stanice DX, počítaná jako tvoje, ale z jeho polohy.",
             "Jednosměrný Doppler mezi tebou a Měsícem (Hz) na pracovním kmitočtu.\nKladný, když se Měsíc přibližuje (vychází), záporný, když se vzdaluje.",
@@ -66229,7 +66286,7 @@ namespace LunaCalc
             "Rozdíl TT - UT (ΔT)",
             "Polynomické aproximace F. Espenaka a J. Meeuse (NASA).",
             "Tsky podél ekliptiky, Dgrd, prostorový posun polarizace (Dpol), MNR",
-            "WSJT-X od Joe Taylora K1JT a WSJT Development Group, soubor lib/astro.f90 (licence GNU GPL v3): tabulka teploty oblohy na 144 MHz, vzorec degradace, úhel polarizace a maximální nereciprocita, přepsáno do C#.",
+            "Mapa oblohy na 408 MHz C. G. T. Haslam a kol., A&AS 47, 1 (1982): tabulka Tsky podél ekliptiky (svazek 15°, spektrální index 2,6); extragalaktické pozadí podle Lawson a kol. (1987); paralaktický úhel podle Meeus, kap. 14. Dgrd a MNR z publikovaných vzorců; hodnoty lze porovnat s WSJT-X.",
             "Doppler a metoda CFOM",
             "Doppler počítaný z topocentrické radiální rychlosti Měsíce; schéma CFOM (Constant Frequency On the Moon) jako v režimech Doppler tracking ve WSJT-X.",
             "Radarová rovnice s odrazivostí Měsíce 0,065 (Evans & Hagfors 1966) a poloměrem Měsíce 1737,4 km (standardní hodnoty z literatury o EME).",
@@ -67316,7 +67373,7 @@ namespace LunaCalc
             "Šum přijímače:",
             "jen střed Měsíce",
             "průměrováno přes svazek antény ({0}°)",
-            "Šum oblohy jen v bodě, kde je Měsíc (tabulka podél ekliptiky, jako WSJT-X).",
+            "Šum oblohy jen v bodě, kde je Měsíc (tabulka podél ekliptiky z mapy Haslam).",
             "Šum oblohy průměrovaný přes celý svazek antény, se šířkou odvozenou ze zisku nastaveného v Bilanci EME.",
             "Obloha:",
             "Klikni na den v grafu a uvidíš, jak vzniká jeho Dgrd, a hodnoty na ostatních pásmech.",
@@ -67902,6 +67959,7 @@ namespace LunaCalc
             "S/Š v nejlepší chvíli: já → DX {0} dB · DX → já {1} dB",
             "Tento den žádná stanice se společnými okny",
             "1.9.14 - macOS: YAEC se nespouštěl, protože nenašel «libX11.dylib» (Mono 6.12 s XQuartz, i na Apple Silicon): spouštěč teď Mono řekne, kde jsou knihovny XQuartz (/opt/X11/lib), a spustí program Mono přímo; je-li XQuartz neúplný, oznámí to zpráva.",
+            "1.9.15 - Tsky podél ekliptiky nyní pochází z mapy Haslam (1982) na 408 MHz, zprůměrované přes svazek 15°, s extragalaktickým pozadím podle Lawson (1987), místo z tabulky WSJT-X; Dgrd se vztahuje k nejmenšímu perigeu (356 400 km) a k nejchladnější obloze na ekliptice: průměrný rozdíl oproti WSJT-X asi 0,2 dB, nejvýše asi 1 dB poblíž středu Galaxie; úhel polarizace z paralaktického úhlu podle Meeuse (stejné hodnoty). YAEC už neobsahuje kód WSJT-X.",
         };
     }
     static class Testi_RO
@@ -67943,7 +68001,7 @@ namespace LunaCalc
             "Dpol - decalaj de polarizare spațială (de la -90° la +90°).\nEste unghiul cu care apar rotite, văzute de pe Lună, planurile orizontale\nale celor două stații (diferența unghiurilor paralactice).\nPrivește polarizarea liniară: la 0° polarizările coincid, la ±90° sunt încrucișate.",
             "Pierderea datorată doar Dpol cu antene liniare ambele orizontale: -20·log|cos Dpol|.\nNU include rotația Faraday, care nu este previzibilă\nși poate înrăutăți sau îmbunătăți situația.",
             "MNR - neireciprocitate maximă (ca în WSJT-X).\nCu rotație Faraday nefavorabilă un sens al legăturii\npoate fi mai slab decât celălalt până la această valoare: -20·log|cos 2·Dpol|.",
-            "Tsky - temperatura cerului din spatele Lunii la frecvența aleasă (kelvin).\nTabel WSJT-X la 144 MHz de-a lungul eclipticii, scalat cu indice spectral 2,6.\nValori mari = Luna în fața Căii Lactee (centrul galactic, Săgetătorul): mai mult zgomot.",
+            "Tsky - temperatura cerului din spatele Lunii la frecvența aleasă (kelvin).\nDin harta la 408 MHz a lui Haslam (1982) de-a lungul eclipticii, scalată cu indice spectral 2,6.\nValori mari = Luna în fața Căii Lactee (centrul galactic, Săgetătorul): mai mult zgomot.",
             "Dgrd - degradarea față de condițiile ideale (formula WSJT-X).\nÎnsumează efectul distanței Lunii (40·log d, raportat la perigeu)\nși al zgomotului de cer (Tsky + 80 K de receptor, față de cerul rece).\n0 dB = ideal; valori mai negative = mai rău. Nu include polarizarea.",
             "Dgrd a DX-ului, calculată ca a ta dar din poziția sa.",
             "Doppler doar dus între tine și Lună (Hz) la frecvența de lucru.\nPozitiv când Luna se apropie (în urcare), negativ când se depărtează.",
@@ -68223,7 +68281,7 @@ namespace LunaCalc
             "Diferența TT - UT (ΔT)",
             "Aproximări polinomiale de F. Espenak și J. Meeus (NASA).",
             "Tsky de-a lungul eclipticii, Dgrd, decalajul de polarizare spațială (Dpol), MNR",
-            "WSJT-X de Joe Taylor K1JT și WSJT Development Group, fișierul lib/astro.f90 (licență GNU GPL v3): tabelul temperaturii cerului la 144 MHz, formula degradării, unghiul de polarizare și neireciprocitatea maximă, rescrise în C#.",
+            "Harta cerului la 408 MHz a lui C. G. T. Haslam et al., A&AS 47, 1 (1982): tabelul Tsky de-a lungul eclipticii (fascicul de 15°, indice spectral 2,6); fondul extragalactic după Lawson et al. (1987); unghiul paralactic după Meeus cap. 14. Dgrd și MNR din formulele publicate; valorile se pot compara cu cele din WSJT-X.",
             "Doppler și metoda CFOM",
             "Doppler calculat din viteza radială topocentrică a Lunii; schema CFOM (Constant Frequency On the Moon) ca în modurile de Doppler tracking din WSJT-X.",
             "Ecuația radarului cu reflectivitatea lunară 0,065 (Evans & Hagfors 1966) și raza lunară 1737,4 km (valori standard din literatura EME).",
@@ -69310,7 +69368,7 @@ namespace LunaCalc
             "Zgomotul receptorului:",
             "doar centrul Lunii",
             "mediat pe fasciculul antenei ({0}°)",
-            "Zgomotul cerului doar în punctul în care se află Luna (tabel de-a lungul eclipticii, ca WSJT-X).",
+            "Zgomotul cerului doar în punctul în care se află Luna (tabel de-a lungul eclipticii din harta lui Haslam).",
             "Zgomotul cerului mediat pe tot fasciculul antenei, cu lățimea obținută din câștigul setat în Bugetul EME.",
             "Cer:",
             "Fă clic pe o zi în grafic pentru a vedea cum se formează Dgrd-ul ei și valorile pe celelalte benzi.",
@@ -69896,6 +69954,7 @@ namespace LunaCalc
             "S/Z în cel mai bun moment: eu → DX {0} dB · DX → eu {1} dB",
             "Nicio stație cu ferestre comune în această zi",
             "1.9.14 - macOS: YAEC nu pornea pentru că nu găsea «libX11.dylib» (Mono 6.12 cu XQuartz, și pe Apple Silicon): lansatorul îi spune acum lui Mono unde sunt bibliotecile XQuartz (/opt/X11/lib) și pornește direct programul Mono; dacă XQuartz este incomplet, un mesaj o spune.",
+            "1.9.15 - Tsky de-a lungul eclipticii provine acum din harta la 408 MHz a lui Haslam (1982), mediată pe un fascicul de 15°, cu fondul extragalactic al lui Lawson (1987), în locul tabelului din WSJT-X; Dgrd se raportează la perigeul minim (356 400 km) și la cerul cel mai rece de pe ecliptică: diferență medie față de WSJT-X de circa 0,2 dB, cel mult circa 1 dB lângă centrul galactic; unghiul de polarizare din unghiul paralactic al lui Meeus (valori identice). YAEC nu mai conține cod din WSJT-X.",
         };
     }
     static class Testi_EL
@@ -69937,7 +69996,7 @@ namespace LunaCalc
             "Dpol - χωρική μετατόπιση πόλωσης (από -90° έως +90°).\nΕίναι η γωνία κατά την οποία φαίνονται στραμμένα, όπως τα βλέπει κανείς από τη Σελήνη, τα οριζόντια επίπεδα\nτων δύο σταθμών (διαφορά των παραλλακτικών γωνιών).\nΑφορά τη γραμμική πόλωση: στις 0° οι πολώσεις συμπίπτουν, στις ±90° είναι διασταυρωμένες.",
             "Απώλεια που οφείλεται μόνο στο Dpol με γραμμικές κεραίες, και οι δύο οριζόντιες: -20·log|cos Dpol|.\nΔΕΝ περιλαμβάνει την περιστροφή Faraday, που δεν είναι προβλέψιμη\nκαι μπορεί να χειροτερέψει ή να βελτιώσει την κατάσταση.",
             "MNR - μέγιστη μη αμοιβαιότητα (όπως στο WSJT-X).\nΜε δυσμενή περιστροφή Faraday η μία κατεύθυνση της ζεύξης\nμπορεί να είναι χειρότερη από την άλλη έως αυτή την τιμή: -20·log|cos 2·Dpol|.",
-            "Tsky - θερμοκρασία του ουρανού πίσω από τη Σελήνη στην επιλεγμένη συχνότητα (kelvin).\nΠίνακας WSJT-X στα 144 MHz κατά μήκος της εκλειπτικής, κλιμακωμένος με φασματικό δείκτη 2,6.\nΥψηλές τιμές = Σελήνη μπροστά στον Γαλαξία (γαλαξιακό κέντρο, Τοξότης): περισσότερος θόρυβος.",
+            "Tsky - θερμοκρασία του ουρανού πίσω από τη Σελήνη στην επιλεγμένη συχνότητα (kelvin).\nΑπό τον χάρτη 408 MHz του Haslam (1982) κατά μήκος της εκλειπτικής, κλιμακωμένος με φασματικό δείκτη 2,6.\nΥψηλές τιμές = Σελήνη μπροστά στον Γαλαξία (γαλαξιακό κέντρο, Τοξότης): περισσότερος θόρυβος.",
             "Dgrd - υποβάθμιση σε σχέση με τις ιδανικές συνθήκες (τύπος WSJT-X).\nΑθροίζει την επίδραση της απόστασης της Σελήνης (40·log d, ως προς το περίγειο)\nκαι του θορύβου ουρανού (Tsky + 80 K δέκτη, σε σχέση με τον ψυχρό ουρανό).\n0 dB = ιδανικό· πιο αρνητικές τιμές = χειρότερα. Δεν περιλαμβάνει την πόλωση.",
             "Dgrd του DX, υπολογισμένη όπως η δική σας αλλά από τη θέση του.",
             "Doppler μόνο μετάβασης μεταξύ εσάς και της Σελήνης (Hz) στη συχνότητα εργασίας.\nΘετικό όταν η Σελήνη πλησιάζει (ανατέλλει), αρνητικό όταν απομακρύνεται.",
@@ -70217,7 +70276,7 @@ namespace LunaCalc
             "Διαφορά TT - UT (ΔT)",
             "Πολυωνυμικές προσεγγίσεις των F. Espenak και J. Meeus (NASA).",
             "Tsky κατά μήκος της εκλειπτικής, Dgrd, χωρική μετατόπιση πόλωσης (Dpol), MNR",
-            "WSJT-X του Joe Taylor K1JT και του WSJT Development Group, αρχείο lib/astro.f90 (άδεια GNU GPL v3): πίνακας θερμοκρασίας ουρανού στα 144 MHz, τύπος υποβάθμισης, γωνία πόλωσης και μέγιστη μη αμοιβαιότητα, ξαναγραμμένα σε C#.",
+            "Χάρτης του ουρανού στα 408 MHz των C. G. T. Haslam κ.ά., A&AS 47, 1 (1982): πίνακας Tsky κατά μήκος της εκλειπτικής (δέσμη 15°, φασματικός δείκτης 2,6)· εξωγαλαξιακό υπόβαθρο κατά Lawson κ.ά. (1987)· παραλλακτική γωνία κατά Meeus κεφ. 14. Dgrd και MNR από τους δημοσιευμένους τύπους· οι τιμές συγκρίνονται με του WSJT-X.",
             "Doppler και μέθοδος CFOM",
             "Doppler υπολογισμένο από την τοποκεντρική ακτινική ταχύτητα της Σελήνης· σχήμα CFOM (Constant Frequency On the Moon) όπως στους τρόπους Doppler tracking του WSJT-X.",
             "Εξίσωση ραντάρ με σεληνιακή ανακλαστικότητα 0,065 (Evans & Hagfors 1966) και σεληνιακή ακτίνα 1737,4 km (τυπικές τιμές της βιβλιογραφίας EME).",
@@ -71304,7 +71363,7 @@ namespace LunaCalc
             "Θόρυβος δέκτη:",
             "μόνο το κέντρο της Σελήνης",
             "μέσος όρος στη δέσμη της κεραίας ({0}°)",
-            "Ο θόρυβος του ουρανού μόνο στο σημείο όπου βρίσκεται η Σελήνη (πίνακας κατά μήκος της εκλειπτικής, όπως στο WSJT-X).",
+            "Ο θόρυβος του ουρανού μόνο στο σημείο όπου βρίσκεται η Σελήνη (πίνακας κατά μήκος της εκλειπτικής από τον χάρτη του Haslam).",
             "Ο θόρυβος του ουρανού ως μέσος όρος σε όλη τη δέσμη της κεραίας, με το εύρος που προκύπτει από το κέρδος που έχει οριστεί στον Προϋπολογισμό EME.",
             "Ουρανός:",
             "Κάντε κλικ σε μια ημέρα στο διάγραμμα για να δείτε πώς σχηματίζεται η Dgrd της και τις τιμές στις άλλες μπάντες.",
@@ -71890,6 +71949,7 @@ namespace LunaCalc
             "S/N την καλύτερη στιγμή: εγώ → DX {0} dB · DX → εγώ {1} dB",
             "Κανένας σταθμός με κοινά παράθυρα αυτή την ημέρα",
             "1.9.14 - macOS: το YAEC δεν ξεκινούσε επειδή δεν έβρισκε το «libX11.dylib» (Mono 6.12 με XQuartz, και σε Apple Silicon): ο εκκινητής λέει τώρα στο Mono πού είναι οι βιβλιοθήκες του XQuartz (/opt/X11/lib) και ξεκινά απευθείας το πρόγραμμα Mono· αν το XQuartz είναι ελλιπές, το λέει ένα μήνυμα.",
+            "1.9.15 - Η Tsky κατά μήκος της εκλειπτικής προέρχεται πλέον από τον χάρτη 408 MHz του Haslam (1982), με μέσο όρο σε δέσμη 15°, με το εξωγαλαξιακό υπόβαθρο του Lawson (1987), αντί για τον πίνακα του WSJT-X· η Dgrd αναφέρεται στο ελάχιστο περίγειο (356 400 km) και στον ψυχρότερο ουρανό της εκλειπτικής: μέση διαφορά από το WSJT-X περίπου 0,2 dB, το πολύ περίπου 1 dB κοντά στο κέντρο του Γαλαξία· γωνία πόλωσης από την παραλλακτική γωνία του Meeus (ίδιες τιμές). Το YAEC δεν περιέχει πλέον κώδικα του WSJT-X.",
         };
     }
     static class Testi_HU
@@ -71931,7 +71991,7 @@ namespace LunaCalc
             "Dpol - térbeli polarizációs eltolás (-90°-tól +90°-ig).\nAz a szög, amennyivel a Holdról nézve elfordultnak látszanak\na két állomás vízszintes síkjai (a parallaktikus szögek különbsége).\nA lineáris polarizációra vonatkozik: 0°-nál a polarizációk egybeesnek, ±90°-nál keresztben állnak.",
             "Csak a Dpol okozta veszteség, mindkét oldalon vízszintes lineáris antennával: -20·log|cos Dpol|.\nNEM tartalmazza a Faraday-forgatást, amely nem jelezhető előre,\nés ronthat vagy javíthat is a helyzeten.",
             "MNR - maximális nem-reciprocitás (mint a WSJT-X-ben).\nKedvezőtlen Faraday-forgatásnál az összeköttetés egyik iránya\nlegfeljebb ennyivel lehet rosszabb a másiknál: -20·log|cos 2·Dpol|.",
-            "Tsky - az ég hőmérséklete a Hold mögött a választott frekvencián (kelvin).\nWSJT-X táblázat 144 MHz-en az ekliptika mentén, 2,6-os spektrálindexszel skálázva.\nMagas értékek = a Hold a Tejút előtt áll (galaktikus centrum, Nyilas): több zaj.",
+            "Tsky - az ég hőmérséklete a Hold mögött a választott frekvencián (kelvin).\nHaslam (1982) 408 MHz-es térképéből az ekliptika mentén, 2,6-os spektrálindexszel skálázva.\nMagas értékek = a Hold a Tejút előtt áll (galaktikus centrum, Nyilas): több zaj.",
             "Dgrd - romlás az ideális feltételekhez képest (WSJT-X képlet).\nÖsszegzi a Hold távolságának hatását (40·log d, a perigeumhoz viszonyítva)\nés az égi zajét (Tsky + 80 K vevő, a hideg éghez viszonyítva).\n0 dB = ideális; negatívabb értékek = rosszabb. A polarizációt nem tartalmazza.",
             "A DX Dgrd értéke, ugyanúgy számítva, mint a tiéd, de az ő helyéről.",
             "Egyirányú Doppler közted és a Hold között (Hz) a munkafrekvencián.\nPozitív, amikor a Hold közeledik (emelkedik), negatív, amikor távolodik.",
@@ -72211,7 +72271,7 @@ namespace LunaCalc
             "TT - UT különbség (ΔT)",
             "F. Espenak és J. Meeus (NASA) polinomiális közelítései.",
             "Tsky az ekliptika mentén, Dgrd, térbeli polarizációs eltolás (Dpol), MNR",
-            "Joe Taylor K1JT és a WSJT Development Group WSJT-X programja, lib/astro.f90 fájl (GNU GPL v3 licenc): az égi hőmérséklet táblázata 144 MHz-en, a romlás képlete, a polarizációs szög és a maximális nem-reciprocitás, C#-ra átírva.",
+            "C. G. T. Haslam és mtsai 408 MHz-es égtérképe, A&AS 47, 1 (1982): Tsky-táblázat az ekliptika mentén (15°-os nyaláb, 2,6-os spektrálindex); extragalaktikus háttér Lawson és mtsai (1987) szerint; parallaktikus szög Meeus 14. fejezete szerint. Dgrd és MNR a közölt képletekből; az értékek összevethetők a WSJT-X értékeivel.",
             "Doppler és CFOM módszer",
             "A Doppler a Hold topocentrikus radiális sebességéből számítva; CFOM (Constant Frequency On the Moon) séma, mint a WSJT-X Doppler-követési módjaiban.",
             "Radaregyenlet 0,065 (Evans & Hagfors 1966)-ös holdi reflexióval és 1737,4 km-es holdsugárral (az EME-szakirodalom szokásos értékei).",
@@ -73298,7 +73358,7 @@ namespace LunaCalc
             "Vevőzaj:",
             "csak a Hold középpontja",
             "az antenna nyalábjára átlagolva ({0}°)",
-            "Az égi zaj csak abban a pontban, ahol a Hold van (táblázat az ekliptika mentén, mint a WSJT-X).",
+            "Az égi zaj csak abban a pontban, ahol a Hold van (táblázat az ekliptika mentén Haslam térképéből).",
             "Az égi zaj az antenna teljes nyalábjára átlagolva, az EME-mérlegben beállított nyereségből származtatott szélességgel.",
             "Ég:",
             "Kattints egy napra a grafikonon, hogy lásd, hogyan áll össze a Dgrd-je, és mik az értékek a többi sávon.",
@@ -73884,6 +73944,7 @@ namespace LunaCalc
             "S/Z a legjobb pillanatban: én → DX {0} dB · DX → én {1} dB",
             "Ezen a napon nincs közös ablakkal rendelkező állomás",
             "1.9.14 - macOS: a YAEC nem indult, mert nem találta a «libX11.dylib» fájlt (Mono 6.12 XQuartzcal, Apple Siliconon is): az indító most megmondja a Monónak, hol vannak az XQuartz könyvtárai (/opt/X11/lib), és közvetlenül indítja a Mono programot; ha az XQuartz hiányos, üzenet jelzi.",
+            "1.9.15 - Az ekliptika menti Tsky mostantól a WSJT-X táblázata helyett Haslam (1982) 408 MHz-es térképéből származik, 15°-os nyalábra átlagolva, Lawson (1987) extragalaktikus hátterével; a Dgrd a legkisebb perigeumhoz (356 400 km) és az ekliptika leghidegebb egéhez viszonyít: átlagos eltérés a WSJT-X-től kb. 0,2 dB, a galaktikus középpont közelében legfeljebb kb. 1 dB; a polarizációs szög Meeus parallaktikus szögéből (azonos értékek). A YAEC már nem tartalmaz WSJT-X-kódot.",
         };
     }
     static class Testi_SK
@@ -73925,7 +73986,7 @@ namespace LunaCalc
             "Dpol - priestorový posun polarizácie (od -90° do +90°).\nJe to uhol, o ktorý sa pri pohľade z Mesiaca javia pootočené vodorovné roviny\noboch staníc (rozdiel paralaktických uhlov).\nTýka sa lineárnej polarizácie: pri 0° sa polarizácie zhodujú, pri ±90° sú skrížené.",
             "Strata spôsobená samotným Dpol pri lineárnych anténach, oboch vodorovných: -20·log|cos Dpol|.\nNEZAHŔŇA Faradayovu rotáciu, ktorá nie je predvídateľná\na môže situáciu zhoršiť aj zlepšiť.",
             "MNR - maximálna nerecipročnosť (ako vo WSJT-X).\nPri nepriaznivej Faradayovej rotácii môže byť jeden smer spojenia\nhorší než druhý až o túto hodnotu: -20·log|cos 2·Dpol|.",
-            "Tsky - teplota oblohy za Mesiacom na zvolenom kmitočte (kelviny).\nTabuľka WSJT-X na 144 MHz pozdĺž ekliptiky, prepočítaná so spektrálnym indexom 2,6.\nVysoké hodnoty = Mesiac pred Mliečnou dráhou (stred Galaxie, Strelec): viac šumu.",
+            "Tsky - teplota oblohy za Mesiacom na zvolenom kmitočte (kelviny).\nZ mapy Haslam (1982) na 408 MHz pozdĺž ekliptiky, prepočítaná so spektrálnym indexom 2,6.\nVysoké hodnoty = Mesiac pred Mliečnou dráhou (stred Galaxie, Strelec): viac šumu.",
             "Dgrd - degradácia oproti ideálnym podmienkam (vzorec WSJT-X).\nSčítava vplyv vzdialenosti Mesiaca (40·log d, vzťahované k perigeu)\na šumu oblohy (Tsky + 80 K prijímača, oproti studenej oblohe).\n0 dB = ideál; zápornejšie hodnoty = horšie. Nezahŕňa polarizáciu.",
             "Dgrd stanice DX, počítaná ako tvoja, ale z jej polohy.",
             "Jednosmerný Doppler medzi tebou a Mesiacom (Hz) na pracovnom kmitočte.\nKladný, keď sa Mesiac približuje (vychádza), záporný, keď sa vzďaľuje.",
@@ -74205,7 +74266,7 @@ namespace LunaCalc
             "Rozdiel TT - UT (ΔT)",
             "Polynomické aproximácie F. Espenaka a J. Meeusa (NASA).",
             "Tsky pozdĺž ekliptiky, Dgrd, priestorový posun polarizácie (Dpol), MNR",
-            "WSJT-X od Joea Taylora K1JT a WSJT Development Group, súbor lib/astro.f90 (licencia GNU GPL v3): tabuľka teploty oblohy na 144 MHz, vzorec degradácie, uhol polarizácie a maximálna nerecipročnosť, prepísané do C#.",
+            "Mapa oblohy na 408 MHz C. G. T. Haslam a kol., A&AS 47, 1 (1982): tabuľka Tsky pozdĺž ekliptiky (zväzok 15°, spektrálny index 2,6); extragalaktické pozadie podľa Lawson a kol. (1987); paralaktický uhol podľa Meeus, kap. 14. Dgrd a MNR z publikovaných vzorcov; hodnoty možno porovnať s WSJT-X.",
             "Doppler a metóda CFOM",
             "Doppler počítaný z topocentrickej radiálnej rýchlosti Mesiaca; schéma CFOM (Constant Frequency On the Moon) ako v režimoch Doppler tracking vo WSJT-X.",
             "Radarová rovnica s odrazivosťou Mesiaca 0,065 (Evans & Hagfors 1966) a polomerom Mesiaca 1737,4 km (štandardné hodnoty z literatúry o EME).",
@@ -75292,7 +75353,7 @@ namespace LunaCalc
             "Šum prijímača:",
             "len stred Mesiaca",
             "priemerované cez zväzok antény ({0}°)",
-            "Šum oblohy len v bode, kde je Mesiac (tabuľka pozdĺž ekliptiky, ako WSJT-X).",
+            "Šum oblohy len v bode, kde je Mesiac (tabuľka pozdĺž ekliptiky z mapy Haslam).",
             "Šum oblohy priemerovaný cez celý zväzok antény, so šírkou odvodenou zo zisku nastaveného v Bilancii EME.",
             "Obloha:",
             "Klikni na deň v grafe a uvidíš, ako vzniká jeho Dgrd, a hodnoty na ostatných pásmach.",
@@ -75878,6 +75939,7 @@ namespace LunaCalc
             "S/Š v najlepšej chvíli: ja → DX {0} dB · DX → ja {1} dB",
             "V tento deň žiadna stanica so spoločnými oknami",
             "1.9.14 - macOS: YAEC sa nespúšťal, lebo nenašiel «libX11.dylib» (Mono 6.12 s XQuartz, aj na Apple Silicon): spúšťač teraz Mono povie, kde sú knižnice XQuartz (/opt/X11/lib), a spustí program Mono priamo; ak je XQuartz neúplný, oznámi to správa.",
+            "1.9.15 - Tsky pozdĺž ekliptiky teraz pochádza z mapy Haslam (1982) na 408 MHz, spriemerovanej cez zväzok 15°, s extragalaktickým pozadím podľa Lawson (1987), namiesto tabuľky WSJT-X; Dgrd sa vzťahuje k najmenšiemu perigeu (356 400 km) a k najchladnejšej oblohe na ekliptike: priemerný rozdiel oproti WSJT-X asi 0,2 dB, najviac asi 1 dB pri strede Galaxie; uhol polarizácie z paralaktického uhla podľa Meeusa (rovnaké hodnoty). YAEC už neobsahuje kód WSJT-X.",
         };
     }
 
@@ -76852,7 +76914,7 @@ namespace LunaCalc
             Lang.T("Dpol - offset di polarizzazione spaziale (da -90° a +90°).\nÈ l'angolo di cui appaiono ruotati, visti dalla Luna, i piani orizzontali\ndelle due stazioni (differenza degli angoli parallattici).\nRiguarda la polarizzazione lineare: a 0° le polarizzazioni coincidono, a ±90° sono incrociate."),
             Lang.T("Perdita dovuta al solo Dpol con antenne lineari entrambe orizzontali: -20·log|cos Dpol|.\nNON comprende la rotazione di Faraday, che non è prevedibile\ne può peggiorare o migliorare la situazione."),
             Lang.T("MNR - massima non reciprocità (come in WSJT-X).\nCon rotazione di Faraday sfavorevole un senso del collegamento\npuò risultare peggiore dell'altro fino a questo valore: -20·log|cos 2·Dpol|."),
-            Lang.T("Tsky - temperatura del cielo dietro la Luna alla frequenza scelta (kelvin).\nTabella WSJT-X a 144 MHz lungo l'eclittica, scalata con indice spettrale 2,6.\nValori alti = Luna davanti alla Via Lattea (centro galattico, Sagittario): più rumore."),
+            Lang.T("Tsky - temperatura del cielo dietro la Luna alla frequenza scelta (kelvin).\nDalla mappa a 408 MHz di Haslam (1982) lungo l'eclittica, scalata con indice spettrale 2,6.\nValori alti = Luna davanti alla Via Lattea (centro galattico, Sagittario): più rumore."),
             Lang.T("Dgrd - degradazione rispetto alle condizioni ideali (formula WSJT-X).\nSomma l'effetto della distanza della Luna (40·log d, riferito al perigeo)\ne del rumore di cielo (Tsky + 80 K di ricevitore, rispetto al cielo freddo).\n0 dB = ideale; valori più negativi = peggio. Non include la polarizzazione.") + "\n" + Lang.T("Il modello del rumore (ricevitore e cielo) si sceglie nella linguetta DGRD per frequenza."),
             Lang.T("Dgrd del DX, calcolata come la tua ma dalla sua posizione."),
             Lang.T("Doppler di sola andata tra te e la Luna (Hz) alla frequenza di lavoro.\nPositivo quando la Luna si avvicina (in salita), negativo quando si allontana."),
@@ -82640,8 +82702,8 @@ namespace LunaCalc
                         if (!stazTemp)
                         {
                             double ts;
-                            snA += DgrdScelto(q, fS, true, out ts) - (-40.0 * Math.Log10(q.DistTopo / 356903.0));
-                            snB += DgrdScelto(pm[i], fS, false, out ts) - (-40.0 * Math.Log10(pm[i].DistTopo / 356903.0));
+                            snA += DgrdScelto(q, fS, true, out ts) - Moon.DbDistanza(q.DistTopo);
+                            snB += DgrdScelto(pm[i], fS, false, out ts) - Moon.DbDistanza(pm[i].DistTopo);
                         }
                         double m = Math.Min(snA, snB) - soglia;
                         if (m > bestM) { bestM = m; f.Meglio = t; f.SnIoDx = snA; f.SnDxIo = snB; }
@@ -83443,10 +83505,10 @@ namespace LunaCalc
             d.Hp = b.Fascio(f);
             d.Tsky = cielo == 1 ? (DgfTsky144Fascio(p.Ra, p.Dec, d.Hp) - 2.7) * Math.Pow(144.0 / f, 2.6) + 2.7 : Moon.Tsky(p.Lambda, f);
             d.Dist = p.DistTopo;
-            d.DbDist = -40.0 * Math.Log10(p.DistTopo / 356903.0);
+            d.DbDist = Moon.DbDistanza(p.DistTopo);
             if (rx == 0)
             {
-                d.Tref = 13.0 * Math.Pow(408.0 / f, 2.6);
+                d.Tref = Moon.TskyMin(f);
                 d.Tsys = d.Tsky + 80.0; d.Tsys0 = d.Tref + 80.0;
             }
             else
@@ -83545,7 +83607,7 @@ namespace LunaCalc
             gc.Margin = new Padding(S(14), 0, 0, 0);
             rbDgfC0 = new Tondino(); rbDgfC0.Text = Lang.T("solo il centro della Luna");
             rbDgfC1 = new Tondino(); rbDgfC1.Text = string.Format(Lang.Cultura, Lang.T("mediato sul fascio dell'antenna ({0}°)"), "25");
-            tip.SetToolTip(rbDgfC0, Lang.T("Il rumore del cielo nel solo punto in cui si trova la Luna (tabella lungo l'eclittica, come WSJT-X)."));
+            tip.SetToolTip(rbDgfC0, Lang.T("Il rumore del cielo nel solo punto in cui si trova la Luna (tabella lungo l'eclittica dalla mappa di Haslam)."));
             tip.SetToolTip(rbDgfC1, Lang.T("Il rumore del cielo mediato su tutto il fascio dell'antenna, con la larghezza ricavata dal guadagno impostato nel Budget EME."));
             gc.Controls.Add(L(Lang.T("Cielo:"))); gc.Controls.Add(rbDgfC0); gc.Controls.Add(rbDgfC1);
             bar2.Controls.Add(gc);
@@ -83828,8 +83890,8 @@ namespace LunaCalc
                     using (GraphicsPath gp = Arrotondato(rf, S(8)))
                     using (Brush bfm = new SolidBrush(Tema.Scuro ? Color.FromArgb(46, 38, 78) : Color.FromArgb(245, 243, 255))) g.FillPath(bfm, gp);
                     // formule scritte come in un editor di equazioni (frazioni, pedici, esponenti), rimpicciolite se la scheda è stretta
-                    string f1 = "Dgrd = −40 · log_{10} \\p{\\frac{d}{356.903 \\t{ km}}} − 10 · log_{10} \\p{\\frac{T_{sys}}{T_{sys, \\t{" + Lang.T("freddo") + "}}}}";
-                    string f2 = "T_{sky}(f) = T_{sky}(144) · \\p{\\frac{144}{f}}^{" + 2.6.ToString("0.0", ci) + "}";
+                    string f1 = "Dgrd = −40 · log_{10} \\p{\\frac{d}{356.400 \\t{ km}}} − 10 · log_{10} \\p{\\frac{T_{sys}}{T_{sys, \\t{" + Lang.T("freddo") + "}}}}";
+                    string f2 = "T_{sky}(f) = T_{gal}(144) · \\p{\\frac{144}{f}}^{" + 2.6.ToString("0.0", ci) + "} + C(f)";
                     float pxf = S(15);
                     MBox m1 = null, m2 = null;
                     for (int prova = 0; prova < 8; prova++)
@@ -88745,7 +88807,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.14";
+        public const string Versione = "1.9.15";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -92009,8 +92071,8 @@ namespace LunaCalc
             new string[] { Lang.T("Differenza TT - UT (ΔT)"),
                 Lang.T("Approssimazioni polinomiali di F. Espenak e J. Meeus (NASA)."), "https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html" },
             new string[] { Lang.T("Tsky lungo l'eclittica, Dgrd, offset di polarizzazione spaziale (Dpol), MNR"),
-                Lang.T("WSJT-X di Joe Taylor K1JT e del WSJT Development Group, file lib/astro.f90 (licenza GNU GPL v3): tabella della temperatura del cielo a 144 MHz, formula della degradazione, angolo di polarizzazione e massima non reciprocità, riscritti in C#."),
-                "https://wsjt.sourceforge.io" },
+                Lang.T("Mappa del cielo a 408 MHz di C. G. T. Haslam et al., A&AS 47, 1 (1982): tabella di Tsky lungo l'eclittica (fascio di 15°, indice spettrale 2,6); fondo extragalattico di Lawson et al. (1987); angolo parallattico da Meeus cap. 14. Dgrd e MNR dalle formule pubblicate; i valori si possono confrontare con quelli di WSJT-X."),
+                "https://lambda.gsfc.nasa.gov/product/foreground/fg_2014_haslam_408_info.html" },
             new string[] { Lang.T("Doppler e metodo CFOM"),
                 Lang.T("Doppler calcolato dalla velocità radiale topocentrica della Luna; schema CFOM (Constant Frequency On the Moon) come nelle modalità di Doppler tracking di WSJT-X."),
                 "https://wsjt.sourceforge.io" },
@@ -92165,6 +92227,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.15 - Tsky lungo l'eclittica ricavata dalla mappa a 408 MHz di Haslam (1982), mediata su un fascio di 15°, con il fondo extragalattico di Lawson (1987), al posto della tabella di WSJT-X; Dgrd riferita al perigeo minimo (356 400 km) e al cielo più freddo dell'eclittica: scarto medio dai valori di WSJT-X circa 0,2 dB, al massimo circa 1 dB vicino al centro galattico; angolo di polarizzazione dall'angolo parallattico di Meeus (valori identici). YAEC non contiene più codice di WSJT-X."),
             Lang.T("1.9.14 - macOS: YAEC non partiva per «libX11.dylib» non trovata (Mono 6.12 con XQuartz, anche su Apple Silicon): il lanciatore ora indica a Mono dove sono le librerie di XQuartz (/opt/X11/lib) e avvia direttamente il binario di Mono; se XQuartz è incompleto lo dice con un avviso."),
             Lang.T("1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API. Polarizzazione sul mondo: si sceglie la banda (144, 432 o 1296 MHz, la stessa di Stazioni da provare); fino a 432 MHz i colori mostrano il rischio che manchi uno dei due sensi (MNR, peggiore con Dpol a 45°), a 1296 MHz la perdita diretta (peggiore a 90°); i pallini sono le stazioni con il punteggio del giorno: passandoci sopra un fumetto mostra nominativo, punteggio, finestra migliore e S/N, con un clic la stazione diventa il DX."),
             Lang.T("1.9.12 - Meno CPU e meno memoria, con gli stessi calcoli: nella pagina In diretta le schede in alto e il pannello grande si ridisegnano solo quando cambia un valore visibile (l'orologio UTC ogni secondo), e in memoria si carica solo la lingua in uso; su Windows la CPU della pagina In diretta scende di circa il 60% e il picco di memoria all'avvio da circa 350 a circa 155 MB."),
@@ -98802,7 +98865,7 @@ namespace LunaCalc
                 "## Polarizzazione, Dpol e MNR",
                 "L'angolo di polarizzazione locale è calcolato come in WSJT-X dalla latitudine e dall'azimut ed elevazione della Luna; Dpol è la differenza tra gli angoli delle due stazioni, tra -90° e +90°. La perdita per polarizzazione lineare vale -20·log|cos Dpol| (al massimo 30 dB) e la massima non reciprocità MNR = -20·log|cos 2·Dpol| (al massimo 25 dB). La rotazione di Faraday non è prevedibile e non è inclusa.",
                 "## Rumore del cielo e Dgrd",
-                "La temperatura del cielo dietro la Luna (Tsky) a 144 MHz è presa lungo l'eclittica da una tabella a passi di 2° (WSJT-X) e, nella Volta celeste, da una mappa di tutto il cielo a 2° derivata dal Global Sky Model; alle altre frequenze si scala con indice spettrale 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. La Dgrd, come in WSJT-X, somma l'effetto della distanza, -40·log(d / 356 903 km), e quello del rumore, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), con Tskymin = 13·(408/f)^2,6 K.",
+                "La temperatura del cielo dietro la Luna (Tsky) a 144 MHz è presa lungo l'eclittica da una tabella a passi di 2° (Haslam 1982) e, nella Volta celeste, da una mappa di tutto il cielo a 2° derivata dal Global Sky Model; alle altre frequenze si scala con indice spettrale 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. La Dgrd, come in WSJT-X, somma l'effetto della distanza, -40·log(d / 356 400 km), e quello del rumore, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), con Tskymin = min Tsky(f).",
                 "## Budget EME",
                 "La perdita di tratta segue l'equazione radar: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), con sigma = 0,065·pi·R² (riflettività lunare 0,065 (Evans & Hagfors 1966), raggio lunare 1737,4 km) e d1, d2 le distanze topocentriche delle due stazioni nell'istante scelto: la variazione tra perigeo e apogeo (circa 2,3 dB) è quindi compresa. L'EIRP è P meno le perdite di cavo e accessori, più G + 10·log N e l'eventuale ground gain.",
                 "La figura di rumore della catena di ricezione (perdite, preamplificatore, cavo, transverter, cavetti, radio) è calcolata con la formula di Friis; quella della radio è ricavata dal suo MDS: NF = MDS + 174 - 10·log B. La temperatura di sistema è Tsys = Tant + (Tsky - Tsky di riferimento, se positiva) + Tsole + Te del ricevitore, dove Tant è la temperatura d'antenna delle tabelle VE7BQH (antenna inclinata a 30°) e il riferimento è 200 K a 144 MHz scalato con indice 2,6. Il rumore è k·Tsys·B e l'S/N è il segnale all'antenna meno il rumore nella banda passante scelta.",
@@ -98820,7 +98883,7 @@ namespace LunaCalc
             };
             elenchi["it"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2ª edizione: Luna, Sole, nutazione, parallasse, tempo siderale.",
-                "• WSJT-X (K1JT e collaboratori), lib/astro.f90: Tsky, Dgrd, polarizzazione, MNR.",
+                "• Haslam et al. (1982), mappa del cielo a 408 MHz: Tsky lungo l'eclittica; Lawson et al. (1987): fondo extragalattico.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) per la mappa del rumore del cielo.",
                 "• Tabelle VE7BQH (Lionel Edwards) per guadagno, G/T e temperatura d'antenna.",
                 "• NOAA Space Weather Prediction Center, rete RSTN: flussi solari.",
@@ -98878,7 +98941,7 @@ namespace LunaCalc
                 "## Polarization, Dpol and MNR",
                 "The local polarization angle is computed as in WSJT-X from the latitude and from the azimuth and elevation of the Moon; Dpol is the difference between the angles of the two stations, between -90° and +90°. The linear polarization loss is -20·log|cos Dpol| (at most 30 dB) and the maximum non-reciprocity MNR = -20·log|cos 2·Dpol| (at most 25 dB). Faraday rotation cannot be predicted and is not included.",
                 "## Sky noise and Dgrd",
-                "The sky temperature behind the Moon (Tsky) at 144 MHz is taken along the ecliptic from a table in 2° steps (WSJT-X) and, in the Sky view, from a 2° all-sky map derived from the Global Sky Model; other frequencies are scaled with spectral index 2.6: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K. Dgrd, as in WSJT-X, adds the effect of distance, -40·log(d / 356 903 km), and that of noise, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), with Tskymin = 13·(408/f)^2.6 K.",
+                "The sky temperature behind the Moon (Tsky) at 144 MHz is taken along the ecliptic from a table in 2° steps (Haslam 1982) and, in the Sky view, from a 2° all-sky map derived from the Global Sky Model; other frequencies are scaled with spectral index 2.6: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K. Dgrd, as in WSJT-X, adds the effect of distance, -40·log(d / 356 400 km), and that of noise, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), with Tskymin = min Tsky(f).",
                 "## EME budget",
                 "The path loss follows the radar equation: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), with sigma = 0.065·pi·R² (lunar reflectivity 0.065 (Evans & Hagfors 1966), lunar radius 1737.4 km) and d1, d2 the topocentric distances of the two stations at the chosen instant: the variation between perigee and apogee (about 2.3 dB) is therefore included. EIRP is P minus cable and accessory losses, plus G + 10·log N and any ground gain.",
                 "The noise figure of the receiving chain (losses, preamplifier, cable, transverter, patch cables, radio) is computed with the Friis formula; that of the radio is derived from its MDS: NF = MDS + 174 - 10·log B. The system temperature is Tsys = Tant + (Tsky - reference Tsky, if positive) + Tsun + receiver Te, where Tant is the antenna temperature from the VE7BQH tables (antenna tilted at 30°) and the reference is 200 K at 144 MHz scaled with index 2.6. Noise is k·Tsys·B and S/N is the signal at the antenna minus the noise in the chosen bandwidth.",
@@ -98896,7 +98959,7 @@ namespace LunaCalc
             };
             elenchi["en"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2nd edition: Moon, Sun, nutation, parallax, sidereal time.",
-                "• WSJT-X (K1JT and co-workers), lib/astro.f90: Tsky, Dgrd, polarization, MNR.",
+                "• Haslam et al. (1982), 408 MHz sky map: Tsky along the ecliptic; Lawson et al. (1987): extragalactic background.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) for the sky noise map.",
                 "• VE7BQH tables (Lionel Edwards) for gain, G/T and antenna temperature.",
                 "• NOAA Space Weather Prediction Center, RSTN network: solar fluxes.",
@@ -98954,7 +99017,7 @@ namespace LunaCalc
                 "## Polarisation, Dpol und MNR",
                 "Der lokale Polarisationswinkel wird wie in WSJT-X aus der Breite sowie aus Azimut und Elevation des Mondes berechnet; Dpol ist die Differenz der Winkel beider Stationen, zwischen -90° und +90°. Der lineare Polarisationsverlust beträgt -20·log|cos Dpol| (höchstens 30 dB) und die maximale Nichtreziprozität MNR = -20·log|cos 2·Dpol| (höchstens 25 dB). Die Faraday-Drehung ist nicht vorhersagbar und nicht enthalten.",
                 "## Himmelsrauschen und Dgrd",
-                "Die Himmelstemperatur hinter dem Mond (Tsky) bei 144 MHz wird entlang der Ekliptik aus einer Tabelle in 2°-Schritten (WSJT-X) und in der Himmelsansicht aus einer 2°-Karte des ganzen Himmels nach dem Global Sky Model entnommen; andere Frequenzen werden mit dem Spektralindex 2,6 skaliert: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd addiert wie in WSJT-X den Effekt der Entfernung, -40·log(d / 356 903 km), und den des Rauschens, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), mit Tskymin = 13·(408/f)^2,6 K.",
+                "Die Himmelstemperatur hinter dem Mond (Tsky) bei 144 MHz wird entlang der Ekliptik aus einer Tabelle in 2°-Schritten (Haslam 1982) und in der Himmelsansicht aus einer 2°-Karte des ganzen Himmels nach dem Global Sky Model entnommen; andere Frequenzen werden mit dem Spektralindex 2,6 skaliert: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd addiert wie in WSJT-X den Effekt der Entfernung, -40·log(d / 356 400 km), und den des Rauschens, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), mit Tskymin = min Tsky(f).",
                 "## EME-Budget",
                 "Der Streckenverlust folgt der Radargleichung: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), mit sigma = 0,065·pi·R² (Mondreflexionsvermögen 0,065 (Evans & Hagfors 1966), Mondradius 1737,4 km) und d1, d2 den topozentrischen Entfernungen beider Stationen zum gewählten Zeitpunkt: die Änderung zwischen Perigäum und Apogäum (etwa 2,3 dB) ist also enthalten. Die EIRP ist P minus Kabel- und Zubehörverluste plus G + 10·log N und gegebenenfalls Bodengewinn.",
                 "Die Rauschzahl der Empfangskette (Verluste, Vorverstärker, Kabel, Transverter, Verbindungskabel, Funkgerät) wird mit der Friis-Formel berechnet; die des Funkgeräts wird aus seinem MDS abgeleitet: NF = MDS + 174 - 10·log B. Die Systemtemperatur ist Tsys = Tant + (Tsky - Referenz-Tsky, falls positiv) + TSonne + Te des Empfängers, wobei Tant die Antennentemperatur aus den VE7BQH-Tabellen ist (Antenne um 30° geneigt) und die Referenz 200 K bei 144 MHz, skaliert mit Index 2,6. Das Rauschen ist k·Tsys·B und das S/N ist das Signal an der Antenne minus das Rauschen in der gewählten Bandbreite.",
@@ -98972,7 +99035,7 @@ namespace LunaCalc
             };
             elenchi["de"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. Auflage: Mond, Sonne, Nutation, Parallaxe, Sternzeit.",
-                "• WSJT-X (K1JT und Mitarbeiter), lib/astro.f90: Tsky, Dgrd, Polarisation, MNR.",
+                "• Haslam et al. (1982), Himmelskarte bei 408 MHz: Tsky entlang der Ekliptik; Lawson et al. (1987): extragalaktischer Hintergrund.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) für die Karte des Himmelsrauschens.",
                 "• VE7BQH-Tabellen (Lionel Edwards) für Gewinn, G/T und Antennentemperatur.",
                 "• NOAA Space Weather Prediction Center, RSTN-Netz: Sonnenflüsse.",
@@ -99030,7 +99093,7 @@ namespace LunaCalc
                 "## Polarisation, Dpol et MNR",
                 "L'angle de polarisation local est calculé comme dans WSJT-X à partir de la latitude et de l'azimut et de l'élévation de la Lune ; Dpol est la différence entre les angles des deux stations, entre -90° et +90°. La perte de polarisation linéaire vaut -20·log|cos Dpol| (au maximum 30 dB) et la non-réciprocité maximale MNR = -20·log|cos 2·Dpol| (au maximum 25 dB). La rotation de Faraday n'est pas prévisible et n'est pas incluse.",
                 "## Bruit du ciel et Dgrd",
-                "La température du ciel derrière la Lune (Tsky) à 144 MHz est prise le long de l'écliptique dans une table par pas de 2° (WSJT-X) et, dans la Voûte céleste, dans une carte de tout le ciel à 2° dérivée du Global Sky Model ; aux autres fréquences elle est mise à l'échelle avec l'indice spectral 2,6 : T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Le Dgrd, comme dans WSJT-X, additionne l'effet de la distance, -40·log(d / 356 903 km), et celui du bruit, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), avec Tskymin = 13·(408/f)^2,6 K.",
+                "La température du ciel derrière la Lune (Tsky) à 144 MHz est prise le long de l'écliptique dans une table par pas de 2° (Haslam 1982) et, dans la Voûte céleste, dans une carte de tout le ciel à 2° dérivée du Global Sky Model ; aux autres fréquences elle est mise à l'échelle avec l'indice spectral 2,6 : T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Le Dgrd, comme dans WSJT-X, additionne l'effet de la distance, -40·log(d / 356 400 km), et celui du bruit, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), avec Tskymin = min Tsky(f).",
                 "## Bilan EME",
                 "La perte de trajet suit l'équation radar : L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), avec sigma = 0,065·pi·R² (réflectivité lunaire 0,065 (Evans & Hagfors 1966), rayon lunaire 1737,4 km) et d1, d2 les distances topocentriques des deux stations à l'instant choisi : la variation entre périgée et apogée (environ 2,3 dB) est donc comprise. La PIRE est P moins les pertes de câble et d'accessoires, plus G + 10·log N et l'éventuel gain de sol.",
                 "Le facteur de bruit de la chaîne de réception (pertes, préamplificateur, câble, transverter, cordons, radio) est calculé avec la formule de Friis ; celui de la radio est déduit de son MDS : NF = MDS + 174 - 10·log B. La température système est Tsys = Tant + (Tsky - Tsky de référence, si positive) + Tsoleil + Te du récepteur, où Tant est la température d'antenne des tables VE7BQH (antenne inclinée à 30°) et la référence est 200 K à 144 MHz mise à l'échelle avec l'indice 2,6. Le bruit est k·Tsys·B et le S/B est le signal à l'antenne moins le bruit dans la bande passante choisie.",
@@ -99048,7 +99111,7 @@ namespace LunaCalc
             };
             elenchi["fr"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2e édition : Lune, Soleil, nutation, parallaxe, temps sidéral.",
-                "• WSJT-X (K1JT et collaborateurs), lib/astro.f90 : Tsky, Dgrd, polarisation, MNR.",
+                "• Haslam et al. (1982), carte du ciel à 408 MHz : Tsky le long de l'écliptique ; Lawson et al. (1987) : fond extragalactique.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) pour la carte du bruit du ciel.",
                 "• Tables VE7BQH (Lionel Edwards) pour le gain, le G/T et la température d'antenne.",
                 "• NOAA Space Weather Prediction Center, réseau RSTN : flux solaires.",
@@ -99106,7 +99169,7 @@ namespace LunaCalc
                 "## Polarización, Dpol y MNR",
                 "El ángulo de polarización local se calcula como en WSJT-X a partir de la latitud y del acimut y la elevación de la Luna; Dpol es la diferencia entre los ángulos de las dos estaciones, entre -90° y +90°. La pérdida por polarización lineal vale -20·log|cos Dpol| (como máximo 30 dB) y la máxima no reciprocidad MNR = -20·log|cos 2·Dpol| (como máximo 25 dB). La rotación de Faraday no es predecible y no está incluida.",
                 "## Ruido del cielo y Dgrd",
-                "La temperatura del cielo detrás de la Luna (Tsky) a 144 MHz se toma a lo largo de la eclíptica de una tabla en pasos de 2° (WSJT-X) y, en la Bóveda celeste, de un mapa de todo el cielo a 2° derivado del Global Sky Model; a las demás frecuencias se escala con índice espectral 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. El Dgrd, como en WSJT-X, suma el efecto de la distancia, -40·log(d / 356 903 km), y el del ruido, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), con Tskymin = 13·(408/f)^2,6 K.",
+                "La temperatura del cielo detrás de la Luna (Tsky) a 144 MHz se toma a lo largo de la eclíptica de una tabla en pasos de 2° (Haslam 1982) y, en la Bóveda celeste, de un mapa de todo el cielo a 2° derivado del Global Sky Model; a las demás frecuencias se escala con índice espectral 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. El Dgrd, como en WSJT-X, suma el efecto de la distancia, -40·log(d / 356 400 km), y el del ruido, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), con Tskymin = min Tsky(f).",
                 "## Balance EME",
                 "La pérdida de trayecto sigue la ecuación del radar: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), con sigma = 0,065·pi·R² (reflectividad lunar 0,065 (Evans & Hagfors 1966), radio lunar 1737,4 km) y d1, d2 las distancias topocéntricas de las dos estaciones en el instante elegido: la variación entre perigeo y apogeo (unos 2,3 dB) queda por tanto incluida. La PIRE es P menos las pérdidas de cable y accesorios, más G + 10·log N y la posible ganancia de suelo.",
                 "La figura de ruido de la cadena de recepción (pérdidas, preamplificador, cable, transverter, latiguillos, radio) se calcula con la fórmula de Friis; la de la radio se obtiene de su MDS: NF = MDS + 174 - 10·log B. La temperatura del sistema es Tsys = Tant + (Tsky - Tsky de referencia, si es positiva) + Tsol + Te del receptor, donde Tant es la temperatura de antena de las tablas VE7BQH (antena inclinada 30°) y la referencia es 200 K a 144 MHz escalada con índice 2,6. El ruido es k·Tsys·B y la S/R es la señal en la antena menos el ruido en el ancho de banda elegido.",
@@ -99124,7 +99187,7 @@ namespace LunaCalc
             };
             elenchi["es"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2.ª edición: Luna, Sol, nutación, paralaje, tiempo sidéreo.",
-                "• WSJT-X (K1JT y colaboradores), lib/astro.f90: Tsky, Dgrd, polarización, MNR.",
+                "• Haslam et al. (1982), mapa del cielo a 408 MHz: Tsky a lo largo de la eclíptica; Lawson et al. (1987): fondo extragaláctico.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) para el mapa del ruido del cielo.",
                 "• Tablas VE7BQH (Lionel Edwards) para ganancia, G/T y temperatura de antena.",
                 "• NOAA Space Weather Prediction Center, red RSTN: flujos solares.",
@@ -99182,7 +99245,7 @@ namespace LunaCalc
                 "## Polarização, Dpol e MNR",
                 "O ângulo de polarização local é calculado como no WSJT-X a partir da latitude e do azimute e da elevação da Lua; Dpol é a diferença entre os ângulos das duas estações, entre -90° e +90°. A perda por polarização linear vale -20·log|cos Dpol| (no máximo 30 dB) e a máxima não reciprocidade MNR = -20·log|cos 2·Dpol| (no máximo 25 dB). A rotação de Faraday não é previsível e não está incluída.",
                 "## Ruído do céu e Dgrd",
-                "A temperatura do céu atrás da Lua (Tsky) a 144 MHz é tirada ao longo da eclíptica de uma tabela em passos de 2° (WSJT-X) e, na Abóbada celeste, de um mapa de todo o céu a 2° derivado do Global Sky Model; nas outras frequências é escalada com índice espectral 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. O Dgrd, como no WSJT-X, soma o efeito da distância, -40·log(d / 356 903 km), e o do ruído, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), com Tskymin = 13·(408/f)^2,6 K.",
+                "A temperatura do céu atrás da Lua (Tsky) a 144 MHz é tirada ao longo da eclíptica de uma tabela em passos de 2° (Haslam 1982) e, na Abóbada celeste, de um mapa de todo o céu a 2° derivado do Global Sky Model; nas outras frequências é escalada com índice espectral 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. O Dgrd, como no WSJT-X, soma o efeito da distância, -40·log(d / 356 400 km), e o do ruído, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), com Tskymin = min Tsky(f).",
                 "## Balanço EME",
                 "A perda de percurso segue a equação do radar: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), com sigma = 0,065·pi·R² (refletividade lunar 0,065 (Evans & Hagfors 1966), raio lunar 1737,4 km) e d1, d2 as distâncias topocêntricas das duas estações no instante escolhido: a variação entre perigeu e apogeu (cerca de 2,3 dB) está portanto incluída. O EIRP é P menos as perdas de cabo e acessórios, mais G + 10·log N e o eventual ganho de solo.",
                 "A figura de ruído da cadeia de receção (perdas, pré-amplificador, cabo, transverter, cabos curtos, rádio) é calculada com a fórmula de Friis; a do rádio é obtida a partir do seu MDS: NF = MDS + 174 - 10·log B. A temperatura do sistema é Tsys = Tant + (Tsky - Tsky de referência, se positiva) + TSol + Te do recetor, onde Tant é a temperatura de antena das tabelas VE7BQH (antena inclinada a 30°) e a referência é 200 K a 144 MHz escalada com índice 2,6. O ruído é k·Tsys·B e a S/R é o sinal na antena menos o ruído na largura de banda escolhida.",
@@ -99200,7 +99263,7 @@ namespace LunaCalc
             };
             elenchi["pt"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2.ª edição: Lua, Sol, nutação, paralaxe, tempo sideral.",
-                "• WSJT-X (K1JT e colaboradores), lib/astro.f90: Tsky, Dgrd, polarização, MNR.",
+                "• Haslam et al. (1982), mapa do céu a 408 MHz: Tsky ao longo da eclíptica; Lawson et al. (1987): fundo extragaláctico.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) para o mapa do ruído do céu.",
                 "• Tabelas VE7BQH (Lionel Edwards) para ganho, G/T e temperatura de antena.",
                 "• NOAA Space Weather Prediction Center, rede RSTN: fluxos solares.",
@@ -99258,7 +99321,7 @@ namespace LunaCalc
                 "## 极化、Dpol 与 MNR",
                 "本地极化角按 WSJT-X 的方法由纬度以及月球的方位角和仰角计算；Dpol 是两台站极化角之差，范围为 -90° 至 +90°。线极化损耗为 -20·log|cos Dpol|（最大 30 dB），最大非互易性 MNR = -20·log|cos 2·Dpol|（最大 25 dB）。法拉第旋转无法预测，未计入。",
                 "## 天空噪声与 Dgrd",
-                "144 MHz 时月球背后的天空温度（Tsky）沿黄道取自 2° 步长的表格（WSJT-X），在天穹选项卡中取自由 Global Sky Model 导出的 2° 全天图；其他频率按谱指数 2.6 换算：T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K。Dgrd 与 WSJT-X 相同，为距离影响 -40·log(d / 356 903 km) 与噪声影响 -10·log((Tsky + 80 K) / (Tskymin + 80 K)) 之和，其中 Tskymin = 13·(408/f)^2.6 K。",
+                "144 MHz 时月球背后的天空温度（Tsky）沿黄道取自 2° 步长的表格（Haslam 1982），在天穹选项卡中取自由 Global Sky Model 导出的 2° 全天图；其他频率按谱指数 2.6 换算：T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K。Dgrd 与 WSJT-X 相同，为距离影响 -40·log(d / 356 400 km) 与噪声影响 -10·log((Tsky + 80 K) / (Tskymin + 80 K)) 之和，其中 Tskymin = min Tsky(f)。",
                 "## EME 链路预算",
                 "路径损耗遵循雷达方程：L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²))，其中 sigma = 0.065·pi·R²（月面反射率 0.065 (Evans & Hagfors 1966)，月球半径 1737.4 km），d1、d2 为所选时刻两台站的站心距离：因此已包含近地点与远地点之间的变化（约 2.3 dB）。EIRP 为 P 减去电缆和附件损耗，再加上 G + 10·log N 以及可能的地面增益。",
                 "接收链路（损耗、前置放大器、电缆、变频器、短跳线、电台）的噪声系数用 Friis 公式计算；电台的噪声系数由其 MDS 推出：NF = MDS + 174 - 10·log B。系统温度 Tsys = Tant +（Tsky - 参考 Tsky，若为正）+ Tsun + 接收机 Te，其中 Tant 为 VE7BQH 表中的天线温度（天线仰角 30°），参考值为 144 MHz 时 200 K，按指数 2.6 换算。噪声为 k·Tsys·B，S/N 为天线处信号减去所选带宽内的噪声。",
@@ -99276,7 +99339,7 @@ namespace LunaCalc
             };
             elenchi["zh"]["C5"] = new string[] {
                 "• Jean Meeus，《Astronomical Algorithms》第 2 版：月球、太阳、章动、视差、恒星时。",
-                "• WSJT-X（K1JT 及合作者），lib/astro.f90：Tsky、Dgrd、极化、MNR。",
+                "• Haslam 等 (1982)，408 MHz 天图：沿黄道的 Tsky；Lawson 等 (1987)：河外背景。",
                 "• Global Sky Model（A. de Oliveira-Costa 等，2008）：天空噪声图。",
                 "• VE7BQH 表（Lionel Edwards）：增益、G/T 和天线温度。",
                 "• NOAA 空间天气预报中心，RSTN 网络：太阳流量。",
@@ -99334,7 +99397,7 @@ namespace LunaCalc
                 "## 偏波、Dpol と MNR",
                 "局所偏波角は WSJT-X と同様に、緯度と月の方位角・仰角から計算します。Dpol は 2 局の偏波角の差で、-90° から +90° の範囲です。直線偏波の損失は -20·log|cos Dpol|（最大 30 dB）、最大非相反性は MNR = -20·log|cos 2·Dpol|（最大 25 dB）です。ファラデー回転は予測できないため含みません。",
                 "## 空の雑音と Dgrd",
-                "144 MHz での月の背後の空の温度（Tsky）は、黄道に沿った 2° 刻みの表（WSJT-X）から、天球タブでは Global Sky Model から作った 2° の全天マップから取得します。他の周波数へはスペクトル指数 2.6 で換算します：T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K。Dgrd は WSJT-X と同じく、距離の影響 -40·log(d / 356 903 km) と雑音の影響 -10·log((Tsky + 80 K) / (Tskymin + 80 K)) の和で、Tskymin = 13·(408/f)^2.6 K です。",
+                "144 MHz での月の背後の空の温度（Tsky）は、黄道に沿った 2° 刻みの表（Haslam 1982）から、天球タブでは Global Sky Model から作った 2° の全天マップから取得します。他の周波数へはスペクトル指数 2.6 で換算します：T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K。Dgrd は WSJT-X と同じく、距離の影響 -40·log(d / 356 400 km) と雑音の影響 -10·log((Tsky + 80 K) / (Tskymin + 80 K)) の和で、Tskymin = min Tsky(f) です。",
                 "## EME 回線計算",
                 "伝搬損失はレーダー方程式 L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)) に従います。sigma = 0.065·pi·R²（月の反射率 0.065 (Evans & Hagfors 1966)、月の半径 1737.4 km）、d1、d2 は選んだ時刻の 2 局の測心距離です。したがって近地点と遠地点の差（約 2.3 dB）も含まれます。EIRP は P からケーブルと付属品の損失を引き、G + 10·log N と必要に応じてグラウンドゲインを加えた値です。",
                 "受信系（損失、プリアンプ、ケーブル、トランスバーター、短いケーブル、無線機）の雑音指数は Friis の式で計算し、無線機の雑音指数はその MDS から NF = MDS + 174 - 10·log B で求めます。システム温度は Tsys = Tant +（Tsky - 基準 Tsky、正の場合）+ Tsun + 受信機の Te です。Tant は VE7BQH 表のアンテナ温度（仰角 30°）、基準は 144 MHz で 200 K を指数 2.6 で換算した値です。雑音は k·Tsys·B、S/N はアンテナでの信号から選んだ帯域幅の雑音を引いた値です。",
@@ -99352,7 +99415,7 @@ namespace LunaCalc
             };
             elenchi["ja"]["C5"] = new string[] {
                 "• Jean Meeus、Astronomical Algorithms 第 2 版：月、太陽、章動、視差、恒星時。",
-                "• WSJT-X（K1JT と協力者）、lib/astro.f90：Tsky、Dgrd、偏波、MNR。",
+                "• Haslam ほか (1982)、408 MHz 全天図：黄道沿いの Tsky。Lawson ほか (1987)：銀河系外背景。",
                 "• Global Sky Model（A. de Oliveira-Costa ほか、2008）：空の雑音マップ。",
                 "• VE7BQH 表（Lionel Edwards）：利得、G/T、アンテナ温度。",
                 "• NOAA 宇宙天気予報センター、RSTN 観測網：太陽フラックス。",
@@ -99410,7 +99473,7 @@ namespace LunaCalc
                 "## ध्रुवण, Dpol और MNR",
                 "स्थानीय ध्रुवण कोण WSJT-X की तरह अक्षांश और चंद्रमा के दिगंश व उन्नयन से गणना किया जाता है; Dpol दोनों स्टेशनों के कोणों का अंतर है, -90° से +90° के बीच। रैखिक ध्रुवण हानि -20·log|cos Dpol| (अधिकतम 30 dB) है और अधिकतम गैर-पारस्परिकता MNR = -20·log|cos 2·Dpol| (अधिकतम 25 dB)। फ़ैराडे घूर्णन का अनुमान नहीं लगाया जा सकता और यह शामिल नहीं है।",
                 "## आकाश शोर और Dgrd",
-                "144 MHz पर चंद्रमा के पीछे आकाश का तापमान (Tsky) क्रांतिवृत्त के साथ 2° चरणों की तालिका (WSJT-X) से लिया जाता है और आकाश दृश्य में Global Sky Model से बने 2° पूर्ण-आकाश मानचित्र से; अन्य आवृत्तियों के लिए स्पेक्ट्रल सूचकांक 2.6 से स्केल किया जाता है: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K। Dgrd, WSJT-X की तरह, दूरी के प्रभाव -40·log(d / 356 903 km) और शोर के प्रभाव -10·log((Tsky + 80 K) / (Tskymin + 80 K)) का योग है, जहाँ Tskymin = 13·(408/f)^2.6 K।",
+                "144 MHz पर चंद्रमा के पीछे आकाश का तापमान (Tsky) क्रांतिवृत्त के साथ 2° चरणों की तालिका (Haslam 1982) से लिया जाता है और आकाश दृश्य में Global Sky Model से बने 2° पूर्ण-आकाश मानचित्र से; अन्य आवृत्तियों के लिए स्पेक्ट्रल सूचकांक 2.6 से स्केल किया जाता है: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K। Dgrd, WSJT-X की तरह, दूरी के प्रभाव -40·log(d / 356 400 km) और शोर के प्रभाव -10·log((Tsky + 80 K) / (Tskymin + 80 K)) का योग है, जहाँ Tskymin = min Tsky(f)।",
                 "## EME बजट",
                 "पथ हानि रडार समीकरण का पालन करती है: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), जहाँ sigma = 0.065·pi·R² (चंद्र परावर्तकता 0.065 (Evans & Hagfors 1966), चंद्र त्रिज्या 1737.4 km) और d1, d2 चुने गए क्षण पर दोनों स्टेशनों की स्थल-केंद्रीय दूरियाँ हैं: इसलिए उपभू और अपभू के बीच का अंतर (लगभग 2.3 dB) शामिल है। EIRP, P में से केबल और सहायक उपकरणों की हानि घटाकर, G + 10·log N और कोई ग्राउंड गेन जोड़कर मिलता है।",
                 "प्राप्ति शृंखला (हानियाँ, प्रीएम्प्लिफ़ायर, केबल, ट्रांसवर्टर, छोटी केबलें, रेडियो) का नॉइज़ फ़िगर Friis सूत्र से गणना किया जाता है; रेडियो का नॉइज़ फ़िगर उसके MDS से निकाला जाता है: NF = MDS + 174 - 10·log B। सिस्टम तापमान Tsys = Tant + (Tsky - संदर्भ Tsky, यदि धनात्मक) + Tsun + रिसीवर का Te है, जहाँ Tant VE7BQH तालिकाओं का एंटीना तापमान है (एंटीना 30° पर झुका) और संदर्भ 144 MHz पर 200 K है जो सूचकांक 2.6 से स्केल होता है। शोर k·Tsys·B है और S/N एंटीना पर संकेत में से चुनी गई बैंडविड्थ का शोर घटाकर मिलता है।",
@@ -99428,7 +99491,7 @@ namespace LunaCalc
             };
             elenchi["hi"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, दूसरा संस्करण: चंद्रमा, सूर्य, न्यूटेशन, लंबन, नाक्षत्र समय।",
-                "• WSJT-X (K1JT और सहयोगी), lib/astro.f90: Tsky, Dgrd, ध्रुवण, MNR।",
+                "• Haslam आदि (1982), 408 MHz आकाश मानचित्र: क्रांतिवृत्त के साथ Tsky; Lawson आदि (1987): बाह्य-आकाशगंगीय पृष्ठभूमि।",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008): आकाश शोर का मानचित्र।",
                 "• VE7BQH तालिकाएँ (Lionel Edwards): गेन, G/T और एंटीना तापमान।",
                 "• NOAA Space Weather Prediction Center, RSTN नेटवर्क: सौर फ़्लक्स।",
@@ -99486,7 +99549,7 @@ namespace LunaCalc
                 "## 편파, Dpol과 MNR",
                 "국소 편파각은 WSJT-X와 같이 위도와 달의 방위각·앙각으로 계산합니다. Dpol은 두 국 편파각의 차이로 -90°~+90° 범위입니다. 선형 편파 손실은 -20·log|cos Dpol|(최대 30 dB), 최대 비가역성 MNR = -20·log|cos 2·Dpol|(최대 25 dB)입니다. 패러데이 회전은 예측할 수 없어 포함하지 않습니다.",
                 "## 하늘 잡음과 Dgrd",
-                "144 MHz에서 달 뒤쪽 하늘 온도(Tsky)는 황도를 따라 2° 간격의 표(WSJT-X)에서, 하늘 보기에서는 Global Sky Model로 만든 2° 전천 지도에서 가져옵니다. 다른 주파수는 스펙트럼 지수 2.6으로 환산합니다: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K. Dgrd는 WSJT-X와 같이 거리 영향 -40·log(d / 356 903 km)과 잡음 영향 -10·log((Tsky + 80 K) / (Tskymin + 80 K))의 합이며, Tskymin = 13·(408/f)^2.6 K입니다.",
+                "144 MHz에서 달 뒤쪽 하늘 온도(Tsky)는 황도를 따라 2° 간격의 표(Haslam 1982)에서, 하늘 보기에서는 Global Sky Model로 만든 2° 전천 지도에서 가져옵니다. 다른 주파수는 스펙트럼 지수 2.6으로 환산합니다: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K. Dgrd는 WSJT-X와 같이 거리 영향 -40·log(d / 356 400 km)과 잡음 영향 -10·log((Tsky + 80 K) / (Tskymin + 80 K))의 합이며, Tskymin = min Tsky(f)입니다.",
                 "## EME 링크 버짓",
                 "경로 손실은 레이더 방정식 L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²))을 따릅니다. sigma = 0.065·pi·R²(달 반사율 0.065 (Evans & Hagfors 1966), 달 반지름 1737.4 km)이고 d1, d2는 선택한 순간 두 국의 지표중심 거리입니다. 따라서 근지점과 원지점 사이의 변화(약 2.3 dB)가 포함됩니다. EIRP는 P에서 케이블과 부속품 손실을 빼고 G + 10·log N과 지면 이득(있다면)을 더한 값입니다.",
                 "수신 체인(손실, 프리앰프, 케이블, 트랜스버터, 짧은 케이블, 무전기)의 잡음 지수는 Friis 공식으로 계산하고, 무전기의 잡음 지수는 MDS에서 NF = MDS + 174 - 10·log B로 구합니다. 시스템 온도는 Tsys = Tant + (Tsky - 기준 Tsky, 양수일 때) + Tsun + 수신기 Te입니다. Tant는 VE7BQH 표의 안테나 온도(앙각 30°)이고, 기준은 144 MHz에서 200 K를 지수 2.6으로 환산한 값입니다. 잡음은 k·Tsys·B이며, S/N은 안테나에서의 신호에서 선택한 대역폭의 잡음을 뺀 값입니다.",
@@ -99504,7 +99567,7 @@ namespace LunaCalc
             };
             elenchi["ko"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms 제2판: 달, 태양, 장동, 시차, 항성시.",
-                "• WSJT-X(K1JT와 협력자), lib/astro.f90: Tsky, Dgrd, 편파, MNR.",
+                "• Haslam 외 (1982), 408 MHz 하늘 지도: 황도를 따른 Tsky; Lawson 외 (1987): 은하 외 배경.",
                 "• Global Sky Model(A. de Oliveira-Costa 외, 2008): 하늘 잡음 지도.",
                 "• VE7BQH 표(Lionel Edwards): 이득, G/T, 안테나 온도.",
                 "• NOAA 우주기상예보센터, RSTN 관측망: 태양 플럭스.",
@@ -99562,7 +99625,7 @@ namespace LunaCalc
                 "## Polarisasi, Dpol dan MNR",
                 "Sudut polarisasi lokal dihitung seperti di WSJT-X dari lintang serta azimut dan elevasi Bulan; Dpol adalah selisih sudut kedua stasiun, antara -90° dan +90°. Rugi polarisasi linear adalah -20·log|cos Dpol| (paling besar 30 dB) dan non-resiprositas maksimum MNR = -20·log|cos 2·Dpol| (paling besar 25 dB). Rotasi Faraday tidak dapat diprediksi dan tidak disertakan.",
                 "## Derau langit dan Dgrd",
-                "Suhu langit di belakang Bulan (Tsky) pada 144 MHz diambil sepanjang ekliptika dari tabel berlangkah 2° (WSJT-X) dan, di Kubah langit, dari peta seluruh langit 2° yang diturunkan dari Global Sky Model; frekuensi lain diskalakan dengan indeks spektral 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, seperti di WSJT-X, menjumlahkan pengaruh jarak, -40·log(d / 356 903 km), dan pengaruh derau, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), dengan Tskymin = 13·(408/f)^2,6 K.",
+                "Suhu langit di belakang Bulan (Tsky) pada 144 MHz diambil sepanjang ekliptika dari tabel berlangkah 2° (Haslam 1982) dan, di Kubah langit, dari peta seluruh langit 2° yang diturunkan dari Global Sky Model; frekuensi lain diskalakan dengan indeks spektral 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, seperti di WSJT-X, menjumlahkan pengaruh jarak, -40·log(d / 356 400 km), dan pengaruh derau, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), dengan Tskymin = min Tsky(f).",
                 "## Anggaran EME",
                 "Rugi lintasan mengikuti persamaan radar: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), dengan sigma = 0,065·pi·R² (reflektivitas Bulan 0,065 (Evans & Hagfors 1966), jari-jari Bulan 1737,4 km) dan d1, d2 jarak toposentris kedua stasiun pada saat yang dipilih: perbedaan antara perigee dan apogee (sekitar 2,3 dB) dengan demikian sudah termasuk. EIRP adalah P dikurangi rugi kabel dan aksesori, ditambah G + 10·log N dan ground gain bila ada.",
                 "Angka derau rantai penerima (rugi, praamplifier, kabel, transverter, kabel pendek, radio) dihitung dengan rumus Friis; angka derau radio diturunkan dari MDS-nya: NF = MDS + 174 - 10·log B. Suhu sistem adalah Tsys = Tant + (Tsky - Tsky acuan, bila positif) + Tsun + Te penerima, dengan Tant suhu antena dari tabel VE7BQH (antena miring 30°) dan acuan 200 K pada 144 MHz yang diskalakan dengan indeks 2,6. Derau adalah k·Tsys·B dan S/N adalah sinyal di antena dikurangi derau dalam lebar pita yang dipilih.",
@@ -99580,7 +99643,7 @@ namespace LunaCalc
             };
             elenchi["id"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, edisi ke-2: Bulan, Matahari, nutasi, paralaks, waktu sideris.",
-                "• WSJT-X (K1JT dan rekan), lib/astro.f90: Tsky, Dgrd, polarisasi, MNR.",
+                "• Haslam dkk. (1982), peta langit 408 MHz: Tsky di sepanjang ekliptika; Lawson dkk. (1987): latar ekstragalaksi.",
                 "• Global Sky Model (A. de Oliveira-Costa dkk., 2008) untuk peta derau langit.",
                 "• Tabel VE7BQH (Lionel Edwards) untuk gain, G/T dan suhu antena.",
                 "• NOAA Space Weather Prediction Center, jaringan RSTN: fluks matahari.",
@@ -99638,7 +99701,7 @@ namespace LunaCalc
                 "## Поляризация, Dpol и MNR",
                 "Местный угол поляризации вычисляется, как в WSJT-X, по широте и по азимуту и углу места Луны; Dpol — разность углов двух станций, от -90° до +90°. Потери линейной поляризации равны -20·log|cos Dpol| (не более 30 дБ), а максимальная невзаимность MNR = -20·log|cos 2·Dpol| (не более 25 дБ). Фарадеевское вращение предсказать нельзя, и оно не учитывается.",
                 "## Шум неба и Dgrd",
-                "Температура неба за Луной (Tsky) на 144 МГц берётся вдоль эклиптики из таблицы с шагом 2° (WSJT-X), а на Небесном своде — из карты всего неба с шагом 2°, построенной по Global Sky Model; для других частот пересчитывается со спектральным индексом 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, как в WSJT-X, складывается из влияния расстояния -40·log(d / 356 903 км) и влияния шума -10·log((Tsky + 80 K) / (Tskymin + 80 K)), где Tskymin = 13·(408/f)^2,6 K.",
+                "Температура неба за Луной (Tsky) на 144 МГц берётся вдоль эклиптики из таблицы с шагом 2° (Haslam 1982), а на Небесном своде — из карты всего неба с шагом 2°, построенной по Global Sky Model; для других частот пересчитывается со спектральным индексом 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, как в WSJT-X, складывается из влияния расстояния -40·log(d / 356 400 км) и влияния шума -10·log((Tsky + 80 K) / (Tskymin + 80 K)), где Tskymin = min Tsky(f).",
                 "## Бюджет EME",
                 "Потери на трассе следуют уравнению радиолокации: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), где sigma = 0,065·pi·R² (отражательная способность Луны 0,065 (Evans & Hagfors 1966), радиус Луны 1737,4 км), а d1, d2 — топоцентрические расстояния двух станций в выбранный момент: поэтому разница между перигеем и апогеем (около 2,3 дБ) учтена. EIRP равна P минус потери в кабеле и принадлежностях плюс G + 10·log N и возможное усиление за счёт земли.",
                 "Коэффициент шума приёмного тракта (потери, предусилитель, кабель, трансвертер, соединительные кабели, радиостанция) вычисляется по формуле Фрииса; коэффициент шума радиостанции определяется по её MDS: NF = MDS + 174 - 10·log B. Шумовая температура системы Tsys = Tant + (Tsky - опорная Tsky, если положительно) + Tsun + Te приёмника, где Tant — температура антенны из таблиц VE7BQH (антенна под углом 30°), а опорное значение — 200 K на 144 МГц с пересчётом по индексу 2,6. Шум равен k·Tsys·B, а S/N — это сигнал на антенне минус шум в выбранной полосе.",
@@ -99656,7 +99719,7 @@ namespace LunaCalc
             };
             elenchi["ru"]["C5"] = new string[] {
                 "• Жан Меёс, Astronomical Algorithms, 2-е издание: Луна, Солнце, нутация, параллакс, звёздное время.",
-                "• WSJT-X (K1JT и соавторы), lib/astro.f90: Tsky, Dgrd, поляризация, MNR.",
+                "• Haslam и др. (1982), карта неба на 408 МГц: Tsky вдоль эклиптики; Lawson и др. (1987): внегалактический фон.",
                 "• Global Sky Model (A. de Oliveira-Costa и др., 2008): карта шума неба.",
                 "• Таблицы VE7BQH (Lionel Edwards): усиление, G/T и температура антенны.",
                 "• NOAA Space Weather Prediction Center, сеть RSTN: солнечные потоки.",
@@ -99714,7 +99777,7 @@ namespace LunaCalc
                 "## Поляризація, Dpol і MNR",
                 "Місцевий кут поляризації обчислюється, як у WSJT-X, за широтою та азимутом і кутом місця Місяця; Dpol — різниця кутів двох станцій, від -90° до +90°. Втрати лінійної поляризації дорівнюють -20·log|cos Dpol| (не більше 30 дБ), а максимальна невзаємність MNR = -20·log|cos 2·Dpol| (не більше 25 дБ). Фарадеївське обертання передбачити неможливо, і воно не враховується.",
                 "## Шум неба і Dgrd",
-                "Температура неба за Місяцем (Tsky) на 144 МГц береться вздовж екліптики з таблиці з кроком 2° (WSJT-X), а на Небесному склепінні — з мапи всього неба з кроком 2°, побудованої за Global Sky Model; для інших частот перераховується зі спектральним індексом 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, як у WSJT-X, складається з впливу відстані -40·log(d / 356 903 км) і впливу шуму -10·log((Tsky + 80 K) / (Tskymin + 80 K)), де Tskymin = 13·(408/f)^2,6 K.",
+                "Температура неба за Місяцем (Tsky) на 144 МГц береться вздовж екліптики з таблиці з кроком 2° (Haslam 1982), а на Небесному склепінні — з мапи всього неба з кроком 2°, побудованої за Global Sky Model; для інших частот перераховується зі спектральним індексом 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, як у WSJT-X, складається з впливу відстані -40·log(d / 356 400 км) і впливу шуму -10·log((Tsky + 80 K) / (Tskymin + 80 K)), де Tskymin = min Tsky(f).",
                 "## Бюджет EME",
                 "Втрати на трасі відповідають рівнянню радіолокації: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), де sigma = 0,065·pi·R² (відбивна здатність Місяця 0,065 (Evans & Hagfors 1966), радіус Місяця 1737,4 км), а d1, d2 — топоцентричні відстані двох станцій у вибраний момент: тому різниця між перигеєм і апогеєм (близько 2,3 дБ) врахована. EIRP дорівнює P мінус втрати в кабелі та приладдя плюс G + 10·log N і можливе підсилення за рахунок землі.",
                 "Коефіцієнт шуму приймального тракту (втрати, передпідсилювач, кабель, трансвертер, з'єднувальні кабелі, радіостанція) обчислюється за формулою Фрііса; коефіцієнт шуму радіостанції визначається за її MDS: NF = MDS + 174 - 10·log B. Шумова температура системи Tsys = Tant + (Tsky - опорна Tsky, якщо додатна) + Tsun + Te приймача, де Tant — температура антени з таблиць VE7BQH (антена під кутом 30°), а опорне значення — 200 K на 144 МГц з перерахунком за індексом 2,6. Шум дорівнює k·Tsys·B, а S/N — це сигнал на антені мінус шум у вибраній смузі.",
@@ -99732,7 +99795,7 @@ namespace LunaCalc
             };
             elenchi["uk"]["C5"] = new string[] {
                 "• Жан Меєс, Astronomical Algorithms, 2-ге видання: Місяць, Сонце, нутація, паралакс, зоряний час.",
-                "• WSJT-X (K1JT і співавтори), lib/astro.f90: Tsky, Dgrd, поляризація, MNR.",
+                "• Haslam та ін. (1982), карта неба на 408 МГц: Tsky уздовж екліптики; Lawson та ін. (1987): позагалактичний фон.",
                 "• Global Sky Model (A. de Oliveira-Costa та ін., 2008): мапа шуму неба.",
                 "• Таблиці VE7BQH (Lionel Edwards): підсилення, G/T і температура антени.",
                 "• NOAA Space Weather Prediction Center, мережа RSTN: сонячні потоки.",
@@ -99790,7 +99853,7 @@ namespace LunaCalc
                 "## Polarisasie, Dpol en MNR",
                 "Die plaaslike polarisasiehoek word soos in WSJT-X bereken uit die breedtegraad en uit die azimut en elevasie van die Maan; Dpol is die verskil tussen die hoeke van die twee stasies, tussen -90° en +90°. Die lineêre polarisasieverlies is -20·log|cos Dpol| (hoogstens 30 dB) en die maksimum nie-wederkerigheid MNR = -20·log|cos 2·Dpol| (hoogstens 25 dB). Faraday-rotasie kan nie voorspel word nie en is nie ingesluit nie.",
                 "## Luggeraas en Dgrd",
-                "Die lugtemperatuur agter die Maan (Tsky) by 144 MHz word langs die ekliptika uit 'n tabel in stappe van 2° (WSJT-X) geneem en, in die Lugaansig, uit 'n 2°-kaart van die hele lug afgelei van die Global Sky Model; ander frekwensies word met spektrale indeks 2,6 geskaal: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd tel, soos in WSJT-X, die uitwerking van die afstand, -40·log(d / 356 903 km), en dié van die geraas, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), bymekaar, met Tskymin = 13·(408/f)^2,6 K.",
+                "Die lugtemperatuur agter die Maan (Tsky) by 144 MHz word langs die ekliptika uit 'n tabel in stappe van 2° (Haslam 1982) geneem en, in die Lugaansig, uit 'n 2°-kaart van die hele lug afgelei van die Global Sky Model; ander frekwensies word met spektrale indeks 2,6 geskaal: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd tel, soos in WSJT-X, die uitwerking van die afstand, -40·log(d / 356 400 km), en dié van die geraas, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), bymekaar, met Tskymin = min Tsky(f).",
                 "## EME-begroting",
                 "Die padverlies volg die radarvergelyking: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), met sigma = 0,065·pi·R² (maanrefleksie 0,065 (Evans & Hagfors 1966), maanradius 1737,4 km) en d1, d2 die toposentriese afstande van die twee stasies op die gekose oomblik: die verskil tussen perigee en apogee (ongeveer 2,3 dB) is dus ingesluit. EIRP is P minus kabel- en toebehoreverliese, plus G + 10·log N en enige grondwins.",
                 "Die geraassyfer van die ontvangsketting (verliese, voorversterker, kabel, transverter, kort kabels, radio) word met die Friis-formule bereken; dié van die radio word uit sy MDS afgelei: NF = MDS + 174 - 10·log B. Die stelseltemperatuur is Tsys = Tant + (Tsky - verwysings-Tsky, as positief) + Tsun + ontvanger-Te, waar Tant die antennatemperatuur uit die VE7BQH-tabelle is (antenna op 30° gekantel) en die verwysing 200 K by 144 MHz is, geskaal met indeks 2,6. Geraas is k·Tsys·B en S/N is die sein by die antenna minus die geraas in die gekose bandwydte.",
@@ -99808,7 +99871,7 @@ namespace LunaCalc
             };
             elenchi["af"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2de uitgawe: Maan, Son, nutasie, parallaks, sterretyd.",
-                "• WSJT-X (K1JT en medewerkers), lib/astro.f90: Tsky, Dgrd, polarisasie, MNR.",
+                "• Haslam et al. (1982), hemelkaart by 408 MHz: Tsky langs die ekliptika; Lawson et al. (1987): ekstragalaktiese agtergrond.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) vir die luggeraaskaart.",
                 "• VE7BQH-tabelle (Lionel Edwards) vir wins, G/T en antennatemperatuur.",
                 "• NOAA Space Weather Prediction Center, RSTN-netwerk: sonvloed.",
@@ -99866,7 +99929,7 @@ namespace LunaCalc
                 "## পোলারাইজেশন, Dpol ও MNR",
                 "স্থানীয় পোলারাইজেশন কোণ WSJT-X-এর মতোই অক্ষাংশ এবং চাঁদের অ্যাজিমাথ ও এলিভেশন থেকে গণনা করা হয়; Dpol হলো দুই স্টেশনের কোণের পার্থক্য, -90° থেকে +90°-এর মধ্যে। রৈখিক পোলারাইজেশন লস হলো -20·log|cos Dpol| (সর্বোচ্চ 30 dB) এবং সর্বোচ্চ নন-রেসিপ্রোসিটি MNR = -20·log|cos 2·Dpol| (সর্বোচ্চ 25 dB)। ফ্যারাডে রোটেশন পূর্বাভাস করা যায় না এবং অন্তর্ভুক্ত নয়।",
                 "## আকাশের নয়েজ ও Dgrd",
-                "144 MHz-এ চাঁদের পেছনের আকাশের তাপমাত্রা (Tsky) নেওয়া হয় ক্রান্তিবৃত্ত বরাবর 2° ধাপের একটি টেবিল থেকে (WSJT-X) এবং, আকাশ-গম্বুজে, Global Sky Model থেকে নির্ণীত 2°-এর একটি সম্পূর্ণ-আকাশ মানচিত্র থেকে; অন্য ফ্রিকোয়েন্সিগুলো স্পেকট্রাল সূচক 2.6 দিয়ে স্কেল করা হয়: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K। Dgrd, WSJT-X-এর মতো, দূরত্বের প্রভাব, -40·log(d / 356 903 km), এবং নয়েজের প্রভাব, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), যোগ করে, যেখানে Tskymin = 13·(408/f)^2.6 K।",
+                "144 MHz-এ চাঁদের পেছনের আকাশের তাপমাত্রা (Tsky) নেওয়া হয় ক্রান্তিবৃত্ত বরাবর 2° ধাপের একটি টেবিল থেকে (Haslam 1982) এবং, আকাশ-গম্বুজে, Global Sky Model থেকে নির্ণীত 2°-এর একটি সম্পূর্ণ-আকাশ মানচিত্র থেকে; অন্য ফ্রিকোয়েন্সিগুলো স্পেকট্রাল সূচক 2.6 দিয়ে স্কেল করা হয়: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K। Dgrd, WSJT-X-এর মতো, দূরত্বের প্রভাব, -40·log(d / 356 400 km), এবং নয়েজের প্রভাব, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), যোগ করে, যেখানে Tskymin = min Tsky(f)।",
                 "## EME বাজেট",
                 "পাথ লস রাডার সমীকরণ মেনে চলে: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), যেখানে sigma = 0.065·pi·R² (চাঁদের প্রতিফলন ক্ষমতা 0.065 (Evans & Hagfors 1966), চাঁদের ব্যাসার্ধ 1737.4 km) এবং d1, d2 হলো নির্বাচিত মুহূর্তে দুই স্টেশনের টোপোসেন্ট্রিক দূরত্ব: তাই পেরিজি ও অ্যাপোজির পার্থক্য (প্রায় 2.3 dB) এতে অন্তর্ভুক্ত। EIRP হলো P থেকে কেবল ও আনুষঙ্গিক ক্ষতি বাদ দিয়ে, G + 10·log N এবং গ্রাউন্ড গেইন (যদি থাকে) যোগ করে।",
                 "রিসিভিং চেইনের (লস, প্রিঅ্যাম্প্লিফায়ার, কেবল, ট্রান্সভার্টার, প্যাচ কেবল, রেডিও) নয়েজ ফিগার Friis সূত্র দিয়ে গণনা করা হয়; রেডিওর নয়েজ ফিগার নির্ণয় করা হয় তার MDS থেকে: NF = MDS + 174 - 10·log B। সিস্টেম টেম্পারেচার হলো Tsys = Tant + (Tsky - রেফারেন্স Tsky, ধনাত্মক হলে) + Tsun + রিসিভারের Te, যেখানে Tant হলো VE7BQH টেবিল থেকে নেওয়া অ্যান্টেনা টেম্পারেচার (অ্যান্টেনা 30°-এ হেলানো) এবং রেফারেন্স হলো 144 MHz-এ 200 K, সূচক 2.6 দিয়ে স্কেল করা। নয়েজ হলো k·Tsys·B এবং S/N হলো অ্যান্টেনায় সিগন্যাল থেকে নির্বাচিত ব্যান্ডউইডথের নয়েজ বাদ দিয়ে।",
@@ -99884,7 +99947,7 @@ namespace LunaCalc
             };
             elenchi["bn"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2য় সংস্করণ: চাঁদ, সূর্য, নিউটেশন, লম্বন, নাক্ষত্র সময়।",
-                "• WSJT-X (K1JT ও সহযোগীরা), lib/astro.f90: Tsky, Dgrd, পোলারাইজেশন, MNR।",
+                "• Haslam ও অন্যান্য (1982), 408 MHz আকাশ মানচিত্র: ক্রান্তিবৃত্ত বরাবর Tsky; Lawson ও অন্যান্য (1987): ছায়াপথ-বহির্ভূত পটভূমি।",
                 "• আকাশের নয়েজের মানচিত্রের জন্য Global Sky Model (A. de Oliveira-Costa et al., 2008)।",
                 "• গেইন, G/T ও অ্যান্টেনা টেম্পারেচারের জন্য VE7BQH টেবিল (Lionel Edwards)।",
                 "• NOAA Space Weather Prediction Center, RSTN নেটওয়ার্ক: সৌর ফ্লাক্স।",
@@ -99942,7 +100005,7 @@ namespace LunaCalc
                 "## الاستقطاب وDpol وMNR",
                 "تُحسب زاوية الاستقطاب المحلية كما في WSJT-X من خط العرض ومن سمت القمر وارتفاعه؛ وDpol هو الفرق بين زاويتي المحطتين، بين -90° و+90°. ويساوي فقد الاستقطاب الخطي -20·log|cos Dpol| (30 dB كحد أقصى)، وأقصى عدم تبادلية MNR = -20·log|cos 2·Dpol| (25 dB كحد أقصى). ودوران فاراداي غير قابل للتنبؤ وغير مُدرج.",
                 "## ضوضاء السماء وDgrd",
-                "تؤخذ حرارة السماء خلف القمر (Tsky) عند 144 MHz على امتداد دائرة البروج من جدول بخطوات 2° (WSJT-X)، وفي «قبة السماء» من خريطة للسماء كلها بدقة 2° مشتقة من Global Sky Model؛ وتُقاس الترددات الأخرى بالأس الطيفي 2.6: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K. ويجمع Dgrd، كما في WSJT-X، تأثير المسافة، -40·log(d / 356 903 km)، وتأثير الضوضاء، -10·log((Tsky + 80 K) / (Tskymin + 80 K))، مع Tskymin = 13·(408/f)^2.6 K.",
+                "تؤخذ حرارة السماء خلف القمر (Tsky) عند 144 MHz على امتداد دائرة البروج من جدول بخطوات 2° (Haslam 1982)، وفي «قبة السماء» من خريطة للسماء كلها بدقة 2° مشتقة من Global Sky Model؛ وتُقاس الترددات الأخرى بالأس الطيفي 2.6: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K. ويجمع Dgrd، كما في WSJT-X، تأثير المسافة، -40·log(d / 356 400 km)، وتأثير الضوضاء، -10·log((Tsky + 80 K) / (Tskymin + 80 K))، مع Tskymin = min Tsky(f).",
                 "## ميزانية EME",
                 "يتبع فقد المسار معادلة الرادار: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²))، مع sigma = 0.065·pi·R² (الانعكاسية القمرية 0.065 (Evans & Hagfors 1966)، نصف قطر القمر 1737.4 km)، وd1 وd2 المسافتان الطوبوسنتريتان للمحطتين في اللحظة المختارة: لذا فإن التغير بين الحضيض والأوج (نحو 2.3 dB) مُدرج بالفعل. وEIRP يساوي P مطروحًا منه خسائر الكابل والملحقات، مضافًا إليه G + 10·log N وكسب الأرض إن وُجد.",
                 "يُحسب رقم الضوضاء لسلسلة الاستقبال (الخسائر، المضخم الأولي، الكابل، المحوّل الترددي، كابلات التوصيل، الجهاز) بمعادلة Friis؛ ويُشتق رقم الضوضاء للجهاز من قيمة MDS الخاصة به: NF = MDS + 174 - 10·log B. وحرارة النظام هي Tsys = Tant + (Tsky - Tsky المرجعية، إذا كان الفرق موجبًا) + Tsun + Te للمستقبل، حيث Tant هي درجة حرارة الهوائي من جداول VE7BQH (الهوائي مائل بزاوية 30°)، والمرجع هو 200 K عند 144 MHz مقيسًا بالأس 2.6. والضوضاء هي k·Tsys·B، وS/N هي الإشارة عند الهوائي مطروحًا منها الضوضاء في عرض النطاق المختار.",
@@ -99960,7 +100023,7 @@ namespace LunaCalc
             };
             elenchi["ar"]["C5"] = new string[] {
                 "• Jean Meeus، Astronomical Algorithms، الطبعة الثانية: القمر، الشمس، الترنّح، اختلاف المنظر، الزمن النجمي.",
-                "• WSJT-X (K1JT ومعاونوه)، lib/astro.f90: Tsky، Dgrd، الاستقطاب، MNR.",
+                "• Haslam وآخرون (1982)، خريطة السماء عند 408 MHz: Tsky على امتداد دائرة البروج؛ Lawson وآخرون (1987): الخلفية خارج المجرة.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) لخريطة ضوضاء السماء.",
                 "• جداول VE7BQH (Lionel Edwards) للكسب وG/T ودرجة حرارة الهوائي.",
                 "• NOAA Space Weather Prediction Center، شبكة RSTN: التدفقات الشمسية.",
@@ -100018,7 +100081,7 @@ namespace LunaCalc
                 "## Polarizasyon, Dpol ve MNR",
                 "Yerel polarizasyon açısı, WSJT-X'teki gibi enlemden ve Ay'ın azimut ve yükselişinden hesaplanır; Dpol iki istasyonun açıları arasındaki farktır ve -90° ile +90° arasındadır. Doğrusal polarizasyon kaybı -20·log|cos Dpol| (en fazla 30 dB), en büyük karşılıklı olmama ise MNR = -20·log|cos 2·Dpol| (en fazla 25 dB) değerindedir. Faraday dönmesi önceden tahmin edilemez ve hesaba katılmaz.",
                 "## Gökyüzü gürültüsü ve Dgrd",
-                "144 MHz'de Ay'ın arkasındaki gökyüzü sıcaklığı (Tsky), ekliptik boyunca 2°'lik adımlarla bir tablodan (WSJT-X) ve Gök kubbesi sekmesinde Global Sky Model'den türetilmiş 2°'lik bir tüm gökyüzü haritasından alınır; diğer frekanslarda 2,6 spektral indeksiyle ölçeklenir: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, WSJT-X'teki gibi, uzaklığın etkisi -40·log(d / 356 903 km) ile gürültünün etkisi -10·log((Tsky + 80 K) / (Tskymin + 80 K)) toplamıdır; burada Tskymin = 13·(408/f)^2,6 K.",
+                "144 MHz'de Ay'ın arkasındaki gökyüzü sıcaklığı (Tsky), ekliptik boyunca 2°'lik adımlarla bir tablodan (Haslam 1982) ve Gök kubbesi sekmesinde Global Sky Model'den türetilmiş 2°'lik bir tüm gökyüzü haritasından alınır; diğer frekanslarda 2,6 spektral indeksiyle ölçeklenir: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, WSJT-X'teki gibi, uzaklığın etkisi -40·log(d / 356 400 km) ile gürültünün etkisi -10·log((Tsky + 80 K) / (Tskymin + 80 K)) toplamıdır; burada Tskymin = min Tsky(f).",
                 "## EME bütçesi",
                 "Yol kaybı radar denklemini izler: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)); burada sigma = 0,065·pi·R² (Ay yansıtıcılığı 0,065 (Evans & Hagfors 1966), Ay yarıçapı 1737,4 km), d1 ve d2 ise seçilen anda iki istasyonun topo-merkezli uzaklıklarıdır: böylece yerberi ile yeröte arasındaki değişim (yaklaşık 2,3 dB) hesaba katılmış olur. EIRP, P'den kablo ve aksesuar kayıplarının çıkarılıp G + 10·log N ve varsa zemin kazancının eklenmesiyle bulunur.",
                 "Alıcı zincirin (kayıplar, ön yükselteç, kablo, transverter, ara kablolar, telsiz) gürültü faktörü Friis formülüyle hesaplanır; telsizinki ise MDS değerinden türetilir: NF = MDS + 174 - 10·log B. Sistem sıcaklığı Tsys = Tant + (Tsky - referans Tsky, pozitifse) + Tsun + alıcının Te değeridir; burada Tant, VE7BQH tablolarındaki anten sıcaklığıdır (anten 30° eğik) ve referans, 144 MHz'de 200 K olup 2,6 indeksiyle ölçeklenir. Gürültü k·Tsys·B'dir; S/N ise antendeki sinyalden seçilen geçiş bandındaki gürültünün çıkarılmasıyla bulunur.",
@@ -100036,7 +100099,7 @@ namespace LunaCalc
             };
             elenchi["tr"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. baskı: Ay, Güneş, nutasyon, paralaks, yıldız zamanı.",
-                "• WSJT-X (K1JT ve çalışma arkadaşları), lib/astro.f90: Tsky, Dgrd, polarizasyon, MNR.",
+                "• Haslam ve ark. (1982), 408 MHz gökyüzü haritası: ekliptik boyunca Tsky; Lawson ve ark. (1987): galaksi dışı arka plan.",
                 "• Gökyüzü gürültüsü haritası için Global Sky Model (A. de Oliveira-Costa ve ark., 2008).",
                 "• Kazanç, G/T ve anten sıcaklığı için VE7BQH tabloları (Lionel Edwards).",
                 "• NOAA Space Weather Prediction Center, RSTN ağı: güneş akıları.",
@@ -100094,7 +100157,7 @@ namespace LunaCalc
                 "## Polarisatie, Dpol en MNR",
                 "De lokale polarisatiehoek wordt berekend zoals in WSJT-X uit de breedte en uit azimut en elevatie van de Maan; Dpol is het verschil tussen de hoeken van de twee stations, tussen -90° en +90°. Het verlies bij lineaire polarisatie is -20·log|cos Dpol| (maximaal 30 dB) en de maximale niet-reciprociteit MNR = -20·log|cos 2·Dpol| (maximaal 25 dB). De Faraday-rotatie is niet voorspelbaar en niet inbegrepen.",
                 "## Hemelruis en Dgrd",
-                "De hemeltemperatuur achter de Maan (Tsky) op 144 MHz wordt langs de ecliptica genomen uit een tabel met stappen van 2° (WSJT-X) en, in de Hemelkoepel, uit een kaart van de hele hemel op 2° afgeleid van het Global Sky Model; op de andere frequenties wordt geschaald met spectrale index 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. De Dgrd telt, zoals in WSJT-X, het effect van de afstand, -40·log(d / 356 903 km), en dat van de ruis, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), op, met Tskymin = 13·(408/f)^2,6 K.",
+                "De hemeltemperatuur achter de Maan (Tsky) op 144 MHz wordt langs de ecliptica genomen uit een tabel met stappen van 2° (Haslam 1982) en, in de Hemelkoepel, uit een kaart van de hele hemel op 2° afgeleid van het Global Sky Model; op de andere frequenties wordt geschaald met spectrale index 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. De Dgrd telt, zoals in WSJT-X, het effect van de afstand, -40·log(d / 356 400 km), en dat van de ruis, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), op, met Tskymin = min Tsky(f).",
                 "## EME-budget",
                 "Het trajectverlies volgt de radarvergelijking: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), met sigma = 0,065·pi·R² (maanreflectiviteit 0,065 (Evans & Hagfors 1966), maanstraal 1737,4 km) en d1, d2 de topocentrische afstanden van de twee stations op het gekozen tijdstip: de variatie tussen perigeum en apogeum (circa 2,3 dB) is dus inbegrepen. De EIRP is P min de verliezen van kabel en accessoires, plus G + 10·log N en de eventuele ground gain.",
                 "Het ruisgetal van de ontvangstketen (verliezen, voorversterker, kabel, transverter, kabeltjes, radio) wordt berekend met de formule van Friis; dat van de radio wordt afgeleid uit zijn MDS: NF = MDS + 174 - 10·log B. De systeemtemperatuur is Tsys = Tant + (Tsky - referentie-Tsky, indien positief) + Tzon + Te van de ontvanger, waarbij Tant de antennetemperatuur uit de VE7BQH-tabellen is (antenne gekanteld op 30°) en de referentie 200 K op 144 MHz is, geschaald met index 2,6. De ruis is k·Tsys·B en de S/N is het signaal aan de antenne min de ruis in de gekozen bandbreedte.",
@@ -100112,7 +100175,7 @@ namespace LunaCalc
             };
             elenchi["nl"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2e druk: Maan, Zon, nutatie, parallax, sterrentijd.",
-                "• WSJT-X (K1JT en medewerkers), lib/astro.f90: Tsky, Dgrd, polarisatie, MNR.",
+                "• Haslam et al. (1982), hemelkaart op 408 MHz: Tsky langs de ecliptica; Lawson et al. (1987): extragalactische achtergrond.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) voor de kaart van de hemelruis.",
                 "• VE7BQH-tabellen (Lionel Edwards) voor winst, G/T en antennetemperatuur.",
                 "• NOAA Space Weather Prediction Center, RSTN-netwerk: zonnefluxen.",
@@ -100170,7 +100233,7 @@ namespace LunaCalc
                 "## Polarisatsioon, Dpol ja MNR",
                 "Kohalik polarisatsiooninurk arvutatakse nagu WSJT-X-is laiuskraadi ning Kuu asimuudi ja kõrguse järgi; Dpol on kahe jaama nurkade vahe vahemikus -90° kuni +90°. Lineaarse polarisatsiooni kadu on -20·log|cos Dpol| (maksimaalselt 30 dB) ja maksimaalne mittevastastikusus MNR = -20·log|cos 2·Dpol| (maksimaalselt 25 dB). Faraday pööre ei ole ennustatav ja seda ei arvestata.",
                 "## Taevamüra ja Dgrd",
-                "Taeva temperatuur Kuu taga (Tsky) 144 MHz juures võetakse piki ekliptikat 2° sammuga tabelist (WSJT-X) ja „Taevavõlvil“ Global Sky Modelist tuletatud kogu taeva 2° kaardilt; teistel sagedustel skaleeritakse spektraalindeksiga 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd liidab nagu WSJT-X-is kauguse mõju, -40·log(d / 356 903 km), ja müra mõju, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kus Tskymin = 13·(408/f)^2,6 K.",
+                "Taeva temperatuur Kuu taga (Tsky) 144 MHz juures võetakse piki ekliptikat 2° sammuga tabelist (Haslam 1982) ja „Taevavõlvil“ Global Sky Modelist tuletatud kogu taeva 2° kaardilt; teistel sagedustel skaleeritakse spektraalindeksiga 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd liidab nagu WSJT-X-is kauguse mõju, -40·log(d / 356 400 km), ja müra mõju, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kus Tskymin = min Tsky(f).",
                 "## EME eelarve",
                 "Teekonnakadu järgib radarivõrrandit: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), kus sigma = 0,065·pi·R² (Kuu peegeldustegur 0,065 (Evans & Hagfors 1966), Kuu raadius 1737,4 km) ning d1, d2 on kahe jaama topotsentrilised kaugused valitud hetkel: perigee ja apogee vaheline muutus (umbes 2,3 dB) on seega arvestatud. EIRP on P miinus kaabli ja lisaseadmete kaod, pluss G + 10·log N ja võimalik ground gain.",
                 "Vastuvõtuahela (kaod, eelvõimendi, kaabel, transverter, kaabeljupid, raadio) mürategur arvutatakse Friisi valemiga; raadio oma leitakse tema MDS-i järgi: NF = MDS + 174 - 10·log B. Süsteemi temperatuur on Tsys = Tant + (Tsky - Tsky tugiväärtus, kui positiivne) + Tpäike + vastuvõtja Te, kus Tant on VE7BQH tabelite antenni temperatuur (antenn kallutatud 30°) ja tugiväärtus on 200 K 144 MHz juures, skaleeritud indeksiga 2,6. Müra on k·Tsys·B ja S/N on signaal antennil miinus müra valitud ribalaiuses.",
@@ -100188,7 +100251,7 @@ namespace LunaCalc
             };
             elenchi["et"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. trükk: Kuu, Päike, nutatsioon, parallaks, täheaeg.",
-                "• WSJT-X (K1JT ja kaastöötajad), lib/astro.f90: Tsky, Dgrd, polarisatsioon, MNR.",
+                "• Haslam jt (1982), 408 MHz taevakaart: Tsky piki ekliptikat; Lawson jt (1987): galaktikaväline taust.",
                 "• Global Sky Model (A. de Oliveira-Costa jt, 2008) taevamüra kaardi jaoks.",
                 "• VE7BQH (Lionel Edwards) tabelid võimenduse, G/T ja antenni temperatuuri jaoks.",
                 "• NOAA Space Weather Prediction Center, RSTN-võrk: päikesevood.",
@@ -100246,7 +100309,7 @@ namespace LunaCalc
                 "## Polarizācija, Dpol un MNR",
                 "Vietējais polarizācijas leņķis tiek aprēķināts kā WSJT-X no platuma un Mēness azimuta un elevācijas; Dpol ir abu staciju leņķu starpība, starp -90° un +90°. Lineārās polarizācijas zudumi ir -20·log|cos Dpol| (ne vairāk kā 30 dB), un maksimālā nesavstarpība MNR = -20·log|cos 2·Dpol| (ne vairāk kā 25 dB). Faradeja rotācija nav paredzama un nav ietverta.",
                 "## Debess troksnis un Dgrd",
-                "Debess temperatūra aiz Mēness (Tsky) 144 MHz tiek ņemta gar ekliptiku no tabulas ar 2° soli (WSJT-X) un cilnē „Debess velve” – no visas debess kartes ar 2° soli, kas iegūta no Global Sky Model; citās frekvencēs to mērogo ar spektrālo indeksu 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, kā WSJT-X, summē attāluma ietekmi, -40·log(d / 356 903 km), un trokšņa ietekmi, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kur Tskymin = 13·(408/f)^2,6 K.",
+                "Debess temperatūra aiz Mēness (Tsky) 144 MHz tiek ņemta gar ekliptiku no tabulas ar 2° soli (Haslam 1982) un cilnē „Debess velve” – no visas debess kartes ar 2° soli, kas iegūta no Global Sky Model; citās frekvencēs to mērogo ar spektrālo indeksu 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, kā WSJT-X, summē attāluma ietekmi, -40·log(d / 356 400 km), un trokšņa ietekmi, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kur Tskymin = min Tsky(f).",
                 "## EME budžets",
                 "Trases zudumi atbilst radara vienādojumam: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), kur sigma = 0,065·pi·R² (Mēness atstarošanas koeficients 0,065 (Evans & Hagfors 1966), Mēness rādiuss 1737,4 km) un d1, d2 ir abu staciju topocentriskie attālumi izvēlētajā brīdī: tātad izmaiņa starp perigeju un apogeju (aptuveni 2,3 dB) ir ietverta. EIRP ir P mīnus kabeļa un piederumu zudumi, plus G + 10·log N un iespējamais ground gain.",
                 "Uztveršanas ķēdes trokšņa koeficients (zudumi, priekšpastiprinātājs, kabelis, transverters, īsie kabeļi, raidītājs-uztvērējs) tiek aprēķināts ar Frīsa formulu; raidītāja-uztvērēja koeficients tiek iegūts no tā MDS: NF = MDS + 174 - 10·log B. Sistēmas temperatūra ir Tsys = Tant + (Tsky - atsauces Tsky, ja pozitīva) + TSaule + uztvērēja Te, kur Tant ir antenas temperatūra no VE7BQH tabulām (antena pacelta 30°), un atsauce ir 200 K pie 144 MHz, mērogota ar indeksu 2,6. Troksnis ir k·Tsys·B, un S/N ir signāls pie antenas mīnus troksnis izvēlētajā joslas platumā.",
@@ -100264,7 +100327,7 @@ namespace LunaCalc
             };
             elenchi["lv"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. izdevums: Mēness, Saule, nutācija, paralakse, siderālais laiks.",
-                "• WSJT-X (K1JT un līdzstrādnieki), lib/astro.f90: Tsky, Dgrd, polarizācija, MNR.",
+                "• Haslam u. c. (1982), debess karte 408 MHz: Tsky gar ekliptiku; Lawson u. c. (1987): ārpusgalaktikas fons.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) debess trokšņa kartei.",
                 "• VE7BQH (Lionel Edwards) tabulas pastiprinājumam, G/T un antenas temperatūrai.",
                 "• NOAA Space Weather Prediction Center, RSTN tīkls: Saules plūsmas.",
@@ -100322,7 +100385,7 @@ namespace LunaCalc
                 "## Poliarizacija, Dpol ir MNR",
                 "Vietinis poliarizacijos kampas apskaičiuojamas kaip WSJT-X pagal platumą ir Mėnulio azimutą bei elevaciją; Dpol yra abiejų stočių kampų skirtumas, nuo -90° iki +90°. Tiesinės poliarizacijos nuostoliai lygūs -20·log|cos Dpol| (daugiausia 30 dB), o didžiausias nesimetriškumas MNR = -20·log|cos 2·Dpol| (daugiausia 25 dB). Faradėjaus sukimosi numatyti neįmanoma ir jis neįskaičiuojamas.",
                 "## Dangaus triukšmas ir Dgrd",
-                "Dangaus už Mėnulio temperatūra (Tsky) 144 MHz dažniu imama išilgai ekliptikos iš lentelės 2° žingsniu (WSJT-X), o Dangaus skliaute – iš viso dangaus 2° žemėlapio, gauto iš Global Sky Model; kitiems dažniams perskaičiuojama su spektriniu indeksu 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, kaip WSJT-X, sudeda atstumo įtaką, -40·log(d / 356 903 km), ir triukšmo įtaką, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kur Tskymin = 13·(408/f)^2,6 K.",
+                "Dangaus už Mėnulio temperatūra (Tsky) 144 MHz dažniu imama išilgai ekliptikos iš lentelės 2° žingsniu (Haslam 1982), o Dangaus skliaute – iš viso dangaus 2° žemėlapio, gauto iš Global Sky Model; kitiems dažniams perskaičiuojama su spektriniu indeksu 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, kaip WSJT-X, sudeda atstumo įtaką, -40·log(d / 356 400 km), ir triukšmo įtaką, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kur Tskymin = min Tsky(f).",
                 "## EME biudžetas",
                 "Trasos nuostoliai apskaičiuojami pagal radaro lygtį: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), kur sigma = 0,065·pi·R² (Mėnulio atspindžio koeficientas 0,065 (Evans & Hagfors 1966), Mėnulio spindulys 1737,4 km), o d1, d2 – abiejų stočių topocentriniai atstumai pasirinktu momentu: taigi įskaičiuojamas ir pokytis tarp perigėjaus ir apogėjaus (apie 2,3 dB). EIRP lygi P atėmus kabelio ir priedų nuostolius, pridėjus G + 10·log N ir galimą ground gain.",
                 "Priėmimo grandinės (nuostoliai, išankstinis stiprintuvas, kabelis, transverteris, kabeliai, radijo stotis) triukšmo skaičius apskaičiuojamas pagal Friis formulę; radijo stoties triukšmo skaičius gaunamas iš jos MDS: NF = MDS + 174 - 10·log B. Sistemos temperatūra Tsys = Tant + (Tsky - atskaitos Tsky, jei teigiamas) + Tsaulės + imtuvo Te, kur Tant yra antenos temperatūra iš VE7BQH lentelių (antena pakreipta 30°), o atskaita – 200 K ties 144 MHz, perskaičiuota su indeksu 2,6. Triukšmas yra k·Tsys·B, o S/N – signalas antenoje atėmus triukšmą pasirinktoje pralaidumo juostoje.",
@@ -100340,7 +100403,7 @@ namespace LunaCalc
             };
             elenchi["lt"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2-asis leidimas: Mėnulis, Saulė, nutacija, paralaksas, žvaigždinis laikas.",
-                "• WSJT-X (K1JT ir bendradarbiai), lib/astro.f90: Tsky, Dgrd, poliarizacija, MNR.",
+                "• Haslam ir kt. (1982), 408 MHz dangaus žemėlapis: Tsky išilgai ekliptikos; Lawson ir kt. (1987): užgalaktinis fonas.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) dangaus triukšmo žemėlapiui.",
                 "• VE7BQH (Lionel Edwards) lentelės stiprinimui, G/T ir antenos temperatūrai.",
                 "• NOAA Space Weather Prediction Center, RSTN tinklas: Saulės srautai.",
@@ -100398,7 +100461,7 @@ namespace LunaCalc
                 "## Polarisation, Dpol och MNR",
                 "Den lokala polarisationsvinkeln beräknas som i WSJT-X ur latituden och Månens azimut och elevation; Dpol är skillnaden mellan de två stationernas vinklar, mellan -90° och +90°. Förlusten för linjär polarisation är -20·log|cos Dpol| (högst 30 dB) och den maximala icke-reciprociteten MNR = -20·log|cos 2·Dpol| (högst 25 dB). Faradayrotationen kan inte förutsägas och ingår inte.",
                 "## Himmelsbrus och Dgrd",
-                "Himmelstemperaturen bakom Månen (Tsky) på 144 MHz tas längs ekliptikan från en tabell i steg om 2° (WSJT-X) och, i Himlavalvet, från en karta över hela himlen i steg om 2° härledd från Global Sky Model; på andra frekvenser skalas den med spektralindex 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd summerar, som i WSJT-X, effekten av avståndet, -40·log(d / 356 903 km), och effekten av bruset, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), med Tskymin = 13·(408/f)^2,6 K.",
+                "Himmelstemperaturen bakom Månen (Tsky) på 144 MHz tas längs ekliptikan från en tabell i steg om 2° (Haslam 1982) och, i Himlavalvet, från en karta över hela himlen i steg om 2° härledd från Global Sky Model; på andra frekvenser skalas den med spektralindex 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd summerar, som i WSJT-X, effekten av avståndet, -40·log(d / 356 400 km), och effekten av bruset, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), med Tskymin = min Tsky(f).",
                 "## EME-budget",
                 "Sträckdämpningen följer radarekvationen: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), med sigma = 0,065·pi·R² (Månens reflektivitet 0,065 (Evans & Hagfors 1966), Månens radie 1737,4 km) och d1, d2 de två stationernas topocentriska avstånd vid vald tidpunkt: variationen mellan perigeum och apogeum (cirka 2,3 dB) ingår alltså. EIRP är P minus kabel- och tillbehörsförluster, plus G + 10·log N och eventuell ground gain.",
                 "Mottagarkedjans brusfaktor (förluster, förförstärkare, kabel, transverter, kablar, radio) beräknas med Friis formel; radions brusfaktor härleds från dess MDS: NF = MDS + 174 - 10·log B. Systemtemperaturen är Tsys = Tant + (Tsky - referens-Tsky, om positivt) + Tsol + mottagarens Te, där Tant är antenntemperaturen från VE7BQH-tabellerna (antennen lutad 30°) och referensen är 200 K på 144 MHz skalad med index 2,6. Bruset är k·Tsys·B och S/N är signalen vid antennen minus bruset i vald bandbredd.",
@@ -100416,7 +100479,7 @@ namespace LunaCalc
             };
             elenchi["sv"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2:a upplagan: Månen, Solen, nutation, parallax, siderisk tid.",
-                "• WSJT-X (K1JT med medarbetare), lib/astro.f90: Tsky, Dgrd, polarisation, MNR.",
+                "• Haslam m.fl. (1982), himmelskarta på 408 MHz: Tsky längs ekliptikan; Lawson m.fl. (1987): extragalaktisk bakgrund.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) för kartan över himmelsbruset.",
                 "• VE7BQH-tabeller (Lionel Edwards) för förstärkning, G/T och antenntemperatur.",
                 "• NOAA Space Weather Prediction Center, RSTN-nätet: solflöden.",
@@ -100474,7 +100537,7 @@ namespace LunaCalc
                 "## Polarisasjon, Dpol og MNR",
                 "Den lokale polarisasjonsvinkelen beregnes som i WSJT-X fra breddegraden og Månens asimut og elevasjon; Dpol er forskjellen mellom vinklene for de to stasjonene, mellom -90° og +90°. Tapet for lineær polarisasjon er -20·log|cos Dpol| (maksimalt 30 dB) og den maksimale ikke-resiprositeten MNR = -20·log|cos 2·Dpol| (maksimalt 25 dB). Faraday-rotasjonen kan ikke forutsies og er ikke inkludert.",
                 "## Himmelstøy og Dgrd",
-                "Himmeltemperaturen bak Månen (Tsky) på 144 MHz hentes langs ekliptikken fra en tabell med steg på 2° (WSJT-X) og, i Himmelhvelvingen, fra et kart over hele himmelen med 2° oppløsning utledet fra Global Sky Model; på andre frekvenser skaleres den med spektralindeks 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd summerer, som i WSJT-X, virkningen av avstanden, -40·log(d / 356 903 km), og virkningen av støyen, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), med Tskymin = 13·(408/f)^2,6 K.",
+                "Himmeltemperaturen bak Månen (Tsky) på 144 MHz hentes langs ekliptikken fra en tabell med steg på 2° (Haslam 1982) og, i Himmelhvelvingen, fra et kart over hele himmelen med 2° oppløsning utledet fra Global Sky Model; på andre frekvenser skaleres den med spektralindeks 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd summerer, som i WSJT-X, virkningen av avstanden, -40·log(d / 356 400 km), og virkningen av støyen, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), med Tskymin = min Tsky(f).",
                 "## EME-budsjett",
                 "Strekningstapet følger radarligningen: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), med sigma = 0,065·pi·R² (månerefleksjonsevne 0,065 (Evans & Hagfors 1966), måneradius 1737,4 km) og d1, d2 de topsentriske avstandene til de to stasjonene på valgt tidspunkt: variasjonen mellom perigeum og apogeum (ca. 2,3 dB) er dermed inkludert. EIRP er P minus tapene i kabel og tilbehør, pluss G + 10·log N og eventuell ground gain.",
                 "Mottakskjedens støytall (tap, forforsterker, kabel, transverter, kabler, radio) beregnes med Friis-formelen; radioens støytall utledes fra MDS: NF = MDS + 174 - 10·log B. Systemtemperaturen er Tsys = Tant + (Tsky - referanse-Tsky, hvis positiv) + Tsol + mottakerens Te, der Tant er antennetemperaturen fra VE7BQH-tabellene (antenne vippet til 30°) og referansen er 200 K på 144 MHz skalert med indeks 2,6. Støyen er k·Tsys·B, og S/N er signalet på antennen minus støyen i valgt båndbredde.",
@@ -100492,7 +100555,7 @@ namespace LunaCalc
             };
             elenchi["nb"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. utgave: Måne, Sol, nutasjon, parallakse, stjernetid.",
-                "• WSJT-X (K1JT og medarbeidere), lib/astro.f90: Tsky, Dgrd, polarisasjon, MNR.",
+                "• Haslam m.fl. (1982), himmelkart på 408 MHz: Tsky langs ekliptikken; Lawson m.fl. (1987): ekstragalaktisk bakgrunn.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) for kartet over himmelstøy.",
                 "• VE7BQH-tabeller (Lionel Edwards) for forsterkning, G/T og antennetemperatur.",
                 "• NOAA Space Weather Prediction Center, RSTN-nettverket: solfluks.",
@@ -100550,7 +100613,7 @@ namespace LunaCalc
                 "## Skautun, Dpol og MNR",
                 "Staðbundið skautunarhorn er reiknað eins og í WSJT-X út frá breiddargráðu og stefnuhorni og hæðarhorni tunglsins; Dpol er mismunur hornanna tveggja stöðvanna, milli -90° og +90°. Tap vegna línulegrar skautunar er -20·log|cos Dpol| (mest 30 dB) og hámarks ósamhverfa MNR = -20·log|cos 2·Dpol| (mest 25 dB). Faraday-snúningur er ekki fyrirsjáanlegur og er ekki meðtalinn.",
                 "## Himinsuð og Dgrd",
-                "Hitastig himins á bak við tunglið (Tsky) á 144 MHz er tekið eftir sólbaugnum úr töflu með 2° skrefum (WSJT-X) og, í Himinhvelfingu, úr korti af öllum himninum í 2° upplausn sem byggt er á Global Sky Model; á öðrum tíðnum er kvarðað með rófstuðli 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, eins og í WSJT-X, leggur saman áhrif fjarlægðar, -40·log(d / 356 903 km), og áhrif suðs, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), með Tskymin = 13·(408/f)^2,6 K.",
+                "Hitastig himins á bak við tunglið (Tsky) á 144 MHz er tekið eftir sólbaugnum úr töflu með 2° skrefum (Haslam 1982) og, í Himinhvelfingu, úr korti af öllum himninum í 2° upplausn sem byggt er á Global Sky Model; á öðrum tíðnum er kvarðað með rófstuðli 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, eins og í WSJT-X, leggur saman áhrif fjarlægðar, -40·log(d / 356 400 km), og áhrif suðs, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), með Tskymin = min Tsky(f).",
                 "## EME-aflreikningur",
                 "Leiðartapið fylgir ratsjárjöfnunni: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), með sigma = 0,065·pi·R² (endurskinsstuðull tunglsins 0,065 (Evans & Hagfors 1966), radíus tunglsins 1737,4 km) og d1, d2 staðbundnar fjarlægðir stöðvanna tveggja á völdum tímapunkti: breytingin milli jarðnándar og jarðfirðar (um 2,3 dB) er því meðtalin. EIRP er P mínus tap kapals og aukabúnaðar, auk G + 10·log N og ground gain ef við á.",
                 "Suðtala móttökukeðjunnar (tap, formagnari, kapall, transverter, kaplar, stöð) er reiknuð með formúlu Friis; suðtala stöðvarinnar er fundin út frá MDS hennar: NF = MDS + 174 - 10·log B. Kerfishitastigið er Tsys = Tant + (Tsky - viðmiðunar-Tsky, ef jákvætt) + Tsól + Te viðtækisins, þar sem Tant er loftnetshitastigið úr töflum VE7BQH (loftnet hallað í 30°) og viðmiðunin er 200 K á 144 MHz kvarðað með stuðli 2,6. Suðið er k·Tsys·B og S/N er merkið við loftnetið mínus suðið í valinni bandbreidd.",
@@ -100568,7 +100631,7 @@ namespace LunaCalc
             };
             elenchi["is"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. útgáfa: tungl, sól, pólriða, hliðrun, stjörnutími.",
-                "• WSJT-X (K1JT og samstarfsmenn), lib/astro.f90: Tsky, Dgrd, skautun, MNR.",
+                "• Haslam o.fl. (1982), himinkort á 408 MHz: Tsky eftir sólbaugnum; Lawson o.fl. (1987): bakgrunnur utan vetrarbrautar.",
                 "• Global Sky Model (A. de Oliveira-Costa o.fl., 2008) fyrir kort af himinsuði.",
                 "• Töflur VE7BQH (Lionel Edwards) fyrir mögnun, G/T og loftnetshitastig.",
                 "• NOAA Space Weather Prediction Center, RSTN-net: sólarflæði.",
@@ -100626,7 +100689,7 @@ namespace LunaCalc
                 "## קיטוב, Dpol ו-MNR",
                 "זווית הקיטוב המקומית מחושבת כמו ב-WSJT-X מקו הרוחב ומהאזימוט וההגבהה של הירח; Dpol הוא ההפרש בין הזוויות של שתי התחנות, בין -90° ל-+90°. ההפסד לקיטוב קווי הוא -20·log|cos Dpol| (לכל היותר 30 dB) ואי-ההדדיות המרבית MNR = -20·log|cos 2·Dpol| (לכל היותר 25 dB). סיבוב פאראדיי אינו ניתן לחיזוי ואינו כלול.",
                 "## רעש השמיים ו-Dgrd",
-                "טמפרטורת השמיים מאחורי הירח (Tsky) ב-144 MHz נלקחת לאורך המילקה מטבלה בצעדים של 2° (WSJT-X), ובכיפת השמיים, ממפה של כל השמיים ב-2° הנגזרת מ-Global Sky Model; בתדרים אחרים היא מותאמת לפי מדד ספקטרלי 2.6: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K. ה-Dgrd, כמו ב-WSJT-X, מחבר את השפעת המרחק, -40·log(d / 356 903 km), ואת השפעת הרעש, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), עם Tskymin = 13·(408/f)^2.6 K.",
+                "טמפרטורת השמיים מאחורי הירח (Tsky) ב-144 MHz נלקחת לאורך המילקה מטבלה בצעדים של 2° (Haslam 1982), ובכיפת השמיים, ממפה של כל השמיים ב-2° הנגזרת מ-Global Sky Model; בתדרים אחרים היא מותאמת לפי מדד ספקטרלי 2.6: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K. ה-Dgrd, כמו ב-WSJT-X, מחבר את השפעת המרחק, -40·log(d / 356 400 km), ואת השפעת הרעש, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), עם Tskymin = min Tsky(f).",
                 "## תקציב EME",
                 "הפסד המסלול מבוסס על משוואת המכ\"ם: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), עם sigma = 0.065·pi·R² (מקדם החזרה של הירח 0.065 (Evans & Hagfors 1966), רדיוס הירח 1737.4 km) ו-d1, d2 המרחקים הטופוצנטריים של שתי התחנות ברגע הנבחר: לכן השינוי בין פריגיאה לאפוגיאה (כ-2.3 dB) כלול. ה-EIRP הוא P פחות הפסדי הכבל והאביזרים, ועוד G + 10·log N וה-ground gain אם קיים.",
                 "נתון הרעש של שרשרת הקליטה (הפסדים, קדם-מגבר, כבל, טרנסוורטר, כבלים קצרים, מקמ\"ש) מחושב לפי נוסחת Friis; זה של המקמ\"ש נגזר מה-MDS שלו: NF = MDS + 174 - 10·log B. טמפרטורת המערכת היא Tsys = Tant + (Tsky - Tsky הייחוס, אם חיובי) + Tsun + Te של המקלט, כאשר Tant היא טמפרטורת האנטנה מטבלאות VE7BQH (אנטנה מוטה ל-30°) והייחוס הוא 200 K ב-144 MHz, מותאם לפי מדד 2.6. הרעש הוא k·Tsys·B וה-S/N הוא האות באנטנה פחות הרעש ברוחב הסרט שנבחר.",
@@ -100644,7 +100707,7 @@ namespace LunaCalc
             };
             elenchi["he"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, מהדורה 2: ירח, שמש, נוטציה, פרלקסה, זמן כוכבי.",
-                "• WSJT-X (K1JT ושותפיו), lib/astro.f90: Tsky, Dgrd, קיטוב, MNR.",
+                "• Haslam ואחרים (1982), מפת שמיים ב-408 MHz: Tsky לאורך המילקה; Lawson ואחרים (1987): רקע חוץ-גלקטי.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) עבור מפת רעש השמיים.",
                 "• טבלאות VE7BQH (Lionel Edwards) עבור הגבר, G/T וטמפרטורת אנטנה.",
                 "• NOAA Space Weather Prediction Center, רשת RSTN: שטפי שמש.",
@@ -100702,7 +100765,7 @@ namespace LunaCalc
                 "## پولرائزیشن، Dpol اور MNR",
                 "مقامی پولرائزیشن زاویے کا حساب WSJT-X کی طرح عرض بلد اور چاند کے ایزیمتھ اور بلندی سے کیا جاتا ہے؛ Dpol دونوں اسٹیشنوں کے زاویوں کا فرق ہے، -90° اور +90° کے درمیان۔ خطی پولرائزیشن کا نقصان -20·log|cos Dpol| ہے (زیادہ سے زیادہ 30 dB) اور زیادہ سے زیادہ غیر باہمیت MNR = -20·log|cos 2·Dpol| (زیادہ سے زیادہ 25 dB)۔ فیراڈے گردش کی پیش گوئی نہیں کی جا سکتی اور یہ شامل نہیں۔",
                 "## آسمانی شور اور Dgrd",
-                "144 MHz پر چاند کے پیچھے آسمان کا درجۂ حرارت (Tsky) دائرۃ البروج کے ساتھ 2° قدموں والے جدول (WSJT-X) سے، اور آسمانی گنبد میں Global Sky Model سے اخذ کردہ 2° والے پورے آسمان کے نقشے سے لیا جاتا ہے؛ دوسری فریکوئنسیوں پر اسے طیفی اشاریہ 2.6 کے ساتھ اسکیل کیا جاتا ہے: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K۔ Dgrd، WSJT-X کی طرح، فاصلے کے اثر -40·log(d / 356 903 km) اور شور کے اثر -10·log((Tsky + 80 K) / (Tskymin + 80 K)) کو جمع کرتا ہے، جہاں Tskymin = 13·(408/f)^2,6 K۔",
+                "144 MHz پر چاند کے پیچھے آسمان کا درجۂ حرارت (Tsky) دائرۃ البروج کے ساتھ 2° قدموں والے جدول (Haslam 1982) سے، اور آسمانی گنبد میں Global Sky Model سے اخذ کردہ 2° والے پورے آسمان کے نقشے سے لیا جاتا ہے؛ دوسری فریکوئنسیوں پر اسے طیفی اشاریہ 2.6 کے ساتھ اسکیل کیا جاتا ہے: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K۔ Dgrd، WSJT-X کی طرح، فاصلے کے اثر -40·log(d / 356 400 km) اور شور کے اثر -10·log((Tsky + 80 K) / (Tskymin + 80 K)) کو جمع کرتا ہے، جہاں Tskymin = min Tsky(f)۔",
                 "## EME بجٹ",
                 "راستے کا نقصان ریڈار مساوات کے مطابق ہے: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²))، جہاں sigma = 0,065·pi·R² (چاند کی انعکاسیت 0.065 (Evans & Hagfors 1966)، چاند کا رداس 1737.4 km) اور d1، d2 منتخب لمحے میں دونوں اسٹیشنوں کے ٹوپوسینٹرک فاصلے ہیں: اس طرح حضیض اور اوج کے درمیان تبدیلی (تقریباً 2.3 dB) شامل ہے۔ EIRP، P منفی کیبل اور لوازمات کے نقصانات، جمع G + 10·log N اور ممکنہ ground gain ہے۔",
                 "ریسیپشن چین (نقصانات، پری ایمپلیفائر، کیبل، ٹرانسورٹر، چھوٹی کیبلیں، ریڈیو) کی نوائز فگر کا حساب Friis فارمولے سے کیا جاتا ہے؛ ریڈیو کی نوائز فگر اس کے MDS سے حاصل کی جاتی ہے: NF = MDS + 174 - 10·log B۔ سسٹم کا درجۂ حرارت Tsys = Tant + (Tsky - حوالہ Tsky، اگر مثبت ہو) + Tsole + ریسیور کا Te ہے، جہاں Tant، VE7BQH جدولوں کا اینٹینا درجۂ حرارت ہے (اینٹینا 30° پر جھکا ہوا) اور حوالہ 144 MHz پر 200 K ہے، اشاریہ 2.6 کے ساتھ اسکیل کیا گیا۔ شور k·Tsys·B ہے اور S/N اینٹینا پر سگنل منفی منتخب بینڈ وِڈتھ میں شور ہے۔",
@@ -100720,7 +100783,7 @@ namespace LunaCalc
             };
             elenchi["ur"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms، دوسرا ایڈیشن: چاند، سورج، نیوٹیشن، اختلافِ منظر، نجومی وقت۔",
-                "• WSJT-X (K1JT اور ساتھی)، lib/astro.f90: Tsky، Dgrd، پولرائزیشن، MNR۔",
+                "• Haslam وغیرہ (1982)، 408 MHz آسمانی نقشہ: دائرۃ البروج کے ساتھ Tsky؛ Lawson وغیرہ (1987): کہکشاں سے باہر کا پس منظر۔",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) آسمانی شور کے نقشے کے لیے۔",
                 "• VE7BQH (Lionel Edwards) کے جدول گین، G/T اور اینٹینا درجۂ حرارت کے لیے۔",
                 "• NOAA Space Weather Prediction Center، RSTN نیٹ ورک: شمسی فلکس۔",
@@ -100778,7 +100841,7 @@ namespace LunaCalc
                 "## Polarisation, Dpol og MNR",
                 "Den lokale polarisationsvinkel beregnes som i WSJT-X ud fra bredden og Månens azimut og elevation; Dpol er forskellen mellem de to stationers vinkler, mellem -90° og +90°. Tabet ved lineær polarisation er -20·log|cos Dpol| (højst 30 dB) og den maksimale ikke-reciprocitet MNR = -20·log|cos 2·Dpol| (højst 25 dB). Faraday-rotationen kan ikke forudsiges og er ikke medregnet.",
                 "## Himmelstøj og Dgrd",
-                "Himmeltemperaturen bag Månen (Tsky) ved 144 MHz tages langs ekliptika fra en tabel i trin på 2° (WSJT-X) og i Himmelhvælving fra et kort over hele himlen i 2° afledt af Global Sky Model; på andre frekvenser skaleres med spektralindeks 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd summerer som i WSJT-X virkningen af afstanden, -40·log(d / 356 903 km), og af støjen, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), med Tskymin = 13·(408/f)^2,6 K.",
+                "Himmeltemperaturen bag Månen (Tsky) ved 144 MHz tages langs ekliptika fra en tabel i trin på 2° (Haslam 1982) og i Himmelhvælving fra et kort over hele himlen i 2° afledt af Global Sky Model; på andre frekvenser skaleres med spektralindeks 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd summerer som i WSJT-X virkningen af afstanden, -40·log(d / 356 400 km), og af støjen, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), med Tskymin = min Tsky(f).",
                 "## EME-budget",
                 "Udbredelsestabet følger radarligningen: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), med sigma = 0,065·pi·R² (Månens refleksionsevne 0,065 (Evans & Hagfors 1966), Månens radius 1737,4 km) og d1, d2 de to stationers topocentriske afstande på det valgte tidspunkt: variationen mellem perigæum og apogæum (ca. 2,3 dB) er dermed medregnet. EIRP er P minus tab i kabel og tilbehør plus G + 10·log N og eventuel ground gain.",
                 "Modtagekædens støjtal (tab, forforstærker, kabel, transverter, kabelstykker, radio) beregnes med Friis' formel; radioens udledes af dens MDS: NF = MDS + 174 - 10·log B. Systemtemperaturen er Tsys = Tant + (Tsky - reference-Tsky, hvis positiv) + Tsol + modtagerens Te, hvor Tant er antennetemperaturen fra VE7BQH-tabellerne (antenne vippet 30°), og referencen er 200 K ved 144 MHz skaleret med indeks 2,6. Støjen er k·Tsys·B, og S/N er signalet ved antennen minus støjen i den valgte båndbredde.",
@@ -100796,7 +100859,7 @@ namespace LunaCalc
             };
             elenchi["da"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. udgave: Måne, Sol, nutation, parallakse, siderisk tid.",
-                "• WSJT-X (K1JT m.fl.), lib/astro.f90: Tsky, Dgrd, polarisation, MNR.",
+                "• Haslam m.fl. (1982), himmelkort på 408 MHz: Tsky langs ekliptika; Lawson m.fl. (1987): ekstragalaktisk baggrund.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) til kortet over himmelstøjen.",
                 "• VE7BQH-tabeller (Lionel Edwards) for forstærkning, G/T og antennetemperatur.",
                 "• NOAA Space Weather Prediction Center, RSTN-nettet: solflux.",
@@ -100854,7 +100917,7 @@ namespace LunaCalc
                 "## Polarization, Dpol at MNR",
                 "Kinukuwenta ang lokal na polarization angle gaya sa WSJT-X mula sa latitude at sa azimuth at elevation ng Buwan; ang Dpol ay ang pagkakaiba ng mga anggulo ng dalawang istasyon, mula -90° hanggang +90°. Ang pagkawala sa linear polarization ay -20·log|cos Dpol| (hanggang 30 dB) at ang maximum non-reciprocity ay MNR = -20·log|cos 2·Dpol| (hanggang 25 dB). Hindi mahuhulaan ang Faraday rotation at hindi ito kasama.",
                 "## Ingay ng langit at Dgrd",
-                "Ang temperatura ng langit sa likod ng Buwan (Tsky) sa 144 MHz ay kinukuha kasama ng ecliptic mula sa talaang may hakbang na 2° (WSJT-X) at, sa Tanaw ng langit, mula sa mapa ng buong langit na 2° na hinango sa Global Sky Model; sa ibang frequency, iniiskala ito gamit ang spectral index na 2.6: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K. Ang Dgrd, gaya sa WSJT-X, ay pinagsasama ang epekto ng layo, -40·log(d / 356 903 km), at ang epekto ng ingay, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kung saan Tskymin = 13·(408/f)^2.6 K.",
+                "Ang temperatura ng langit sa likod ng Buwan (Tsky) sa 144 MHz ay kinukuha kasama ng ecliptic mula sa talaang may hakbang na 2° (Haslam 1982) at, sa Tanaw ng langit, mula sa mapa ng buong langit na 2° na hinango sa Global Sky Model; sa ibang frequency, iniiskala ito gamit ang spectral index na 2.6: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K. Ang Dgrd, gaya sa WSJT-X, ay pinagsasama ang epekto ng layo, -40·log(d / 356 400 km), at ang epekto ng ingay, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kung saan Tskymin = min Tsky(f).",
                 "## EME budget",
                 "Sinusunod ng path loss ang radar equation: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), kung saan sigma = 0.065·pi·R² (lunar reflectivity 0.065 (Evans & Hagfors 1966), lunar radius 1737.4 km) at ang d1, d2 ay ang mga topocentric na layo ng dalawang istasyon sa napiling sandali: kaya kasama ang pagbabago sa pagitan ng perigee at apogee (mga 2.3 dB). Ang EIRP ay P bawas ang mga pagkawala sa kable at aksesorya, dagdag ang G + 10·log N at ang anumang ground gain.",
                 "Kinukuwenta ang noise figure ng receive chain (mga pagkawala, preamplifier, kable, transverter, mga jumper, radyo) gamit ang formula ni Friis; ang sa radyo ay kinukuha mula sa MDS nito: NF = MDS + 174 - 10·log B. Ang system temperature ay Tsys = Tant + (Tsky - reference na Tsky, kung positibo) + Taraw + Te ng receiver, kung saan ang Tant ay ang antenna temperature mula sa mga talaan ni VE7BQH (antenang nakatagilid sa 30°) at ang reference ay 200 K sa 144 MHz na iniskala gamit ang index na 2.6. Ang ingay ay k·Tsys·B at ang S/N ay ang signal sa antena bawas ang ingay sa napiling bandwidth.",
@@ -100872,7 +100935,7 @@ namespace LunaCalc
             };
             elenchi["tl"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, ika-2 edisyon: Buwan, Araw, nutation, parallax, sidereal time.",
-                "• WSJT-X (K1JT at mga kasama), lib/astro.f90: Tsky, Dgrd, polarization, MNR.",
+                "• Haslam et al. (1982), mapa ng langit sa 408 MHz: Tsky sa kahabaan ng ecliptic; Lawson et al. (1987): extragalactic na background.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) para sa mapa ng ingay ng langit.",
                 "• Mga talaan ni VE7BQH (Lionel Edwards) para sa gain, G/T at antenna temperature.",
                 "• NOAA Space Weather Prediction Center, RSTN network: mga solar flux.",
@@ -100930,7 +100993,7 @@ namespace LunaCalc
                 "## Polarização, Dpol e MNR",
                 "O ângulo de polarização local é calculado como no WSJT-X a partir da latitude e do azimute e da elevação da Lua; Dpol é a diferença entre os ângulos das duas estações, entre -90° e +90°. A perda por polarização linear vale -20·log|cos Dpol| (no máximo 30 dB) e a máxima não reciprocidade MNR = -20·log|cos 2·Dpol| (no máximo 25 dB). A rotação de Faraday não é previsível e não está incluída.",
                 "## Ruído do céu e Dgrd",
-                "A temperatura do céu atrás da Lua (Tsky) a 144 MHz é tirada ao longo da eclíptica de uma tabela em passos de 2° (WSJT-X) e, na Abóbada celeste, de um mapa de todo o céu a 2° derivado do Global Sky Model; nas outras frequências é escalada com índice espectral 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. A Dgrd, como no WSJT-X, soma o efeito da distância, -40·log(d / 356 903 km), e o do ruído, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), com Tskymin = 13·(408/f)^2,6 K.",
+                "A temperatura do céu atrás da Lua (Tsky) a 144 MHz é tirada ao longo da eclíptica de uma tabela em passos de 2° (Haslam 1982) e, na Abóbada celeste, de um mapa de todo o céu a 2° derivado do Global Sky Model; nas outras frequências é escalada com índice espectral 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. A Dgrd, como no WSJT-X, soma o efeito da distância, -40·log(d / 356 400 km), e o do ruído, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), com Tskymin = min Tsky(f).",
                 "## Balanço EME",
                 "A perda de percurso segue a equação do radar: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), com sigma = 0,065·pi·R² (refletividade lunar 0,065 (Evans & Hagfors 1966), raio lunar 1737,4 km) e d1, d2 as distâncias topocêntricas das duas estações no instante escolhido: a variação entre perigeu e apogeu (cerca de 2,3 dB) já está, portanto, incluída. A EIRP é P menos as perdas de cabo e acessórios, mais G + 10·log N e o eventual ground gain.",
                 "A figura de ruído da cadeia de recepção (perdas, pré-amplificador, cabo, transverter, cabos até o rádio, rádio) é calculada com a fórmula de Friis; a do rádio é obtida a partir do seu MDS: NF = MDS + 174 - 10·log B. A temperatura do sistema é Tsys = Tant + (Tsky - Tsky de referência, se positiva) + Tsol + Te do receptor, onde Tant é a temperatura de antena das tabelas VE7BQH (antena inclinada a 30°) e a referência é 200 K a 144 MHz escalada com índice 2,6. O ruído é k·Tsys·B e a S/N é o sinal na antena menos o ruído na largura de banda escolhida.",
@@ -100948,7 +101011,7 @@ namespace LunaCalc
             };
             elenchi["pt-BR"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2ª edição: Lua, Sol, nutação, paralaxe, tempo sideral.",
-                "• WSJT-X (K1JT e colaboradores), lib/astro.f90: Tsky, Dgrd, polarização, MNR.",
+                "• Haslam et al. (1982), mapa do céu a 408 MHz: Tsky ao longo da eclíptica; Lawson et al. (1987): fundo extragaláctico.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) para o mapa do ruído do céu.",
                 "• Tabelas VE7BQH (Lionel Edwards) para ganho, G/T e temperatura de antena.",
                 "• NOAA Space Weather Prediction Center, rede RSTN: fluxos solares.",
@@ -101006,7 +101069,7 @@ namespace LunaCalc
                 "## 極化、Dpol 與 MNR",
                 "本地極化角按 WSJT-X 的方法由緯度以及月球的方位角和仰角計算；Dpol 是兩電台極化角之差，範圍為 -90° 至 +90°。線極化損耗為 -20·log|cos Dpol|（最大 30 dB），最大非互易性 MNR = -20·log|cos 2·Dpol|（最大 25 dB）。法拉第旋轉無法預測，未計入。",
                 "## 天空雜訊與 Dgrd",
-                "144 MHz 時月球背後的天空溫度（Tsky）沿黃道取自 2° 步長的表格（WSJT-X），在天穹分頁中取自由 Global Sky Model 匯出的 2° 全天圖；其他頻率按譜指數 2.6 換算：T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K。Dgrd 與 WSJT-X 相同，為距離影響 -40·log(d / 356 903 km) 與雜訊影響 -10·log((Tsky + 80 K) / (Tskymin + 80 K)) 之和，其中 Tskymin = 13·(408/f)^2.6 K。",
+                "144 MHz 時月球背後的天空溫度（Tsky）沿黃道取自 2° 步長的表格（Haslam 1982），在天穹分頁中取自由 Global Sky Model 匯出的 2° 全天圖；其他頻率按譜指數 2.6 換算：T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K。Dgrd 與 WSJT-X 相同，為距離影響 -40·log(d / 356 400 km) 與雜訊影響 -10·log((Tsky + 80 K) / (Tskymin + 80 K)) 之和，其中 Tskymin = min Tsky(f)。",
                 "## EME 鏈路預算",
                 "路徑損耗遵循雷達方程：L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²))，其中 sigma = 0.065·pi·R²（月面反射率 0.065 (Evans & Hagfors 1966)，月球半徑 1737.4 km），d1、d2 為所選時刻兩電台的站心距離：因此已包含近地點與遠地點之間的變化（約 2.3 dB）。EIRP 為 P 減去電纜和附件損耗，再加上 G + 10·log N 以及可能的地面增益。",
                 "接收鏈路（損耗、前置放大器、電纜、轉頻器、短跳線、電台）的雜訊指數用 Friis 公式計算；電台的雜訊指數由其 MDS 推出：NF = MDS + 174 - 10·log B。系統溫度 Tsys = Tant +（Tsky - 參考 Tsky，若為正）+ Tsun + 接收機 Te，其中 Tant 為 VE7BQH 表中的天線溫度（天線仰角 30°），參考值為 144 MHz 時 200 K，按指數 2.6 換算。雜訊為 k·Tsys·B，S/N 為天線處訊號減去所選頻寬內的雜訊。",
@@ -101024,7 +101087,7 @@ namespace LunaCalc
             };
             elenchi["zh-TW"]["C5"] = new string[] {
                 "• Jean Meeus，《Astronomical Algorithms》第 2 版：月球、太陽、章動、視差、恆星時。",
-                "• WSJT-X（K1JT 及合作者），lib/astro.f90：Tsky、Dgrd、極化、MNR。",
+                "• Haslam 等 (1982)，408 MHz 天圖：沿黃道的 Tsky；Lawson 等 (1987)：河外背景。",
                 "• Global Sky Model（A. de Oliveira-Costa 等，2008）：天空雜訊圖。",
                 "• VE7BQH 表（Lionel Edwards）：增益、G/T 和天線溫度。",
                 "• NOAA 空間天氣預報中心，RSTN 網路：太陽流量。",
@@ -101082,7 +101145,7 @@ namespace LunaCalc
                 "## Polarizare, Dpol și MNR",
                 "Unghiul de polarizare local este calculat ca în WSJT-X din latitudine și din azimutul și elevația Lunii; Dpol este diferența dintre unghiurile celor două stații, între -90° și +90°. Pierderea prin polarizare liniară valorează -20·log|cos Dpol| (cel mult 30 dB), iar nereciprocitatea maximă MNR = -20·log|cos 2·Dpol| (cel mult 25 dB). Rotația Faraday nu este previzibilă și nu este inclusă.",
                 "## Zgomotul cerului și Dgrd",
-                "Temperatura cerului din spatele Lunii (Tsky) la 144 MHz este luată de-a lungul eclipticii dintr-un tabel cu pași de 2° (WSJT-X) și, în Bolta cerească, dintr-o hartă a întregului cer la 2° derivată din Global Sky Model; la celelalte frecvențe se scalează cu indicele spectral 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, ca în WSJT-X, adună efectul distanței, -40·log(d / 356 903 km), și pe cel al zgomotului, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), cu Tskymin = 13·(408/f)^2,6 K.",
+                "Temperatura cerului din spatele Lunii (Tsky) la 144 MHz este luată de-a lungul eclipticii dintr-un tabel cu pași de 2° (Haslam 1982) și, în Bolta cerească, dintr-o hartă a întregului cer la 2° derivată din Global Sky Model; la celelalte frecvențe se scalează cu indicele spectral 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, ca în WSJT-X, adună efectul distanței, -40·log(d / 356 400 km), și pe cel al zgomotului, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), cu Tskymin = min Tsky(f).",
                 "## Buget EME",
                 "Pierderea pe traseu urmează ecuația radarului: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), cu sigma = 0,065·pi·R² (reflectivitatea lunară 0,065 (Evans & Hagfors 1966), raza lunară 1737,4 km) și d1, d2 distanțele topocentrice ale celor două stații la momentul ales: variația dintre perigeu și apogeu (aproximativ 2,3 dB) este deci inclusă. EIRP este P minus pierderile cablului și ale accesoriilor, plus G + 10·log N și eventualul ground gain.",
                 "Factorul de zgomot al lanțului de recepție (pierderi, preamplificator, cablu, transverter, cabluri scurte, radio) este calculat cu formula lui Friis; cel al radioului este obținut din MDS-ul său: NF = MDS + 174 - 10·log B. Temperatura sistemului este Tsys = Tant + (Tsky - Tsky de referință, dacă este pozitivă) + Tsoare + Te a receptorului, unde Tant este temperatura antenei din tabelele VE7BQH (antenă înclinată la 30°), iar referința este 200 K la 144 MHz scalată cu indicele 2,6. Zgomotul este k·Tsys·B, iar S/N este semnalul la antenă minus zgomotul în banda de trecere aleasă.",
@@ -101100,7 +101163,7 @@ namespace LunaCalc
             };
             elenchi["ro"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, ediția a 2-a: Luna, Soarele, nutația, paralaxa, timpul sideral.",
-                "• WSJT-X (K1JT și colaboratorii), lib/astro.f90: Tsky, Dgrd, polarizare, MNR.",
+                "• Haslam et al. (1982), harta cerului la 408 MHz: Tsky de-a lungul eclipticii; Lawson et al. (1987): fond extragalactic.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) pentru harta zgomotului cerului.",
                 "• Tabelele VE7BQH (Lionel Edwards) pentru câștig, G/T și temperatura antenei.",
                 "• NOAA Space Weather Prediction Center, rețeaua RSTN: fluxuri solare.",
@@ -101158,7 +101221,7 @@ namespace LunaCalc
                 "## Polarizace, Dpol a MNR",
                 "Místní úhel polarizace se počítá jako ve WSJT-X ze zeměpisné šířky a z azimutu a elevace Měsíce; Dpol je rozdíl úhlů obou stanic, mezi -90° a +90°. Ztráta lineární polarizací je -20·log|cos Dpol| (nejvýše 30 dB) a maximální nereciprocita MNR = -20·log|cos 2·Dpol| (nejvýše 25 dB). Faradayova rotace není předvídatelná a není zahrnuta.",
                 "## Šum oblohy a Dgrd",
-                "Teplota oblohy za Měsícem (Tsky) na 144 MHz se bere podél ekliptiky z tabulky s krokem 2° (WSJT-X) a v Nebeské klenbě z mapy celé oblohy s rozlišením 2° odvozené z Global Sky Model; na ostatní kmitočty se přepočítává se spektrálním indexem 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, stejně jako ve WSJT-X, sčítá vliv vzdálenosti, -40·log(d / 356 903 km), a vliv šumu, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kde Tskymin = 13·(408/f)^2,6 K.",
+                "Teplota oblohy za Měsícem (Tsky) na 144 MHz se bere podél ekliptiky z tabulky s krokem 2° (Haslam 1982) a v Nebeské klenbě z mapy celé oblohy s rozlišením 2° odvozené z Global Sky Model; na ostatní kmitočty se přepočítává se spektrálním indexem 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, stejně jako ve WSJT-X, sčítá vliv vzdálenosti, -40·log(d / 356 400 km), a vliv šumu, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kde Tskymin = min Tsky(f).",
                 "## Bilance EME",
                 "Útlum trasy se řídí radarovou rovnicí: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), kde sigma = 0,065·pi·R² (odrazivost Měsíce 0,065 (Evans & Hagfors 1966), poloměr Měsíce 1737,4 km) a d1, d2 jsou topocentrické vzdálenosti obou stanic ve zvoleném okamžiku: změna mezi perigeem a apogeem (asi 2,3 dB) je tedy zahrnuta. EIRP je P minus ztráty kabelu a příslušenství, plus G + 10·log N a případný ground gain.",
                 "Šumové číslo přijímacího řetězce (ztráty, předzesilovač, kabel, transvertor, propojovací kabely, rádio) se počítá Friisovým vzorcem; šumové číslo rádia se odvozuje z jeho MDS: NF = MDS + 174 - 10·log B. Šumová teplota systému je Tsys = Tant + (Tsky - referenční Tsky, je-li kladné) + Tslunce + Te přijímače, kde Tant je šumová teplota antény z tabulek VE7BQH (anténa skloněná na 30°) a reference je 200 K na 144 MHz přepočtená s indexem 2,6. Šum je k·Tsys·B a S/N je signál na anténě minus šum ve zvolené šířce pásma.",
@@ -101176,7 +101239,7 @@ namespace LunaCalc
             };
             elenchi["cs"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. vydání: Měsíc, Slunce, nutace, paralaxa, hvězdný čas.",
-                "• WSJT-X (K1JT a spolupracovníci), lib/astro.f90: Tsky, Dgrd, polarizace, MNR.",
+                "• Haslam a kol. (1982), mapa oblohy na 408 MHz: Tsky podél ekliptiky; Lawson a kol. (1987): extragalaktické pozadí.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) pro mapu šumu oblohy.",
                 "• Tabulky VE7BQH (Lionel Edwards) pro zisk, G/T a šumovou teplotu antény.",
                 "• NOAA Space Weather Prediction Center, síť RSTN: sluneční toky.",
@@ -101234,7 +101297,7 @@ namespace LunaCalc
                 "## Polaryzacja, Dpol i MNR",
                 "Lokalny kąt polaryzacji jest obliczany jak w WSJT-X z szerokości geograficznej oraz azymutu i elewacji Księżyca; Dpol to różnica kątów obu stacji, między -90° a +90°. Strata polaryzacji liniowej wynosi -20·log|cos Dpol| (maksymalnie 30 dB), a maksymalna niesymetryczność MNR = -20·log|cos 2·Dpol| (maksymalnie 25 dB). Rotacja Faradaya jest nieprzewidywalna i nie została uwzględniona.",
                 "## Szum nieba i Dgrd",
-                "Temperatura nieba za Księżycem (Tsky) na 144 MHz jest pobierana wzdłuż ekliptyki z tabeli o kroku 2° (WSJT-X), a w zakładce Sklepienie niebieskie z mapy całego nieba o rozdzielczości 2°, opartej na Global Sky Model; dla innych częstotliwości skaluje się ją ze wskaźnikiem spektralnym 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, jak w WSJT-X, sumuje wpływ odległości, -40·log(d / 356 903 km), i szumu, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), gdzie Tskymin = 13·(408/f)^2,6 K.",
+                "Temperatura nieba za Księżycem (Tsky) na 144 MHz jest pobierana wzdłuż ekliptyki z tabeli o kroku 2° (Haslam 1982), a w zakładce Sklepienie niebieskie z mapy całego nieba o rozdzielczości 2°, opartej na Global Sky Model; dla innych częstotliwości skaluje się ją ze wskaźnikiem spektralnym 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, jak w WSJT-X, sumuje wpływ odległości, -40·log(d / 356 400 km), i szumu, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), gdzie Tskymin = min Tsky(f).",
                 "## Bilans EME",
                 "Tłumienie trasy wynika z równania radarowego: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), gdzie sigma = 0,065·pi·R² (współczynnik odbicia Księżyca 0,065 (Evans & Hagfors 1966), promień Księżyca 1737,4 km), a d1, d2 to odległości topocentryczne obu stacji w wybranej chwili: zmiana między perygeum a apogeum (około 2,3 dB) jest więc uwzględniona. EIRP to P minus straty kabla i akcesoriów, plus G + 10·log N i ewentualny ground gain.",
                 "Współczynnik szumów toru odbiorczego (straty, przedwzmacniacz, kabel, transwerter, przewody, radio) jest obliczany wzorem Friisa; współczynnik szumów radia wyznacza się z jego MDS: NF = MDS + 174 - 10·log B. Temperatura systemu to Tsys = Tant + (Tsky - Tsky odniesienia, jeśli dodatnia) + Tsłońca + Te odbiornika, gdzie Tant to temperatura anteny z tabel VE7BQH (antena pochylona pod kątem 30°), a wartość odniesienia to 200 K na 144 MHz, skalowane ze wskaźnikiem 2,6. Szum to k·Tsys·B, a S/N to sygnał na antenie minus szum w wybranym paśmie przepustowym.",
@@ -101252,7 +101315,7 @@ namespace LunaCalc
             };
             elenchi["pl"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, wydanie 2: Księżyc, Słońce, nutacja, paralaksa, czas gwiazdowy.",
-                "• WSJT-X (K1JT i współpracownicy), lib/astro.f90: Tsky, Dgrd, polaryzacja, MNR.",
+                "• Haslam i in. (1982), mapa nieba na 408 MHz: Tsky wzdłuż ekliptyki; Lawson i in. (1987): tło pozagalaktyczne.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) dla mapy szumu nieba.",
                 "• Tabele VE7BQH (Lionel Edwards) dla zysku, G/T i temperatury anteny.",
                 "• NOAA Space Weather Prediction Center, sieć RSTN: strumienie słoneczne.",
@@ -101310,7 +101373,7 @@ namespace LunaCalc
                 "## Polarizáció, Dpol és MNR",
                 "A helyi polarizációs szöget a WSJT-X-hez hasonlóan a szélességből, valamint a Hold azimutjából és elevációjából számítjuk; a Dpol a két állomás szögeinek különbsége, -90° és +90° között. A lineáris polarizációs veszteség -20·log|cos Dpol| (legfeljebb 30 dB), a legnagyobb nem-reciprocitás pedig MNR = -20·log|cos 2·Dpol| (legfeljebb 25 dB). A Faraday-forgás nem jelezhető előre, és nincs benne a számításban.",
                 "## Égi zaj és Dgrd",
-                "Az ég hőmérséklete a Hold mögött (Tsky) 144 MHz-en az ekliptika mentén egy 2°-os lépésközű táblázatból (WSJT-X), az Égbolt fülön pedig a Global Sky Modelből származtatott, 2°-os felbontású teljes égbolttérképből származik; a többi frekvenciára 2,6-os spektrálindexszel skálázzuk: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. A Dgrd, a WSJT-X-hez hasonlóan, a távolság hatását, -40·log(d / 356 903 km), és a zaj hatását, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), adja össze, ahol Tskymin = 13·(408/f)^2,6 K.",
+                "Az ég hőmérséklete a Hold mögött (Tsky) 144 MHz-en az ekliptika mentén egy 2°-os lépésközű táblázatból (Haslam 1982), az Égbolt fülön pedig a Global Sky Modelből származtatott, 2°-os felbontású teljes égbolttérképből származik; a többi frekvenciára 2,6-os spektrálindexszel skálázzuk: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. A Dgrd, a WSJT-X-hez hasonlóan, a távolság hatását, -40·log(d / 356 400 km), és a zaj hatását, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), adja össze, ahol Tskymin = min Tsky(f).",
                 "## EME-mérleg",
                 "Az útvonalveszteség a radaregyenletet követi: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), ahol sigma = 0,065·pi·R² (a Hold reflexiós tényezője 0,065 (Evans & Hagfors 1966), sugara 1737,4 km), d1 és d2 pedig a két állomás topocentrikus távolsága a választott időpontban: a perigeum és az apogeum közötti változás (kb. 2,3 dB) tehát benne van. Az EIRP a P, levonva a kábel és a tartozékok veszteségeit, hozzáadva a G + 10·log N értéket és az esetleges ground gaint.",
                 "A vevőlánc zajszámát (veszteségek, előerősítő, kábel, transzverter, rövid kábelek, rádió) a Friis-képlettel számítjuk; a rádióét az MDS-éből: NF = MDS + 174 - 10·log B. A rendszerhőmérséklet Tsys = Tant + (Tsky - referencia Tsky, ha pozitív) + Tnap + a vevő Te-je, ahol Tant a VE7BQH-táblázatok antennahőmérséklete (30°-ra döntött antenna), a referencia pedig 200 K 144 MHz-en, 2,6-os kitevővel skálázva. A zaj k·Tsys·B, az S/N pedig az antennán mért jel mínusz a zaj a választott áteresztősávban.",
@@ -101328,7 +101391,7 @@ namespace LunaCalc
             };
             elenchi["hu"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. kiadás: Hold, Nap, nutáció, parallaxis, csillagidő.",
-                "• WSJT-X (K1JT és munkatársai), lib/astro.f90: Tsky, Dgrd, polarizáció, MNR.",
+                "• Haslam és mtsai (1982), 408 MHz-es égtérkép: Tsky az ekliptika mentén; Lawson és mtsai (1987): extragalaktikus háttér.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) az égi zaj térképéhez.",
                 "• VE7BQH-táblázatok (Lionel Edwards) a nyereséghez, a G/T-hez és az antennahőmérséklethez.",
                 "• NOAA Space Weather Prediction Center, RSTN hálózat: napfluxusok.",
@@ -101386,7 +101449,7 @@ namespace LunaCalc
                 "## Polarizácia, Dpol a MNR",
                 "Miestny uhol polarizácie sa počíta ako vo WSJT-X zo zemepisnej šírky a z azimutu a elevácie Mesiaca; Dpol je rozdiel uhlov oboch staníc, medzi -90° a +90°. Strata lineárnou polarizáciou je -20·log|cos Dpol| (najviac 30 dB) a maximálna nerecipročnosť MNR = -20·log|cos 2·Dpol| (najviac 25 dB). Faradayova rotácia nie je predvídateľná a nie je zahrnutá.",
                 "## Šum oblohy a Dgrd",
-                "Teplota oblohy za Mesiacom (Tsky) na 144 MHz sa berie pozdĺž ekliptiky z tabuľky s krokom 2° (WSJT-X) a v Nebeskej klenbe z mapy celej oblohy s rozlíšením 2° odvodenej z Global Sky Model; na ostatné kmitočty sa prepočítava so spektrálnym indexom 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Dgrd, rovnako ako vo WSJT-X, sčítava vplyv vzdialenosti, -40·log(d / 356 903 km), a vplyv šumu, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kde Tskymin = 13·(408/f)^2,6 K.",
+                "Teplota oblohy za Mesiacom (Tsky) na 144 MHz sa berie pozdĺž ekliptiky z tabuľky s krokom 2° (Haslam 1982) a v Nebeskej klenbe z mapy celej oblohy s rozlíšením 2° odvodenej z Global Sky Model; na ostatné kmitočty sa prepočítava so spektrálnym indexom 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Dgrd, rovnako ako vo WSJT-X, sčítava vplyv vzdialenosti, -40·log(d / 356 400 km), a vplyv šumu, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), kde Tskymin = min Tsky(f).",
                 "## Bilancia EME",
                 "Útlm trasy sa riadi radarovou rovnicou: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), kde sigma = 0,065·pi·R² (odrazivosť Mesiaca 0,065 (Evans & Hagfors 1966), polomer Mesiaca 1737,4 km) a d1, d2 sú topocentrické vzdialenosti oboch staníc vo zvolenom okamihu: zmena medzi perigeom a apogeom (asi 2,3 dB) je teda zahrnutá. EIRP je P mínus straty kábla a príslušenstva, plus G + 10·log N a prípadný ground gain.",
                 "Šumové číslo prijímacieho reťazca (straty, predzosilňovač, kábel, transvertor, prepojovacie káble, rádio) sa počíta Friisovým vzorcom; šumové číslo rádia sa odvodzuje z jeho MDS: NF = MDS + 174 - 10·log B. Šumová teplota systému je Tsys = Tant + (Tsky - referenčná Tsky, ak je kladná) + Tslnka + Te prijímača, kde Tant je šumová teplota antény z tabuliek VE7BQH (anténa naklonená na 30°) a referencia je 200 K na 144 MHz prepočítaná s indexom 2,6. Šum je k·Tsys·B a S/N je signál na anténe mínus šum vo zvolenej šírke pásma.",
@@ -101404,7 +101467,7 @@ namespace LunaCalc
             };
             elenchi["sk"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2. vydanie: Mesiac, Slnko, nutácia, paralaxa, hviezdny čas.",
-                "• WSJT-X (K1JT a spolupracovníci), lib/astro.f90: Tsky, Dgrd, polarizácia, MNR.",
+                "• Haslam a kol. (1982), mapa oblohy na 408 MHz: Tsky pozdĺž ekliptiky; Lawson a kol. (1987): extragalaktické pozadie.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) pre mapu šumu oblohy.",
                 "• Tabuľky VE7BQH (Lionel Edwards) pre zisk, G/T a šumovú teplotu antény.",
                 "• NOAA Space Weather Prediction Center, sieť RSTN: slnečné toky.",
@@ -101462,7 +101525,7 @@ namespace LunaCalc
                 "## Πόλωση, Dpol και MNR",
                 "Η τοπική γωνία πόλωσης υπολογίζεται όπως στο WSJT-X από το γεωγραφικό πλάτος και από το αζιμούθιο και την ανύψωση της Σελήνης· η Dpol είναι η διαφορά μεταξύ των γωνιών των δύο σταθμών, μεταξύ -90° και +90°. Η απώλεια λόγω γραμμικής πόλωσης είναι -20·log|cos Dpol| (το πολύ 30 dB) και η μέγιστη μη αμοιβαιότητα MNR = -20·log|cos 2·Dpol| (το πολύ 25 dB). Η περιστροφή Faraday δεν είναι προβλέψιμη και δεν περιλαμβάνεται.",
                 "## Θόρυβος ουρανού και Dgrd",
-                "Η θερμοκρασία του ουρανού πίσω από τη Σελήνη (Tsky) στα 144 MHz λαμβάνεται κατά μήκος της εκλειπτικής από έναν πίνακα με βήμα 2° (WSJT-X) και, στον Ουράνιο θόλο, από έναν χάρτη όλου του ουρανού με βήμα 2° που προέρχεται από το Global Sky Model· στις άλλες συχνότητες κλιμακώνεται με φασματικό δείκτη 2,6: T(f) = (T144 - 2,7)·(144/f)^2,6 + 2,7 K. Η Dgrd, όπως στο WSJT-X, αθροίζει την επίδραση της απόστασης, -40·log(d / 356 903 km), και εκείνη του θορύβου, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), με Tskymin = 13·(408/f)^2,6 K.",
+                "Η θερμοκρασία του ουρανού πίσω από τη Σελήνη (Tsky) στα 144 MHz λαμβάνεται κατά μήκος της εκλειπτικής από έναν πίνακα με βήμα 2° (Haslam 1982) και, στον Ουράνιο θόλο, από έναν χάρτη όλου του ουρανού με βήμα 2° που προέρχεται από το Global Sky Model· στις άλλες συχνότητες κλιμακώνεται με φασματικό δείκτη 2,6: T(f) = Tgal144·(144/f)^2,6 + 2,73 + 50·(150/f)^2,75 K. Η Dgrd, όπως στο WSJT-X, αθροίζει την επίδραση της απόστασης, -40·log(d / 356 400 km), και εκείνη του θορύβου, -10·log((Tsky + 80 K) / (Tskymin + 80 K)), με Tskymin = min Tsky(f).",
                 "## Προϋπολογισμός EME",
                 "Η απώλεια διαδρομής ακολουθεί την εξίσωση του ραντάρ: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)), με sigma = 0,065·pi·R² (σεληνιακή ανακλαστικότητα 0,065 (Evans & Hagfors 1966), σεληνιακή ακτίνα 1737,4 km) και d1, d2 τις τοποκεντρικές αποστάσεις των δύο σταθμών τη χρονική στιγμή που επιλέχθηκε: η μεταβολή ανάμεσα σε περίγειο και απόγειο (περίπου 2,3 dB) περιλαμβάνεται επομένως. Η EIRP είναι η P μείον τις απώλειες καλωδίου και εξαρτημάτων, συν G + 10·log N και το τυχόν ground gain.",
                 "Η εικόνα θορύβου της αλυσίδας λήψης (απώλειες, προενισχυτής, καλώδιο, transverter, καλωδιάκια, πομποδέκτης) υπολογίζεται με τον τύπο του Friis· εκείνη του πομποδέκτη προκύπτει από το MDS του: NF = MDS + 174 - 10·log B. Η θερμοκρασία συστήματος είναι Tsys = Tant + (Tsky - Tsky αναφοράς, αν είναι θετική) + Tήλιου + Te του δέκτη, όπου Tant είναι η θερμοκρασία κεραίας των πινάκων VE7BQH (κεραία με κλίση 30°) και η αναφορά είναι 200 K στα 144 MHz κλιμακωμένη με δείκτη 2,6. Ο θόρυβος είναι k·Tsys·B και το S/N είναι το σήμα στην κεραία μείον τον θόρυβο στο επιλεγμένο εύρος ζώνης.",
@@ -101480,7 +101543,7 @@ namespace LunaCalc
             };
             elenchi["el"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, 2η έκδοση: Σελήνη, Ήλιος, κλόνιση, παράλλαξη, αστρικός χρόνος.",
-                "• WSJT-X (K1JT και συνεργάτες), lib/astro.f90: Tsky, Dgrd, πόλωση, MNR.",
+                "• Haslam κ.ά. (1982), χάρτης του ουρανού στα 408 MHz: Tsky κατά μήκος της εκλειπτικής· Lawson κ.ά. (1987): εξωγαλαξιακό υπόβαθρο.",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) για τον χάρτη του θορύβου του ουρανού.",
                 "• Πίνακες VE7BQH (Lionel Edwards) για κέρδος, G/T και θερμοκρασία κεραίας.",
                 "• NOAA Space Weather Prediction Center, δίκτυο RSTN: ηλιακές ροές.",
@@ -101538,7 +101601,7 @@ namespace LunaCalc
                 "## โพลาไรเซชัน, Dpol และ MNR",
                 "มุมโพลาไรเซชันในพื้นที่คำนวณแบบเดียวกับ WSJT-X จากละติจูด และจากแอซิมัทและมุมเงยของดวงจันทร์ Dpol คือผลต่างระหว่างมุมของสองสถานี อยู่ระหว่าง -90° ถึง +90° การสูญเสียโพลาไรเซชันเชิงเส้นเท่ากับ -20·log|cos Dpol| (สูงสุด 30 dB) และความไม่สมมาตรสูงสุด MNR = -20·log|cos 2·Dpol| (สูงสุด 25 dB) การหมุนฟาราเดย์ไม่สามารถคาดการณ์ได้และไม่ได้รวมไว้",
                 "## สัญญาณรบกวนจากท้องฟ้าและ Dgrd",
-                "อุณหภูมิท้องฟ้าหลังดวงจันทร์ (Tsky) ที่ 144 MHz นำมาจากตารางตามแนวสุริยวิถีทีละ 2° (WSJT-X) และในทรงกลมฟ้า นำมาจากแผนที่ทั้งท้องฟ้าความละเอียด 2° ที่ได้จาก Global Sky Model ความถี่อื่นปรับสเกลด้วยดัชนีสเปกตรัม 2.6: T(f) = (T144 - 2.7)·(144/f)^2.6 + 2.7 K ส่วน Dgrd เช่นเดียวกับใน WSJT-X รวมผลของระยะทาง -40·log(d / 356 903 km) และผลของสัญญาณรบกวน -10·log((Tsky + 80 K) / (Tskymin + 80 K)) โดย Tskymin = 13·(408/f)^2.6 K",
+                "อุณหภูมิท้องฟ้าหลังดวงจันทร์ (Tsky) ที่ 144 MHz นำมาจากตารางตามแนวสุริยวิถีทีละ 2° (Haslam 1982) และในทรงกลมฟ้า นำมาจากแผนที่ทั้งท้องฟ้าความละเอียด 2° ที่ได้จาก Global Sky Model ความถี่อื่นปรับสเกลด้วยดัชนีสเปกตรัม 2.6: T(f) = Tgal144·(144/f)^2.6 + 2.73 + 50·(150/f)^2.75 K ส่วน Dgrd เช่นเดียวกับใน WSJT-X รวมผลของระยะทาง -40·log(d / 356 400 km) และผลของสัญญาณรบกวน -10·log((Tsky + 80 K) / (Tskymin + 80 K)) โดย Tskymin = min Tsky(f)",
                 "## บัดเจ็ต EME",
                 "การสูญเสียตามเส้นทางเป็นไปตามสมการเรดาร์: L = 10·log((4·pi)^3·d1²·d2² / (sigma·lambda²)) โดย sigma = 0.065·pi·R² (สัมประสิทธิ์การสะท้อนของดวงจันทร์ 0.065 (Evans & Hagfors 1966), รัศมีดวงจันทร์ 1737.4 km) และ d1, d2 คือระยะทางแบบโทโพเซนทริกของทั้งสองสถานี ณ ขณะที่เลือก: ความแตกต่างระหว่างจุดใกล้โลกที่สุดกับจุดไกลโลกที่สุด (ประมาณ 2.3 dB) จึงรวมอยู่แล้ว EIRP คือ P ลบการสูญเสียของสายและอุปกรณ์เสริม บวก G + 10·log N และเกนจากพื้น (ground gain) ถ้ามี",
                 "ค่าสัญญาณรบกวนของสายโซ่การรับ (การสูญเสีย ปรีแอมป์ สายนำสัญญาณ ทรานสเวอร์เตอร์ สายต่อสั้น วิทยุ) คำนวณด้วยสูตรของ Friis ค่าของวิทยุคำนวณจาก MDS: NF = MDS + 174 - 10·log B อุณหภูมิระบบคือ Tsys = Tant + (Tsky - Tsky อ้างอิง หากเป็นบวก) + Tsun + Te ของเครื่องรับ โดย Tant คืออุณหภูมิสายอากาศจากตาราง VE7BQH (สายอากาศเอียง 30°) และค่าอ้างอิงคือ 200 K ที่ 144 MHz ปรับสเกลด้วยดัชนี 2.6 สัญญาณรบกวนคือ k·Tsys·B และ S/N คือสัญญาณที่สายอากาศลบสัญญาณรบกวนในแบนด์วิดท์ที่เลือก",
@@ -101556,7 +101619,7 @@ namespace LunaCalc
             };
             elenchi["th"]["C5"] = new string[] {
                 "• Jean Meeus, Astronomical Algorithms, พิมพ์ครั้งที่ 2: ดวงจันทร์ ดวงอาทิตย์ นิวเทชัน พารัลแลกซ์ เวลาดาราคติ",
-                "• WSJT-X (K1JT และคณะ), lib/astro.f90: Tsky, Dgrd, โพลาไรเซชัน, MNR",
+                "• Haslam และคณะ (1982) แผนที่ท้องฟ้า 408 MHz: Tsky ตามแนวสุริยวิถี; Lawson และคณะ (1987): พื้นหลังนอกดาราจักร",
                 "• Global Sky Model (A. de Oliveira-Costa et al., 2008) สำหรับแผนที่สัญญาณรบกวนจากท้องฟ้า",
                 "• ตาราง VE7BQH (Lionel Edwards) สำหรับเกน G/T และอุณหภูมิสายอากาศ",
                 "• NOAA Space Weather Prediction Center, เครือข่าย RSTN: ฟลักซ์สุริยะ",

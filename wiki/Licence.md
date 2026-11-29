@@ -28,4 +28,4 @@ YAEC is free software, written by a radio amateur for radio amateurs.
 
 > **In short:** use it freely, learn from the code, improve it and share it – but always with the source, with the sources cited, saying what you changed and without selling it. If you doubt a result, the right answer is to check, not to trust.
 
-Third-party data and algorithms keep their own licences and attributions (e.g. WSJT-X `astro.f90` under GPL v3, OpenStreetMap data under ODbL); see [Credits and thanks](Credits-and-Thanks).
+Third-party data and algorithms keep their own licences and attributions (e.g. the Haslam 408 MHz map, Skynoise by G8ONH under the MIT licence, OpenStreetMap data under ODbL); see [Credits and thanks](Credits-and-Thanks).

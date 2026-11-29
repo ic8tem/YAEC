@@ -34,9 +34,11 @@ The frequency and the limits are those of the [Moon position](Moon-Position) tab
 
 **Dgrd** (*degradation*) tells how many dB the Moon echo is worse, at that moment, than in the best possible conditions: Moon at perigee and cold sky behind it. It does not depend on your station, only on the Moon and the sky – which is why it is used to choose days and hours, while the [EME budget](EME-Budget) calculates the link.
 
-As in WSJT-X:
+Defined like the Dgrd of WSJT-X (values comparable within about 0.2 dB on average), with the reference at the minimum perigee and at the coldest sky on the ecliptic:
 
-$$Dgrd = -40\log_{10}\frac{d}{356\,903\ \text{km}} - 10\log_{10}\frac{T_{sky}+80\ \text{K}}{T_{sky,min}+80\ \text{K}}, \qquad T_{sky,min}=13\left(\frac{408}{f}\right)^{2.6}\ \text{K}$$
+$$Dgrd = -40\log_{10}\frac{d}{356\,400\ \text{km}} - 10\log_{10}\frac{T_{sky}+80\ \text{K}}{T_{sky,min}+80\ \text{K}}, \qquad T_{sky}(f)=T_{gal,144}\left(\frac{144}{f}\right)^{2.6}+C(f)$$
+
+$T_{gal,144}$ comes from the 408 MHz map of Haslam et al. (1982) along the ecliptic, averaged over a 15° beam (since 1.9.15); $C(f) = 2.73 + 50\,(150/f)^{2.75}$ K is the extragalactic and cosmic background (Lawson et al. 1987); $T_{sky,min}$ is the coldest sky on the ecliptic at the same frequency.
 
 - **0 dB** is ideal; values are always negative. −3 dB = half the S/N of the ideal case, −6 dB = a quarter.
 - **Distance:** between perigee (≈ 356 900 km) and apogee (≈ 406 700 km) the echo changes by about 2.3 dB. It looks small, but doubling the antennas gains only 3 dB in theory.
@@ -58,4 +60,4 @@ $$Dgrd = -40\log_{10}\frac{d}{356\,903\ \text{km}} - 10\log_{10}\frac{T_{sky}+80
 
 Around new Moon the Sun gets close to the Moon in the sky. When it enters the main lobe or the first side lobes, the system noise rises by many dB and the echo can disappear even with an excellent Dgrd. YAEC computes for each day the minimum Sun–Moon distance in the useful hours and compares it with your beamwidth: θ ≈ 0.93·√(41253/G) for Yagis and Yagi arrays (from the gain set in the EME budget), θ ≈ 70·λ/D for dishes. Large antennas suffer less: with a 2 – 3° beam you can work a few degrees from the Sun, while a single 144 MHz Yagi (beam about 20°) needs tens of degrees. See [Solar noise](Solar-Noise).
 
-Sources: WSJT-X `lib/astro.f90` (K1JT); Franco I2FAK, video interviews ([part 1](https://www.youtube.com/watch?v=aNsnSweIvPY), [part 2](https://www.youtube.com/watch?v=GPVNLiUiD_s)); Bob Atkins KA1GT, "New Moon EME operation" (Icarus offset).
+Sources: Haslam et al., A&AS 47, 1 (1982), 408 MHz all-sky survey; Lawson et al. (1987); J. Meeus, *Astronomical Algorithms*; Franco I2FAK, video interviews ([part 1](https://www.youtube.com/watch?v=aNsnSweIvPY), [part 2](https://www.youtube.com/watch?v=GPVNLiUiD_s)); Bob Atkins KA1GT, "New Moon EME operation" (Icarus offset).
