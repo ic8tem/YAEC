@@ -52,6 +52,12 @@ Windows 7, ARM64, i686, Slackware, AppImage, Alpine, FreeBSD and OpenBSD are not
      ```
 
      It asks for your Mac password, which is not shown while you type. Then start YAEC again.
+  4. **Warnings for Mac users**
+     - Log out and back in (or restart the Mac) after installing XQuartz: before that, X11 windows cannot open.
+     - Up to 1.9.13 YAEC could stop at once with *"DllNotFoundException: libX11.dylib"* in `mono-log.txt` (Mono 6.12 with XQuartz). From **1.9.14** the launcher finds the XQuartz libraries in `/opt/X11/lib` by itself. If you have an older version that does not start, download the `.dmg` of the latest release by hand once: automatic updates cannot reach a program that does not start.
+     - If XQuartz is incomplete, YAEC says so with a message: reinstall it from [xquartz.org](https://www.xquartz.org).
+     - The window is drawn by Mono through X11, so it looks less polished than on Windows; menus and fonts follow XQuartz.
+     - If YAEC still does not start, send the author the file `~/Library/Application Support/YAEC/data/mono-log.txt`.
 - **Updates** – from 1.9.11 YAEC updates itself silently (Windows, AppImage, `.tar.gz`, macOS app): it checks GitHub at start-up and every 30 minutes, downloads in the background and checks SHA-256; on Windows the new version installs when you close YAEC, elsewhere it starts at the next launch; `.deb`, `.rpm`, Arch and Slackware packages are updated with the package manager.
 
 **Italiano**
@@ -68,6 +74,12 @@ Windows 7, ARM64, i686, Slackware, AppImage, Alpine, FreeBSD and OpenBSD are not
      ```
 
      Chiede la password del Mac, che non si vede mentre la scrivi. Poi riavvia YAEC.
+  4. **Avvertenze per chi usa il Mac**
+     - Dopo aver installato XQuartz esci e rientra nella sessione (o riavvia il Mac): prima le finestre X11 non si possono aprire.
+     - Fino alla 1.9.13 YAEC poteva fermarsi subito con *«DllNotFoundException: libX11.dylib»* in `mono-log.txt` (Mono 6.12 con XQuartz). Dalla **1.9.14** il lanciatore trova da solo le librerie di XQuartz in `/opt/X11/lib`. Se hai una versione precedente che non parte, scarica a mano una volta il `.dmg` dell'ultima release: l'aggiornamento automatico non può arrivare a un programma che non si avvia.
+     - Se XQuartz è incompleto, YAEC lo dice con un avviso: reinstallalo da [xquartz.org](https://www.xquartz.org).
+     - La finestra è disegnata da Mono attraverso X11, quindi è meno rifinita che su Windows; menu e caratteri seguono XQuartz.
+     - Se YAEC continua a non partire, manda all'autore il file `~/Library/Application Support/YAEC/data/mono-log.txt`.
 - **Aggiornamenti** – dalla 1.9.11 YAEC si aggiorna da solo in silenzio (Windows, AppImage, `.tar.gz`, app per macOS): controlla GitHub all'avvio e ogni 30 minuti, scarica in background e controlla lo SHA-256; su Windows la nuova versione si installa quando chiudi YAEC, altrove parte al prossimo avvio; i pacchetti `.deb`, `.rpm`, Arch e Slackware si aggiornano con il gestore dei pacchetti.
 
 Other languages: the README of each language in the [`lingue`](lingue) folder (links above).
