@@ -4065,6 +4065,7 @@ namespace LunaCalc
             "Punteggio {0}/100 · finestra migliore {1}–{2} UTC",
             "S/N nel momento migliore: io → DX {0} dB · DX → io {1} dB",
             "Nessuna stazione con finestre comuni in questo giorno",
+            "1.9.14 - macOS: YAEC non partiva per «libX11.dylib» non trovata (Mono 6.12 con XQuartz, anche su Apple Silicon): il lanciatore ora indica a Mono dove sono le librerie di XQuartz (/opt/X11/lib) e avvia direttamente il binario di Mono; se XQuartz è incompleto lo dice con un avviso.",
         };
     }
     static class Testi_EN
@@ -6059,6 +6060,7 @@ namespace LunaCalc
             "Score {0}/100 · best window {1}–{2} UTC",
             "S/N at the best moment: me → DX {0} dB · DX → me {1} dB",
             "No station with common windows on this day",
+            "1.9.14 - macOS: YAEC did not start because «libX11.dylib» was not found (Mono 6.12 with XQuartz, also on Apple Silicon): the launcher now tells Mono where the XQuartz libraries are (/opt/X11/lib) and starts the Mono binary directly; if XQuartz is incomplete a message says so.",
         };
     }
     static class Testi_DE
@@ -8053,6 +8055,7 @@ namespace LunaCalc
             "Bewertung {0}/100 · bestes Fenster {1}–{2} UTC",
             "S/N im besten Moment: ich → DX {0} dB · DX → ich {1} dB",
             "Keine Station mit gemeinsamen Fenstern an diesem Tag",
+            "1.9.14 - macOS: YAEC startete nicht, weil «libX11.dylib» nicht gefunden wurde (Mono 6.12 mit XQuartz, auch auf Apple Silicon): Der Starter sagt Mono jetzt, wo die XQuartz-Bibliotheken liegen (/opt/X11/lib), und startet das Mono-Programm direkt; ist XQuartz unvollständig, erscheint ein Hinweis.",
         };
     }
     static class Testi_FR
@@ -10047,6 +10050,7 @@ namespace LunaCalc
             "Score {0}/100 · meilleure fenêtre {1}–{2} UTC",
             "S/B au meilleur moment : moi → DX {0} dB · DX → moi {1} dB",
             "Aucune station avec des fenêtres communes ce jour-là",
+            "1.9.14 - macOS : YAEC ne démarrait pas car «libX11.dylib» était introuvable (Mono 6.12 avec XQuartz, aussi sur Apple Silicon) : le lanceur indique maintenant à Mono où se trouvent les bibliothèques de XQuartz (/opt/X11/lib) et lance directement le binaire de Mono ; si XQuartz est incomplet, un message le signale.",
         };
     }
     static class Testi_ES
@@ -12041,6 +12045,7 @@ namespace LunaCalc
             "Puntuación {0}/100 · mejor ventana {1}–{2} UTC",
             "S/R en el mejor momento: yo → DX {0} dB · DX → yo {1} dB",
             "Ninguna estación con ventanas comunes este día",
+            "1.9.14 - macOS: YAEC no arrancaba porque no encontraba «libX11.dylib» (Mono 6.12 con XQuartz, también en Apple Silicon): el lanzador ahora indica a Mono dónde están las bibliotecas de XQuartz (/opt/X11/lib) y arranca directamente el binario de Mono; si XQuartz está incompleto, un aviso lo dice.",
         };
     }
     static class Testi_PT
@@ -14035,6 +14040,7 @@ namespace LunaCalc
             "Pontuação {0}/100 · melhor janela {1}–{2} UTC",
             "S/R no melhor momento: eu → DX {0} dB · DX → eu {1} dB",
             "Nenhuma estação com janelas comuns neste dia",
+            "1.9.14 - macOS: o YAEC não arrancava porque não encontrava «libX11.dylib» (Mono 6.12 com XQuartz, também em Apple Silicon): o lançador indica agora ao Mono onde estão as bibliotecas do XQuartz (/opt/X11/lib) e arranca diretamente o binário do Mono; se o XQuartz estiver incompleto, um aviso indica-o.",
         };
     }
     static class Testi_ZH
@@ -16029,6 +16035,7 @@ namespace LunaCalc
             "得分 {0}/100 · 最佳窗口 {1}–{2} UTC",
             "最佳时刻的信噪比：我 → DX {0} dB · DX → 我 {1} dB",
             "这一天没有共同窗口的电台",
+            "1.9.14 - macOS：YAEC 因找不到“libX11.dylib”而无法启动（Mono 6.12 配合 XQuartz，Apple Silicon 上也一样）：启动器现在告诉 Mono XQuartz 库的位置（/opt/X11/lib），并直接启动 Mono 程序；如果 XQuartz 不完整会给出提示。",
         };
     }
     static class Testi_JA
@@ -18023,6 +18030,7 @@ namespace LunaCalc
             "スコア {0}/100 · 最良ウィンドウ {1}–{2} UTC",
             "最良時点の S/N：自局 → DX {0} dB · DX → 自局 {1} dB",
             "この日に共通ウィンドウのある局はありません",
+            "1.9.14 - macOS：「libX11.dylib」が見つからず YAEC が起動しなかった問題（Mono 6.12 と XQuartz、Apple Silicon でも）を修正。起動スクリプトが Mono に XQuartz のライブラリの場所（/opt/X11/lib）を伝え、Mono 本体を直接起動します。XQuartz が不完全な場合はメッセージで知らせます。",
         };
     }
     static class Testi_HI
@@ -20017,6 +20025,7 @@ namespace LunaCalc
             "अंक {0}/100 · सबसे अच्छी खिड़की {1}–{2} UTC",
             "सबसे अच्छे क्षण पर S/N: मैं → DX {0} dB · DX → मैं {1} dB",
             "इस दिन साझा खिड़की वाला कोई स्टेशन नहीं",
+            "1.9.14 - macOS: «libX11.dylib» न मिलने से YAEC शुरू नहीं होता था (XQuartz के साथ Mono 6.12, Apple Silicon पर भी): लॉन्चर अब Mono को बताता है कि XQuartz की लाइब्रेरी कहाँ हैं (/opt/X11/lib) और Mono प्रोग्राम को सीधे चलाता है; XQuartz अधूरा हो तो एक संदेश बताता है।",
         };
     }
     static class Testi_KO
@@ -22011,6 +22020,7 @@ namespace LunaCalc
             "점수 {0}/100 · 최적 창 {1}–{2} UTC",
             "최적 시점의 S/N: 나 → DX {0} dB · DX → 나 {1} dB",
             "이날 공통 창이 있는 국이 없습니다",
+            "1.9.14 - macOS: «libX11.dylib»을 찾지 못해 YAEC가 시작되지 않던 문제(XQuartz와 Mono 6.12, Apple Silicon 포함)를 고쳤습니다. 실행기가 Mono에 XQuartz 라이브러리 위치(/opt/X11/lib)를 알려 주고 Mono 실행 파일을 직접 시작하며, XQuartz가 불완전하면 메시지로 알려 줍니다.",
         };
     }
     static class Testi_ID
@@ -24005,6 +24015,7 @@ namespace LunaCalc
             "Skor {0}/100 · jendela terbaik {1}–{2} UTC",
             "S/N pada saat terbaik: saya → DX {0} dB · DX → saya {1} dB",
             "Tidak ada stasiun dengan jendela bersama pada hari ini",
+            "1.9.14 - macOS: YAEC tidak mau mulai karena «libX11.dylib» tidak ditemukan (Mono 6.12 dengan XQuartz, juga di Apple Silicon): peluncur kini memberi tahu Mono letak pustaka XQuartz (/opt/X11/lib) dan menjalankan biner Mono secara langsung; jika XQuartz tidak lengkap, sebuah pesan memberitahukannya.",
         };
 
     }
@@ -26000,6 +26011,7 @@ namespace LunaCalc
             "Оценка {0}/100 · лучшее окно {1}–{2} UTC",
             "С/Ш в лучший момент: я → DX {0} дБ · DX → я {1} дБ",
             "В этот день нет станций с общими окнами",
+            "1.9.14 - macOS: YAEC не запускался, потому что не находилась «libX11.dylib» (Mono 6.12 с XQuartz, в том числе на Apple Silicon): запускатель теперь сообщает Mono, где лежат библиотеки XQuartz (/opt/X11/lib), и запускает программу Mono напрямую; если XQuartz неполный, об этом сообщает окно.",
         };
 
     }
@@ -27995,6 +28007,7 @@ namespace LunaCalc
             "Оцінка {0}/100 · найкраще вікно {1}–{2} UTC",
             "С/Ш у найкращий момент: я → DX {0} дБ · DX → я {1} дБ",
             "Цього дня немає станцій зі спільними вікнами",
+            "1.9.14 - macOS: YAEC не запускався, бо не знаходилася «libX11.dylib» (Mono 6.12 з XQuartz, зокрема на Apple Silicon): запускач тепер повідомляє Mono, де лежать бібліотеки XQuartz (/opt/X11/lib), і запускає програму Mono напряму; якщо XQuartz неповний, про це повідомляє вікно.",
         };
 
     }
@@ -29990,6 +30003,7 @@ namespace LunaCalc
             "Telling {0}/100 · beste venster {1}–{2} UTC",
             "S/N op die beste oomblik: ek → DX {0} dB · DX → ek {1} dB",
             "Geen stasie met gemeenskaplike vensters op hierdie dag nie",
+            "1.9.14 - macOS: YAEC het nie begin nie omdat «libX11.dylib» nie gevind is nie (Mono 6.12 met XQuartz, ook op Apple Silicon): die lanseerder sê nou vir Mono waar die XQuartz-biblioteke is (/opt/X11/lib) en begin die Mono-program direk; as XQuartz onvolledig is, sê 'n boodskap so.",
         };
 
     }
@@ -31984,6 +31998,7 @@ namespace LunaCalc
             "স্কোর {0}/100 · সেরা জানালা {1}–{2} UTC",
             "সেরা মুহূর্তে S/N: আমি → DX {0} dB · DX → আমি {1} dB",
             "এই দিনে সাধারণ জানালাসহ কোনো স্টেশন নেই",
+            "1.9.14 - macOS: «libX11.dylib» না পাওয়ায় YAEC চালু হচ্ছিল না (XQuartz-সহ Mono 6.12, Apple Silicon-এও): লঞ্চার এখন Mono-কে জানায় XQuartz-এর লাইব্রেরি কোথায় (/opt/X11/lib) এবং সরাসরি Mono প্রোগ্রাম চালায়; XQuartz অসম্পূর্ণ হলে একটি বার্তা তা জানায়।",
         };
 
     }
@@ -33978,6 +33993,7 @@ namespace LunaCalc
             "الدرجة {0}/100 · أفضل نافذة {1}–{2} UTC",
             "S/N في أفضل لحظة: أنا → DX {0} dB · DX → أنا {1} dB",
             "لا توجد محطة ذات نوافذ مشتركة في هذا اليوم",
+            "1.9.14 - macOS: لم يكن YAEC يبدأ لعدم العثور على «libX11.dylib» (Mono 6.12 مع XQuartz، وعلى Apple Silicon أيضًا): أصبح المشغّل يخبر Mono بمكان مكتبات XQuartz (‎/opt/X11/lib) ويشغّل برنامج Mono مباشرة؛ وإذا كان XQuartz ناقصًا تظهر رسالة بذلك.",
         };
 
     }
@@ -35972,6 +35988,7 @@ namespace LunaCalc
             "Puan {0}/100 · en iyi pencere {1}–{2} UTC",
             "En iyi anda S/N: ben → DX {0} dB · DX → ben {1} dB",
             "Bu gün ortak penceresi olan istasyon yok",
+            "1.9.14 - macOS: «libX11.dylib» bulunamadığı için YAEC açılmıyordu (XQuartz ile Mono 6.12, Apple Silicon'da da): başlatıcı artık Mono'ya XQuartz kitaplıklarının yerini (/opt/X11/lib) söylüyor ve Mono programını doğrudan başlatıyor; XQuartz eksikse bir ileti bunu bildiriyor.",
         };
 
     }
@@ -37966,6 +37983,7 @@ namespace LunaCalc
             "Score {0}/100 · beste venster {1}–{2} UTC",
             "S/R op het beste moment: ik → DX {0} dB · DX → ik {1} dB",
             "Geen station met gemeenschappelijke vensters op deze dag",
+            "1.9.14 - macOS: YAEC startte niet omdat «libX11.dylib» niet werd gevonden (Mono 6.12 met XQuartz, ook op Apple Silicon): de starter vertelt Mono nu waar de XQuartz-bibliotheken staan (/opt/X11/lib) en start het Mono-programma direct; is XQuartz onvolledig, dan meldt een bericht dat.",
         };
 
     }
@@ -39960,6 +39978,7 @@ namespace LunaCalc
             "Punktid {0}/100 · parim aken {1}–{2} UTC",
             "S/N parimal hetkel: mina → DX {0} dB · DX → mina {1} dB",
             "Sel päeval pole ühegi jaamaga ühist akent",
+            "1.9.14 - macOS: YAEC ei käivitunud, sest «libX11.dylib» ei leitud (Mono 6.12 koos XQuartziga, ka Apple Siliconil): käivitaja ütleb nüüd Monole, kus on XQuartzi teegid (/opt/X11/lib), ja käivitab Mono programmi otse; kui XQuartz on puudulik, annab sellest teada teade.",
         };
 
     }
@@ -41954,6 +41973,7 @@ namespace LunaCalc
             "Vērtējums {0}/100 · labākais logs {1}–{2} UTC",
             "S/N labākajā brīdī: es → DX {0} dB · DX → es {1} dB",
             "Šajā dienā nav stacijas ar kopīgiem logiem",
+            "1.9.14 - macOS: YAEC nestartēja, jo netika atrasta «libX11.dylib» (Mono 6.12 ar XQuartz, arī Apple Silicon): palaidējs tagad norāda Mono, kur atrodas XQuartz bibliotēkas (/opt/X11/lib), un palaiž Mono programmu tieši; ja XQuartz ir nepilnīgs, par to ziņo paziņojums.",
         };
 
     }
@@ -43948,6 +43968,7 @@ namespace LunaCalc
             "Balas {0}/100 · geriausias langas {1}–{2} UTC",
             "S/N geriausiu momentu: aš → DX {0} dB · DX → aš {1} dB",
             "Šią dieną nėra stočių su bendrais langais",
+            "1.9.14 - macOS: YAEC nepasileisdavo, nes nerasta «libX11.dylib» (Mono 6.12 su XQuartz, taip pat Apple Silicon): paleidiklis dabar nurodo Mono, kur yra XQuartz bibliotekos (/opt/X11/lib), ir paleidžia Mono programą tiesiogiai; jei XQuartz nepilnas, apie tai praneša pranešimas.",
         };
 
     }
@@ -45942,6 +45963,7 @@ namespace LunaCalc
             "Poäng {0}/100 · bästa fönster {1}–{2} UTC",
             "S/N i bästa ögonblicket: jag → DX {0} dB · DX → jag {1} dB",
             "Ingen station med gemensamma fönster den här dagen",
+            "1.9.14 - macOS: YAEC startade inte eftersom «libX11.dylib» inte hittades (Mono 6.12 med XQuartz, även på Apple Silicon): startprogrammet talar nu om för Mono var XQuartz-biblioteken finns (/opt/X11/lib) och startar Mono-programmet direkt; om XQuartz är ofullständigt säger ett meddelande det.",
         };
 
     }
@@ -47936,6 +47958,7 @@ namespace LunaCalc
             "Poeng {0}/100 · beste vindu {1}–{2} UTC",
             "S/N i beste øyeblikk: jeg → DX {0} dB · DX → jeg {1} dB",
             "Ingen stasjon med felles vinduer denne dagen",
+            "1.9.14 - macOS: YAEC startet ikke fordi «libX11.dylib» ikke ble funnet (Mono 6.12 med XQuartz, også på Apple Silicon): oppstarteren forteller nå Mono hvor XQuartz-bibliotekene ligger (/opt/X11/lib) og starter Mono-programmet direkte; er XQuartz ufullstendig, sier en melding fra.",
         };
 
     }
@@ -49930,6 +49953,7 @@ namespace LunaCalc
             "Stig {0}/100 · besti gluggi {1}–{2} UTC",
             "S/N á besta augnabliki: ég → DX {0} dB · DX → ég {1} dB",
             "Engin stöð með sameiginlega glugga þennan dag",
+            "1.9.14 - macOS: YAEC ræstist ekki því «libX11.dylib» fannst ekki (Mono 6.12 með XQuartz, líka á Apple Silicon): ræsirinn segir nú Mono hvar söfn XQuartz eru (/opt/X11/lib) og ræsir Mono-forritið beint; ef XQuartz er ófullkomið segja skilaboð frá því.",
         };
 
     }
@@ -51924,6 +51948,7 @@ namespace LunaCalc
             "ציון {0}/100 · החלון הטוב ביותר {1}–{2} UTC",
             "S/N ברגע הטוב ביותר: אני → DX {0} dB · DX → אני {1} dB",
             "אין ביום זה תחנה עם חלונות משותפים",
+            "1.9.14 - macOS: YAEC לא עלה כי «libX11.dylib» לא נמצאה (Mono 6.12 עם XQuartz, גם ב־Apple Silicon): המפעיל מציין עכשיו ל־Mono היכן ספריות XQuartz (‎/opt/X11/lib) ומפעיל את תוכנת Mono ישירות; אם XQuartz חסר, הודעה מציינת זאת.",
         };
 
     }
@@ -53918,6 +53943,7 @@ namespace LunaCalc
             "اسکور {0}/100 · بہترین کھڑکی {1}–{2} UTC",
             "بہترین لمحے پر S/N: میں → DX {0} dB · DX → میں {1} dB",
             "اس دن مشترکہ کھڑکی والا کوئی اسٹیشن نہیں",
+            "1.9.14 - macOS: «libX11.dylib» نہ ملنے سے YAEC شروع نہیں ہوتا تھا (XQuartz کے ساتھ Mono 6.12، Apple Silicon پر بھی): لانچر اب Mono کو بتاتا ہے کہ XQuartz کی لائبریریاں کہاں ہیں (‎/opt/X11/lib) اور Mono پروگرام براہِ راست چلاتا ہے؛ اگر XQuartz نامکمل ہو تو ایک پیغام بتاتا ہے۔",
         };
     }
     static class Testi_DA
@@ -55911,6 +55937,7 @@ namespace LunaCalc
             "Point {0}/100 · bedste vindue {1}–{2} UTC",
             "S/N i bedste øjeblik: mig → DX {0} dB · DX → mig {1} dB",
             "Ingen station med fælles vinduer denne dag",
+            "1.9.14 - macOS: YAEC startede ikke, fordi «libX11.dylib» ikke blev fundet (Mono 6.12 med XQuartz, også på Apple Silicon): starteren fortæller nu Mono, hvor XQuartz-bibliotekerne ligger (/opt/X11/lib), og starter Mono-programmet direkte; er XQuartz ufuldstændigt, siger en besked det.",
         };
     }
     static class Testi_TL
@@ -57904,6 +57931,7 @@ namespace LunaCalc
             "Iskor {0}/100 · pinakamagandang window {1}–{2} UTC",
             "S/N sa pinakamagandang sandali: ako → DX {0} dB · DX → ako {1} dB",
             "Walang istasyong may magkasabay na window sa araw na ito",
+            "1.9.14 - macOS: hindi nagsisimula ang YAEC dahil hindi makita ang «libX11.dylib» (Mono 6.12 kasama ang XQuartz, pati sa Apple Silicon): sinasabi na ngayon ng launcher sa Mono kung nasaan ang mga library ng XQuartz (/opt/X11/lib) at direktang pinapatakbo ang Mono; kapag kulang ang XQuartz, may mensaheng nagsasabi nito.",
         };
     }
     static class Testi_BR
@@ -59897,6 +59925,7 @@ namespace LunaCalc
             "Pontuação {0}/100 · melhor janela {1}–{2} UTC",
             "S/R no melhor momento: eu → DX {0} dB · DX → eu {1} dB",
             "Nenhuma estação com janelas em comum neste dia",
+            "1.9.14 - macOS: o YAEC não iniciava porque não encontrava «libX11.dylib» (Mono 6.12 com XQuartz, também em Apple Silicon): o inicializador agora indica ao Mono onde estão as bibliotecas do XQuartz (/opt/X11/lib) e inicia diretamente o binário do Mono; se o XQuartz estiver incompleto, um aviso informa.",
         };
     }
     static class Testi_TH
@@ -61890,6 +61919,7 @@ namespace LunaCalc
             "คะแนน {0}/100 · หน้าต่างดีที่สุด {1}–{2} UTC",
             "S/N ในช่วงที่ดีที่สุด: ฉัน → DX {0} dB · DX → ฉัน {1} dB",
             "ไม่มีสถานีที่มีหน้าต่างร่วมกันในวันนี้",
+            "1.9.14 - macOS: YAEC เปิดไม่ได้เพราะหา «libX11.dylib» ไม่พบ (Mono 6.12 กับ XQuartz รวมถึงบน Apple Silicon) ตอนนี้ตัวเปิดโปรแกรมบอก Mono ว่าไลบรารีของ XQuartz อยู่ที่ใด (/opt/X11/lib) และเปิดโปรแกรม Mono โดยตรง หาก XQuartz ไม่ครบจะมีข้อความแจ้ง",
         };
     }
     static class Testi_TW
@@ -63883,6 +63913,7 @@ namespace LunaCalc
             "分數 {0}/100 · 最佳窗口 {1}–{2} UTC",
             "最佳時刻的信噪比：我 → DX {0} dB · DX → 我 {1} dB",
             "這一天沒有共同窗口的電台",
+            "1.9.14 - macOS：YAEC 因找不到「libX11.dylib」而無法啟動（Mono 6.12 搭配 XQuartz，Apple Silicon 上也一樣）：啟動器現在告訴 Mono XQuartz 函式庫的位置（/opt/X11/lib），並直接啟動 Mono 程式；若 XQuartz 不完整會顯示提示。",
         };
     }
     static class Testi_PL
@@ -65876,6 +65907,7 @@ namespace LunaCalc
             "Punkty {0}/100 · najlepsze okno {1}–{2} UTC",
             "S/N w najlepszym momencie: ja → DX {0} dB · DX → ja {1} dB",
             "Brak stacji ze wspólnymi oknami tego dnia",
+            "1.9.14 - macOS: YAEC nie uruchamiał się, bo nie znajdował «libX11.dylib» (Mono 6.12 z XQuartz, także na Apple Silicon): program startowy wskazuje teraz Mono, gdzie są biblioteki XQuartz (/opt/X11/lib), i uruchamia program Mono bezpośrednio; jeśli XQuartz jest niekompletny, informuje o tym komunikat.",
         };
     }
     static class Testi_CS
@@ -67869,6 +67901,7 @@ namespace LunaCalc
             "Skóre {0}/100 · nejlepší okno {1}–{2} UTC",
             "S/Š v nejlepší chvíli: já → DX {0} dB · DX → já {1} dB",
             "Tento den žádná stanice se společnými okny",
+            "1.9.14 - macOS: YAEC se nespouštěl, protože nenašel «libX11.dylib» (Mono 6.12 s XQuartz, i na Apple Silicon): spouštěč teď Mono řekne, kde jsou knihovny XQuartz (/opt/X11/lib), a spustí program Mono přímo; je-li XQuartz neúplný, oznámí to zpráva.",
         };
     }
     static class Testi_RO
@@ -69862,6 +69895,7 @@ namespace LunaCalc
             "Scor {0}/100 · cea mai bună fereastră {1}–{2} UTC",
             "S/Z în cel mai bun moment: eu → DX {0} dB · DX → eu {1} dB",
             "Nicio stație cu ferestre comune în această zi",
+            "1.9.14 - macOS: YAEC nu pornea pentru că nu găsea «libX11.dylib» (Mono 6.12 cu XQuartz, și pe Apple Silicon): lansatorul îi spune acum lui Mono unde sunt bibliotecile XQuartz (/opt/X11/lib) și pornește direct programul Mono; dacă XQuartz este incomplet, un mesaj o spune.",
         };
     }
     static class Testi_EL
@@ -71855,6 +71889,7 @@ namespace LunaCalc
             "Βαθμολογία {0}/100 · καλύτερο παράθυρο {1}–{2} UTC",
             "S/N την καλύτερη στιγμή: εγώ → DX {0} dB · DX → εγώ {1} dB",
             "Κανένας σταθμός με κοινά παράθυρα αυτή την ημέρα",
+            "1.9.14 - macOS: το YAEC δεν ξεκινούσε επειδή δεν έβρισκε το «libX11.dylib» (Mono 6.12 με XQuartz, και σε Apple Silicon): ο εκκινητής λέει τώρα στο Mono πού είναι οι βιβλιοθήκες του XQuartz (/opt/X11/lib) και ξεκινά απευθείας το πρόγραμμα Mono· αν το XQuartz είναι ελλιπές, το λέει ένα μήνυμα.",
         };
     }
     static class Testi_HU
@@ -73848,6 +73883,7 @@ namespace LunaCalc
             "Pontszám {0}/100 · legjobb ablak {1}–{2} UTC",
             "S/Z a legjobb pillanatban: én → DX {0} dB · DX → én {1} dB",
             "Ezen a napon nincs közös ablakkal rendelkező állomás",
+            "1.9.14 - macOS: a YAEC nem indult, mert nem találta a «libX11.dylib» fájlt (Mono 6.12 XQuartzcal, Apple Siliconon is): az indító most megmondja a Monónak, hol vannak az XQuartz könyvtárai (/opt/X11/lib), és közvetlenül indítja a Mono programot; ha az XQuartz hiányos, üzenet jelzi.",
         };
     }
     static class Testi_SK
@@ -75841,6 +75877,7 @@ namespace LunaCalc
             "Skóre {0}/100 · najlepšie okno {1}–{2} UTC",
             "S/Š v najlepšej chvíli: ja → DX {0} dB · DX → ja {1} dB",
             "V tento deň žiadna stanica so spoločnými oknami",
+            "1.9.14 - macOS: YAEC sa nespúšťal, lebo nenašiel «libX11.dylib» (Mono 6.12 s XQuartz, aj na Apple Silicon): spúšťač teraz Mono povie, kde sú knižnice XQuartz (/opt/X11/lib), a spustí program Mono priamo; ak je XQuartz neúplný, oznámi to správa.",
         };
     }
 
@@ -88708,7 +88745,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.13";
+        public const string Versione = "1.9.14";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -92128,6 +92165,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.14 - macOS: YAEC non partiva per «libX11.dylib» non trovata (Mono 6.12 con XQuartz, anche su Apple Silicon): il lanciatore ora indica a Mono dove sono le librerie di XQuartz (/opt/X11/lib) e avvia direttamente il binario di Mono; se XQuartz è incompleto lo dice con un avviso."),
             Lang.T("1.9.13 - Stazioni da provare: fino a 432 MHz il Dpol non toglie più dall'S/N una perdita calcolata come se la rotazione di Faraday fosse zero (in realtà non si conosce) e conta solo come rischio di polarizzazione, così non pesa due volte sull'indice; a 1296 MHz resta come prima, perché lì Faraday è trascurabile. Elenco di PA0PLY: se il sito risponde con una pagina incompleta si riprova e si legge dalle sue API. Polarizzazione sul mondo: si sceglie la banda (144, 432 o 1296 MHz, la stessa di Stazioni da provare); fino a 432 MHz i colori mostrano il rischio che manchi uno dei due sensi (MNR, peggiore con Dpol a 45°), a 1296 MHz la perdita diretta (peggiore a 90°); i pallini sono le stazioni con il punteggio del giorno: passandoci sopra un fumetto mostra nominativo, punteggio, finestra migliore e S/N, con un clic la stazione diventa il DX."),
             Lang.T("1.9.12 - Meno CPU e meno memoria, con gli stessi calcoli: nella pagina In diretta le schede in alto e il pannello grande si ridisegnano solo quando cambia un valore visibile (l'orologio UTC ogni secondo), e in memoria si carica solo la lingua in uso; su Windows la CPU della pagina In diretta scende di circa il 60% e il picco di memoria all'avvio da circa 350 a circa 155 MB."),
             Lang.T("1.9.11 - Aggiornamento automatico silenzioso, come in YA-NEC: YAEC controlla GitHub all'avvio e ogni 30 minuti, scarica il pacchetto in background e ne controlla l'impronta SHA-256; su Windows si installa da solo quando chiudi il programma, su Linux, BSD e macOS la nuova versione parte al prossimo avvio, e un avviso dice da quale versione è stato aggiornato (i pacchetti .deb, .rpm, Arch e Slackware restano al gestore dei pacchetti). Il mio orizzonte: il riquadro viola della zona puntabile ha il minimo a scalini, grado per grado di azimut (il più alto fra il limite dell'antenna e il terreno), per la tua stazione e per il DX."),

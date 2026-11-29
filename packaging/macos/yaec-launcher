@@ -39,6 +39,35 @@ ROSETTA=no; { [ -f /Library/Apple/usr/share/rosetta/rosetta ] || /usr/bin/pgrep 
   echo "mono: $MONO -> $REAL [$ARCHS] · $("$MONO" --version 2>&1 | head -1)"
   echo "app: $EXE · quarantine: $(xattr -p com.apple.quarantine "$HERE/../.." 2>/dev/null || echo none)"
 } >>"$LOG" 2>&1
+# Mono cerca libX11.dylib solo nelle cartelle di sistema, ma XQuartz la mette in /opt/X11/lib: senza questo
+# YAEC si ferma subito con «DllNotFoundException: libX11.dylib» (registro del 24-29/11/2026, Mono 6.12 arm64)
+X11LIB=""
+for d in /opt/X11/lib /usr/X11/lib /opt/homebrew/lib /usr/local/lib; do
+  if [ -f "$d/libX11.dylib" ] || [ -f "$d/libX11.6.dylib" ]; then X11LIB="$d"; break; fi
+done
+if [ -z "$X11LIB" ]; then
+  echo "libX11 non trovata (XQuartz incompleto?)" >>"$LOG"
+  osascript -e 'display alert "YAEC cannot find the X11 libraries" message "XQuartz seems incomplete: libX11.dylib is missing from /opt/X11/lib. Reinstall XQuartz (xquartz.org), log out and in again, then open YAEC." as critical' >/dev/null 2>&1
+  open "https://www.xquartz.org"
+  exit 1
+fi
+X11SO="$X11LIB/libX11.dylib"; [ -f "$X11SO" ] || X11SO="$X11LIB/libX11.6.dylib"
+MONOLIB="$(cd "$D/../lib" 2>/dev/null && pwd)"
+# 1) percorso di ricerca delle librerie (vale solo se Mono parte senza passare da /bin/sh, che lo cancellerebbe)
+export DYLD_FALLBACK_LIBRARY_PATH="$X11LIB${MONOLIB:+:$MONOLIB}:/usr/local/lib:/usr/lib"
+# 2) e comunque una mappa esplicita per Mono: la sua configurazione più libX11 con il percorso completo
+CFG=""
+for c in "$D/../etc/mono/config" "/Library/Frameworks/Mono.framework/Versions/Current/etc/mono/config" "/opt/homebrew/etc/mono/config" "/usr/local/etc/mono/config"; do
+  [ -f "$c" ] && { CFG="$c"; break; }
+done
+if [ -n "$CFG" ]; then
+  MAP="  <dllmap dll=\"libX11\" target=\"$X11SO\" os=\"osx\"/> <dllmap dll=\"libX11.so\" target=\"$X11SO\" os=\"osx\"/> <dllmap dll=\"libX11.so.6\" target=\"$X11SO\" os=\"osx\"/>"
+  sed "s#</configuration>#$MAP </configuration>#" "$CFG" > "$DATA/mono-config" 2>/dev/null && export MONO_CONFIG="$DATA/mono-config"
+fi
+echo "X11: $X11SO · config: ${CFG:-nessuna} · DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH" >>"$LOG"
+# si avvia direttamente il binario di Mono (mono-sgen64) e non lo script «mono», perché macOS toglie le variabili DYLD_
+# ai programmi avviati con /bin/sh
+if [ "$REAL" != "$MONO" ] && file -b "$REAL" 2>/dev/null | grep -q "Mach-O"; then MONO="$REAL"; fi
 RUN=("$MONO")
 # Mac Apple Silicon con un Mono solo Intel: serve Rosetta (se c'è, si avvia Mono sotto Rosetta)
 if [ "$MAC" = "arm64" ] && [ -n "$ARCHS" ] && ! echo "$ARCHS" | grep -q arm64; then
