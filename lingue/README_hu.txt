@@ -44,6 +44,7 @@ Hibák, jobb adatok, fordítások: ccerrotta@gmail.com · ic8tem@gmail.com · ww
 
 VERZIÓTÖRTÉNET
 Az 1.0 előtti verziók neve beta.
+- 1.9.17 - Köszönet Randolf DL6KAI-nak a macOS-változat fejlesztésében nyújtott segítségért, „A SZERZŐ ELÉRHETŐSÉGEI ÉS KÖSZÖNETNYILVÁNÍTÁS” lapon.
 - 1.9.16 - macOS: a YAEC azonnal leállt «GdipCreateFromXDrawable_linux» hibával, mert a Mono Macre szánt libgdiplus könyvtára nem tud rajzolni az XQuartz ablakaiba: a YAEC.app most saját, X11-et támogató libgdiplus könyvtárat tartalmaz Intelhez és Apple Siliconhoz (Rosetta alatt futó Monóval is), és az indító ezt használja a Monóé helyett.
 - 1.9.15 - Az ekliptika menti Tsky mostantól a WSJT-X táblázata helyett Haslam (1982) 408 MHz-es térképéből származik, 15°-os nyalábra átlagolva, Lawson (1987) extragalaktikus hátterével; a Dgrd a legkisebb perigeumhoz (356 400 km) és az ekliptika leghidegebb egéhez viszonyít: átlagos eltérés a WSJT-X-től kb. 0,2 dB, a galaktikus középpont közelében legfeljebb kb. 1 dB; a polarizációs szög Meeus parallaktikus szögéből (azonos értékek). A YAEC már nem tartalmaz WSJT-X-kódot.
 - 1.9.14 - macOS: a YAEC nem indult, mert nem találta a «libX11.dylib» fájlt (Mono 6.12 XQuartzcal, Apple Siliconon is): az indító most megmondja a Monónak, hol vannak az XQuartz könyvtárai (/opt/X11/lib), és közvetlenül indítja a Mono programot; ha az XQuartz hiányos, üzenet jelzi.

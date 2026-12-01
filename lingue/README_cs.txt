@@ -44,6 +44,7 @@ Chyby, lepší data, překlady: ccerrotta@gmail.com · ic8tem@gmail.com · www.q
 
 HISTORIE VERZÍ
 Verze před 1.0 se nazývají beta.
+- 1.9.17 - Poděkování Randolf DL6KAI za pomoc při vývoji verze pro macOS, na kartě KONTAKTY NA AUTORA A DÍKY.
 - 1.9.16 - macOS: YAEC se hned zastavil s «GdipCreateFromXDrawable_linux», protože libgdiplus z Mono pro Mac neumí kreslit do oken XQuartz: YAEC.app nyní obsahuje vlastní libgdiplus s X11, pro Intel i pro Apple Silicon (také s Mono pod Rosettou), a spouštěč ji používá místo knihovny Mono.
 - 1.9.15 - Tsky podél ekliptiky nyní pochází z mapy Haslam (1982) na 408 MHz, zprůměrované přes svazek 15°, s extragalaktickým pozadím podle Lawson (1987), místo z tabulky WSJT-X; Dgrd se vztahuje k nejmenšímu perigeu (356 400 km) a k nejchladnější obloze na ekliptice: průměrný rozdíl oproti WSJT-X asi 0,2 dB, nejvýše asi 1 dB poblíž středu Galaxie; úhel polarizace z paralaktického úhlu podle Meeuse (stejné hodnoty). YAEC už neobsahuje kód WSJT-X.
 - 1.9.14 - macOS: YAEC se nespouštěl, protože nenašel «libX11.dylib» (Mono 6.12 s XQuartz, i na Apple Silicon): spouštěč teď Mono řekne, kde jsou knihovny XQuartz (/opt/X11/lib), a spustí program Mono přímo; je-li XQuartz neúplný, oznámí to zpráva.

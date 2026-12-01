@@ -44,6 +44,7 @@ Kļūdas, labāki dati, tulkojumi: ccerrotta@gmail.com · ic8tem@gmail.com · ww
 
 VERSIJU VĒSTURE
 Versijas pirms 1.0 sauc par beta versijām.
+- 1.9.17 - Pateicība Randolf DL6KAI par palīdzību macOS versijas izstrādē, cilnē AUTORA KONTAKTI UN PATEICĪBAS.
 - 1.9.16 - macOS: YAEC uzreiz apstājās ar «GdipCreateFromXDrawable_linux», jo Mono libgdiplus Mac datoram neprot zīmēt XQuartz logos: YAEC.app tagad satur savu libgdiplus ar X11, Intel un Apple Silicon datoriem (arī ar Mono zem Rosetta), un palaidējs to izmanto Mono bibliotēkas vietā.
 - 1.9.15 - Tsky gar ekliptiku tagad iegūst no Haslam (1982) 408 MHz kartes, vidējotas pa 15° kūli, ar Lawson (1987) ārpusgalaktikas fonu, nevis no WSJT-X tabulas; Dgrd attiecas pret mazāko perigeju (356 400 km) un aukstākajām debesīm uz ekliptikas: vidējā atšķirība no WSJT-X ap 0,2 dB, galaktikas centra tuvumā ne vairāk kā ap 1 dB; polarizācijas leņķis no Meeus paralaktiskā leņķa (vienādas vērtības). YAEC vairs nesatur WSJT-X kodu.
 - 1.9.14 - macOS: YAEC nestartēja, jo netika atrasta «libX11.dylib» (Mono 6.12 ar XQuartz, arī Apple Silicon): palaidējs tagad norāda Mono, kur atrodas XQuartz bibliotēkas (/opt/X11/lib), un palaiž Mono programmu tieši; ja XQuartz ir nepilnīgs, par to ziņo paziņojums.

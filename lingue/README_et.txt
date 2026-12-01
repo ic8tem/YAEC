@@ -44,6 +44,7 @@ Vead, paremad andmed, tõlked: ccerrotta@gmail.com · ic8tem@gmail.com · www.qr
 
 VERSIOONIAJALUGU
 Versioone enne 1.0 nimetatakse beetaks.
+- 1.9.17 - Tänu Randolf DL6KAI-le abi eest macOS-i versiooni arendamisel, vahekaardil AUTORI KONTAKTID JA TÄNUSÕNAD.
 - 1.9.16 - macOS: YAEC peatus kohe veaga «GdipCreateFromXDrawable_linux», sest Mono Maci libgdiplus ei oska XQuartzi akendesse joonistada: YAEC.app sisaldab nüüd oma X11-ga libgdiplus'i, Inteli ja Apple Siliconi jaoks (ka Rosetta all töötava Monoga), ja käivitaja kasutab seda Mono oma asemel.
 - 1.9.15 - Tsky piki ekliptikat tuleb nüüd WSJT-X-i tabeli asemel Haslami (1982) 408 MHz kaardilt, keskmistatud 15° kiirele, koos Lawsoni (1987) galaktikavälise taustaga; Dgrd on seotud väikseima perigeega (356 400 km) ja ekliptika kõige külmema taevaga: keskmine erinevus WSJT-X-ist umbes 0,2 dB, galaktika keskme lähedal kõige rohkem umbes 1 dB; polarisatsiooninurk Meeusi parallaktilisest nurgast (samad väärtused). YAEC ei sisalda enam WSJT-X-i koodi.
 - 1.9.14 - macOS: YAEC ei käivitunud, sest «libX11.dylib» ei leitud (Mono 6.12 koos XQuartziga, ka Apple Siliconil): käivitaja ütleb nüüd Monole, kus on XQuartzi teegid (/opt/X11/lib), ja käivitab Mono programmi otse; kui XQuartz on puudulik, annab sellest teada teade.

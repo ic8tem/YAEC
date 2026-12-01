@@ -44,6 +44,7 @@ YAEC 是免费的；许可证文本见文件 LICENSE_zh.txt 以及程序中的�
 
 版本历史
 1.0 之前的版本称为 beta 版。
+- 1.9.17 - 在“作者联系方式与致谢”标签页中感谢 Randolf DL6KAI 协助开发 macOS 版本。
 - 1.9.16 - macOS：YAEC 会立即因「GdipCreateFromXDrawable_linux」而停止，因为 Mono 为 Mac 提供的 libgdiplus 无法在 XQuartz 窗口中绘图：YAEC.app 现在自带支持 X11 的 libgdiplus，适用于 Intel 和 Apple Silicon（包括在 Rosetta 下运行的 Mono），启动器会用它代替 Mono 自带的版本。
 - 1.9.15 - 沿黄道的 Tsky 现取自 Haslam (1982) 408 MHz 天图，在 15° 波束上平均，并加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地点（356 400 km）和黄道上最冷的天空为参考：与 WSJT-X 的平均差约 0.2 dB，银河中心附近最多约 1 dB；极化角取自 Meeus 的视差角（数值相同）。YAEC 不再包含 WSJT-X 的代码。
 - 1.9.14 - macOS：YAEC 因找不到“libX11.dylib”而无法启动（Mono 6.12 配合 XQuartz，Apple Silicon 上也一样）：启动器现在告诉 Mono XQuartz 库的位置（/opt/X11/lib），并直接启动 Mono 程序；如果 XQuartz 不完整会给出提示。

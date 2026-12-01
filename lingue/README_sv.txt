@@ -44,6 +44,7 @@ Fel, bättre data, översättningar: ccerrotta@gmail.com · ic8tem@gmail.com · 
 
 VERSIONSHISTORIK
 Versioner före 1.0 kallas beta.
+- 1.9.17 - Tack till Randolf DL6KAI för hjälpen med utvecklingen av macOS-versionen, på fliken FÖRFATTARENS KONTAKTUPPGIFTER OCH TACK.
 - 1.9.16 - macOS: YAEC stannade direkt med «GdipCreateFromXDrawable_linux», eftersom Monos libgdiplus för Mac inte kan rita i XQuartz-fönster: YAEC.app innehåller nu ett eget libgdiplus med X11, för Intel och för Apple Silicon (även med Mono under Rosetta), och startprogrammet använder det i stället för Monos.
 - 1.9.15 - Tsky längs ekliptikan kommer nu från Haslams (1982) karta på 408 MHz, medelvärdesbildad över en lob på 15°, med Lawsons (1987) extragalaktiska bakgrund, i stället för WSJT-X-tabellen; Dgrd räknas mot minsta perigeum (356 400 km) och den kallaste himlen på ekliptikan: genomsnittlig skillnad mot WSJT-X cirka 0,2 dB, högst cirka 1 dB nära galaxens centrum; polarisationsvinkel från Meeus parallaktiska vinkel (samma värden). YAEC innehåller inte längre någon WSJT-X-kod.
 - 1.9.14 - macOS: YAEC startade inte eftersom «libX11.dylib» inte hittades (Mono 6.12 med XQuartz, även på Apple Silicon): startprogrammet talar nu om för Mono var XQuartz-biblioteken finns (/opt/X11/lib) och startar Mono-programmet direkt; om XQuartz är ofullständigt säger ett meddelande det.

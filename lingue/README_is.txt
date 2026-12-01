@@ -44,6 +44,7 @@ Villur, betri gögn, þýðingar: ccerrotta@gmail.com · ic8tem@gmail.com · www
 
 ÚTGÁFUSAGA
 Útgáfur á undan 1.0 kallast beta.
+- 1.9.17 - Þakkir til Randolf DL6KAI fyrir hjálpina við þróun macOS-útgáfunnar, á flipanum SAMBAND VIÐ HÖFUND OG ÞAKKIR.
 - 1.9.16 - macOS: YAEC stöðvaðist strax með «GdipCreateFromXDrawable_linux», því libgdiplus frá Mono fyrir Mac getur ekki teiknað í XQuartz-glugga: YAEC.app inniheldur nú eigið libgdiplus með X11, fyrir Intel og Apple Silicon (líka með Mono undir Rosetta), og ræsirinn notar það í stað safns Mono.
 - 1.9.15 - Tsky eftir sólbaugnum kemur nú úr 408 MHz korti Haslam (1982), meðaltali yfir 15° geisla, með bakgrunni utan vetrarbrautar samkvæmt Lawson (1987), í stað töflu WSJT-X; Dgrd miðast við minnstu jarðnánd (356 400 km) og kaldasta himininn á sólbaugnum: meðalmunur frá WSJT-X um 0,2 dB, mest um 1 dB nálægt miðju vetrarbrautarinnar; skautunarhorn úr hliðrunarhorni Meeus (sömu gildi). YAEC inniheldur ekki lengur kóða úr WSJT-X.
 - 1.9.14 - macOS: YAEC ræstist ekki því «libX11.dylib» fannst ekki (Mono 6.12 með XQuartz, líka á Apple Silicon): ræsirinn segir nú Mono hvar söfn XQuartz eru (/opt/X11/lib) og ræsir Mono-forritið beint; ef XQuartz er ófullkomið segja skilaboð frá því.
