@@ -69,7 +69,7 @@ jobs:
           for i in $(seq 1 40); do [ -S /tmp/.X11-unix/X0 ] && break; sleep 0.5; done
           ls -l /tmp/.X11-unix/
           export DISPLAY=:0
-          "$W/YAEC.app/Contents/MacOS/YAEC" &
+          YAEC_NO_UPDATE=1 "$W/YAEC.app/Contents/MacOS/YAEC" &
           PID=$!
           sleep 100
           D="$HOME/Library/Application Support/YAEC/data"
@@ -86,6 +86,29 @@ jobs:
           ls -l esito
           # risultati su un ramo a parte, per leggerli senza scaricare gli artifact
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          # --- aggiornamento fatto dal lanciatore: una YAEC.app «vecchia» (1.9.0) deve passare all'ultima release ---
+          V2="$(mktemp -d)"; ditto -x -k dist/*-mac-apple-silicon-app.zip "$V2"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.9.0" "$V2/YAEC.app/Contents/Info.plist"
+          rm -f "$D/ultimo-controllo-aggiornamenti"
+          "$V2/YAEC.app/Contents/MacOS/YAEC" &
+          sleep 90
+          NUOVA="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$V2/YAEC.app/Contents/Info.plist")"
+          echo "versione dopo l'aggiornamento: $NUOVA"
+          grep "aggiornamento" "$D/mono-log.txt" | tail -5 | tee "esito/aggiornamento-${{ matrix.os }}.txt"
+          ls "$V2"
+          AGG=0; [ "$NUOVA" != "1.9.0" ] && pgrep -f "YAEC.exe" >/dev/null && AGG=1
+          echo "AGGIORNAMENTO: $AGG"
+          pkill -f YAEC.exe || true; sleep 3
+          # --- rapporto d'errore: YAEC.exe rovinato, nessun dialogo ---
+          R2="$(mktemp -d)"; ditto -x -k dist/*-mac-apple-silicon-app.zip "$R2"
+          echo "non sono un programma" > "$R2/YAEC.app/Contents/Resources/YAEC.exe"
+          rm -f "$D/rapporto.txt"
+          YAEC_NO_UPDATE=1 YAEC_SENZA_DIALOGHI=1 "$R2/YAEC.app/Contents/MacOS/YAEC"; echo "codice: $?"
+          echo "---- rapporto.txt ----"; cat "$D/rapporto.txt" || true
+          cp "$D/rapporto.txt" "esito/rapporto-${{ matrix.os }}.txt" 2>/dev/null || true
+          RAP=0; [ -f "$D/ultimo-avvio-fallito" ] && grep -q "did not start" "$D/rapporto.txt" && ! grep -q "$USER" "$D/rapporto.txt" && RAP=1
+          echo "RAPPORTO: $RAP"
+          [ "$AGG" = 1 ] && [ "$RAP" = 1 ] || OK=0
           rm -rf /tmp/esito && cp -R esito /tmp/esito && rm -rf esito
           for t in 1 2 3 4 5; do
             git fetch -q origin esiti-mac 2>/dev/null && git checkout -q -f -B esiti-mac FETCH_HEAD || { git checkout -q --orphan esiti-mac; git rm -rq --cached . 2>/dev/null || true; }
@@ -94,3 +117,27 @@ jobs:
             sleep $((t*3))
           done
           [ "$OK" = 1 ]
+
+  installa:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-15-intel, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installazione con un solo comando (Mac senza Mono e XQuartz)
+        run: |
+          ls /Library/Frameworks/Mono.framework 2>/dev/null && echo "Mono già presente" || echo "Mono assente"
+          YAEC_INSTALL_NO_OPEN=1 bash packaging/macos/install.sh
+          ls /Applications | grep -i -E "yaec|xquartz" || true; ls /Applications/Utilities | grep -i xquartz || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/YAEC.app/Contents/Info.plist
+      - name: Avvio dopo l'installazione
+        run: |
+          /opt/X11/bin/Xvfb :0 -screen 0 1600x1000x24 >/tmp/xvfb.log 2>&1 &
+          for i in $(seq 1 40); do [ -S /tmp/.X11-unix/X0 ] && break; sleep 0.5; done
+          export DISPLAY=:0
+          YAEC_NO_UPDATE=1 /Applications/YAEC.app/Contents/MacOS/YAEC &
+          sleep 90
+          tail -5 "$HOME/Library/Application Support/YAEC/data/mono-log.txt"
+          if pgrep -f "YAEC.exe" >/dev/null; then echo "YAEC IN ESECUZIONE DOPO L'INSTALLAZIONE"; pkill -f YAEC.exe; else echo "YAEC SI E' CHIUSO"; exit 1; fi

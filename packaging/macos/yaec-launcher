@@ -3,6 +3,108 @@
 # I dati stanno in ~/Library/Application Support/YAEC/data
 HERE="$(cd "$(dirname "$0")" && pwd)"
 EXE="$HERE/../Resources/YAEC.exe"
+APPDIR="$(cd "$HERE/../.." && pwd)"
+DATA="$HOME/Library/Application Support/YAEC/data"
+mkdir -p "$DATA"
+LOG="$DATA/mono-log.txt"
+FALLITO="$DATA/ultimo-avvio-fallito"
+
+# --- aggiornamento fatto dal lanciatore (1.9.18) ---------------------------------------------------------------
+# L'aggiornamento di YAEC.exe funziona solo se YAEC parte: se una versione si ferma all'avvio sul Mac, la correzione
+# non arriverebbe mai. Il lanciatore invece gira sempre: una volta al giorno (e a ogni avvio dopo un avvio fallito)
+# guarda l'ultima release su GitHub e, se è più nuova, scarica YAEC-<ver>-mac-...-app.zip, controlla lo SHA256
+# con SHA256SUMS.txt della release e sostituisce YAEC.app prima di avviare Mono. YAEC_NO_UPDATE=1 lo spegne.
+ver_maggiore() { # $1 > $2 ?
+  local IFS=.; local a=($1) b=($2) i
+  for i in 0 1 2 3; do
+    local x=${a[$i]:-0} y=${b[$i]:-0}; x=${x//[^0-9]/}; y=${y//[^0-9]/}; x=${x:-0}; y=${y:-0}
+    [ "$x" -gt "$y" ] && return 0; [ "$x" -lt "$y" ] && return 1
+  done
+  return 1
+}
+aggiorna_app() {
+  [ -n "$YAEC_NO_UPDATE" ] && return 0
+  [ -n "$YAEC_APPENA_AGGIORNATO" ] && return 0
+  local STAMP="$DATA/ultimo-controllo-aggiornamenti"
+  if [ ! -f "$FALLITO" ] && [ -f "$STAMP" ] && [ -z "$(find "$STAMP" -mtime +0 2>/dev/null)" ]; then return 0; fi
+  touch "$STAMP"
+  local CUR NEW URL SUF T SUMS ATTESO SHA
+  CUR="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APPDIR/Contents/Info.plist" 2>/dev/null)"
+  [ -z "$CUR" ] && return 0
+  URL="$(curl -fsSI -m 8 -o /dev/null -w '%{redirect_url}' https://github.com/ic8tem/YAEC/releases/latest 2>/dev/null)"
+  NEW="${URL##*/tag/}"; NEW="${NEW#v}"
+  case "$NEW" in [0-9]*.[0-9]*) ;; *) echo "aggiornamento: ultima versione non letta ($URL)" >>"$LOG"; return 0;; esac
+  ver_maggiore "$NEW" "$CUR" || return 0
+  case "$APPDIR" in *.app) ;; *) return 0;; esac
+  if [ ! -w "$(dirname "$APPDIR")" ] || [ ! -w "$APPDIR" ]; then
+    echo "aggiornamento: $NEW disponibile, ma $APPDIR non si può sostituire (permessi)" >>"$LOG"
+    osascript -e "display notification \"YAEC $NEW is available: download it from github.com/ic8tem/YAEC/releases\" with title \"YAEC\"" >/dev/null 2>&1
+    return 0
+  fi
+  SUF=intel; [ "$(uname -m)" = "arm64" ] && SUF=apple-silicon
+  T="$(mktemp -d)"
+  echo "--- $(date) · aggiornamento del lanciatore: $CUR -> $NEW" >>"$LOG"
+  osascript -e "display notification \"Downloading YAEC $NEW…\" with title \"YAEC\"" >/dev/null 2>&1
+  if ! curl -fsSL -m 300 -o "$T/app.zip" "https://github.com/ic8tem/YAEC/releases/download/v$NEW/YAEC-$NEW-mac-$SUF-app.zip"; then
+    echo "aggiornamento: scaricamento non riuscito" >>"$LOG"; rm -rf "$T"; return 0
+  fi
+  SUMS="$(curl -fsSL -m 30 "https://github.com/ic8tem/YAEC/releases/download/v$NEW/SHA256SUMS.txt" 2>/dev/null)"
+  ATTESO="$(printf '%s\n' "$SUMS" | awk -v f="YAEC-$NEW-mac-$SUF-app.zip" '$2==f || $2=="*"f {print $1}' | head -1)"
+  SHA="$(shasum -a 256 "$T/app.zip" | cut -d' ' -f1)"
+  if [ -z "$ATTESO" ] || [ "$ATTESO" != "$SHA" ]; then
+    echo "aggiornamento: SHA256 non corrisponde (atteso ${ATTESO:-?}, trovato $SHA)" >>"$LOG"; rm -rf "$T"; return 0
+  fi
+  if ! ditto -x -k "$T/app.zip" "$T/x" || [ ! -f "$T/x/YAEC.app/Contents/Resources/YAEC.exe" ]; then
+    echo "aggiornamento: archivio non valido" >>"$LOG"; rm -rf "$T"; return 0
+  fi
+  xattr -dr com.apple.quarantine "$T/x/YAEC.app" 2>/dev/null
+  # la nuova app accanto alla vecchia, poi lo scambio (la vecchia resta finché lo scambio non è riuscito)
+  local NUOVA="$APPDIR.nuova-$$" VECCHIA="$APPDIR.vecchia-$$"
+  rm -rf "$NUOVA"
+  if ! ditto "$T/x/YAEC.app" "$NUOVA"; then rm -rf "$NUOVA" "$T"; echo "aggiornamento: copia non riuscita" >>"$LOG"; return 0; fi
+  if mv "$APPDIR" "$VECCHIA" && mv "$NUOVA" "$APPDIR"; then
+    rm -rf "$VECCHIA" "$T"
+    echo "aggiornamento: installata la $NEW" >>"$LOG"
+    osascript -e "display notification \"YAEC updated to $NEW\" with title \"YAEC\"" >/dev/null 2>&1
+    export YAEC_APPENA_AGGIORNATO="$CUR"
+    exec "$APPDIR/Contents/MacOS/YAEC" "$@"
+  else
+    [ -d "$VECCHIA" ] && [ ! -d "$APPDIR" ] && mv "$VECCHIA" "$APPDIR"
+    rm -rf "$NUOVA" "$T"; echo "aggiornamento: scambio non riuscito, resta la $CUR" >>"$LOG"
+  fi
+}
+aggiorna_app "$@"
+
+# --- rapporto d'errore (1.9.18) --------------------------------------------------------------------------------
+# Se YAEC si ferma: un clic apre una segnalazione su GitHub già compilata (o una mail), che si legge prima di inviarla.
+# Nome utente e cartella home sono tolti dal testo.
+rapporto() { # $1 = codice d'uscita
+  local RC="$1" TXT
+  TXT="$( {
+    echo "**YAEC did not start on macOS (exit code $RC)**"
+    echo
+    echo "- YAEC: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APPDIR/Contents/Info.plist" 2>/dev/null)"
+    echo "- macOS: $(sw_vers -productVersion 2>/dev/null) · Mac: $(uname -m) · Rosetta: ${ROSETTA:-?}"
+    echo "- Mono: $("$MONO" --version 2>&1 | head -1)"
+    echo "- XQuartz: $(defaults read /Applications/Utilities/XQuartz.app/Contents/Info.plist CFBundleShortVersionString 2>/dev/null || echo '?')"
+    echo
+    echo "mono-log.txt (end):"; echo '```'; tail -n 60 "$LOG" 2>/dev/null; echo '```'
+    if [ -f "$DATA/errori.txt" ]; then echo "errori.txt (end):"; echo '```'; tail -n 30 "$DATA/errori.txt"; echo '```'; fi
+  } | sed -e "s#$HOME#~#g" -e "s#/Users/${USER:-nessuno-utente}#~#g" -e "s#${USER:-nessuno-utente}#<user>#g" )"
+  printf '%s\n' "$TXT" > "$DATA/rapporto.txt"
+  [ -n "$YAEC_SENZA_DIALOGHI" ] && return 0
+  local SCELTA
+  SCELTA="$(osascript -e "button returned of (display dialog \"YAEC did not start (code $RC).
+
+You can send an error report to the author (IC8TEM): it contains the end of mono-log.txt and errori.txt, the macOS, Mono and XQuartz versions. Your user name is removed. You will see the text before sending it.\" buttons {\"Close\", \"Send by e-mail\", \"Send on GitHub\"} default button \"Send on GitHub\" with title \"YAEC\" with icon caution)" 2>/dev/null)"
+  local CORTO; CORTO="$(printf '%s' "$TXT" | head -c 6000)"
+  local ENC; ENC="$(TESTO="$CORTO" osascript -l JavaScript -e 'ObjC.import("stdlib"); encodeURIComponent($.getenv("TESTO"))' 2>/dev/null)"
+  local TIT; TIT="$(TESTO="macOS: YAEC did not start (code $RC)" osascript -l JavaScript -e 'ObjC.import("stdlib"); encodeURIComponent($.getenv("TESTO"))' 2>/dev/null)"
+  case "$SCELTA" in
+    "Send on GitHub") open "https://github.com/ic8tem/YAEC/issues/new?title=$TIT&labels=macOS&body=$ENC" ;;
+    "Send by e-mail") open "mailto:ic8tem@gmail.com?subject=$TIT&body=$ENC"; open -R "$DATA/rapporto.txt" ;;
+  esac
+}
 MONO=""
 for m in /Library/Frameworks/Mono.framework/Versions/Current/Commands/mono /opt/homebrew/bin/mono /usr/local/bin/mono; do
   if [ -x "$m" ]; then MONO="$m"; break; fi
@@ -25,9 +127,6 @@ if [ ! -S /tmp/.X11-unix/X0 ]; then
   open -a XQuartz >/dev/null 2>&1
   for i in $(seq 1 40); do [ -S /tmp/.X11-unix/X0 ] && break; sleep 0.5; done
 fi
-DATA="$HOME/Library/Application Support/YAEC/data"
-mkdir -p "$DATA"
-LOG="$DATA/mono-log.txt"
 # diagnostica: architettura del Mac e del Mono installato (lo script "mono" del framework avvia mono-sgen64), Rosetta, quarantena
 MAC=$(uname -m)
 REAL="$MONO"; D="$(dirname "$MONO")"
@@ -103,12 +202,14 @@ echo "X11: $X11SO · gdiplus: ${GDIPLIB:-quella di Mono} · run: $RUNARCH · con
 "${RUN[@]}" "$EXE" "$@" >>"$LOG" 2>&1
 RC=$?
 echo "exit code $RC" >>"$LOG"
-if [ $RC -eq 126 ] || [ $RC -eq 127 ]; then
-  # 126/127: macOS non ha potuto eseguire Mono (permessi, processore sbagliato, Mono incompleto)
-  osascript -e "display alert \"YAEC could not run Mono (code $RC)\" message \"macOS refused to run $MONO. Reinstall the current Mono (Framework Mono package from WineHQ). On Apple Silicon Macs with an Intel-only Mono also install Rosetta (Terminal: softwareupdate --install-rosetta --agree-to-license). Details are in ~/Library/Application Support/YAEC/data/mono-log.txt: please send that file to the author.\" as critical" >/dev/null 2>&1
-  open -R "$LOG"
-elif [ $RC -ne 0 ]; then
-  osascript -e "display alert \"YAEC did not start (code $RC)\" message \"Details are in ~/Library/Application Support/YAEC/data/mono-log.txt. Please send that file to the author.\" as critical" >/dev/null 2>&1
-  open -R "$LOG"
+if [ $RC -eq 0 ] || [ $RC -eq 143 ] || [ $RC -eq 130 ]; then
+  rm -f "$FALLITO"
+else
+  date > "$FALLITO"
+  if [ $RC -eq 126 ] || [ $RC -eq 127 ]; then
+    # 126/127: macOS non ha potuto eseguire Mono (permessi, processore sbagliato, Mono incompleto)
+    echo "macOS refused to run $MONO: reinstall the current Mono; on Apple Silicon with an Intel-only Mono also install Rosetta" >>"$LOG"
+  fi
+  rapporto $RC
 fi
 exit $RC
