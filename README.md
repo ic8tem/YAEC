@@ -2,6 +2,8 @@
 
 *a cura di Costantino IC8TEM*
 
+🍎 **Thanks to Randolf DL6KAI** for his help in developing the macOS version. · **Grazie a Randolf DL6KAI** per l'aiuto nello sviluppo della versione per macOS.
+
 Moon position, pointing windows, EME link budget, sky and solar noise calculator for radio amateurs, in 37 languages. Windows, Linux and macOS (Linux and macOS with Mono).
 
 Posizione della Luna, finestre di puntamento, budget del collegamento EME, rumore del cielo e del Sole per radioamatori, in 37 lingue. Windows, Linux e macOS (Linux e macOS con Mono).

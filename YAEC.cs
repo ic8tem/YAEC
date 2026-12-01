@@ -4093,6 +4093,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC non partiva per «libX11.dylib» non trovata (Mono 6.12 con XQuartz, anche su Apple Silicon): il lanciatore ora indica a Mono dove sono le librerie di XQuartz (/opt/X11/lib) e avvia direttamente il binario di Mono; se XQuartz è incompleto lo dice con un avviso.",
             "1.9.16 - macOS: YAEC si fermava subito con «GdipCreateFromXDrawable_linux», perché la libgdiplus di Mono per il Mac non sa disegnare nelle finestre di XQuartz: YAEC.app ora contiene una sua libgdiplus con X11, per Intel e per Apple Silicon (anche con Mono sotto Rosetta), e il lanciatore la usa al posto di quella di Mono.",
             "1.9.15 - Tsky lungo l'eclittica ricavata dalla mappa a 408 MHz di Haslam (1982), mediata su un fascio di 15°, con il fondo extragalattico di Lawson (1987), al posto della tabella di WSJT-X; Dgrd riferita al perigeo minimo (356 400 km) e al cielo più freddo dell'eclittica: scarto medio dai valori di WSJT-X circa 0,2 dB, al massimo circa 1 dB vicino al centro galattico; angolo di polarizzazione dall'angolo parallattico di Meeus (valori identici). YAEC non contiene più codice di WSJT-X.",
+            "per l'aiuto nello sviluppo",
+            "della versione per macOS",
         };
     }
     static class Testi_EN
@@ -6090,6 +6092,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC did not start because «libX11.dylib» was not found (Mono 6.12 with XQuartz, also on Apple Silicon): the launcher now tells Mono where the XQuartz libraries are (/opt/X11/lib) and starts the Mono binary directly; if XQuartz is incomplete a message says so.",
             "1.9.16 - macOS: YAEC stopped at once with «GdipCreateFromXDrawable_linux», because Mono's libgdiplus for the Mac cannot draw in XQuartz windows: YAEC.app now contains its own libgdiplus with X11, for Intel and for Apple Silicon (also with Mono under Rosetta), and the launcher uses it instead of Mono's.",
             "1.9.15 - Tsky along the ecliptic now comes from the 408 MHz Haslam (1982) map, averaged over a 15° beam, with the extragalactic background of Lawson (1987), instead of the WSJT-X table; Dgrd is referred to the minimum perigee (356 400 km) and to the coldest sky on the ecliptic: average difference from WSJT-X about 0.2 dB, at most about 1 dB near the galactic centre; polarization angle from Meeus's parallactic angle (identical values). YAEC no longer contains WSJT-X code.",
+            "for his help in developing",
+            "the macOS version",
         };
     }
     static class Testi_DE
@@ -8087,6 +8091,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC startete nicht, weil «libX11.dylib» nicht gefunden wurde (Mono 6.12 mit XQuartz, auch auf Apple Silicon): Der Starter sagt Mono jetzt, wo die XQuartz-Bibliotheken liegen (/opt/X11/lib), und startet das Mono-Programm direkt; ist XQuartz unvollständig, erscheint ein Hinweis.",
             "1.9.16 - macOS: YAEC brach sofort mit «GdipCreateFromXDrawable_linux» ab, weil die libgdiplus von Mono für den Mac nicht in XQuartz-Fenster zeichnen kann: YAEC.app enthält jetzt eine eigene libgdiplus mit X11, für Intel und für Apple Silicon (auch mit Mono unter Rosetta), und der Starter verwendet sie statt der von Mono.",
             "1.9.15 - Tsky entlang der Ekliptik stammt jetzt aus der 408-MHz-Karte von Haslam (1982), gemittelt über einen 15°-Strahl, mit dem extragalaktischen Hintergrund nach Lawson (1987), statt aus der WSJT-X-Tabelle; Dgrd bezieht sich auf das kleinste Perigäum (356 400 km) und den kältesten Himmel der Ekliptik: mittlere Abweichung von WSJT-X etwa 0,2 dB, höchstens etwa 1 dB nahe dem galaktischen Zentrum; Polarisationswinkel aus dem parallaktischen Winkel nach Meeus (gleiche Werte). YAEC enthält keinen WSJT-X-Code mehr.",
+            "für die Hilfe bei der Entwicklung",
+            "der macOS-Version",
         };
     }
     static class Testi_FR
@@ -10084,6 +10090,8 @@ namespace LunaCalc
             "1.9.14 - macOS : YAEC ne démarrait pas car «libX11.dylib» était introuvable (Mono 6.12 avec XQuartz, aussi sur Apple Silicon) : le lanceur indique maintenant à Mono où se trouvent les bibliothèques de XQuartz (/opt/X11/lib) et lance directement le binaire de Mono ; si XQuartz est incomplet, un message le signale.",
             "1.9.16 - macOS : YAEC s'arrêtait aussitôt avec « GdipCreateFromXDrawable_linux », car la libgdiplus de Mono pour Mac ne sait pas dessiner dans les fenêtres de XQuartz : YAEC.app contient maintenant sa propre libgdiplus avec X11, pour Intel et pour Apple Silicon (y compris avec Mono sous Rosetta), et le lanceur l'utilise à la place de celle de Mono.",
             "1.9.15 - Tsky le long de l'écliptique provient désormais de la carte à 408 MHz de Haslam (1982), moyennée sur un faisceau de 15°, avec le fond extragalactique de Lawson (1987), au lieu de la table de WSJT-X ; Dgrd est rapportée au périgée minimal (356 400 km) et au ciel le plus froid de l'écliptique : écart moyen avec WSJT-X d'environ 0,2 dB, au plus environ 1 dB près du centre galactique ; angle de polarisation d'après l'angle parallactique de Meeus (valeurs identiques). YAEC ne contient plus de code de WSJT-X.",
+            "pour son aide au développement",
+            "de la version macOS",
         };
     }
     static class Testi_ES
@@ -12081,6 +12089,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC no arrancaba porque no encontraba «libX11.dylib» (Mono 6.12 con XQuartz, también en Apple Silicon): el lanzador ahora indica a Mono dónde están las bibliotecas de XQuartz (/opt/X11/lib) y arranca directamente el binario de Mono; si XQuartz está incompleto, un aviso lo dice.",
             "1.9.16 - macOS: YAEC se detenía enseguida con «GdipCreateFromXDrawable_linux», porque la libgdiplus de Mono para Mac no sabe dibujar en las ventanas de XQuartz: YAEC.app contiene ahora su propia libgdiplus con X11, para Intel y para Apple Silicon (también con Mono bajo Rosetta), y el lanzador la usa en lugar de la de Mono.",
             "1.9.15 - Tsky a lo largo de la eclíptica procede ahora del mapa a 408 MHz de Haslam (1982), promediado sobre un haz de 15°, con el fondo extragaláctico de Lawson (1987), en lugar de la tabla de WSJT-X; la Dgrd se refiere al perigeo mínimo (356 400 km) y al cielo más frío de la eclíptica: diferencia media con WSJT-X de unos 0,2 dB, como mucho 1 dB cerca del centro galáctico; ángulo de polarización a partir del ángulo paraláctico de Meeus (valores idénticos). YAEC ya no contiene código de WSJT-X.",
+            "por su ayuda en el desarrollo",
+            "de la versión para macOS",
         };
     }
     static class Testi_PT
@@ -14078,6 +14088,8 @@ namespace LunaCalc
             "1.9.14 - macOS: o YAEC não arrancava porque não encontrava «libX11.dylib» (Mono 6.12 com XQuartz, também em Apple Silicon): o lançador indica agora ao Mono onde estão as bibliotecas do XQuartz (/opt/X11/lib) e arranca diretamente o binário do Mono; se o XQuartz estiver incompleto, um aviso indica-o.",
             "1.9.16 - macOS: o YAEC parava logo com «GdipCreateFromXDrawable_linux», porque a libgdiplus do Mono para Mac não consegue desenhar nas janelas do XQuartz: o YAEC.app contém agora a sua própria libgdiplus com X11, para Intel e para Apple Silicon (também com o Mono sob Rosetta), e o lançador usa-a em vez da do Mono.",
             "1.9.15 - Tsky ao longo da eclíptica vem agora do mapa a 408 MHz de Haslam (1982), em média sobre um feixe de 15°, com o fundo extragaláctico de Lawson (1987), em vez da tabela do WSJT-X; a Dgrd refere-se ao perigeu mínimo (356 400 km) e ao céu mais frio da eclíptica: diferença média em relação ao WSJT-X de cerca de 0,2 dB, no máximo cerca de 1 dB perto do centro galáctico; ângulo de polarização a partir do ângulo paraláctico de Meeus (valores idênticos). O YAEC já não contém código do WSJT-X.",
+            "pela ajuda no desenvolvimento",
+            "da versão para macOS",
         };
     }
     static class Testi_ZH
@@ -16075,6 +16087,8 @@ namespace LunaCalc
             "1.9.14 - macOS：YAEC 因找不到“libX11.dylib”而无法启动（Mono 6.12 配合 XQuartz，Apple Silicon 上也一样）：启动器现在告诉 Mono XQuartz 库的位置（/opt/X11/lib），并直接启动 Mono 程序；如果 XQuartz 不完整会给出提示。",
             "1.9.16 - macOS：YAEC 会立即因「GdipCreateFromXDrawable_linux」而停止，因为 Mono 为 Mac 提供的 libgdiplus 无法在 XQuartz 窗口中绘图：YAEC.app 现在自带支持 X11 的 libgdiplus，适用于 Intel 和 Apple Silicon（包括在 Rosetta 下运行的 Mono），启动器会用它代替 Mono 自带的版本。",
             "1.9.15 - 沿黄道的 Tsky 现取自 Haslam (1982) 408 MHz 天图，在 15° 波束上平均，并加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地点（356 400 km）和黄道上最冷的天空为参考：与 WSJT-X 的平均差约 0.2 dB，银河中心附近最多约 1 dB；极化角取自 Meeus 的视差角（数值相同）。YAEC 不再包含 WSJT-X 的代码。",
+            "感谢协助开发",
+            "macOS 版本",
         };
     }
     static class Testi_JA
@@ -18072,6 +18086,8 @@ namespace LunaCalc
             "1.9.14 - macOS：「libX11.dylib」が見つからず YAEC が起動しなかった問題（Mono 6.12 と XQuartz、Apple Silicon でも）を修正。起動スクリプトが Mono に XQuartz のライブラリの場所（/opt/X11/lib）を伝え、Mono 本体を直接起動します。XQuartz が不完全な場合はメッセージで知らせます。",
             "1.9.16 - macOS：Mac 用の Mono の libgdiplus は XQuartz のウィンドウに描画できないため、YAEC は「GdipCreateFromXDrawable_linux」ですぐに停止していました。YAEC.app に X11 対応の独自の libgdiplus（Intel 用と Apple Silicon 用、Rosetta 上の Mono にも対応）を同梱し、ランチャーは Mono のものの代わりにそれを使います。",
             "1.9.15 - 黄道沿いの Tsky は WSJT-X の表に代えて、15° ビームで平均した Haslam (1982) 408 MHz 全天図と Lawson (1987) の銀河系外背景から求めるようになりました。Dgrd は最小近地点（356 400 km）と黄道上で最も冷たい空を基準とし、WSJT-X との差は平均約 0.2 dB、銀河中心付近で最大約 1 dB です。偏波角は Meeus のパララクティック角から（値は同じ）。YAEC には WSJT-X のコードは含まれていません。",
+            "開発への協力",
+            "macOS 版",
         };
     }
     static class Testi_HI
@@ -20069,6 +20085,8 @@ namespace LunaCalc
             "1.9.14 - macOS: «libX11.dylib» न मिलने से YAEC शुरू नहीं होता था (XQuartz के साथ Mono 6.12, Apple Silicon पर भी): लॉन्चर अब Mono को बताता है कि XQuartz की लाइब्रेरी कहाँ हैं (/opt/X11/lib) और Mono प्रोग्राम को सीधे चलाता है; XQuartz अधूरा हो तो एक संदेश बताता है।",
             "1.9.16 - macOS: YAEC «GdipCreateFromXDrawable_linux» के साथ तुरंत रुक जाता था, क्योंकि Mac के लिए Mono की libgdiplus XQuartz विंडो में चित्र नहीं बना सकती: अब YAEC.app में X11 सहित अपनी libgdiplus है, Intel और Apple Silicon के लिए (Rosetta के अंतर्गत Mono के साथ भी), और लॉन्चर Mono वाली के स्थान पर इसी का उपयोग करता है।",
             "1.9.15 - क्रांतिवृत्त के साथ Tsky अब WSJT-X तालिका के स्थान पर Haslam (1982) के 408 MHz मानचित्र से आता है, 15° बीम पर औसत, Lawson (1987) की बाह्य-आकाशगंगीय पृष्ठभूमि के साथ; Dgrd न्यूनतम उपभू (356 400 km) और क्रांतिवृत्त के सबसे ठंडे आकाश के सापेक्ष है: WSJT-X से औसत अंतर लगभग 0.2 dB, आकाशगंगा केंद्र के पास अधिकतम लगभग 1 dB; ध्रुवण कोण Meeus के पैरालैक्टिक कोण से (मान समान)। YAEC में अब WSJT-X का कोड नहीं है।",
+            "विकास में सहायता के लिए",
+            "macOS संस्करण के",
         };
     }
     static class Testi_KO
@@ -22066,6 +22084,8 @@ namespace LunaCalc
             "1.9.14 - macOS: «libX11.dylib»을 찾지 못해 YAEC가 시작되지 않던 문제(XQuartz와 Mono 6.12, Apple Silicon 포함)를 고쳤습니다. 실행기가 Mono에 XQuartz 라이브러리 위치(/opt/X11/lib)를 알려 주고 Mono 실행 파일을 직접 시작하며, XQuartz가 불완전하면 메시지로 알려 줍니다.",
             "1.9.16 - macOS: Mac용 Mono의 libgdiplus가 XQuartz 창에 그릴 수 없어서 YAEC가 «GdipCreateFromXDrawable_linux»로 곧바로 멈췄습니다. 이제 YAEC.app에 X11을 지원하는 자체 libgdiplus가 들어 있으며(Intel 및 Apple Silicon용, Rosetta에서 실행되는 Mono 포함), 실행기는 Mono의 것 대신 이것을 사용합니다.",
             "1.9.15 - 황도를 따른 Tsky는 이제 WSJT-X 표 대신 15° 빔으로 평균한 Haslam (1982) 408 MHz 지도와 Lawson (1987)의 은하 외 배경에서 구합니다. Dgrd는 최소 근지점(356 400 km)과 황도에서 가장 차가운 하늘을 기준으로 하며, WSJT-X와의 차이는 평균 약 0.2 dB, 은하 중심 근처에서 최대 약 1 dB입니다. 편파각은 Meeus의 시차각에서 구합니다(값은 동일). YAEC에는 더 이상 WSJT-X 코드가 없습니다.",
+            "개발에 도움을 주셔서",
+            "macOS 버전",
         };
     }
     static class Testi_ID
@@ -24063,6 +24083,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC tidak mau mulai karena «libX11.dylib» tidak ditemukan (Mono 6.12 dengan XQuartz, juga di Apple Silicon): peluncur kini memberi tahu Mono letak pustaka XQuartz (/opt/X11/lib) dan menjalankan biner Mono secara langsung; jika XQuartz tidak lengkap, sebuah pesan memberitahukannya.",
             "1.9.16 - macOS: YAEC langsung berhenti dengan «GdipCreateFromXDrawable_linux», karena libgdiplus dari Mono untuk Mac tidak bisa menggambar di jendela XQuartz: YAEC.app kini berisi libgdiplus sendiri dengan X11, untuk Intel dan Apple Silicon (juga dengan Mono di bawah Rosetta), dan peluncur memakainya sebagai pengganti milik Mono.",
             "1.9.15 - Tsky di sepanjang ekliptika kini berasal dari peta 408 MHz Haslam (1982), dirata-ratakan pada berkas 15°, dengan latar ekstragalaksi Lawson (1987), menggantikan tabel WSJT-X; Dgrd mengacu pada perigee minimum (356 400 km) dan langit terdingin di ekliptika: selisih rata-rata dengan WSJT-X sekitar 0,2 dB, paling banyak sekitar 1 dB dekat pusat galaksi; sudut polarisasi dari sudut paralaktik Meeus (nilai sama). YAEC tidak lagi berisi kode WSJT-X.",
+            "atas bantuan dalam pengembangan",
+            "versi macOS",
         };
 
     }
@@ -26061,6 +26083,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC не запускался, потому что не находилась «libX11.dylib» (Mono 6.12 с XQuartz, в том числе на Apple Silicon): запускатель теперь сообщает Mono, где лежат библиотеки XQuartz (/opt/X11/lib), и запускает программу Mono напрямую; если XQuartz неполный, об этом сообщает окно.",
             "1.9.16 - macOS: YAEC сразу останавливалась с «GdipCreateFromXDrawable_linux», потому что libgdiplus из Mono для Mac не умеет рисовать в окнах XQuartz: теперь YAEC.app содержит собственную libgdiplus с X11, для Intel и для Apple Silicon (также с Mono под Rosetta), и программа запуска использует её вместо библиотеки Mono.",
             "1.9.15 - Tsky вдоль эклиптики теперь берётся из карты Haslam (1982) на 408 МГц, усреднённой по лучу 15°, с внегалактическим фоном Lawson (1987), вместо таблицы WSJT-X; Dgrd отсчитывается от минимального перигея (356 400 км) и самого холодного неба на эклиптике: среднее отличие от WSJT-X около 0,2 дБ, не более 1 дБ вблизи центра Галактики; угол поляризации по параллактическому углу Meeus (значения те же). YAEC больше не содержит кода WSJT-X.",
+            "за помощь в разработке",
+            "версии для macOS",
         };
 
     }
@@ -28059,6 +28083,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC не запускався, бо не знаходилася «libX11.dylib» (Mono 6.12 з XQuartz, зокрема на Apple Silicon): запускач тепер повідомляє Mono, де лежать бібліотеки XQuartz (/opt/X11/lib), і запускає програму Mono напряму; якщо XQuartz неповний, про це повідомляє вікно.",
             "1.9.16 - macOS: YAEC одразу зупинялася з «GdipCreateFromXDrawable_linux», бо libgdiplus з Mono для Mac не вміє малювати у вікнах XQuartz: тепер YAEC.app містить власну libgdiplus з X11, для Intel і для Apple Silicon (також з Mono під Rosetta), і програма запуску використовує її замість бібліотеки Mono.",
             "1.9.15 - Tsky уздовж екліптики тепер береться з карти Haslam (1982) на 408 МГц, усередненої по променю 15°, з позагалактичним фоном Lawson (1987), замість таблиці WSJT-X; Dgrd відраховується від мінімального перигею (356 400 км) і найхолоднішого неба на екліптиці: середня відмінність від WSJT-X близько 0,2 дБ, не більше 1 дБ поблизу центру Галактики; кут поляризації за паралактичним кутом Meeus (значення ті самі). YAEC більше не містить коду WSJT-X.",
+            "за допомогу в розробці",
+            "версії для macOS",
         };
 
     }
@@ -30057,6 +30083,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC het nie begin nie omdat «libX11.dylib» nie gevind is nie (Mono 6.12 met XQuartz, ook op Apple Silicon): die lanseerder sê nou vir Mono waar die XQuartz-biblioteke is (/opt/X11/lib) en begin die Mono-program direk; as XQuartz onvolledig is, sê 'n boodskap so.",
             "1.9.16 - macOS: YAEC het dadelik gestop met «GdipCreateFromXDrawable_linux», omdat Mono se libgdiplus vir die Mac nie in XQuartz-vensters kan teken nie: YAEC.app bevat nou sy eie libgdiplus met X11, vir Intel en vir Apple Silicon (ook met Mono onder Rosetta), en die lanseerder gebruik dit in plaas van Mono s'n.",
             "1.9.15 - Tsky langs die ekliptika kom nou uit die 408 MHz-kaart van Haslam (1982), gemiddeld oor 'n 15°-bundel, met die ekstragalaktiese agtergrond van Lawson (1987), in plaas van die WSJT-X-tabel; Dgrd verwys na die kleinste perigeum (356 400 km) en die koudste lug op die ekliptika: gemiddelde verskil met WSJT-X sowat 0,2 dB, hoogstens sowat 1 dB naby die galaktiese middelpunt; polarisasiehoek uit Meeus se paralaktiese hoek (dieselfde waardes). YAEC bevat nie meer WSJT-X-kode nie.",
+            "vir die hulp met die ontwikkeling",
+            "van die macOS-weergawe",
         };
 
     }
@@ -32054,6 +32082,8 @@ namespace LunaCalc
             "1.9.14 - macOS: «libX11.dylib» না পাওয়ায় YAEC চালু হচ্ছিল না (XQuartz-সহ Mono 6.12, Apple Silicon-এও): লঞ্চার এখন Mono-কে জানায় XQuartz-এর লাইব্রেরি কোথায় (/opt/X11/lib) এবং সরাসরি Mono প্রোগ্রাম চালায়; XQuartz অসম্পূর্ণ হলে একটি বার্তা তা জানায়।",
             "1.9.16 - macOS: YAEC «GdipCreateFromXDrawable_linux» দিয়ে সঙ্গে সঙ্গে থেমে যেত, কারণ Mac-এর জন্য Mono-র libgdiplus XQuartz-এর জানালায় আঁকতে পারে না: এখন YAEC.app-এ X11 সহ নিজস্ব libgdiplus আছে, Intel এবং Apple Silicon-এর জন্য (Rosetta-র অধীনে Mono-সহ), এবং লঞ্চার Mono-র লাইব্রেরির বদলে এটিই ব্যবহার করে।",
             "1.9.15 - ক্রান্তিবৃত্ত বরাবর Tsky এখন WSJT-X সারণির বদলে Haslam (1982)-এর 408 MHz মানচিত্র থেকে আসে, 15° বিমে গড় করা, Lawson (1987)-এর ছায়াপথ-বহির্ভূত পটভূমিসহ; Dgrd ন্যূনতম অনুভূ (356 400 km) ও ক্রান্তিবৃত্তের সবচেয়ে ঠান্ডা আকাশের সাপেক্ষে: WSJT-X থেকে গড় পার্থক্য প্রায় 0.2 dB, ছায়াপথের কেন্দ্রের কাছে সর্বোচ্চ প্রায় 1 dB; পোলারাইজেশন কোণ Meeus-এর প্যারালাকটিক কোণ থেকে (মান একই)। YAEC-এ আর WSJT-X-এর কোড নেই।",
+            "উন্নয়নে সহায়তার জন্য",
+            "macOS সংস্করণের",
         };
 
     }
@@ -34051,6 +34081,8 @@ namespace LunaCalc
             "1.9.14 - macOS: لم يكن YAEC يبدأ لعدم العثور على «libX11.dylib» (Mono 6.12 مع XQuartz، وعلى Apple Silicon أيضًا): أصبح المشغّل يخبر Mono بمكان مكتبات XQuartz (‎/opt/X11/lib) ويشغّل برنامج Mono مباشرة؛ وإذا كان XQuartz ناقصًا تظهر رسالة بذلك.",
             "1.9.16 - macOS: كان YAEC يتوقف فورًا مع «GdipCreateFromXDrawable_linux» لأن مكتبة libgdiplus التابعة لـ Mono على Mac لا تستطيع الرسم في نوافذ XQuartz: أصبح YAEC.app يحتوي الآن على libgdiplus خاصة به مع X11، لمعالجات Intel و Apple Silicon (وكذلك مع Mono تحت Rosetta)، ويستخدمها المُشغِّل بدلًا من مكتبة Mono.",
             "1.9.15 - أصبحت Tsky على امتداد دائرة البروج تُؤخذ من خريطة Haslam (1982) عند 408 MHz، بمتوسط على حزمة 15°، مع الخلفية خارج المجرة حسب Lawson (1987)، بدلاً من جدول WSJT-X؛ وتُنسب Dgrd إلى الحضيض الأدنى (356 400 km) وإلى أبرد سماء على دائرة البروج: متوسط الفرق عن WSJT-X نحو 0.2 dB، وحتى نحو 1 dB قرب مركز المجرة؛ زاوية الاستقطاب من الزاوية التزيُّحية لـ Meeus (قيم مطابقة). لم يعد YAEC يحتوي على شيفرة من WSJT-X.",
+            "للمساعدة في تطوير",
+            "نسخة macOS",
         };
 
     }
@@ -36048,6 +36080,8 @@ namespace LunaCalc
             "1.9.14 - macOS: «libX11.dylib» bulunamadığı için YAEC açılmıyordu (XQuartz ile Mono 6.12, Apple Silicon'da da): başlatıcı artık Mono'ya XQuartz kitaplıklarının yerini (/opt/X11/lib) söylüyor ve Mono programını doğrudan başlatıyor; XQuartz eksikse bir ileti bunu bildiriyor.",
             "1.9.16 - macOS: Mac için Mono'nun libgdiplus kütüphanesi XQuartz pencerelerine çizim yapamadığından YAEC hemen «GdipCreateFromXDrawable_linux» ile duruyordu: YAEC.app artık Intel ve Apple Silicon için (Rosetta altında çalışan Mono ile de) X11 destekli kendi libgdiplus kütüphanesini içeriyor ve başlatıcı Mono'nunki yerine onu kullanıyor.",
             "1.9.15 - Ekliptik boyunca Tsky artık WSJT-X tablosu yerine 15° hüzme üzerinden ortalanan Haslam (1982) 408 MHz haritasından ve Lawson (1987) galaksi dışı arka planından gelir; Dgrd en küçük yerberi (356 400 km) ve ekliptikteki en soğuk gökyüzüne göre hesaplanır: WSJT-X'ten ortalama fark yaklaşık 0,2 dB, galaksi merkezi yakınında en fazla yaklaşık 1 dB; polarizasyon açısı Meeus'un paralaktik açısından (aynı değerler). YAEC artık WSJT-X kodu içermiyor.",
+            "geliştirmeye yardımı için",
+            "macOS sürümünün",
         };
 
     }
@@ -38045,6 +38079,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC startte niet omdat «libX11.dylib» niet werd gevonden (Mono 6.12 met XQuartz, ook op Apple Silicon): de starter vertelt Mono nu waar de XQuartz-bibliotheken staan (/opt/X11/lib) en start het Mono-programma direct; is XQuartz onvolledig, dan meldt een bericht dat.",
             "1.9.16 - macOS: YAEC stopte meteen met «GdipCreateFromXDrawable_linux», omdat de libgdiplus van Mono voor de Mac niet in XQuartz-vensters kan tekenen: YAEC.app bevat nu een eigen libgdiplus met X11, voor Intel en voor Apple Silicon (ook met Mono onder Rosetta), en het startprogramma gebruikt die in plaats van die van Mono.",
             "1.9.15 - Tsky langs de ecliptica komt nu uit de 408 MHz-kaart van Haslam (1982), gemiddeld over een bundel van 15°, met de extragalactische achtergrond van Lawson (1987), in plaats van de WSJT-X-tabel; Dgrd is betrokken op het kleinste perigeum (356 400 km) en de koudste hemel op de ecliptica: gemiddeld verschil met WSJT-X ongeveer 0,2 dB, hooguit ongeveer 1 dB bij het galactisch centrum; polarisatiehoek uit de parallactische hoek van Meeus (zelfde waarden). YAEC bevat geen WSJT-X-code meer.",
+            "voor de hulp bij de ontwikkeling",
+            "van de macOS-versie",
         };
 
     }
@@ -40042,6 +40078,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC ei käivitunud, sest «libX11.dylib» ei leitud (Mono 6.12 koos XQuartziga, ka Apple Siliconil): käivitaja ütleb nüüd Monole, kus on XQuartzi teegid (/opt/X11/lib), ja käivitab Mono programmi otse; kui XQuartz on puudulik, annab sellest teada teade.",
             "1.9.16 - macOS: YAEC peatus kohe veaga «GdipCreateFromXDrawable_linux», sest Mono Maci libgdiplus ei oska XQuartzi akendesse joonistada: YAEC.app sisaldab nüüd oma X11-ga libgdiplus'i, Inteli ja Apple Siliconi jaoks (ka Rosetta all töötava Monoga), ja käivitaja kasutab seda Mono oma asemel.",
             "1.9.15 - Tsky piki ekliptikat tuleb nüüd WSJT-X-i tabeli asemel Haslami (1982) 408 MHz kaardilt, keskmistatud 15° kiirele, koos Lawsoni (1987) galaktikavälise taustaga; Dgrd on seotud väikseima perigeega (356 400 km) ja ekliptika kõige külmema taevaga: keskmine erinevus WSJT-X-ist umbes 0,2 dB, galaktika keskme lähedal kõige rohkem umbes 1 dB; polarisatsiooninurk Meeusi parallaktilisest nurgast (samad väärtused). YAEC ei sisalda enam WSJT-X-i koodi.",
+            "abi eest arendamisel",
+            "macOS-i versiooni",
         };
 
     }
@@ -42039,6 +42077,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC nestartēja, jo netika atrasta «libX11.dylib» (Mono 6.12 ar XQuartz, arī Apple Silicon): palaidējs tagad norāda Mono, kur atrodas XQuartz bibliotēkas (/opt/X11/lib), un palaiž Mono programmu tieši; ja XQuartz ir nepilnīgs, par to ziņo paziņojums.",
             "1.9.16 - macOS: YAEC uzreiz apstājās ar «GdipCreateFromXDrawable_linux», jo Mono libgdiplus Mac datoram neprot zīmēt XQuartz logos: YAEC.app tagad satur savu libgdiplus ar X11, Intel un Apple Silicon datoriem (arī ar Mono zem Rosetta), un palaidējs to izmanto Mono bibliotēkas vietā.",
             "1.9.15 - Tsky gar ekliptiku tagad iegūst no Haslam (1982) 408 MHz kartes, vidējotas pa 15° kūli, ar Lawson (1987) ārpusgalaktikas fonu, nevis no WSJT-X tabulas; Dgrd attiecas pret mazāko perigeju (356 400 km) un aukstākajām debesīm uz ekliptikas: vidējā atšķirība no WSJT-X ap 0,2 dB, galaktikas centra tuvumā ne vairāk kā ap 1 dB; polarizācijas leņķis no Meeus paralaktiskā leņķa (vienādas vērtības). YAEC vairs nesatur WSJT-X kodu.",
+            "par palīdzību izstrādē",
+            "macOS versijas",
         };
 
     }
@@ -44036,6 +44076,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC nepasileisdavo, nes nerasta «libX11.dylib» (Mono 6.12 su XQuartz, taip pat Apple Silicon): paleidiklis dabar nurodo Mono, kur yra XQuartz bibliotekos (/opt/X11/lib), ir paleidžia Mono programą tiesiogiai; jei XQuartz nepilnas, apie tai praneša pranešimas.",
             "1.9.16 - macOS: YAEC iškart sustodavo su «GdipCreateFromXDrawable_linux», nes Mono libgdiplus, skirta Mac, negali piešti XQuartz languose: dabar YAEC.app turi savo libgdiplus su X11, skirtą Intel ir Apple Silicon (taip pat su Mono per Rosetta), o paleidiklis ją naudoja vietoj Mono bibliotekos.",
             "1.9.15 - Tsky išilgai ekliptikos dabar imama iš Haslam (1982) 408 MHz žemėlapio, suvidurkinto per 15° pluoštą, su Lawson (1987) užgalaktiniu fonu, vietoj WSJT-X lentelės; Dgrd skaičiuojama mažiausio perigėjaus (356 400 km) ir šalčiausio ekliptikos dangaus atžvilgiu: vidutinis skirtumas nuo WSJT-X apie 0,2 dB, prie galaktikos centro ne daugiau kaip apie 1 dB; poliarizacijos kampas iš Meeus paralaktinio kampo (vertės tos pačios). YAEC nebeturi WSJT-X kodo.",
+            "už pagalbą kuriant",
+            "macOS versiją",
         };
 
     }
@@ -46033,6 +46075,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC startade inte eftersom «libX11.dylib» inte hittades (Mono 6.12 med XQuartz, även på Apple Silicon): startprogrammet talar nu om för Mono var XQuartz-biblioteken finns (/opt/X11/lib) och startar Mono-programmet direkt; om XQuartz är ofullständigt säger ett meddelande det.",
             "1.9.16 - macOS: YAEC stannade direkt med «GdipCreateFromXDrawable_linux», eftersom Monos libgdiplus för Mac inte kan rita i XQuartz-fönster: YAEC.app innehåller nu ett eget libgdiplus med X11, för Intel och för Apple Silicon (även med Mono under Rosetta), och startprogrammet använder det i stället för Monos.",
             "1.9.15 - Tsky längs ekliptikan kommer nu från Haslams (1982) karta på 408 MHz, medelvärdesbildad över en lob på 15°, med Lawsons (1987) extragalaktiska bakgrund, i stället för WSJT-X-tabellen; Dgrd räknas mot minsta perigeum (356 400 km) och den kallaste himlen på ekliptikan: genomsnittlig skillnad mot WSJT-X cirka 0,2 dB, högst cirka 1 dB nära galaxens centrum; polarisationsvinkel från Meeus parallaktiska vinkel (samma värden). YAEC innehåller inte längre någon WSJT-X-kod.",
+            "för hjälpen med utvecklingen",
+            "av macOS-versionen",
         };
 
     }
@@ -48030,6 +48074,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC startet ikke fordi «libX11.dylib» ikke ble funnet (Mono 6.12 med XQuartz, også på Apple Silicon): oppstarteren forteller nå Mono hvor XQuartz-bibliotekene ligger (/opt/X11/lib) og starter Mono-programmet direkte; er XQuartz ufullstendig, sier en melding fra.",
             "1.9.16 - macOS: YAEC stoppet med en gang med «GdipCreateFromXDrawable_linux», fordi Monos libgdiplus for Mac ikke kan tegne i XQuartz-vinduer: YAEC.app inneholder nå sin egen libgdiplus med X11, for Intel og for Apple Silicon (også med Mono under Rosetta), og startprogrammet bruker den i stedet for Monos.",
             "1.9.15 - Tsky langs ekliptikken kommer nå fra Haslams (1982) kart på 408 MHz, midlet over en lobe på 15°, med Lawsons (1987) ekstragalaktiske bakgrunn, i stedet for WSJT-X-tabellen; Dgrd regnes mot minste perigeum (356 400 km) og den kaldeste himmelen på ekliptikken: gjennomsnittlig forskjell fra WSJT-X omkring 0,2 dB, høyst omkring 1 dB nær det galaktiske sentrum; polarisasjonsvinkel fra Meeus' parallaktiske vinkel (samme verdier). YAEC inneholder ikke lenger WSJT-X-kode.",
+            "for hjelpen med utviklingen",
+            "av macOS-versjonen",
         };
 
     }
@@ -50027,6 +50073,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC ræstist ekki því «libX11.dylib» fannst ekki (Mono 6.12 með XQuartz, líka á Apple Silicon): ræsirinn segir nú Mono hvar söfn XQuartz eru (/opt/X11/lib) og ræsir Mono-forritið beint; ef XQuartz er ófullkomið segja skilaboð frá því.",
             "1.9.16 - macOS: YAEC stöðvaðist strax með «GdipCreateFromXDrawable_linux», því libgdiplus frá Mono fyrir Mac getur ekki teiknað í XQuartz-glugga: YAEC.app inniheldur nú eigið libgdiplus með X11, fyrir Intel og Apple Silicon (líka með Mono undir Rosetta), og ræsirinn notar það í stað safns Mono.",
             "1.9.15 - Tsky eftir sólbaugnum kemur nú úr 408 MHz korti Haslam (1982), meðaltali yfir 15° geisla, með bakgrunni utan vetrarbrautar samkvæmt Lawson (1987), í stað töflu WSJT-X; Dgrd miðast við minnstu jarðnánd (356 400 km) og kaldasta himininn á sólbaugnum: meðalmunur frá WSJT-X um 0,2 dB, mest um 1 dB nálægt miðju vetrarbrautarinnar; skautunarhorn úr hliðrunarhorni Meeus (sömu gildi). YAEC inniheldur ekki lengur kóða úr WSJT-X.",
+            "fyrir hjálpina við þróun",
+            "macOS-útgáfunnar",
         };
 
     }
@@ -52024,6 +52072,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC לא עלה כי «libX11.dylib» לא נמצאה (Mono 6.12 עם XQuartz, גם ב־Apple Silicon): המפעיל מציין עכשיו ל־Mono היכן ספריות XQuartz (‎/opt/X11/lib) ומפעיל את תוכנת Mono ישירות; אם XQuartz חסר, הודעה מציינת זאת.",
             "1.9.16 - macOS: ‏YAEC נעצר מיד עם «GdipCreateFromXDrawable_linux», כי ה-libgdiplus של Mono ל-Mac אינה יודעת לצייר בחלונות XQuartz: ‏YAEC.app מכיל כעת libgdiplus משלו עם X11, ל-Intel ול-Apple Silicon (גם עם Mono תחת Rosetta), והמפעיל משתמש בה במקום בזו של Mono.",
             "1.9.15 - Tsky לאורך המילקה נלקח כעת ממפת 408 MHz של Haslam (1982), בממוצע על אלומה של 15°, עם הרקע החוץ-גלקטי של Lawson (1987), במקום הטבלה של WSJT-X; Dgrd מתייחס לפריגיאום המינימלי (356 400 km) ולשמיים הקרים ביותר במילקה: הפרש ממוצע מ-WSJT-X כ-0.2 dB, לכל היותר כ-1 dB ליד מרכז הגלקסיה; זווית הקיטוב מהזווית הפרלקטית של Meeus (ערכים זהים). YAEC כבר אינו מכיל קוד של WSJT-X.",
+            "על העזרה בפיתוח",
+            "גרסת macOS",
         };
 
     }
@@ -54021,6 +54071,8 @@ namespace LunaCalc
             "1.9.14 - macOS: «libX11.dylib» نہ ملنے سے YAEC شروع نہیں ہوتا تھا (XQuartz کے ساتھ Mono 6.12، Apple Silicon پر بھی): لانچر اب Mono کو بتاتا ہے کہ XQuartz کی لائبریریاں کہاں ہیں (‎/opt/X11/lib) اور Mono پروگرام براہِ راست چلاتا ہے؛ اگر XQuartz نامکمل ہو تو ایک پیغام بتاتا ہے۔",
             "1.9.16 - macOS: YAEC فوراً «GdipCreateFromXDrawable_linux» کے ساتھ رک جاتا تھا، کیونکہ Mac کے لیے Mono کی libgdiplus، XQuartz کی ونڈوز میں نہیں بنا سکتی: اب YAEC.app میں X11 والی اپنی libgdiplus ہے، Intel اور Apple Silicon کے لیے (Rosetta کے تحت Mono کے ساتھ بھی)، اور لانچر Mono والی کی جگہ اسی کو استعمال کرتا ہے۔",
             "1.9.15 - دائرۃ البروج کے ساتھ Tsky اب WSJT-X جدول کے بجائے Haslam (1982) کے 408 MHz نقشے سے آتا ہے، 15° بیم پر اوسط، Lawson (1987) کے کہکشاں سے باہر کے پس منظر کے ساتھ؛ Dgrd کم سے کم حضیض (356 400 km) اور دائرۃ البروج کے سب سے ٹھنڈے آسمان کے حوالے سے ہے: WSJT-X سے اوسط فرق تقریباً 0.2 dB، کہکشاں کے مرکز کے قریب زیادہ سے زیادہ تقریباً 1 dB؛ پولرائزیشن زاویہ Meeus کے پیرالیکٹک زاویے سے (اقدار یکساں)۔ YAEC میں اب WSJT-X کا کوڈ نہیں ہے۔",
+            "ترقی میں مدد کے لیے",
+            "macOS ورژن کی",
         };
     }
     static class Testi_DA
@@ -56017,6 +56069,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC startede ikke, fordi «libX11.dylib» ikke blev fundet (Mono 6.12 med XQuartz, også på Apple Silicon): starteren fortæller nu Mono, hvor XQuartz-bibliotekerne ligger (/opt/X11/lib), og starter Mono-programmet direkte; er XQuartz ufuldstændigt, siger en besked det.",
             "1.9.16 - macOS: YAEC stoppede straks med «GdipCreateFromXDrawable_linux», fordi Monos libgdiplus til Mac ikke kan tegne i XQuartz-vinduer: YAEC.app indeholder nu sit eget libgdiplus med X11, til Intel og til Apple Silicon (også med Mono under Rosetta), og startprogrammet bruger det i stedet for Monos.",
             "1.9.15 - Tsky langs ekliptika kommer nu fra Haslams (1982) kort på 408 MHz, midlet over en lobe på 15°, med Lawsons (1987) ekstragalaktiske baggrund, i stedet for WSJT-X-tabellen; Dgrd regnes mod mindste perigæum (356 400 km) og den koldeste himmel på ekliptika: gennemsnitlig forskel fra WSJT-X omkring 0,2 dB, højst omkring 1 dB nær det galaktiske centrum; polarisationsvinkel fra Meeus' parallaktiske vinkel (samme værdier). YAEC indeholder ikke længere WSJT-X-kode.",
+            "for hjælpen med udviklingen",
+            "af macOS-versionen",
         };
     }
     static class Testi_TL
@@ -58013,6 +58067,8 @@ namespace LunaCalc
             "1.9.14 - macOS: hindi nagsisimula ang YAEC dahil hindi makita ang «libX11.dylib» (Mono 6.12 kasama ang XQuartz, pati sa Apple Silicon): sinasabi na ngayon ng launcher sa Mono kung nasaan ang mga library ng XQuartz (/opt/X11/lib) at direktang pinapatakbo ang Mono; kapag kulang ang XQuartz, may mensaheng nagsasabi nito.",
             "1.9.16 - macOS: Agad na humihinto ang YAEC na may «GdipCreateFromXDrawable_linux», dahil hindi kayang gumuhit ng libgdiplus ng Mono para sa Mac sa mga window ng XQuartz: may sarili nang libgdiplus na may X11 ang YAEC.app, para sa Intel at Apple Silicon (pati sa Mono sa ilalim ng Rosetta), at ito ang ginagamit ng launcher sa halip na sa Mono.",
             "1.9.15 - Ang Tsky sa kahabaan ng ecliptic ay mula na ngayon sa 408 MHz na mapa ni Haslam (1982), ina-average sa 15° na beam, kasama ang extragalactic na background ni Lawson (1987), sa halip na ang talahanayan ng WSJT-X; ang Dgrd ay batay sa pinakamaliit na perigee (356 400 km) at sa pinakamalamig na langit sa ecliptic: karaniwang pagkakaiba sa WSJT-X na mga 0.2 dB, hanggang mga 1 dB malapit sa sentro ng galaxy; ang polarization angle ay mula sa parallactic angle ni Meeus (parehong mga halaga). Wala nang code ng WSJT-X ang YAEC.",
+            "sa tulong sa pagbuo",
+            "ng bersyon para sa macOS",
         };
     }
     static class Testi_BR
@@ -60009,6 +60065,8 @@ namespace LunaCalc
             "1.9.14 - macOS: o YAEC não iniciava porque não encontrava «libX11.dylib» (Mono 6.12 com XQuartz, também em Apple Silicon): o inicializador agora indica ao Mono onde estão as bibliotecas do XQuartz (/opt/X11/lib) e inicia diretamente o binário do Mono; se o XQuartz estiver incompleto, um aviso informa.",
             "1.9.16 - macOS: o YAEC parava na hora com «GdipCreateFromXDrawable_linux», porque a libgdiplus do Mono para Mac não consegue desenhar nas janelas do XQuartz: o YAEC.app agora contém sua própria libgdiplus com X11, para Intel e para Apple Silicon (também com o Mono sob Rosetta), e o inicializador a usa no lugar da do Mono.",
             "1.9.15 - Tsky ao longo da eclíptica agora vem do mapa de 408 MHz de Haslam (1982), em média sobre um feixe de 15°, com o fundo extragaláctico de Lawson (1987), em vez da tabela do WSJT-X; a Dgrd é referida ao perigeu mínimo (356 400 km) e ao céu mais frio da eclíptica: diferença média em relação ao WSJT-X de cerca de 0,2 dB, no máximo cerca de 1 dB perto do centro galáctico; ângulo de polarização a partir do ângulo paralático de Meeus (valores idênticos). O YAEC não contém mais código do WSJT-X.",
+            "pela ajuda no desenvolvimento",
+            "da versão para macOS",
         };
     }
     static class Testi_TH
@@ -62005,6 +62063,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC เปิดไม่ได้เพราะหา «libX11.dylib» ไม่พบ (Mono 6.12 กับ XQuartz รวมถึงบน Apple Silicon) ตอนนี้ตัวเปิดโปรแกรมบอก Mono ว่าไลบรารีของ XQuartz อยู่ที่ใด (/opt/X11/lib) และเปิดโปรแกรม Mono โดยตรง หาก XQuartz ไม่ครบจะมีข้อความแจ้ง",
             "1.9.16 - macOS: YAEC หยุดทันทีด้วย «GdipCreateFromXDrawable_linux» เพราะ libgdiplus ของ Mono สำหรับ Mac วาดลงในหน้าต่างของ XQuartz ไม่ได้ ตอนนี้ YAEC.app มี libgdiplus ของตัวเองที่รองรับ X11 สำหรับ Intel และ Apple Silicon (รวมถึง Mono ที่ทำงานผ่าน Rosetta) และตัวเปิดโปรแกรมจะใช้ตัวนี้แทนของ Mono",
             "1.9.15 - Tsky ตามแนวสุริยวิถีตอนนี้ได้จากแผนที่ 408 MHz ของ Haslam (1982) เฉลี่ยบนลำคลื่น 15° พร้อมพื้นหลังนอกดาราจักรของ Lawson (1987) แทนตารางของ WSJT-X; Dgrd อ้างอิงกับจุดใกล้โลกที่สุดที่น้อยที่สุด (356 400 km) และท้องฟ้าที่เย็นที่สุดบนสุริยวิถี: ต่างจาก WSJT-X โดยเฉลี่ยราว 0.2 dB สูงสุดราว 1 dB ใกล้ใจกลางดาราจักร; มุมโพลาไรเซชันจากมุมพาราแลกติกของ Meeus (ค่าเท่าเดิม) YAEC ไม่มีโค้ดของ WSJT-X อีกต่อไป",
+            "ที่ช่วยพัฒนา",
+            "เวอร์ชันสำหรับ macOS",
         };
     }
     static class Testi_TW
@@ -64001,6 +64061,8 @@ namespace LunaCalc
             "1.9.14 - macOS：YAEC 因找不到「libX11.dylib」而無法啟動（Mono 6.12 搭配 XQuartz，Apple Silicon 上也一樣）：啟動器現在告訴 Mono XQuartz 函式庫的位置（/opt/X11/lib），並直接啟動 Mono 程式；若 XQuartz 不完整會顯示提示。",
             "1.9.16 - macOS：YAEC 會立即因「GdipCreateFromXDrawable_linux」而停止，因為 Mono 為 Mac 提供的 libgdiplus 無法在 XQuartz 視窗中繪圖：YAEC.app 現在自帶支援 X11 的 libgdiplus，適用於 Intel 和 Apple Silicon（包括在 Rosetta 下執行的 Mono），啟動器會用它取代 Mono 內附的版本。",
             "1.9.15 - 沿黃道的 Tsky 現取自 Haslam (1982) 408 MHz 天圖，在 15° 波束上平均，並加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地點（356 400 km）和黃道上最冷的天空為參考：與 WSJT-X 的平均差約 0.2 dB，銀河中心附近最多約 1 dB；極化角取自 Meeus 的視差角（數值相同）。YAEC 不再包含 WSJT-X 的程式碼。",
+            "感謝協助開發",
+            "macOS 版本",
         };
     }
     static class Testi_PL
@@ -65997,6 +66059,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC nie uruchamiał się, bo nie znajdował «libX11.dylib» (Mono 6.12 z XQuartz, także na Apple Silicon): program startowy wskazuje teraz Mono, gdzie są biblioteki XQuartz (/opt/X11/lib), i uruchamia program Mono bezpośrednio; jeśli XQuartz jest niekompletny, informuje o tym komunikat.",
             "1.9.16 - macOS: YAEC od razu zatrzymywał się z «GdipCreateFromXDrawable_linux», bo libgdiplus z Mono dla Maca nie potrafi rysować w oknach XQuartz: YAEC.app zawiera teraz własną libgdiplus z X11, dla Intel i dla Apple Silicon (także z Mono pod Rosettą), a program startowy używa jej zamiast biblioteki Mono.",
             "1.9.15 - Tsky wzdłuż ekliptyki pochodzi teraz z mapy Haslama (1982) na 408 MHz, uśrednionej w wiązce 15°, z tłem pozagalaktycznym wg Lawsona (1987), zamiast z tabeli WSJT-X; Dgrd odnosi się do najmniejszego perygeum (356 400 km) i najzimniejszego nieba na ekliptyce: średnia różnica względem WSJT-X około 0,2 dB, najwyżej około 1 dB w pobliżu centrum Galaktyki; kąt polaryzacji z kąta paralaktycznego Meeusa (te same wartości). YAEC nie zawiera już kodu WSJT-X.",
+            "za pomoc w tworzeniu",
+            "wersji dla macOS",
         };
     }
     static class Testi_CS
@@ -67993,6 +68057,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC se nespouštěl, protože nenašel «libX11.dylib» (Mono 6.12 s XQuartz, i na Apple Silicon): spouštěč teď Mono řekne, kde jsou knihovny XQuartz (/opt/X11/lib), a spustí program Mono přímo; je-li XQuartz neúplný, oznámí to zpráva.",
             "1.9.16 - macOS: YAEC se hned zastavil s «GdipCreateFromXDrawable_linux», protože libgdiplus z Mono pro Mac neumí kreslit do oken XQuartz: YAEC.app nyní obsahuje vlastní libgdiplus s X11, pro Intel i pro Apple Silicon (také s Mono pod Rosettou), a spouštěč ji používá místo knihovny Mono.",
             "1.9.15 - Tsky podél ekliptiky nyní pochází z mapy Haslam (1982) na 408 MHz, zprůměrované přes svazek 15°, s extragalaktickým pozadím podle Lawson (1987), místo z tabulky WSJT-X; Dgrd se vztahuje k nejmenšímu perigeu (356 400 km) a k nejchladnější obloze na ekliptice: průměrný rozdíl oproti WSJT-X asi 0,2 dB, nejvýše asi 1 dB poblíž středu Galaxie; úhel polarizace z paralaktického úhlu podle Meeuse (stejné hodnoty). YAEC už neobsahuje kód WSJT-X.",
+            "za pomoc při vývoji",
+            "verze pro macOS",
         };
     }
     static class Testi_RO
@@ -69989,6 +70055,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC nu pornea pentru că nu găsea «libX11.dylib» (Mono 6.12 cu XQuartz, și pe Apple Silicon): lansatorul îi spune acum lui Mono unde sunt bibliotecile XQuartz (/opt/X11/lib) și pornește direct programul Mono; dacă XQuartz este incomplet, un mesaj o spune.",
             "1.9.16 - macOS: YAEC se oprea imediat cu «GdipCreateFromXDrawable_linux», pentru că libgdiplus din Mono pentru Mac nu știe să deseneze în ferestrele XQuartz: YAEC.app conține acum propria libgdiplus cu X11, pentru Intel și pentru Apple Silicon (și cu Mono sub Rosetta), iar lansatorul o folosește în locul celei din Mono.",
             "1.9.15 - Tsky de-a lungul eclipticii provine acum din harta la 408 MHz a lui Haslam (1982), mediată pe un fascicul de 15°, cu fondul extragalactic al lui Lawson (1987), în locul tabelului din WSJT-X; Dgrd se raportează la perigeul minim (356 400 km) și la cerul cel mai rece de pe ecliptică: diferență medie față de WSJT-X de circa 0,2 dB, cel mult circa 1 dB lângă centrul galactic; unghiul de polarizare din unghiul paralactic al lui Meeus (valori identice). YAEC nu mai conține cod din WSJT-X.",
+            "pentru ajutorul la dezvoltarea",
+            "versiunii pentru macOS",
         };
     }
     static class Testi_EL
@@ -71985,6 +72053,8 @@ namespace LunaCalc
             "1.9.14 - macOS: το YAEC δεν ξεκινούσε επειδή δεν έβρισκε το «libX11.dylib» (Mono 6.12 με XQuartz, και σε Apple Silicon): ο εκκινητής λέει τώρα στο Mono πού είναι οι βιβλιοθήκες του XQuartz (/opt/X11/lib) και ξεκινά απευθείας το πρόγραμμα Mono· αν το XQuartz είναι ελλιπές, το λέει ένα μήνυμα.",
             "1.9.16 - macOS: Το YAEC σταματούσε αμέσως με «GdipCreateFromXDrawable_linux», επειδή η libgdiplus του Mono για Mac δεν μπορεί να σχεδιάσει σε παράθυρα του XQuartz: το YAEC.app περιέχει πλέον δική του libgdiplus με X11, για Intel και για Apple Silicon (και με Mono υπό Rosetta), και ο εκκινητής τη χρησιμοποιεί αντί για εκείνη του Mono.",
             "1.9.15 - Η Tsky κατά μήκος της εκλειπτικής προέρχεται πλέον από τον χάρτη 408 MHz του Haslam (1982), με μέσο όρο σε δέσμη 15°, με το εξωγαλαξιακό υπόβαθρο του Lawson (1987), αντί για τον πίνακα του WSJT-X· η Dgrd αναφέρεται στο ελάχιστο περίγειο (356 400 km) και στον ψυχρότερο ουρανό της εκλειπτικής: μέση διαφορά από το WSJT-X περίπου 0,2 dB, το πολύ περίπου 1 dB κοντά στο κέντρο του Γαλαξία· γωνία πόλωσης από την παραλλακτική γωνία του Meeus (ίδιες τιμές). Το YAEC δεν περιέχει πλέον κώδικα του WSJT-X.",
+            "για τη βοήθεια στην ανάπτυξη",
+            "της έκδοσης για macOS",
         };
     }
     static class Testi_HU
@@ -73981,6 +74051,8 @@ namespace LunaCalc
             "1.9.14 - macOS: a YAEC nem indult, mert nem találta a «libX11.dylib» fájlt (Mono 6.12 XQuartzcal, Apple Siliconon is): az indító most megmondja a Monónak, hol vannak az XQuartz könyvtárai (/opt/X11/lib), és közvetlenül indítja a Mono programot; ha az XQuartz hiányos, üzenet jelzi.",
             "1.9.16 - macOS: a YAEC azonnal leállt «GdipCreateFromXDrawable_linux» hibával, mert a Mono Macre szánt libgdiplus könyvtára nem tud rajzolni az XQuartz ablakaiba: a YAEC.app most saját, X11-et támogató libgdiplus könyvtárat tartalmaz Intelhez és Apple Siliconhoz (Rosetta alatt futó Monóval is), és az indító ezt használja a Monóé helyett.",
             "1.9.15 - Az ekliptika menti Tsky mostantól a WSJT-X táblázata helyett Haslam (1982) 408 MHz-es térképéből származik, 15°-os nyalábra átlagolva, Lawson (1987) extragalaktikus hátterével; a Dgrd a legkisebb perigeumhoz (356 400 km) és az ekliptika leghidegebb egéhez viszonyít: átlagos eltérés a WSJT-X-től kb. 0,2 dB, a galaktikus középpont közelében legfeljebb kb. 1 dB; a polarizációs szög Meeus parallaktikus szögéből (azonos értékek). A YAEC már nem tartalmaz WSJT-X-kódot.",
+            "a fejlesztésben nyújtott segítségért",
+            "a macOS-változat",
         };
     }
     static class Testi_SK
@@ -75977,6 +76049,8 @@ namespace LunaCalc
             "1.9.14 - macOS: YAEC sa nespúšťal, lebo nenašiel «libX11.dylib» (Mono 6.12 s XQuartz, aj na Apple Silicon): spúšťač teraz Mono povie, kde sú knižnice XQuartz (/opt/X11/lib), a spustí program Mono priamo; ak je XQuartz neúplný, oznámi to správa.",
             "1.9.16 - macOS: YAEC sa hneď zastavil s «GdipCreateFromXDrawable_linux», pretože libgdiplus z Mono pre Mac nevie kresliť do okien XQuartz: YAEC.app teraz obsahuje vlastnú libgdiplus s X11, pre Intel aj pre Apple Silicon (aj s Mono pod Rosettou), a spúšťač ju používa namiesto knižnice Mono.",
             "1.9.15 - Tsky pozdĺž ekliptiky teraz pochádza z mapy Haslam (1982) na 408 MHz, spriemerovanej cez zväzok 15°, s extragalaktickým pozadím podľa Lawson (1987), namiesto tabuľky WSJT-X; Dgrd sa vzťahuje k najmenšiemu perigeu (356 400 km) a k najchladnejšej oblohe na ekliptike: priemerný rozdiel oproti WSJT-X asi 0,2 dB, najviac asi 1 dB pri strede Galaxie; uhol polarizácie z paralaktického uhla podľa Meeusa (rovnaké hodnoty). YAEC už neobsahuje kód WSJT-X.",
+            "za pomoc pri vývoji",
+            "verzie pre macOS",
         };
     }
 
@@ -93868,13 +93942,14 @@ namespace LunaCalc
                 TestoRicco(g, ntr, fd, fdb, Color.FromArgb(29, 36, 51), nota.Left + S(18), nota.Top + S(11), nota.Width - S(36), 1.45f, true);
                 y += hn + S(20);
 
-                // ringraziamenti (bozzetto approvato): patrocinio, beta-tester, NJ9R, il ricordo di IK1UWL
+                // ringraziamenti (bozzetto approvato): patrocinio, beta-tester, DL6KAI per il Mac, NJ9R, il ricordo di IK1UWL
                 // e gli autori di articoli e di prodotti hardware o software; nominativi come pastiglie con fumetto
                 List<string[]> grazie = new List<string[]>();
                 grazie.Add(new string[] { Lang.T("per il patrocinio della"), "Sezione ARI \"Valle del Liri\"", "IZ0JNY|Ivan" });
                 grazie.Add(new string[] { Lang.T("per il controllo in regime di"), Lang.T("beta-tester"), "IZ7NLJ|Fabio", "I2NOY|Maurizio", "IK4GNG|Gilberto" });
                 grazie.Add(new string[] { Lang.T("per le notizie di sviluppo"), Lang.T("sulle frequenze sopra i 432 MHz"), "HA5OLA|Robert" });
                 grazie.Add(new string[] { Lang.T("per l'idea della linguetta"), Lang.T("Stazioni da provare"), "IW5DHN|Matteo" });
+                grazie.Add(new string[] { Lang.T("per l'aiuto nello sviluppo"), Lang.T("della versione per macOS"), "DL6KAI|Randolf" });
                 grazie.Add(new string[] { Lang.T("per l'incitamento a non mollare"), Lang.T("nell'ambiente dell'EME"),
                     "NJ9R|Relu|0|" + FumettoGrazie("NJ9R", "Relu", "“2M EME the easy way… the secret sauce to success”", "PREF, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13, 1.14") });
                 grazie.Add(new string[] { Lang.T("un pensiero e un ricordo a"), Lang.T("Giorgio IK1UWL, pioniere italiano dell'EME"),
