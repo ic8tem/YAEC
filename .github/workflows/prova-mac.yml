@@ -1,0 +1,96 @@
+name: Prova macOS (libgdiplus con X11)
+
+# Prova vera su macOS: Mono 6.12.0.206 (come il Mac del tester), XQuartz con il suo Xvfb, YAEC.app con la
+# libgdiplus compilata con X11. Gira solo sul ramo prova-mac o a mano.
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [ prova-mac ]
+  workflow_dispatch:
+
+jobs:
+  gdiplus:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-15-intel, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: libgdiplus con X11
+        run: packaging/macos/build-gdiplus.sh gdiplus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdiplus-${{ matrix.os }}
+          path: gdiplus/
+
+  prova:
+    needs: gdiplus
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-15-intel, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gdiplus-*
+          path: gdiplus
+          merge-multiple: true
+      - name: Mono 6.12.0.206 e XQuartz
+        run: |
+          ls -R gdiplus | head -50
+          curl -fsSL -o mono.pkg https://download.mono-project.com/archive/6.12.0/macos-10-universal/MonoFramework-MDK-6.12.0.206.macos10.xamarin.universal.pkg
+          sudo installer -pkg mono.pkg -target /
+          brew install --cask xquartz
+          brew install netpbm >/dev/null
+          M=/Library/Frameworks/Mono.framework/Versions/Current
+          "$M/Commands/mono" --version | head -1
+          for b in "$M/bin/mono-sgen64" "$M/bin/mono"; do [ -f "$b" ] && { echo "$b"; lipo -archs "$b"; }; done
+          uname -m; [ -f /Library/Apple/usr/share/rosetta/rosetta ] && echo "Rosetta presente" || echo "Rosetta assente"
+      - name: Compila YAEC.exe con Mono
+        run: |
+          M=/Library/Frameworks/Mono.framework/Versions/Current/Commands
+          "$M/mcs" -nologo -langversion:5 -target:winexe -codepage:utf8 -out:YAEC.exe -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll -r:System.Web.Extensions.dll -r:System.Security.dll -r:System.IO.Compression.dll -r:System.IO.Compression.FileSystem.dll YAEC.cs
+          [ -f README.txt ] || touch README.txt
+      - name: YAEC.app
+        run: |
+          packaging/macos/build-macos.sh "$(tr -d ' \r\n' < VERSION)" dist
+          ls dist
+      - name: Avvio di YAEC.app con Xvfb di XQuartz
+        run: |
+          W="$(mktemp -d)"
+          ditto -x -k dist/*-mac-apple-silicon-app.zip "$W"
+          ls "$W/YAEC.app/Contents/Frameworks"
+          /opt/X11/bin/Xvfb :0 -screen 0 1600x1000x24 >/tmp/xvfb.log 2>&1 &
+          for i in $(seq 1 40); do [ -S /tmp/.X11-unix/X0 ] && break; sleep 0.5; done
+          ls -l /tmp/.X11-unix/
+          export DISPLAY=:0
+          "$W/YAEC.app/Contents/MacOS/YAEC" &
+          PID=$!
+          sleep 100
+          D="$HOME/Library/Application Support/YAEC/data"
+          echo "---- mono-log.txt ----"; cat "$D/mono-log.txt" || true
+          echo "---- errori.txt ----"; cat "$D/errori.txt" 2>/dev/null || echo "(nessuno)"
+          if pgrep -f "YAEC.exe" >/dev/null; then echo "YAEC IN ESECUZIONE DOPO 100 s"; OK=1; else echo "YAEC SI E' CHIUSO"; OK=0; fi
+          /opt/X11/bin/xwd -root -display :0 -silent -out s.xwd || true
+          pkill -f YAEC.exe || true
+          mkdir -p esito
+          xwdtopnm s.xwd 2>/dev/null | pnmtopng > "esito/schermata-${{ matrix.os }}.png" || true
+          cp "$D/mono-log.txt" "esito/mono-log-${{ matrix.os }}.txt" 2>/dev/null || true
+          cp "$D/errori.txt" "esito/errori-${{ matrix.os }}.txt" 2>/dev/null || true
+          cp "$D/mono-config" "esito/mono-config-${{ matrix.os }}.txt" 2>/dev/null || true
+          ls -l esito
+          # risultati su un ramo a parte, per leggerli senza scaricare gli artifact
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          rm -rf /tmp/esito && cp -R esito /tmp/esito && rm -rf esito
+          for t in 1 2 3 4 5; do
+            git fetch -q origin esiti-mac 2>/dev/null && git checkout -q -f -B esiti-mac FETCH_HEAD || { git checkout -q --orphan esiti-mac; git rm -rq --cached . 2>/dev/null || true; }
+            mkdir -p esito && cp -R /tmp/esito/. esito/
+            git add -f esito/ && git commit -qm "esito ${{ matrix.os }} ${{ github.run_id }}" && git push -q origin HEAD:esiti-mac && break
+            sleep $((t*3))
+          done
+          [ "$OK" = 1 ]

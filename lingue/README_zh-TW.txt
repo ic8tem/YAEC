@@ -44,6 +44,7 @@ YAEC 是免費的；授權條款文字見檔案 LICENSE_zh-TW.txt 以及程式�
 
 版本歷史
 1.0 之前的版本稱為 beta 版。
+- 1.9.16 - macOS：YAEC 會立即因「GdipCreateFromXDrawable_linux」而停止，因為 Mono 為 Mac 提供的 libgdiplus 無法在 XQuartz 視窗中繪圖：YAEC.app 現在自帶支援 X11 的 libgdiplus，適用於 Intel 和 Apple Silicon（包括在 Rosetta 下執行的 Mono），啟動器會用它取代 Mono 內附的版本。
 - 1.9.15 - 沿黃道的 Tsky 現取自 Haslam (1982) 408 MHz 天圖，在 15° 波束上平均，並加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地點（356 400 km）和黃道上最冷的天空為參考：與 WSJT-X 的平均差約 0.2 dB，銀河中心附近最多約 1 dB；極化角取自 Meeus 的視差角（數值相同）。YAEC 不再包含 WSJT-X 的程式碼。
 - 1.9.14 - macOS：YAEC 因找不到「libX11.dylib」而無法啟動（Mono 6.12 搭配 XQuartz，Apple Silicon 上也一樣）：啟動器現在告訴 Mono XQuartz 函式庫的位置（/opt/X11/lib），並直接啟動 Mono 程式；若 XQuartz 不完整會顯示提示。
 - 1.9.13 - 值得嘗試的電台：432 MHz 以下，Dpol 不再依法拉第旋轉為零的假設從信噪比扣除損耗（實際上法拉第旋轉未知），只當作極化風險計入，避免對指數重複扣分；1296 MHz 維持不變，因為那裡法拉第旋轉可忽略。PA0PLY 名單：網站回應不完整頁面時會重試，並改從其 API 讀取。 全球極化圖：可選擇頻段（144、432 或 1296 MHz，與「值得嘗試的電台」相同）；432 MHz 以下顏色表示兩個方向之一失敗的風險（MNR，Dpol 為 45° 時最差），1296 MHz 表示直接損耗（90° 時最差）；圓點是帶有當天分數的電台：滑鼠停留時提示框顯示呼號、分數、最佳窗口與信噪比，點擊即可將該電台設為 DX。

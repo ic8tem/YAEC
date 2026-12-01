@@ -629,8 +629,23 @@ jobs:
           if [ -f "$HOME/.local/share/YAEC/data/errori.txt" ]; then echo "---- errori.txt ----"; cat "$HOME/.local/share/YAEC/data/errori.txt"; fi
           if kill -0 $PID 2>/dev/null; then echo "YAEC in esecuzione su ARM64 dopo 90 s: avvio riuscito"; kill $PID; else echo "YAEC si e' chiuso su ARM64"; exit 1; fi
 
+  # libgdiplus con X11 per YAEC.app: quella di Mono per il Mac non sa disegnare nelle finestre di XQuartz
+  macos-gdiplus:
+    strategy:
+      matrix:
+        os: [ macos-15-intel, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: libgdiplus con X11
+        run: packaging/macos/build-gdiplus.sh gdiplus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdiplus-${{ matrix.os }}
+          path: gdiplus/
+
   macos:
-    needs: windows
+    needs: [ windows, macos-gdiplus ]
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -638,6 +653,11 @@ jobs:
         with:
           name: windows
           path: win
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gdiplus-*
+          path: gdiplus
+          merge-multiple: true
       - name: Versione
         id: ver
         run: |

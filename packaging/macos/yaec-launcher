@@ -53,18 +53,6 @@ if [ -z "$X11LIB" ]; then
 fi
 X11SO="$X11LIB/libX11.dylib"; [ -f "$X11SO" ] || X11SO="$X11LIB/libX11.6.dylib"
 MONOLIB="$(cd "$D/../lib" 2>/dev/null && pwd)"
-# 1) percorso di ricerca delle librerie (vale solo se Mono parte senza passare da /bin/sh, che lo cancellerebbe)
-export DYLD_FALLBACK_LIBRARY_PATH="$X11LIB${MONOLIB:+:$MONOLIB}:/usr/local/lib:/usr/lib"
-# 2) e comunque una mappa esplicita per Mono: la sua configurazione più libX11 con il percorso completo
-CFG=""
-for c in "$D/../etc/mono/config" "/Library/Frameworks/Mono.framework/Versions/Current/etc/mono/config" "/opt/homebrew/etc/mono/config" "/usr/local/etc/mono/config"; do
-  [ -f "$c" ] && { CFG="$c"; break; }
-done
-if [ -n "$CFG" ]; then
-  MAP="  <dllmap dll=\"libX11\" target=\"$X11SO\" os=\"osx\"/> <dllmap dll=\"libX11.so\" target=\"$X11SO\" os=\"osx\"/> <dllmap dll=\"libX11.so.6\" target=\"$X11SO\" os=\"osx\"/>"
-  sed "s#</configuration>#$MAP </configuration>#" "$CFG" > "$DATA/mono-config" 2>/dev/null && export MONO_CONFIG="$DATA/mono-config"
-fi
-echo "X11: $X11SO · config: ${CFG:-nessuna} · DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH" >>"$LOG"
 # si avvia direttamente il binario di Mono (mono-sgen64) e non lo script «mono», perché macOS toglie le variabili DYLD_
 # ai programmi avviati con /bin/sh
 if [ "$REAL" != "$MONO" ] && file -b "$REAL" 2>/dev/null | grep -q "Mach-O"; then MONO="$REAL"; fi
@@ -78,6 +66,40 @@ if [ "$MAC" = "arm64" ] && [ -n "$ARCHS" ] && ! echo "$ARCHS" | grep -q arm64; t
   fi
   RUN=(arch -x86_64 "$MONO")
 fi
+# architettura con cui girerà Mono (serve per scegliere la libgdiplus di YAEC)
+RUNARCH="$MAC"; [ "${RUN[0]}" = "arch" ] && RUNARCH=x86_64
+[ "$MAC" = "x86_64" ] && RUNARCH=x86_64
+# libgdiplus con X11 inclusa in YAEC.app: quella di Mono per il Mac è compilata senza X11 e YAEC si ferma con
+# «EntryPointNotFoundException: GdipCreateFromXDrawable_linux» (registro del 01/12/2026). Con la nostra anche
+# libX11 è quella della stessa cartella, così nel processo ce n'è una sola; XQuartz resta il server grafico.
+GDIP="$(cd "$HERE/../Frameworks/gdiplus-$RUNARCH" 2>/dev/null && pwd)"
+GDIPLIB=""
+if [ -n "$GDIP" ] && [ -f "$GDIP/libgdiplus.0.dylib" ]; then
+  xattr -dr com.apple.quarantine "$HERE/../Frameworks" 2>/dev/null
+  GDIPLIB="$GDIP/libgdiplus.0.dylib"
+  [ -f "$GDIP/libX11.6.dylib" ] && X11SO="$GDIP/libX11.6.dylib"
+  mkdir -p "$DATA/fontconfig"
+  export FONTCONFIG_FILE="$GDIP/fonts.conf" FONTCONFIG_PATH="$GDIP"
+  # la libX11 di Homebrew raggiunge XQuartz dal socket :0 (non dal percorso di launchd)
+  [ -S /tmp/.X11-unix/X0 ] && export DISPLAY=:0
+fi
+# 1) percorso di ricerca delle librerie (vale solo se Mono parte senza passare da /bin/sh, che lo cancellerebbe)
+export DYLD_FALLBACK_LIBRARY_PATH="${GDIP:+$GDIP:}$X11LIB${MONOLIB:+:$MONOLIB}:/usr/local/lib:/usr/lib"
+# 2) e comunque una mappa esplicita per Mono: la sua configurazione più libX11 con il percorso completo
+CFG=""
+for c in "$D/../etc/mono/config" "/Library/Frameworks/Mono.framework/Versions/Current/etc/mono/config" "/opt/homebrew/etc/mono/config" "/usr/local/etc/mono/config"; do
+  [ -f "$c" ] && { CFG="$c"; break; }
+done
+if [ -n "$CFG" ]; then
+  MAP="  <dllmap dll=\"libX11\" target=\"$X11SO\" os=\"osx\"/> <dllmap dll=\"libX11.so\" target=\"$X11SO\" os=\"osx\"/> <dllmap dll=\"libX11.so.6\" target=\"$X11SO\" os=\"osx\"/>"
+  if [ -n "$GDIPLIB" ]; then
+    for g in gdiplus gdiplus.dll gdi32 gdi32.dll; do MAP="$MAP <dllmap dll=\"$g\" target=\"$GDIPLIB\" os=\"!windows\"/>"; done
+    [ -f "$GDIP/libXinerama.1.dylib" ] && MAP="$MAP <dllmap dll=\"libXinerama\" target=\"$GDIP/libXinerama.1.dylib\" os=\"osx\"/>"
+  fi
+  # le righe di Mono per le stesse librerie si tolgono, così vale solo la nostra mappa
+  sed -E '/dll="(libX11|gdiplus|gdiplus\.dll|gdi32|gdi32\.dll|libXinerama)"/d' "$CFG" | sed "s#</configuration>#$MAP </configuration>#" > "$DATA/mono-config" 2>/dev/null && export MONO_CONFIG="$DATA/mono-config"
+fi
+echo "X11: $X11SO · gdiplus: ${GDIPLIB:-quella di Mono} · run: $RUNARCH · config: ${CFG:-nessuna} · DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH" >>"$LOG"
 "${RUN[@]}" "$EXE" "$@" >>"$LOG" 2>&1
 RC=$?
 echo "exit code $RC" >>"$LOG"

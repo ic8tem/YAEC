@@ -11,6 +11,15 @@ cp "$ROOT/YAEC.exe" "$APP/Contents/Resources/"
 cp "$ROOT/README.txt" "$ROOT/LICENZA.txt" "$APP/Contents/Resources/"
 cp -R "$ROOT/lingue" "$APP/Contents/Resources/"
 cp "$ROOT/packaging/macos/yaec-launcher" "$APP/Contents/MacOS/YAEC"
+# libgdiplus con X11 (packaging/macos/build-gdiplus.sh, una cartella per architettura): senza, Mono sul Mac non
+# riesce a disegnare nelle finestre di XQuartz (GdipCreateFromXDrawable_linux)
+if ls -d "$ROOT"/gdiplus/gdiplus-* >/dev/null 2>&1; then
+  mkdir -p "$APP/Contents/Frameworks"
+  cp -R "$ROOT"/gdiplus/gdiplus-* "$APP/Contents/Frameworks/"
+  ls "$APP/Contents/Frameworks"
+else
+  echo "ATTENZIONE: YAEC.app senza libgdiplus con X11"
+fi
 chmod +x "$APP/Contents/MacOS/YAEC"
 iconutil -c icns "$ROOT/packaging/macos/YAEC.iconset" -o "$APP/Contents/Resources/YAEC.icns"
 cat > "$APP/Contents/Info.plist" <<PLIST
