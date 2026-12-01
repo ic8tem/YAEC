@@ -44,6 +44,7 @@ Fouten, betere gegevens, vertalingen: ccerrotta@gmail.com · ic8tem@gmail.com ·
 
 VERSIEGESCHIEDENIS
 Versies vóór 1.0 heten bèta.
+- 1.9.18 - macOS: installatie met één Terminal-opdracht (die ook Mono, XQuartz en zo nodig Rosetta installeert); het startprogramma van YAEC.app zoekt updates en installeert ze voordat Mono start, ook als de geïnstalleerde versie niet start; als YAEC bij het starten stopt, stuurt één klik de auteur een foutrapport (op GitHub of per e-mail), dat je vóór het versturen leest en dat je gebruikersnaam niet bevat.
 - 1.9.17 - Dank aan Randolf DL6KAI voor de hulp bij de ontwikkeling van de macOS-versie, op het tabblad CONTACT MET DE AUTEUR EN DANKWOORD.
 - 1.9.16 - macOS: YAEC stopte meteen met «GdipCreateFromXDrawable_linux», omdat de libgdiplus van Mono voor de Mac niet in XQuartz-vensters kan tekenen: YAEC.app bevat nu een eigen libgdiplus met X11, voor Intel en voor Apple Silicon (ook met Mono onder Rosetta), en het startprogramma gebruikt die in plaats van die van Mono.
 - 1.9.15 - Tsky langs de ecliptica komt nu uit de 408 MHz-kaart van Haslam (1982), gemiddeld over een bundel van 15°, met de extragalactische achtergrond van Lawson (1987), in plaats van de WSJT-X-tabel; Dgrd is betrokken op het kleinste perigeum (356 400 km) en de koudste hemel op de ecliptica: gemiddeld verschil met WSJT-X ongeveer 0,2 dB, hooguit ongeveer 1 dB bij het galactisch centrum; polarisatiehoek uit de parallactische hoek van Meeus (zelfde waarden). YAEC bevat geen WSJT-X-code meer.

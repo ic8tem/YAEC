@@ -44,6 +44,7 @@ YAEC는 무료입니다. 라이선스 전문은 LICENSE_ko.txt 파일과 프로�
 
 버전 기록
 1.0 이전 버전은 베타라고 부릅니다.
+- 1.9.18 - macOS: 터미널 명령 하나로 설치합니다(Mono, XQuartz, 필요하면 Rosetta도 설치). YAEC.app 실행기는 Mono를 시작하기 전에 업데이트를 찾아 설치하므로 설치된 버전이 실행되지 않아도 업데이트됩니다. YAEC가 시작할 때 멈추면 클릭 한 번으로 저자에게 오류 보고서를 보낼 수 있으며(GitHub 또는 이메일), 보내기 전에 내용을 확인할 수 있고 사용자 이름은 포함되지 않습니다.
 - 1.9.17 - '저자 연락처 및 감사의 말' 탭에 macOS 버전 개발을 도와준 Randolf DL6KAI에 대한 감사 인사를 추가했습니다.
 - 1.9.16 - macOS: Mac용 Mono의 libgdiplus가 XQuartz 창에 그릴 수 없어서 YAEC가 «GdipCreateFromXDrawable_linux»로 곧바로 멈췄습니다. 이제 YAEC.app에 X11을 지원하는 자체 libgdiplus가 들어 있으며(Intel 및 Apple Silicon용, Rosetta에서 실행되는 Mono 포함), 실행기는 Mono의 것 대신 이것을 사용합니다.
 - 1.9.15 - 황도를 따른 Tsky는 이제 WSJT-X 표 대신 15° 빔으로 평균한 Haslam (1982) 408 MHz 지도와 Lawson (1987)의 은하 외 배경에서 구합니다. Dgrd는 최소 근지점(356 400 km)과 황도에서 가장 차가운 하늘을 기준으로 하며, WSJT-X와의 차이는 평균 약 0.2 dB, 은하 중심 근처에서 최대 약 1 dB입니다. 편파각은 Meeus의 시차각에서 구합니다(값은 동일). YAEC에는 더 이상 WSJT-X 코드가 없습니다.

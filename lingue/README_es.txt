@@ -44,6 +44,7 @@ Errores, datos mejores, traducciones: ccerrotta@gmail.com · ic8tem@gmail.com ·
 
 HISTORIAL DE VERSIONES
 Las versiones anteriores a la 1.0 se llaman beta.
+- 1.9.18 - macOS: instalación con un solo comando en el Terminal (instala también Mono, XQuartz y, si hace falta, Rosetta); el lanzador de YAEC.app busca las actualizaciones y las instala antes de iniciar Mono, incluso cuando la versión instalada no arranca; si YAEC se detiene al iniciar, un clic envía al autor un informe de error (en GitHub o por correo), que se lee antes de enviarlo y no contiene el nombre de usuario.
 - 1.9.17 - Agradecimiento a Randolf DL6KAI por su ayuda en el desarrollo de la versión para macOS, en la pestaña CONTACTOS DEL AUTOR Y AGRADECIMIENTOS.
 - 1.9.16 - macOS: YAEC se detenía enseguida con «GdipCreateFromXDrawable_linux», porque la libgdiplus de Mono para Mac no sabe dibujar en las ventanas de XQuartz: YAEC.app contiene ahora su propia libgdiplus con X11, para Intel y para Apple Silicon (también con Mono bajo Rosetta), y el lanzador la usa en lugar de la de Mono.
 - 1.9.15 - Tsky a lo largo de la eclíptica procede ahora del mapa a 408 MHz de Haslam (1982), promediado sobre un haz de 15°, con el fondo extragaláctico de Lawson (1987), en lugar de la tabla de WSJT-X; la Dgrd se refiere al perigeo mínimo (356 400 km) y al cielo más frío de la eclíptica: diferencia media con WSJT-X de unos 0,2 dB, como mucho 1 dB cerca del centro galáctico; ángulo de polarización a partir del ángulo paraláctico de Meeus (valores idénticos). YAEC ya no contiene código de WSJT-X.
