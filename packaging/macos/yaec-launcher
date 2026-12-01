@@ -88,7 +88,7 @@ rapporto() { # $1 = codice d'uscita
     echo "- Mono: $("$MONO" --version 2>&1 | head -1)"
     echo "- XQuartz: $(defaults read /Applications/Utilities/XQuartz.app/Contents/Info.plist CFBundleShortVersionString 2>/dev/null || echo '?')"
     echo
-    echo "mono-log.txt (end):"; echo '```'; tail -n 60 "$LOG" 2>/dev/null; echo '```'
+    echo "mono-log.txt (last start):"; echo '```'; awk '/^--- /{b=""} {b=b $0 "\n"} END{printf "%s", b}' "$LOG" 2>/dev/null | tail -n 60; echo '```'
     if [ -f "$DATA/errori.txt" ]; then echo "errori.txt (end):"; echo '```'; tail -n 30 "$DATA/errori.txt"; echo '```'; fi
   } | sed -e "s#$HOME#~#g" -e "s#/Users/${USER:-nessuno-utente}#~#g" -e "s#${USER:-nessuno-utente}#<user>#g" )"
   printf '%s\n' "$TXT" > "$DATA/rapporto.txt"
