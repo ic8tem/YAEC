@@ -49,6 +49,11 @@ cp "$ROOT/README.txt" "$D/README.txt"
 cp -R "$ROOT/lingue" "$D/"
 for A in apple-silicon intel; do
   ( cd "$W" && ditto -c -k --keepParent YAEC.app "$OUT/YAEC-${VER}-mac-${A}-app.zip" )
-  hdiutil create -volname "YAEC ${VER}" -srcfolder "$D" -ov -format UDZO "$OUT/YAEC-${VER}-mac-${A}.dmg"
+  # sui Mac di GitHub hdiutil a volte risponde «Resource busy»: si riprova qualche volta
+  for t in 1 2 3 4 5; do
+    hdiutil create -volname "YAEC ${VER}" -srcfolder "$D" -ov -format UDZO "$OUT/YAEC-${VER}-mac-${A}.dmg" && break
+    [ "$t" = 5 ] && exit 1
+    echo "hdiutil: nuovo tentativo tra $((t*5)) s"; sleep $((t*5))
+  done
 done
 ls -l "$OUT"
