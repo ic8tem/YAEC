@@ -58,7 +58,7 @@ V="${U##*/tag/}"; V="${V#v}"
 case "$V" in [0-9]*.[0-9]*) ;; *) die "Cannot read the latest YAEC version from GitHub.";; esac
 SUF=intel; [ "$MAC" = "arm64" ] && SUF=apple-silicon
 Z="YAEC-$V-mac-$SUF-app.zip"
-say "Downloading YAEC $V…"
+say "Downloading YAEC ${V}…"
 curl -fL --progress-bar -o "$T/$Z" "https://github.com/ic8tem/YAEC/releases/download/v$V/$Z" || die "YAEC download failed."
 ATTESO="$(curl -fsSL "https://github.com/ic8tem/YAEC/releases/download/v$V/SHA256SUMS.txt" | awk -v f="$Z" '$2==f || $2=="*"f {print $1}' | head -1)"
 SHA="$(shasum -a 256 "$T/$Z" | cut -d' ' -f1)"

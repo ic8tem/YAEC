@@ -44,7 +44,7 @@ aggiorna_app() {
   SUF=intel; [ "$(uname -m)" = "arm64" ] && SUF=apple-silicon
   T="$(mktemp -d)"
   echo "--- $(date) · aggiornamento del lanciatore: $CUR -> $NEW" >>"$LOG"
-  osascript -e "display notification \"Downloading YAEC $NEW…\" with title \"YAEC\"" >/dev/null 2>&1
+  osascript -e "display notification \"Downloading YAEC ${NEW}…\" with title \"YAEC\"" >/dev/null 2>&1
   if ! curl -fsSL -m 300 -o "$T/app.zip" "https://github.com/ic8tem/YAEC/releases/download/v$NEW/YAEC-$NEW-mac-$SUF-app.zip"; then
     echo "aggiornamento: scaricamento non riuscito" >>"$LOG"; rm -rf "$T"; return 0
   fi

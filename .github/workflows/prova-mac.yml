@@ -103,7 +103,7 @@ jobs:
           R2="$(mktemp -d)"; ditto -x -k dist/*-mac-apple-silicon-app.zip "$R2"
           echo "non sono un programma" > "$R2/YAEC.app/Contents/Resources/YAEC.exe"
           rm -f "$D/rapporto.txt"
-          YAEC_NO_UPDATE=1 YAEC_SENZA_DIALOGHI=1 "$R2/YAEC.app/Contents/MacOS/YAEC"; echo "codice: $?"
+          RC2=0; YAEC_NO_UPDATE=1 YAEC_SENZA_DIALOGHI=1 "$R2/YAEC.app/Contents/MacOS/YAEC" || RC2=$?; echo "codice: $RC2"
           echo "---- rapporto.txt ----"; cat "$D/rapporto.txt" || true
           cp "$D/rapporto.txt" "esito/rapporto-${{ matrix.os }}.txt" 2>/dev/null || true
           RAP=0; [ -f "$D/ultimo-avvio-fallito" ] && grep -q "did not start" "$D/rapporto.txt" && ! grep -q "$USER" "$D/rapporto.txt" && RAP=1
