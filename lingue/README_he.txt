@@ -44,6 +44,7 @@ YAEC חינמי; נוסח הרישיון נמצא בקובץ LICENSE_he.txt וב
 
 היסטוריית גרסאות
 הגרסאות שלפני 1.0 נקראות בטא.
+- 1.9.19 - macOS: ‏כעת אפשר להתקין את YAEC גם עם Homebrew ‏(brew install --cask ic8tem/tap/yaec, יחד עם Mono ו-XQuartz); עם Mono המקורי ל-Apple Silicon, כמו זה של Homebrew, YAEC נסגר מיד כשהחלון הופיע (שגיאת Mono ב-XGetIMValues): המפעיל מכבה כעת את שיטת הקלט XIM, שאין בה צורך בשפות בכתב לטיני.
 - 1.9.18 - macOS: ‏התקנה בפקודה אחת במסוף (היא מתקינה גם את Mono, את XQuartz ובמידת הצורך את Rosetta); המפעיל של YAEC.app מחפש עדכונים ומתקין אותם לפני הפעלת Mono, גם כשהגרסה המותקנת אינה עולה; אם YAEC נעצר בעלייה, לחיצה אחת שולחת למחבר דוח שגיאה (ב-GitHub או בדוא"ל), שאפשר לקרוא לפני השליחה ושאינו מכיל את שם המשתמש.
 - 1.9.17 - ‏תודה ל-Randolf DL6KAI על העזרה בפיתוח גרסת macOS, בלשונית «פרטי קשר של המחבר ותודות».
 - 1.9.16 - macOS: ‏YAEC נעצר מיד עם «GdipCreateFromXDrawable_linux», כי ה-libgdiplus של Mono ל-Mac אינה יודעת לצייר בחלונות XQuartz: ‏YAEC.app מכיל כעת libgdiplus משלו עם X11, ל-Intel ול-Apple Silicon (גם עם Mono תחת Rosetta), והמפעיל משתמש בה במקום בזו של Mono.

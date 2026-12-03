@@ -44,6 +44,7 @@ YAEC は無料です。ライセンス本文はファイル LICENSE_ja.txt と�
 
 バージョン履歴
 1.0 より前のバージョンはベータ版と呼びます。
+- 1.9.19 - macOS：Homebrew でもインストールできるようになりました（brew install --cask ic8tem/tap/yaec、Mono と XQuartz も導入）。Homebrew のような Apple Silicon ネイティブの Mono では、ウィンドウが表示された直後に YAEC が終了していました（XGetIMValues での Mono のエラー）。ランチャーは XIM 入力メソッドを無効にします。ラテン文字の言語には不要です。
 - 1.9.18 - macOS：ターミナルのコマンド 1 つでインストールできます（Mono、XQuartz、必要なら Rosetta も導入）。YAEC.app のランチャーは Mono を起動する前に更新を探してインストールするので、インストール済みの版が起動しない場合でも更新されます。YAEC が起動時に止まった場合は、クリック 1 つで作者にエラーレポートを送れます（GitHub またはメール）。送信前に内容を確認でき、ユーザー名は含まれません。
 - 1.9.17 - 「作者への連絡と謝辞」タブに、macOS 版の開発に協力してくれた Randolf DL6KAI への謝辞を追加。
 - 1.9.16 - macOS：Mac 用の Mono の libgdiplus は XQuartz のウィンドウに描画できないため、YAEC は「GdipCreateFromXDrawable_linux」ですぐに停止していました。YAEC.app に X11 対応の独自の libgdiplus（Intel 用と Apple Silicon 用、Rosetta 上の Mono にも対応）を同梱し、ランチャーは Mono のものの代わりにそれを使います。

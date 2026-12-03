@@ -5,6 +5,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>English</b> – Version history</summary>
 
+- **1.9.19** – macOS: YAEC can also be installed with Homebrew (brew install --cask ic8tem/tap/yaec, with Mono and XQuartz); with the native Apple Silicon Mono, such as Homebrew's, YAEC closed as soon as its window appeared (Mono error in XGetIMValues): the launcher now turns off the XIM input method, which Latin-script languages do not need.
 - **1.9.18** – macOS: installation with a single Terminal command (it also installs Mono, XQuartz and, if needed, Rosetta); the YAEC.app launcher looks for updates and installs them before starting Mono, even when the installed version does not start; if YAEC stops at startup, one click sends the author an error report (on GitHub or by e-mail), which you read before sending and which does not contain your user name.
 - **1.9.17** – Thanks to Randolf DL6KAI for his help in developing the macOS version, in the AUTHOR CONTACTS AND ACKNOWLEDGEMENTS tab.
 - **1.9.16** – macOS: YAEC stopped at once with «GdipCreateFromXDrawable_linux», because Mono's libgdiplus for the Mac cannot draw in XQuartz windows: YAEC.app now contains its own libgdiplus with X11, for Intel and for Apple Silicon (also with Mono under Rosetta), and the launcher uses it instead of Mono's.
@@ -39,6 +40,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Italiano</b> – Storia delle versioni</summary>
 
+- **1.9.19** – macOS: YAEC si installa anche con Homebrew (brew install --cask ic8tem/tap/yaec, con Mono e XQuartz); con il Mono nativo per Apple Silicon, come quello di Homebrew, YAEC si chiudeva appena compariva la finestra (errore di Mono in XGetIMValues): il lanciatore ora spegne il metodo di input XIM, che per le lingue latine non serve.
 - **1.9.18** – macOS: installazione con un solo comando nel Terminale (installa anche Mono, XQuartz e, se serve, Rosetta); il lanciatore di YAEC.app cerca gli aggiornamenti e li installa prima di avviare Mono, anche quando la versione installata non parte; se YAEC si ferma all'avvio, un clic manda all'autore un rapporto d'errore (su GitHub o per e-mail), che si legge prima dell'invio e non contiene il nome utente.
 - **1.9.17** – Ringraziamenti a Randolf DL6KAI per l'aiuto nello sviluppo della versione per macOS, nella linguetta CONTATTI DELL'AUTORE E RINGRAZIAMENTI.
 - **1.9.16** – macOS: YAEC si fermava subito con «GdipCreateFromXDrawable_linux», perché la libgdiplus di Mono per il Mac non sa disegnare nelle finestre di XQuartz: YAEC.app ora contiene una sua libgdiplus con X11, per Intel e per Apple Silicon (anche con Mono sotto Rosetta), e il lanciatore la usa al posto di quella di Mono.
@@ -73,6 +75,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Deutsch</b> – Versionsgeschichte</summary>
 
+- **1.9.19** – macOS: YAEC lässt sich auch mit Homebrew installieren (brew install --cask ic8tem/tap/yaec, mit Mono und XQuartz); mit dem nativen Mono für Apple Silicon, etwa dem von Homebrew, schloss sich YAEC, sobald das Fenster erschien (Mono-Fehler in XGetIMValues): der Starter schaltet jetzt die XIM-Eingabemethode ab, die für Sprachen mit lateinischer Schrift nicht nötig ist.
 - **1.9.18** – macOS: Installation mit einem einzigen Terminal-Befehl (installiert auch Mono, XQuartz und bei Bedarf Rosetta); der Starter von YAEC.app sucht nach Updates und installiert sie vor dem Start von Mono, auch wenn die installierte Version nicht startet; bricht YAEC beim Start ab, sendet ein Klick dem Autor einen Fehlerbericht (auf GitHub oder per E-Mail), den man vor dem Senden liest und der den Benutzernamen nicht enthält.
 - **1.9.17** – Dank an Randolf DL6KAI für die Hilfe bei der Entwicklung der macOS-Version, im Reiter KONTAKT ZUM AUTOR UND DANK.
 - **1.9.16** – macOS: YAEC brach sofort mit «GdipCreateFromXDrawable_linux» ab, weil die libgdiplus von Mono für den Mac nicht in XQuartz-Fenster zeichnen kann: YAEC.app enthält jetzt eine eigene libgdiplus mit X11, für Intel und für Apple Silicon (auch mit Mono unter Rosetta), und der Starter verwendet sie statt der von Mono.
@@ -107,6 +110,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Français</b> – Historique des versions</summary>
 
+- **1.9.19** – macOS : YAEC s'installe aussi avec Homebrew (brew install --cask ic8tem/tap/yaec, avec Mono et XQuartz) ; avec le Mono natif pour Apple Silicon, comme celui de Homebrew, YAEC se fermait dès l'apparition de la fenêtre (erreur de Mono dans XGetIMValues) : le lanceur désactive maintenant la méthode de saisie XIM, inutile pour les langues à alphabet latin.
 - **1.9.18** – macOS : installation avec une seule commande dans le Terminal (elle installe aussi Mono, XQuartz et, si nécessaire, Rosetta) ; le lanceur de YAEC.app cherche les mises à jour et les installe avant de démarrer Mono, même quand la version installée ne démarre pas ; si YAEC s'arrête au démarrage, un clic envoie à l'auteur un rapport d'erreur (sur GitHub ou par e-mail), que l'on relit avant l'envoi et qui ne contient pas le nom d'utilisateur.
 - **1.9.17** – Remerciements à Randolf DL6KAI pour son aide au développement de la version macOS, dans l'onglet CONTACTS DE L'AUTEUR ET REMERCIEMENTS.
 - **1.9.16** – macOS : YAEC s'arrêtait aussitôt avec « GdipCreateFromXDrawable_linux », car la libgdiplus de Mono pour Mac ne sait pas dessiner dans les fenêtres de XQuartz : YAEC.app contient maintenant sa propre libgdiplus avec X11, pour Intel et pour Apple Silicon (y compris avec Mono sous Rosetta), et le lanceur l'utilise à la place de celle de Mono.
@@ -141,6 +145,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Español</b> – Historial de versiones</summary>
 
+- **1.9.19** – macOS: YAEC también se instala con Homebrew (brew install --cask ic8tem/tap/yaec, con Mono y XQuartz); con el Mono nativo para Apple Silicon, como el de Homebrew, YAEC se cerraba en cuanto aparecía la ventana (error de Mono en XGetIMValues): el lanzador ahora desactiva el método de entrada XIM, que no hace falta para los idiomas de alfabeto latino.
 - **1.9.18** – macOS: instalación con un solo comando en el Terminal (instala también Mono, XQuartz y, si hace falta, Rosetta); el lanzador de YAEC.app busca las actualizaciones y las instala antes de iniciar Mono, incluso cuando la versión instalada no arranca; si YAEC se detiene al iniciar, un clic envía al autor un informe de error (en GitHub o por correo), que se lee antes de enviarlo y no contiene el nombre de usuario.
 - **1.9.17** – Agradecimiento a Randolf DL6KAI por su ayuda en el desarrollo de la versión para macOS, en la pestaña CONTACTOS DEL AUTOR Y AGRADECIMIENTOS.
 - **1.9.16** – macOS: YAEC se detenía enseguida con «GdipCreateFromXDrawable_linux», porque la libgdiplus de Mono para Mac no sabe dibujar en las ventanas de XQuartz: YAEC.app contiene ahora su propia libgdiplus con X11, para Intel y para Apple Silicon (también con Mono bajo Rosetta), y el lanzador la usa en lugar de la de Mono.
@@ -175,6 +180,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Português</b> – Histórico de versões</summary>
 
+- **1.9.19** – macOS: o YAEC também se instala com o Homebrew (brew install --cask ic8tem/tap/yaec, com Mono e XQuartz); com o Mono nativo para Apple Silicon, como o do Homebrew, o YAEC fechava-se assim que a janela aparecia (erro do Mono em XGetIMValues): o lançador desativa agora o método de entrada XIM, que não é necessário para as línguas de alfabeto latino.
 - **1.9.18** – macOS: instalação com um único comando no Terminal (instala também o Mono, o XQuartz e, se necessário, o Rosetta); o lançador do YAEC.app procura atualizações e instala-as antes de iniciar o Mono, mesmo quando a versão instalada não arranca; se o YAEC parar no arranque, um clique envia ao autor um relatório de erro (no GitHub ou por e-mail), que se lê antes do envio e não contém o nome de utilizador.
 - **1.9.17** – Agradecimento a Randolf DL6KAI pela ajuda no desenvolvimento da versão para macOS, no separador CONTACTOS DO AUTOR E AGRADECIMENTOS.
 - **1.9.16** – macOS: o YAEC parava logo com «GdipCreateFromXDrawable_linux», porque a libgdiplus do Mono para Mac não consegue desenhar nas janelas do XQuartz: o YAEC.app contém agora a sua própria libgdiplus com X11, para Intel e para Apple Silicon (também com o Mono sob Rosetta), e o lançador usa-a em vez da do Mono.
@@ -209,6 +215,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Türkçe</b> – Sürüm geçmişi</summary>
 
+- **1.9.19** – macOS: YAEC artık Homebrew ile de kurulabiliyor (brew install --cask ic8tem/tap/yaec, Mono ve XQuartz ile birlikte); Homebrew'unki gibi Apple Silicon için yerel Mono ile YAEC pencere açılır açılmaz kapanıyordu (XGetIMValues'ta Mono hatası): başlatıcı artık Latin alfabeli dillerde gerekmeyen XIM giriş yöntemini kapatıyor.
 - **1.9.18** – macOS: Terminal'de tek bir komutla kurulum (Mono, XQuartz ve gerekirse Rosetta'yı da kurar); YAEC.app başlatıcısı Mono'yu başlatmadan önce güncellemeleri arar ve kurar, kurulu sürüm açılmasa bile; YAEC açılışta durursa tek tıkla yazara bir hata raporu gönderilir (GitHub'da veya e-postayla); rapor gönderilmeden önce okunabilir ve kullanıcı adını içermez.
 - **1.9.17** – YAZARLA İLETİŞİM VE TEŞEKKÜRLER sekmesinde macOS sürümünün geliştirilmesine yardımı için Randolf DL6KAI'ye teşekkür.
 - **1.9.16** – macOS: Mac için Mono'nun libgdiplus kütüphanesi XQuartz pencerelerine çizim yapamadığından YAEC hemen «GdipCreateFromXDrawable_linux» ile duruyordu: YAEC.app artık Intel ve Apple Silicon için (Rosetta altında çalışan Mono ile de) X11 destekli kendi libgdiplus kütüphanesini içeriyor ve başlatıcı Mono'nunki yerine onu kullanıyor.
@@ -243,6 +250,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Čeština</b> – Historie verzí</summary>
 
+- **1.9.19** – macOS: YAEC lze nyní nainstalovat i přes Homebrew (brew install --cask ic8tem/tap/yaec, s Mono a XQuartz); s nativním Mono pro Apple Silicon, jako je to z Homebrew, se YAEC zavřel hned po zobrazení okna (chyba Mono v XGetIMValues): spouštěč nyní vypíná vstupní metodu XIM, kterou jazyky s latinkou nepotřebují.
 - **1.9.18** – macOS: instalace jedním příkazem v Terminálu (nainstaluje i Mono, XQuartz a v případě potřeby Rosettu); spouštěč YAEC.app hledá aktualizace a instaluje je před spuštěním Mono, i když se nainstalovaná verze nespustí; pokud se YAEC při spuštění zastaví, jedním kliknutím se autorovi odešle hlášení o chybě (na GitHubu nebo e-mailem), které si před odesláním přečtete a které neobsahuje uživatelské jméno.
 - **1.9.17** – Poděkování Randolf DL6KAI za pomoc při vývoji verze pro macOS, na kartě KONTAKTY NA AUTORA A DÍKY.
 - **1.9.16** – macOS: YAEC se hned zastavil s «GdipCreateFromXDrawable_linux», protože libgdiplus z Mono pro Mac neumí kreslit do oken XQuartz: YAEC.app nyní obsahuje vlastní libgdiplus s X11, pro Intel i pro Apple Silicon (také s Mono pod Rosettou), a spouštěč ji používá místo knihovny Mono.
@@ -277,6 +285,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Slovenčina</b> – História verzií</summary>
 
+- **1.9.19** – macOS: YAEC sa teraz dá nainštalovať aj cez Homebrew (brew install --cask ic8tem/tap/yaec, spolu s Mono a XQuartz); s natívnym Mono pre Apple Silicon, ako je to z Homebrew, sa YAEC zatvoril hneď po zobrazení okna (chyba Mono v XGetIMValues): spúšťač teraz vypína vstupnú metódu XIM, ktorú jazyky s latinkou nepotrebujú.
 - **1.9.18** – macOS: inštalácia jedným príkazom v Termináli (nainštaluje aj Mono, XQuartz a v prípade potreby Rosettu); spúšťač YAEC.app hľadá aktualizácie a inštaluje ich pred spustením Mono, aj keď sa nainštalovaná verzia nespustí; ak sa YAEC pri spustení zastaví, jedným kliknutím sa autorovi odošle hlásenie o chybe (na GitHube alebo e-mailom), ktoré si pred odoslaním prečítate a ktoré neobsahuje používateľské meno.
 - **1.9.17** – Poďakovanie Randolf DL6KAI za pomoc pri vývoji verzie pre macOS, na karte KONTAKTY NA AUTORA A POĎAKOVANIA.
 - **1.9.16** – macOS: YAEC sa hneď zastavil s «GdipCreateFromXDrawable_linux», pretože libgdiplus z Mono pre Mac nevie kresliť do okien XQuartz: YAEC.app teraz obsahuje vlastnú libgdiplus s X11, pre Intel aj pre Apple Silicon (aj s Mono pod Rosettou), a spúšťač ju používa namiesto knižnice Mono.
@@ -311,6 +320,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>中文</b> – 版本历史</summary>
 
+- **1.9.19** – macOS：YAEC 也可以用 Homebrew 安装（brew install --cask ic8tem/tap/yaec，同时安装 Mono 和 XQuartz）；使用 Apple Silicon 原生 Mono（例如 Homebrew 提供的）时，YAEC 在窗口出现时立即关闭（Mono 在 XGetIMValues 中出错）：启动器现在会关闭 XIM 输入法，拉丁字母语言不需要它。
 - **1.9.18** – macOS：只需在“终端”中运行一条命令即可安装（同时安装 Mono、XQuartz，必要时安装 Rosetta）；YAEC.app 的启动器会在启动 Mono 之前查找并安装更新，即使已安装的版本无法启动；如果 YAEC 在启动时停止，点击一下即可向作者发送错误报告（通过 GitHub 或电子邮件），发送前可先阅读，报告中不含用户名。
 - **1.9.17** – 在“作者联系方式与致谢”标签页中感谢 Randolf DL6KAI 协助开发 macOS 版本。
 - **1.9.16** – macOS：YAEC 会立即因「GdipCreateFromXDrawable_linux」而停止，因为 Mono 为 Mac 提供的 libgdiplus 无法在 XQuartz 窗口中绘图：YAEC.app 现在自带支持 X11 的 libgdiplus，适用于 Intel 和 Apple Silicon（包括在 Rosetta 下运行的 Mono），启动器会用它代替 Mono 自带的版本。
@@ -345,6 +355,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>日本語</b> – バージョン履歴</summary>
 
+- **1.9.19** – macOS：Homebrew でもインストールできるようになりました（brew install --cask ic8tem/tap/yaec、Mono と XQuartz も導入）。Homebrew のような Apple Silicon ネイティブの Mono では、ウィンドウが表示された直後に YAEC が終了していました（XGetIMValues での Mono のエラー）。ランチャーは XIM 入力メソッドを無効にします。ラテン文字の言語には不要です。
 - **1.9.18** – macOS：ターミナルのコマンド 1 つでインストールできます（Mono、XQuartz、必要なら Rosetta も導入）。YAEC.app のランチャーは Mono を起動する前に更新を探してインストールするので、インストール済みの版が起動しない場合でも更新されます。YAEC が起動時に止まった場合は、クリック 1 つで作者にエラーレポートを送れます（GitHub またはメール）。送信前に内容を確認でき、ユーザー名は含まれません。
 - **1.9.17** – 「作者への連絡と謝辞」タブに、macOS 版の開発に協力してくれた Randolf DL6KAI への謝辞を追加。
 - **1.9.16** – macOS：Mac 用の Mono の libgdiplus は XQuartz のウィンドウに描画できないため、YAEC は「GdipCreateFromXDrawable_linux」ですぐに停止していました。YAEC.app に X11 対応の独自の libgdiplus（Intel 用と Apple Silicon 用、Rosetta 上の Mono にも対応）を同梱し、ランチャーは Mono のものの代わりにそれを使います。
@@ -379,6 +390,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>한국어</b> – 버전 기록</summary>
 
+- **1.9.19** – macOS: 이제 Homebrew로도 설치할 수 있습니다(brew install --cask ic8tem/tap/yaec, Mono와 XQuartz 포함). Homebrew 같은 Apple Silicon 네이티브 Mono에서는 창이 나타나자마자 YAEC가 종료되었습니다(XGetIMValues에서 Mono 오류). 이제 실행기가 XIM 입력기를 끕니다. 라틴 문자 언어에는 필요하지 않습니다.
 - **1.9.18** – macOS: 터미널 명령 하나로 설치합니다(Mono, XQuartz, 필요하면 Rosetta도 설치). YAEC.app 실행기는 Mono를 시작하기 전에 업데이트를 찾아 설치하므로 설치된 버전이 실행되지 않아도 업데이트됩니다. YAEC가 시작할 때 멈추면 클릭 한 번으로 저자에게 오류 보고서를 보낼 수 있으며(GitHub 또는 이메일), 보내기 전에 내용을 확인할 수 있고 사용자 이름은 포함되지 않습니다.
 - **1.9.17** – '저자 연락처 및 감사의 말' 탭에 macOS 버전 개발을 도와준 Randolf DL6KAI에 대한 감사 인사를 추가했습니다.
 - **1.9.16** – macOS: Mac용 Mono의 libgdiplus가 XQuartz 창에 그릴 수 없어서 YAEC가 «GdipCreateFromXDrawable_linux»로 곧바로 멈췄습니다. 이제 YAEC.app에 X11을 지원하는 자체 libgdiplus가 들어 있으며(Intel 및 Apple Silicon용, Rosetta에서 실행되는 Mono 포함), 실행기는 Mono의 것 대신 이것을 사용합니다.

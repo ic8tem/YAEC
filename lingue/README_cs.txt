@@ -44,6 +44,7 @@ Chyby, lepší data, překlady: ccerrotta@gmail.com · ic8tem@gmail.com · www.q
 
 HISTORIE VERZÍ
 Verze před 1.0 se nazývají beta.
+- 1.9.19 - macOS: YAEC lze nyní nainstalovat i přes Homebrew (brew install --cask ic8tem/tap/yaec, s Mono a XQuartz); s nativním Mono pro Apple Silicon, jako je to z Homebrew, se YAEC zavřel hned po zobrazení okna (chyba Mono v XGetIMValues): spouštěč nyní vypíná vstupní metodu XIM, kterou jazyky s latinkou nepotřebují.
 - 1.9.18 - macOS: instalace jedním příkazem v Terminálu (nainstaluje i Mono, XQuartz a v případě potřeby Rosettu); spouštěč YAEC.app hledá aktualizace a instaluje je před spuštěním Mono, i když se nainstalovaná verze nespustí; pokud se YAEC při spuštění zastaví, jedním kliknutím se autorovi odešle hlášení o chybě (na GitHubu nebo e-mailem), které si před odesláním přečtete a které neobsahuje uživatelské jméno.
 - 1.9.17 - Poděkování Randolf DL6KAI za pomoc při vývoji verze pro macOS, na kartě KONTAKTY NA AUTORA A DÍKY.
 - 1.9.16 - macOS: YAEC se hned zastavil s «GdipCreateFromXDrawable_linux», protože libgdiplus z Mono pro Mac neumí kreslit do oken XQuartz: YAEC.app nyní obsahuje vlastní libgdiplus s X11, pro Intel i pro Apple Silicon (také s Mono pod Rosettou), a spouštěč ji používá místo knihovny Mono.

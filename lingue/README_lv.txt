@@ -44,6 +44,7 @@ Kļūdas, labāki dati, tulkojumi: ccerrotta@gmail.com · ic8tem@gmail.com · ww
 
 VERSIJU VĒSTURE
 Versijas pirms 1.0 sauc par beta versijām.
+- 1.9.19 - macOS: YAEC tagad var instalēt arī ar Homebrew (brew install --cask ic8tem/tap/yaec, kopā ar Mono un XQuartz); ar Apple Silicon vietējo Mono, piemēram, Homebrew, YAEC aizvērās, tiklīdz parādījās logs (Mono kļūda XGetIMValues): palaidējs tagad izslēdz XIM ievades metodi, kas latīņu alfabēta valodām nav vajadzīga.
 - 1.9.18 - macOS: instalēšana ar vienu Termināļa komandu (tā instalē arī Mono, XQuartz un, ja vajag, Rosetta); YAEC.app palaidējs meklē atjauninājumus un instalē tos pirms Mono palaišanas, pat ja instalētā versija nestartē; ja YAEC apstājas palaišanas laikā, ar vienu klikšķi autoram tiek nosūtīts kļūdas ziņojums (GitHub vai pa e-pastu), ko var izlasīt pirms sūtīšanas un kurā nav lietotājvārda.
 - 1.9.17 - Pateicība Randolf DL6KAI par palīdzību macOS versijas izstrādē, cilnē AUTORA KONTAKTI UN PATEICĪBAS.
 - 1.9.16 - macOS: YAEC uzreiz apstājās ar «GdipCreateFromXDrawable_linux», jo Mono libgdiplus Mac datoram neprot zīmēt XQuartz logos: YAEC.app tagad satur savu libgdiplus ar X11, Intel un Apple Silicon datoriem (arī ar Mono zem Rosetta), un palaidējs to izmanto Mono bibliotēkas vietā.

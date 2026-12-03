@@ -44,6 +44,7 @@ Hatalar, daha iyi veriler, çeviriler: ccerrotta@gmail.com · ic8tem@gmail.com �
 
 SÜRÜM GEÇMİŞİ
 1.0'dan önceki sürümlere beta denir.
+- 1.9.19 - macOS: YAEC artık Homebrew ile de kurulabiliyor (brew install --cask ic8tem/tap/yaec, Mono ve XQuartz ile birlikte); Homebrew'unki gibi Apple Silicon için yerel Mono ile YAEC pencere açılır açılmaz kapanıyordu (XGetIMValues'ta Mono hatası): başlatıcı artık Latin alfabeli dillerde gerekmeyen XIM giriş yöntemini kapatıyor.
 - 1.9.18 - macOS: Terminal'de tek bir komutla kurulum (Mono, XQuartz ve gerekirse Rosetta'yı da kurar); YAEC.app başlatıcısı Mono'yu başlatmadan önce güncellemeleri arar ve kurar, kurulu sürüm açılmasa bile; YAEC açılışta durursa tek tıkla yazara bir hata raporu gönderilir (GitHub'da veya e-postayla); rapor gönderilmeden önce okunabilir ve kullanıcı adını içermez.
 - 1.9.17 - YAZARLA İLETİŞİM VE TEŞEKKÜRLER sekmesinde macOS sürümünün geliştirilmesine yardımı için Randolf DL6KAI'ye teşekkür.
 - 1.9.16 - macOS: Mac için Mono'nun libgdiplus kütüphanesi XQuartz pencerelerine çizim yapamadığından YAEC hemen «GdipCreateFromXDrawable_linux» ile duruyordu: YAEC.app artık Intel ve Apple Silicon için (Rosetta altında çalışan Mono ile de) X11 destekli kendi libgdiplus kütüphanesini içeriyor ve başlatıcı Mono'nunki yerine onu kullanıyor.
