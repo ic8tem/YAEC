@@ -635,6 +635,7 @@ jobs:
       matrix:
         os: [ macos-15-intel, macos-latest ]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: libgdiplus con X11

@@ -18,6 +18,9 @@ DEST="$OUT/gdiplus-$ARCH"
 rm -rf "$DEST"; mkdir -p "$DEST"
 W="$(mktemp -d)"
 
+# Homebrew senza aggiornamenti automatici: sul Mac Intel di GitHub l'aggiornamento dei pacchetti già installati
+# poteva durare oltre 30 minuti (12/12/2026); bastano le versioni presenti
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 HOMEBREW_NO_INSTALL_CLEANUP=1
 brew install pkgconf cairo glib giflib jpeg-turbo libtiff libexif libpng freetype fontconfig libx11 dylibbundler >/dev/null
 BREW="$(brew --prefix)"
 export PKG_CONFIG_PATH="$BREW/lib/pkgconfig:$BREW/share/pkgconfig"
