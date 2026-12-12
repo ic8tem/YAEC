@@ -4098,6 +4098,7 @@ namespace LunaCalc
             "1.9.15 - Tsky lungo l'eclittica ricavata dalla mappa a 408 MHz di Haslam (1982), mediata su un fascio di 15°, con il fondo extragalattico di Lawson (1987), al posto della tabella di WSJT-X; Dgrd riferita al perigeo minimo (356 400 km) e al cielo più freddo dell'eclittica: scarto medio dai valori di WSJT-X circa 0,2 dB, al massimo circa 1 dB vicino al centro galattico; angolo di polarizzazione dall'angolo parallattico di Meeus (valori identici). YAEC non contiene più codice di WSJT-X.",
             "per l'aiuto nello sviluppo",
             "della versione per macOS",
+            "DEGRADAZIONE",
         };
     }
     static class Testi_EN
@@ -6100,6 +6101,7 @@ namespace LunaCalc
             "1.9.15 - Tsky along the ecliptic now comes from the 408 MHz Haslam (1982) map, averaged over a 15° beam, with the extragalactic background of Lawson (1987), instead of the WSJT-X table; Dgrd is referred to the minimum perigee (356 400 km) and to the coldest sky on the ecliptic: average difference from WSJT-X about 0.2 dB, at most about 1 dB near the galactic centre; polarization angle from Meeus's parallactic angle (identical values). YAEC no longer contains WSJT-X code.",
             "for his help in developing",
             "the macOS version",
+            "DEGRADATION",
         };
     }
     static class Testi_DE
@@ -8102,6 +8104,7 @@ namespace LunaCalc
             "1.9.15 - Tsky entlang der Ekliptik stammt jetzt aus der 408-MHz-Karte von Haslam (1982), gemittelt über einen 15°-Strahl, mit dem extragalaktischen Hintergrund nach Lawson (1987), statt aus der WSJT-X-Tabelle; Dgrd bezieht sich auf das kleinste Perigäum (356 400 km) und den kältesten Himmel der Ekliptik: mittlere Abweichung von WSJT-X etwa 0,2 dB, höchstens etwa 1 dB nahe dem galaktischen Zentrum; Polarisationswinkel aus dem parallaktischen Winkel nach Meeus (gleiche Werte). YAEC enthält keinen WSJT-X-Code mehr.",
             "für die Hilfe bei der Entwicklung",
             "der macOS-Version",
+            "DEGRADATION",
         };
     }
     static class Testi_FR
@@ -10104,6 +10107,7 @@ namespace LunaCalc
             "1.9.15 - Tsky le long de l'écliptique provient désormais de la carte à 408 MHz de Haslam (1982), moyennée sur un faisceau de 15°, avec le fond extragalactique de Lawson (1987), au lieu de la table de WSJT-X ; Dgrd est rapportée au périgée minimal (356 400 km) et au ciel le plus froid de l'écliptique : écart moyen avec WSJT-X d'environ 0,2 dB, au plus environ 1 dB près du centre galactique ; angle de polarisation d'après l'angle parallactique de Meeus (valeurs identiques). YAEC ne contient plus de code de WSJT-X.",
             "pour son aide au développement",
             "de la version macOS",
+            "DÉGRADATION",
         };
     }
     static class Testi_ES
@@ -12106,6 +12110,7 @@ namespace LunaCalc
             "1.9.15 - Tsky a lo largo de la eclíptica procede ahora del mapa a 408 MHz de Haslam (1982), promediado sobre un haz de 15°, con el fondo extragaláctico de Lawson (1987), en lugar de la tabla de WSJT-X; la Dgrd se refiere al perigeo mínimo (356 400 km) y al cielo más frío de la eclíptica: diferencia media con WSJT-X de unos 0,2 dB, como mucho 1 dB cerca del centro galáctico; ángulo de polarización a partir del ángulo paraláctico de Meeus (valores idénticos). YAEC ya no contiene código de WSJT-X.",
             "por su ayuda en el desarrollo",
             "de la versión para macOS",
+            "DEGRADACIÓN",
         };
     }
     static class Testi_PT
@@ -14108,6 +14113,7 @@ namespace LunaCalc
             "1.9.15 - Tsky ao longo da eclíptica vem agora do mapa a 408 MHz de Haslam (1982), em média sobre um feixe de 15°, com o fundo extragaláctico de Lawson (1987), em vez da tabela do WSJT-X; a Dgrd refere-se ao perigeu mínimo (356 400 km) e ao céu mais frio da eclíptica: diferença média em relação ao WSJT-X de cerca de 0,2 dB, no máximo cerca de 1 dB perto do centro galáctico; ângulo de polarização a partir do ângulo paraláctico de Meeus (valores idênticos). O YAEC já não contém código do WSJT-X.",
             "pela ajuda no desenvolvimento",
             "da versão para macOS",
+            "DEGRADAÇÃO",
         };
     }
     static class Testi_ZH
@@ -16110,6 +16116,7 @@ namespace LunaCalc
             "1.9.15 - 沿黄道的 Tsky 现取自 Haslam (1982) 408 MHz 天图，在 15° 波束上平均，并加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地点（356 400 km）和黄道上最冷的天空为参考：与 WSJT-X 的平均差约 0.2 dB，银河中心附近最多约 1 dB；极化角取自 Meeus 的视差角（数值相同）。YAEC 不再包含 WSJT-X 的代码。",
             "感谢协助开发",
             "macOS 版本",
+            "劣化",
         };
     }
     static class Testi_JA
@@ -18112,6 +18119,7 @@ namespace LunaCalc
             "1.9.15 - 黄道沿いの Tsky は WSJT-X の表に代えて、15° ビームで平均した Haslam (1982) 408 MHz 全天図と Lawson (1987) の銀河系外背景から求めるようになりました。Dgrd は最小近地点（356 400 km）と黄道上で最も冷たい空を基準とし、WSJT-X との差は平均約 0.2 dB、銀河中心付近で最大約 1 dB です。偏波角は Meeus のパララクティック角から（値は同じ）。YAEC には WSJT-X のコードは含まれていません。",
             "開発への協力",
             "macOS 版",
+            "劣化",
         };
     }
     static class Testi_HI
@@ -20114,6 +20122,7 @@ namespace LunaCalc
             "1.9.15 - क्रांतिवृत्त के साथ Tsky अब WSJT-X तालिका के स्थान पर Haslam (1982) के 408 MHz मानचित्र से आता है, 15° बीम पर औसत, Lawson (1987) की बाह्य-आकाशगंगीय पृष्ठभूमि के साथ; Dgrd न्यूनतम उपभू (356 400 km) और क्रांतिवृत्त के सबसे ठंडे आकाश के सापेक्ष है: WSJT-X से औसत अंतर लगभग 0.2 dB, आकाशगंगा केंद्र के पास अधिकतम लगभग 1 dB; ध्रुवण कोण Meeus के पैरालैक्टिक कोण से (मान समान)। YAEC में अब WSJT-X का कोड नहीं है।",
             "विकास में सहायता के लिए",
             "macOS संस्करण के",
+            "गिरावट",
         };
     }
     static class Testi_KO
@@ -22116,6 +22125,7 @@ namespace LunaCalc
             "1.9.15 - 황도를 따른 Tsky는 이제 WSJT-X 표 대신 15° 빔으로 평균한 Haslam (1982) 408 MHz 지도와 Lawson (1987)의 은하 외 배경에서 구합니다. Dgrd는 최소 근지점(356 400 km)과 황도에서 가장 차가운 하늘을 기준으로 하며, WSJT-X와의 차이는 평균 약 0.2 dB, 은하 중심 근처에서 최대 약 1 dB입니다. 편파각은 Meeus의 시차각에서 구합니다(값은 동일). YAEC에는 더 이상 WSJT-X 코드가 없습니다.",
             "개발에 도움을 주셔서",
             "macOS 버전",
+            "열화",
         };
     }
     static class Testi_ID
@@ -24118,6 +24128,7 @@ namespace LunaCalc
             "1.9.15 - Tsky di sepanjang ekliptika kini berasal dari peta 408 MHz Haslam (1982), dirata-ratakan pada berkas 15°, dengan latar ekstragalaksi Lawson (1987), menggantikan tabel WSJT-X; Dgrd mengacu pada perigee minimum (356 400 km) dan langit terdingin di ekliptika: selisih rata-rata dengan WSJT-X sekitar 0,2 dB, paling banyak sekitar 1 dB dekat pusat galaksi; sudut polarisasi dari sudut paralaktik Meeus (nilai sama). YAEC tidak lagi berisi kode WSJT-X.",
             "atas bantuan dalam pengembangan",
             "versi macOS",
+            "DEGRADASI",
         };
 
     }
@@ -26121,6 +26132,7 @@ namespace LunaCalc
             "1.9.15 - Tsky вдоль эклиптики теперь берётся из карты Haslam (1982) на 408 МГц, усреднённой по лучу 15°, с внегалактическим фоном Lawson (1987), вместо таблицы WSJT-X; Dgrd отсчитывается от минимального перигея (356 400 км) и самого холодного неба на эклиптике: среднее отличие от WSJT-X около 0,2 дБ, не более 1 дБ вблизи центра Галактики; угол поляризации по параллактическому углу Meeus (значения те же). YAEC больше не содержит кода WSJT-X.",
             "за помощь в разработке",
             "версии для macOS",
+            "ДЕГРАДАЦИЯ",
         };
 
     }
@@ -28124,6 +28136,7 @@ namespace LunaCalc
             "1.9.15 - Tsky уздовж екліптики тепер береться з карти Haslam (1982) на 408 МГц, усередненої по променю 15°, з позагалактичним фоном Lawson (1987), замість таблиці WSJT-X; Dgrd відраховується від мінімального перигею (356 400 км) і найхолоднішого неба на екліптиці: середня відмінність від WSJT-X близько 0,2 дБ, не більше 1 дБ поблизу центру Галактики; кут поляризації за паралактичним кутом Meeus (значення ті самі). YAEC більше не містить коду WSJT-X.",
             "за допомогу в розробці",
             "версії для macOS",
+            "ДЕГРАДАЦІЯ",
         };
 
     }
@@ -30127,6 +30140,7 @@ namespace LunaCalc
             "1.9.15 - Tsky langs die ekliptika kom nou uit die 408 MHz-kaart van Haslam (1982), gemiddeld oor 'n 15°-bundel, met die ekstragalaktiese agtergrond van Lawson (1987), in plaas van die WSJT-X-tabel; Dgrd verwys na die kleinste perigeum (356 400 km) en die koudste lug op die ekliptika: gemiddelde verskil met WSJT-X sowat 0,2 dB, hoogstens sowat 1 dB naby die galaktiese middelpunt; polarisasiehoek uit Meeus se paralaktiese hoek (dieselfde waardes). YAEC bevat nie meer WSJT-X-kode nie.",
             "vir die hulp met die ontwikkeling",
             "van die macOS-weergawe",
+            "DEGRADASIE",
         };
 
     }
@@ -32129,6 +32143,7 @@ namespace LunaCalc
             "1.9.15 - ক্রান্তিবৃত্ত বরাবর Tsky এখন WSJT-X সারণির বদলে Haslam (1982)-এর 408 MHz মানচিত্র থেকে আসে, 15° বিমে গড় করা, Lawson (1987)-এর ছায়াপথ-বহির্ভূত পটভূমিসহ; Dgrd ন্যূনতম অনুভূ (356 400 km) ও ক্রান্তিবৃত্তের সবচেয়ে ঠান্ডা আকাশের সাপেক্ষে: WSJT-X থেকে গড় পার্থক্য প্রায় 0.2 dB, ছায়াপথের কেন্দ্রের কাছে সর্বোচ্চ প্রায় 1 dB; পোলারাইজেশন কোণ Meeus-এর প্যারালাকটিক কোণ থেকে (মান একই)। YAEC-এ আর WSJT-X-এর কোড নেই।",
             "উন্নয়নে সহায়তার জন্য",
             "macOS সংস্করণের",
+            "অবনতি",
         };
 
     }
@@ -34131,6 +34146,7 @@ namespace LunaCalc
             "1.9.15 - أصبحت Tsky على امتداد دائرة البروج تُؤخذ من خريطة Haslam (1982) عند 408 MHz، بمتوسط على حزمة 15°، مع الخلفية خارج المجرة حسب Lawson (1987)، بدلاً من جدول WSJT-X؛ وتُنسب Dgrd إلى الحضيض الأدنى (356 400 km) وإلى أبرد سماء على دائرة البروج: متوسط الفرق عن WSJT-X نحو 0.2 dB، وحتى نحو 1 dB قرب مركز المجرة؛ زاوية الاستقطاب من الزاوية التزيُّحية لـ Meeus (قيم مطابقة). لم يعد YAEC يحتوي على شيفرة من WSJT-X.",
             "للمساعدة في تطوير",
             "نسخة macOS",
+            "التدهور",
         };
 
     }
@@ -36133,6 +36149,7 @@ namespace LunaCalc
             "1.9.15 - Ekliptik boyunca Tsky artık WSJT-X tablosu yerine 15° hüzme üzerinden ortalanan Haslam (1982) 408 MHz haritasından ve Lawson (1987) galaksi dışı arka planından gelir; Dgrd en küçük yerberi (356 400 km) ve ekliptikteki en soğuk gökyüzüne göre hesaplanır: WSJT-X'ten ortalama fark yaklaşık 0,2 dB, galaksi merkezi yakınında en fazla yaklaşık 1 dB; polarizasyon açısı Meeus'un paralaktik açısından (aynı değerler). YAEC artık WSJT-X kodu içermiyor.",
             "geliştirmeye yardımı için",
             "macOS sürümünün",
+            "BOZULMA",
         };
 
     }
@@ -38135,6 +38152,7 @@ namespace LunaCalc
             "1.9.15 - Tsky langs de ecliptica komt nu uit de 408 MHz-kaart van Haslam (1982), gemiddeld over een bundel van 15°, met de extragalactische achtergrond van Lawson (1987), in plaats van de WSJT-X-tabel; Dgrd is betrokken op het kleinste perigeum (356 400 km) en de koudste hemel op de ecliptica: gemiddeld verschil met WSJT-X ongeveer 0,2 dB, hooguit ongeveer 1 dB bij het galactisch centrum; polarisatiehoek uit de parallactische hoek van Meeus (zelfde waarden). YAEC bevat geen WSJT-X-code meer.",
             "voor de hulp bij de ontwikkeling",
             "van de macOS-versie",
+            "DEGRADATIE",
         };
 
     }
@@ -40137,6 +40155,7 @@ namespace LunaCalc
             "1.9.15 - Tsky piki ekliptikat tuleb nüüd WSJT-X-i tabeli asemel Haslami (1982) 408 MHz kaardilt, keskmistatud 15° kiirele, koos Lawsoni (1987) galaktikavälise taustaga; Dgrd on seotud väikseima perigeega (356 400 km) ja ekliptika kõige külmema taevaga: keskmine erinevus WSJT-X-ist umbes 0,2 dB, galaktika keskme lähedal kõige rohkem umbes 1 dB; polarisatsiooninurk Meeusi parallaktilisest nurgast (samad väärtused). YAEC ei sisalda enam WSJT-X-i koodi.",
             "abi eest arendamisel",
             "macOS-i versiooni",
+            "HALVENEMINE",
         };
 
     }
@@ -42139,6 +42158,7 @@ namespace LunaCalc
             "1.9.15 - Tsky gar ekliptiku tagad iegūst no Haslam (1982) 408 MHz kartes, vidējotas pa 15° kūli, ar Lawson (1987) ārpusgalaktikas fonu, nevis no WSJT-X tabulas; Dgrd attiecas pret mazāko perigeju (356 400 km) un aukstākajām debesīm uz ekliptikas: vidējā atšķirība no WSJT-X ap 0,2 dB, galaktikas centra tuvumā ne vairāk kā ap 1 dB; polarizācijas leņķis no Meeus paralaktiskā leņķa (vienādas vērtības). YAEC vairs nesatur WSJT-X kodu.",
             "par palīdzību izstrādē",
             "macOS versijas",
+            "PASLIKTINĀJUMS",
         };
 
     }
@@ -44141,6 +44161,7 @@ namespace LunaCalc
             "1.9.15 - Tsky išilgai ekliptikos dabar imama iš Haslam (1982) 408 MHz žemėlapio, suvidurkinto per 15° pluoštą, su Lawson (1987) užgalaktiniu fonu, vietoj WSJT-X lentelės; Dgrd skaičiuojama mažiausio perigėjaus (356 400 km) ir šalčiausio ekliptikos dangaus atžvilgiu: vidutinis skirtumas nuo WSJT-X apie 0,2 dB, prie galaktikos centro ne daugiau kaip apie 1 dB; poliarizacijos kampas iš Meeus paralaktinio kampo (vertės tos pačios). YAEC nebeturi WSJT-X kodo.",
             "už pagalbą kuriant",
             "macOS versiją",
+            "PABLOGĖJIMAS",
         };
 
     }
@@ -46143,6 +46164,7 @@ namespace LunaCalc
             "1.9.15 - Tsky längs ekliptikan kommer nu från Haslams (1982) karta på 408 MHz, medelvärdesbildad över en lob på 15°, med Lawsons (1987) extragalaktiska bakgrund, i stället för WSJT-X-tabellen; Dgrd räknas mot minsta perigeum (356 400 km) och den kallaste himlen på ekliptikan: genomsnittlig skillnad mot WSJT-X cirka 0,2 dB, högst cirka 1 dB nära galaxens centrum; polarisationsvinkel från Meeus parallaktiska vinkel (samma värden). YAEC innehåller inte längre någon WSJT-X-kod.",
             "för hjälpen med utvecklingen",
             "av macOS-versionen",
+            "FÖRSÄMRING",
         };
 
     }
@@ -48145,6 +48167,7 @@ namespace LunaCalc
             "1.9.15 - Tsky langs ekliptikken kommer nå fra Haslams (1982) kart på 408 MHz, midlet over en lobe på 15°, med Lawsons (1987) ekstragalaktiske bakgrunn, i stedet for WSJT-X-tabellen; Dgrd regnes mot minste perigeum (356 400 km) og den kaldeste himmelen på ekliptikken: gjennomsnittlig forskjell fra WSJT-X omkring 0,2 dB, høyst omkring 1 dB nær det galaktiske sentrum; polarisasjonsvinkel fra Meeus' parallaktiske vinkel (samme verdier). YAEC inneholder ikke lenger WSJT-X-kode.",
             "for hjelpen med utviklingen",
             "av macOS-versjonen",
+            "DEGRADERING",
         };
 
     }
@@ -50147,6 +50170,7 @@ namespace LunaCalc
             "1.9.15 - Tsky eftir sólbaugnum kemur nú úr 408 MHz korti Haslam (1982), meðaltali yfir 15° geisla, með bakgrunni utan vetrarbrautar samkvæmt Lawson (1987), í stað töflu WSJT-X; Dgrd miðast við minnstu jarðnánd (356 400 km) og kaldasta himininn á sólbaugnum: meðalmunur frá WSJT-X um 0,2 dB, mest um 1 dB nálægt miðju vetrarbrautarinnar; skautunarhorn úr hliðrunarhorni Meeus (sömu gildi). YAEC inniheldur ekki lengur kóða úr WSJT-X.",
             "fyrir hjálpina við þróun",
             "macOS-útgáfunnar",
+            "RÝRNUN",
         };
 
     }
@@ -52149,6 +52173,7 @@ namespace LunaCalc
             "1.9.15 - Tsky לאורך המילקה נלקח כעת ממפת 408 MHz של Haslam (1982), בממוצע על אלומה של 15°, עם הרקע החוץ-גלקטי של Lawson (1987), במקום הטבלה של WSJT-X; Dgrd מתייחס לפריגיאום המינימלי (356 400 km) ולשמיים הקרים ביותר במילקה: הפרש ממוצע מ-WSJT-X כ-0.2 dB, לכל היותר כ-1 dB ליד מרכז הגלקסיה; זווית הקיטוב מהזווית הפרלקטית של Meeus (ערכים זהים). YAEC כבר אינו מכיל קוד של WSJT-X.",
             "על העזרה בפיתוח",
             "גרסת macOS",
+            "הידרדרות",
         };
 
     }
@@ -54151,6 +54176,7 @@ namespace LunaCalc
             "1.9.15 - دائرۃ البروج کے ساتھ Tsky اب WSJT-X جدول کے بجائے Haslam (1982) کے 408 MHz نقشے سے آتا ہے، 15° بیم پر اوسط، Lawson (1987) کے کہکشاں سے باہر کے پس منظر کے ساتھ؛ Dgrd کم سے کم حضیض (356 400 km) اور دائرۃ البروج کے سب سے ٹھنڈے آسمان کے حوالے سے ہے: WSJT-X سے اوسط فرق تقریباً 0.2 dB، کہکشاں کے مرکز کے قریب زیادہ سے زیادہ تقریباً 1 dB؛ پولرائزیشن زاویہ Meeus کے پیرالیکٹک زاویے سے (اقدار یکساں)۔ YAEC میں اب WSJT-X کا کوڈ نہیں ہے۔",
             "ترقی میں مدد کے لیے",
             "macOS ورژن کی",
+            "انحطاط",
         };
     }
     static class Testi_DA
@@ -56152,6 +56178,7 @@ namespace LunaCalc
             "1.9.15 - Tsky langs ekliptika kommer nu fra Haslams (1982) kort på 408 MHz, midlet over en lobe på 15°, med Lawsons (1987) ekstragalaktiske baggrund, i stedet for WSJT-X-tabellen; Dgrd regnes mod mindste perigæum (356 400 km) og den koldeste himmel på ekliptika: gennemsnitlig forskel fra WSJT-X omkring 0,2 dB, højst omkring 1 dB nær det galaktiske centrum; polarisationsvinkel fra Meeus' parallaktiske vinkel (samme værdier). YAEC indeholder ikke længere WSJT-X-kode.",
             "for hjælpen med udviklingen",
             "af macOS-versionen",
+            "FORRINGELSE",
         };
     }
     static class Testi_TL
@@ -58153,6 +58180,7 @@ namespace LunaCalc
             "1.9.15 - Ang Tsky sa kahabaan ng ecliptic ay mula na ngayon sa 408 MHz na mapa ni Haslam (1982), ina-average sa 15° na beam, kasama ang extragalactic na background ni Lawson (1987), sa halip na ang talahanayan ng WSJT-X; ang Dgrd ay batay sa pinakamaliit na perigee (356 400 km) at sa pinakamalamig na langit sa ecliptic: karaniwang pagkakaiba sa WSJT-X na mga 0.2 dB, hanggang mga 1 dB malapit sa sentro ng galaxy; ang polarization angle ay mula sa parallactic angle ni Meeus (parehong mga halaga). Wala nang code ng WSJT-X ang YAEC.",
             "sa tulong sa pagbuo",
             "ng bersyon para sa macOS",
+            "PAGHINA",
         };
     }
     static class Testi_BR
@@ -60154,6 +60182,7 @@ namespace LunaCalc
             "1.9.15 - Tsky ao longo da eclíptica agora vem do mapa de 408 MHz de Haslam (1982), em média sobre um feixe de 15°, com o fundo extragaláctico de Lawson (1987), em vez da tabela do WSJT-X; a Dgrd é referida ao perigeu mínimo (356 400 km) e ao céu mais frio da eclíptica: diferença média em relação ao WSJT-X de cerca de 0,2 dB, no máximo cerca de 1 dB perto do centro galáctico; ângulo de polarização a partir do ângulo paralático de Meeus (valores idênticos). O YAEC não contém mais código do WSJT-X.",
             "pela ajuda no desenvolvimento",
             "da versão para macOS",
+            "DEGRADAÇÃO",
         };
     }
     static class Testi_TH
@@ -62155,6 +62184,7 @@ namespace LunaCalc
             "1.9.15 - Tsky ตามแนวสุริยวิถีตอนนี้ได้จากแผนที่ 408 MHz ของ Haslam (1982) เฉลี่ยบนลำคลื่น 15° พร้อมพื้นหลังนอกดาราจักรของ Lawson (1987) แทนตารางของ WSJT-X; Dgrd อ้างอิงกับจุดใกล้โลกที่สุดที่น้อยที่สุด (356 400 km) และท้องฟ้าที่เย็นที่สุดบนสุริยวิถี: ต่างจาก WSJT-X โดยเฉลี่ยราว 0.2 dB สูงสุดราว 1 dB ใกล้ใจกลางดาราจักร; มุมโพลาไรเซชันจากมุมพาราแลกติกของ Meeus (ค่าเท่าเดิม) YAEC ไม่มีโค้ดของ WSJT-X อีกต่อไป",
             "ที่ช่วยพัฒนา",
             "เวอร์ชันสำหรับ macOS",
+            "การลดทอน",
         };
     }
     static class Testi_TW
@@ -64156,6 +64186,7 @@ namespace LunaCalc
             "1.9.15 - 沿黃道的 Tsky 現取自 Haslam (1982) 408 MHz 天圖，在 15° 波束上平均，並加上 Lawson (1987) 的河外背景，取代 WSJT-X 的表格；Dgrd 以最小近地點（356 400 km）和黃道上最冷的天空為參考：與 WSJT-X 的平均差約 0.2 dB，銀河中心附近最多約 1 dB；極化角取自 Meeus 的視差角（數值相同）。YAEC 不再包含 WSJT-X 的程式碼。",
             "感謝協助開發",
             "macOS 版本",
+            "劣化",
         };
     }
     static class Testi_PL
@@ -66157,6 +66188,7 @@ namespace LunaCalc
             "1.9.15 - Tsky wzdłuż ekliptyki pochodzi teraz z mapy Haslama (1982) na 408 MHz, uśrednionej w wiązce 15°, z tłem pozagalaktycznym wg Lawsona (1987), zamiast z tabeli WSJT-X; Dgrd odnosi się do najmniejszego perygeum (356 400 km) i najzimniejszego nieba na ekliptyce: średnia różnica względem WSJT-X około 0,2 dB, najwyżej około 1 dB w pobliżu centrum Galaktyki; kąt polaryzacji z kąta paralaktycznego Meeusa (te same wartości). YAEC nie zawiera już kodu WSJT-X.",
             "za pomoc w tworzeniu",
             "wersji dla macOS",
+            "DEGRADACJA",
         };
     }
     static class Testi_CS
@@ -68158,6 +68190,7 @@ namespace LunaCalc
             "1.9.15 - Tsky podél ekliptiky nyní pochází z mapy Haslam (1982) na 408 MHz, zprůměrované přes svazek 15°, s extragalaktickým pozadím podle Lawson (1987), místo z tabulky WSJT-X; Dgrd se vztahuje k nejmenšímu perigeu (356 400 km) a k nejchladnější obloze na ekliptice: průměrný rozdíl oproti WSJT-X asi 0,2 dB, nejvýše asi 1 dB poblíž středu Galaxie; úhel polarizace z paralaktického úhlu podle Meeuse (stejné hodnoty). YAEC už neobsahuje kód WSJT-X.",
             "za pomoc při vývoji",
             "verze pro macOS",
+            "DEGRADACE",
         };
     }
     static class Testi_RO
@@ -70159,6 +70192,7 @@ namespace LunaCalc
             "1.9.15 - Tsky de-a lungul eclipticii provine acum din harta la 408 MHz a lui Haslam (1982), mediată pe un fascicul de 15°, cu fondul extragalactic al lui Lawson (1987), în locul tabelului din WSJT-X; Dgrd se raportează la perigeul minim (356 400 km) și la cerul cel mai rece de pe ecliptică: diferență medie față de WSJT-X de circa 0,2 dB, cel mult circa 1 dB lângă centrul galactic; unghiul de polarizare din unghiul paralactic al lui Meeus (valori identice). YAEC nu mai conține cod din WSJT-X.",
             "pentru ajutorul la dezvoltarea",
             "versiunii pentru macOS",
+            "DEGRADARE",
         };
     }
     static class Testi_EL
@@ -72160,6 +72194,7 @@ namespace LunaCalc
             "1.9.15 - Η Tsky κατά μήκος της εκλειπτικής προέρχεται πλέον από τον χάρτη 408 MHz του Haslam (1982), με μέσο όρο σε δέσμη 15°, με το εξωγαλαξιακό υπόβαθρο του Lawson (1987), αντί για τον πίνακα του WSJT-X· η Dgrd αναφέρεται στο ελάχιστο περίγειο (356 400 km) και στον ψυχρότερο ουρανό της εκλειπτικής: μέση διαφορά από το WSJT-X περίπου 0,2 dB, το πολύ περίπου 1 dB κοντά στο κέντρο του Γαλαξία· γωνία πόλωσης από την παραλλακτική γωνία του Meeus (ίδιες τιμές). Το YAEC δεν περιέχει πλέον κώδικα του WSJT-X.",
             "για τη βοήθεια στην ανάπτυξη",
             "της έκδοσης για macOS",
+            "ΥΠΟΒΑΘΜΙΣΗ",
         };
     }
     static class Testi_HU
@@ -74161,6 +74196,7 @@ namespace LunaCalc
             "1.9.15 - Az ekliptika menti Tsky mostantól a WSJT-X táblázata helyett Haslam (1982) 408 MHz-es térképéből származik, 15°-os nyalábra átlagolva, Lawson (1987) extragalaktikus hátterével; a Dgrd a legkisebb perigeumhoz (356 400 km) és az ekliptika leghidegebb egéhez viszonyít: átlagos eltérés a WSJT-X-től kb. 0,2 dB, a galaktikus középpont közelében legfeljebb kb. 1 dB; a polarizációs szög Meeus parallaktikus szögéből (azonos értékek). A YAEC már nem tartalmaz WSJT-X-kódot.",
             "a fejlesztésben nyújtott segítségért",
             "a macOS-változat",
+            "ROMLÁS",
         };
     }
     static class Testi_SK
@@ -76162,6 +76198,7 @@ namespace LunaCalc
             "1.9.15 - Tsky pozdĺž ekliptiky teraz pochádza z mapy Haslam (1982) na 408 MHz, spriemerovanej cez zväzok 15°, s extragalaktickým pozadím podľa Lawson (1987), namiesto tabuľky WSJT-X; Dgrd sa vzťahuje k najmenšiemu perigeu (356 400 km) a k najchladnejšej oblohe na ekliptike: priemerný rozdiel oproti WSJT-X asi 0,2 dB, najviac asi 1 dB pri strede Galaxie; uhol polarizácie z paralaktického uhla podľa Meeusa (rovnaké hodnoty). YAEC už neobsahuje kód WSJT-X.",
             "za pomoc pri vývoji",
             "verzie pre macOS",
+            "DEGRADÁCIA",
         };
     }
 
@@ -90571,9 +90608,11 @@ namespace LunaCalc
                 if (trk.UsaDx) { RigaDato(g, x, y, wi, lh, Lang.T("DX → io"), trk.DxIoTxt, fl, fv, Tema.Fore); y += lh + S(2); }
                 RigaDato(g, x, y, wi, lh, Lang.T("CFOM · trasmetti su"), trk.CfomTx, fl, fv, Tema.BadFg); y += lh + S(2);
                 RigaDato(g, x, y, wi, lh, Lang.T("CFOM · ricevi su"), trk.CfomRx, fl, fv, Tema.OkFg);
-                // --- Cielo e geometria
+                // --- Degradazione (ex Cielo e geometria)
                 x = rg.Left + pad; y = rg.Top + S(8); wi = rg.Width - pad - S(14);
-                Testo(g, Lang.T("CIELO E GEOMETRIA"), fh, Tema.Muted, new RectangleF(x, y, wi, S(18)), StringAlignment.Near, StringAlignment.Near);
+                // titolo DEGRADAZIONE più grande e in grassetto, al posto di "CIELO E GEOMETRIA" (richiesta dell'autore, 12/12/2026)
+                using (Font ftDg = FontPx(Lang.FontUi, S(17), true))
+                    Testo(g, Lang.T("DEGRADAZIONE"), ftDg, Tema.Fore, new RectangleF(x, y - S(4), wi, S(24)), StringAlignment.Near, StringAlignment.Near);
                 y += S(22);
                 foreach (string[] d in trk.Info)
                 {
