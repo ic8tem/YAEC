@@ -1,0 +1,27 @@
+﻿YAEC – Yet Another EME Calc
+LICENCA ZA UPORABO YAEC, RAZLIČICA 1
+© 2026 Costantino IC8TEM
+
+YAEC je brezplačen program z odprto izvorno kodo, ki ga je napisal radioamater za radioamaterje. Njegova koda je bila razvita tudi s pomočjo pomočnika z umetno inteligenco in licenca povzema njegov način dela: biti zares koristen, vedno povedati, kako stvari stojijo, pokazati svoje razmišljanje, nikomur škodovati in priznati delo drugih. Spodaj so načela in nato dejanski pogoji.
+
+• Koristen in brezplačen: Program je brezplačen in ga lahko brez omejitev uporabljaš za svojo radioamatersko dejavnost, za študij in za poučevanje. Namenjen je temu, da nastajajo zveze, ne prodaji.
+• Pregleden: Izvorna koda je vedno priložena programu; vsaka formula je vidna v zavihku Preverjanje izračunov in vsak podatek ima naveden vir. Brez črnih skrinjic.
+• Pošten: Izmerjene, izpeljane in ocenjene vrednosti so ločene; kar ni preverjeno, je tako tudi označeno. Negotov rezultat je prikazan kot negotov, ne kot zanesljiv.
+• Spoštljiv: Spoštuje delo tistih, ki so merili, pisali in objavljali pred nami, zasebnost uporabnikov (brez zbiranja podatkov, brez oglasov) in pravila radioamaterske službe.
+
+POGOJI
+1. Uporaba. YAEC lahko brezplačno uporabljaš, kopiraš in namestiš na poljubno število računalnikov.
+2. Spremembe. Izvorno kodo lahko preučuješ, popravljaš in izboljšuješ za lastno uporabo ali za svoj radioklub.
+3. Nadaljnje razširjanje. Program, izviren ali spremenjen, smeš razširjati samo skupaj z njegovo celotno izvorno kodo in pod to isto licenco.
+4. Navedba sprememb. Spremenjena različica mora to jasno povedati v naslovu ali v opombah ob izdaji ter navesti, kdo jo je spremenil in kaj je spremenjeno, da nihče ne zamenja tvojega dela z avtorjevim ali obratno.
+5. Navedba avtorstva. Ohraniti je treba ime avtorja (Costantino IC8TEM), poglavje »Viri, podatki in zahvale« v priročniku in vse navedbe virov tretjih oseb: podatki, tabele, članki in meritve pripadajo tistim, ki so jih ustvarili.
+6. Brez komercialne uporabe. Prodaja programa YAEC ali izpeljanih različic in njihova vključitev v plačljive izdelke nista dovoljeni brez pisnega dovoljenja avtorja.
+7. Brez skritih podatkov. Nobena razširjana različica ne sme zbirati podatkov o uporabnikih, prikazovati oglasov ali pošiljati informacij tretjim osebam, ne da bi to odkrito povedala.
+8. Pravilna uporaba radijske postaje. Program pomaga pri načrtovanju: za uporabljene frekvence, moči in načine dela ostaja odgovoren operater v skladu s svojim radioamaterskim dovoljenjem.
+9. Brez jamstva. YAEC je na voljo tak, kakršen je. Izračuni so narejeni skrbno in z navedenimi viri, vendar lahko vsebujejo napake: pomembne podatke preveri, preden se nanje zaneseš.
+10. Prijave napak. Če najdeš napako ali boljši podatek, piši avtorju (zavihek STIK Z AVTORJEM IN ZAHVALE): popravljeno bo z navedbo tebe kot vira.
+
+Na kratko: svobodno ga uporabljaj, uči se iz kode, izboljšuj ga in deli, vendar vedno z izvorno kodo, z navedenimi viri, s pojasnilom, kaj si spremenil, in brez trgovanja z njim. Če dvomiš o rezultatu, je pravi odgovor preverjanje, ne zaupanje.
+
+Besedilo je prevedeno v vse jezike programa; v primeru dvoma velja italijanska različica.
+ccerrotta@gmail.com · ic8tem@gmail.com · www.qrz.com/db/ic8tem
