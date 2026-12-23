@@ -4100,6 +4100,7 @@ namespace LunaCalc
             "per l'aiuto nello sviluppo",
             "della versione per macOS",
             "DEGRADAZIONE",
+            "1.9.21 - Nuova lingua: sloveno (38 in tutto).",
         };
     }
     static class Testi_EN
@@ -6104,6 +6105,7 @@ namespace LunaCalc
             "for his help in developing",
             "the macOS version",
             "DEGRADATION",
+            "1.9.21 - New language: Slovenian (38 in total).",
         };
     }
     static class Testi_DE
@@ -8108,6 +8110,7 @@ namespace LunaCalc
             "für die Hilfe bei der Entwicklung",
             "der macOS-Version",
             "DEGRADATION",
+            "1.9.21 - Neue Sprache: Slowenisch (38 insgesamt).",
         };
     }
     static class Testi_FR
@@ -10112,6 +10115,7 @@ namespace LunaCalc
             "pour son aide au développement",
             "de la version macOS",
             "DÉGRADATION",
+            "1.9.21 - Nouvelle langue : slovène (38 au total).",
         };
     }
     static class Testi_ES
@@ -12116,6 +12120,7 @@ namespace LunaCalc
             "por su ayuda en el desarrollo",
             "de la versión para macOS",
             "DEGRADACIÓN",
+            "1.9.21 - Nuevo idioma: esloveno (38 en total).",
         };
     }
     static class Testi_PT
@@ -14120,6 +14125,7 @@ namespace LunaCalc
             "pela ajuda no desenvolvimento",
             "da versão para macOS",
             "DEGRADAÇÃO",
+            "1.9.21 - Nova língua: esloveno (38 no total).",
         };
     }
     static class Testi_ZH
@@ -16124,6 +16130,7 @@ namespace LunaCalc
             "感谢协助开发",
             "macOS 版本",
             "劣化",
+            "1.9.21 - 新增斯洛文尼亚语（共 38 种）。",
         };
     }
     static class Testi_JA
@@ -18128,6 +18135,7 @@ namespace LunaCalc
             "開発への協力",
             "macOS 版",
             "劣化",
+            "1.9.21 - スロベニア語を追加（計 38 言語）。",
         };
     }
     static class Testi_HI
@@ -20132,6 +20140,7 @@ namespace LunaCalc
             "विकास में सहायता के लिए",
             "macOS संस्करण के",
             "गिरावट",
+            "1.9.21 - नई भाषा: स्लोवेनियाई (कुल 38)।",
         };
     }
     static class Testi_KO
@@ -22136,6 +22145,7 @@ namespace LunaCalc
             "개발에 도움을 주셔서",
             "macOS 버전",
             "열화",
+            "1.9.21 - 슬로베니아어 추가(총 38개).",
         };
     }
     static class Testi_ID
@@ -24140,6 +24150,7 @@ namespace LunaCalc
             "atas bantuan dalam pengembangan",
             "versi macOS",
             "DEGRADASI",
+            "1.9.21 - Bahasa baru: Slovenia (total 38).",
         };
 
     }
@@ -26145,6 +26156,7 @@ namespace LunaCalc
             "за помощь в разработке",
             "версии для macOS",
             "ДЕГРАДАЦИЯ",
+            "1.9.21 - Новый язык — словенский (всего 38).",
         };
 
     }
@@ -28150,6 +28162,7 @@ namespace LunaCalc
             "за допомогу в розробці",
             "версії для macOS",
             "ДЕГРАДАЦІЯ",
+            "1.9.21 - Нова мова — словенська (усього 38).",
         };
 
     }
@@ -30155,6 +30168,7 @@ namespace LunaCalc
             "vir die hulp met die ontwikkeling",
             "van die macOS-weergawe",
             "DEGRADASIE",
+            "1.9.21 - Nuwe taal: Sloweens (altesaam 38).",
         };
 
     }
@@ -32159,6 +32173,7 @@ namespace LunaCalc
             "উন্নয়নে সহায়তার জন্য",
             "macOS সংস্করণের",
             "অবনতি",
+            "1.9.21 - নতুন ভাষা: স্লোভেনীয় (মোট 38)।",
         };
 
     }
@@ -34163,6 +34178,7 @@ namespace LunaCalc
             "للمساعدة في تطوير",
             "نسخة macOS",
             "التدهور",
+            "1.9.21 - لغة جديدة: السلوفينية (38 لغة إجمالاً).",
         };
 
     }
@@ -36167,6 +36183,7 @@ namespace LunaCalc
             "geliştirmeye yardımı için",
             "macOS sürümünün",
             "BOZULMA",
+            "1.9.21 - Yeni dil: Slovence (toplam 38).",
         };
 
     }
@@ -38171,6 +38188,7 @@ namespace LunaCalc
             "voor de hulp bij de ontwikkeling",
             "van de macOS-versie",
             "DEGRADATIE",
+            "1.9.21 - Nieuwe taal: Sloveens (38 in totaal).",
         };
 
     }
@@ -40175,6 +40193,7 @@ namespace LunaCalc
             "abi eest arendamisel",
             "macOS-i versiooni",
             "HALVENEMINE",
+            "1.9.21 - Uus keel: sloveeni (kokku 38).",
         };
 
     }
@@ -42179,6 +42198,7 @@ namespace LunaCalc
             "par palīdzību izstrādē",
             "macOS versijas",
             "PASLIKTINĀJUMS",
+            "1.9.21 - Jauna valoda – slovēņu (kopā 38).",
         };
 
     }
@@ -44183,6 +44203,7 @@ namespace LunaCalc
             "už pagalbą kuriant",
             "macOS versiją",
             "PABLOGĖJIMAS",
+            "1.9.21 - Nauja kalba – slovėnų (iš viso 38).",
         };
 
     }
@@ -46187,6 +46208,7 @@ namespace LunaCalc
             "för hjälpen med utvecklingen",
             "av macOS-versionen",
             "FÖRSÄMRING",
+            "1.9.21 - Nytt språk: slovenska (38 totalt).",
         };
 
     }
@@ -48191,6 +48213,7 @@ namespace LunaCalc
             "for hjelpen med utviklingen",
             "av macOS-versjonen",
             "DEGRADERING",
+            "1.9.21 - Nytt språk: slovensk (38 i alt).",
         };
 
     }
@@ -50195,6 +50218,7 @@ namespace LunaCalc
             "fyrir hjálpina við þróun",
             "macOS-útgáfunnar",
             "RÝRNUN",
+            "1.9.21 - Nýtt tungumál: slóvenska (38 alls).",
         };
 
     }
@@ -52199,6 +52223,7 @@ namespace LunaCalc
             "על העזרה בפיתוח",
             "גרסת macOS",
             "הידרדרות",
+            "1.9.21 - שפה חדשה: סלובנית (38 בסך הכול).",
         };
 
     }
@@ -54203,6 +54228,7 @@ namespace LunaCalc
             "ترقی میں مدد کے لیے",
             "macOS ورژن کی",
             "انحطاط",
+            "1.9.21 - نئی زبان: سلووینیائی (کل 38)۔",
         };
     }
     static class Testi_DA
@@ -56206,6 +56232,7 @@ namespace LunaCalc
             "for hjælpen med udviklingen",
             "af macOS-versionen",
             "FORRINGELSE",
+            "1.9.21 - Nyt sprog: slovensk (38 i alt).",
         };
     }
     static class Testi_TL
@@ -58209,6 +58236,7 @@ namespace LunaCalc
             "sa tulong sa pagbuo",
             "ng bersyon para sa macOS",
             "PAGHINA",
+            "1.9.21 - Bagong wika: Slovenian (38 lahat).",
         };
     }
     static class Testi_BR
@@ -60212,6 +60240,7 @@ namespace LunaCalc
             "pela ajuda no desenvolvimento",
             "da versão para macOS",
             "DEGRADAÇÃO",
+            "1.9.21 - Novo idioma: esloveno (38 no total).",
         };
     }
     static class Testi_TH
@@ -62215,6 +62244,7 @@ namespace LunaCalc
             "ที่ช่วยพัฒนา",
             "เวอร์ชันสำหรับ macOS",
             "การลดทอน",
+            "1.9.21 - ภาษาใหม่: สโลวีเนีย (รวม 38 ภาษา)",
         };
     }
     static class Testi_TW
@@ -64218,6 +64248,7 @@ namespace LunaCalc
             "感謝協助開發",
             "macOS 版本",
             "劣化",
+            "1.9.21 - 新增斯洛維尼亞語（共 38 種）。",
         };
     }
     static class Testi_PL
@@ -66221,6 +66252,7 @@ namespace LunaCalc
             "za pomoc w tworzeniu",
             "wersji dla macOS",
             "DEGRADACJA",
+            "1.9.21 - Nowy język: słoweński (łącznie 38).",
         };
     }
     static class Testi_CS
@@ -68224,6 +68256,7 @@ namespace LunaCalc
             "za pomoc při vývoji",
             "verze pro macOS",
             "DEGRADACE",
+            "1.9.21 - Nový jazyk: slovinština (celkem 38).",
         };
     }
     static class Testi_RO
@@ -70227,6 +70260,7 @@ namespace LunaCalc
             "pentru ajutorul la dezvoltarea",
             "versiunii pentru macOS",
             "DEGRADARE",
+            "1.9.21 - Limbă nouă: slovena (38 în total).",
         };
     }
     static class Testi_EL
@@ -72230,6 +72264,7 @@ namespace LunaCalc
             "για τη βοήθεια στην ανάπτυξη",
             "της έκδοσης για macOS",
             "ΥΠΟΒΑΘΜΙΣΗ",
+            "1.9.21 - Νέα γλώσσα: σλοβενικά (38 συνολικά).",
         };
     }
     static class Testi_HU
@@ -74233,6 +74268,7 @@ namespace LunaCalc
             "a fejlesztésben nyújtott segítségért",
             "a macOS-változat",
             "ROMLÁS",
+            "1.9.21 - Új nyelv: szlovén (összesen 38).",
         };
     }
     static class Testi_SK
@@ -76236,6 +76272,7 @@ namespace LunaCalc
             "za pomoc pri vývoji",
             "verzie pre macOS",
             "DEGRADÁCIA",
+            "1.9.21 - Nový jazyk: slovinčina (spolu 38).",
         };
     }
 
@@ -78240,6 +78277,7 @@ namespace LunaCalc
             "za pomoč pri razvoju",
             "različice za macOS",
             "DEGRADACIJA",
+            "1.9.21 - Nov jezik: slovenščina (skupaj 38).",
         };
     }
 
@@ -91108,7 +91146,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.20";
+        public const string Versione = "1.9.21";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -94530,6 +94568,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.21 - Nuova lingua: sloveno (38 in tutto)."),
             Lang.T("1.9.20 - Schermata principale: il riquadro della Dgrd ha ora il titolo DEGRADAZIONE, più grande e in grassetto, al posto di CIELO E GEOMETRIA."),
             Lang.T("1.9.19 - macOS: YAEC si installa anche con Homebrew (brew install --cask ic8tem/tap/yaec, con Mono e XQuartz); con il Mono nativo per Apple Silicon, come quello di Homebrew, YAEC si chiudeva appena compariva la finestra (errore di Mono in XGetIMValues): il lanciatore ora spegne il metodo di input XIM, che per le lingue latine non serve."),
             Lang.T("1.9.18 - macOS: installazione con un solo comando nel Terminale (installa anche Mono, XQuartz e, se serve, Rosetta); il lanciatore di YAEC.app cerca gli aggiornamenti e li installa prima di avviare Mono, anche quando la versione installata non parte; se YAEC si ferma all'avvio, un clic manda all'autore un rapporto d'errore (su GitHub o per e-mail), che si legge prima dell'invio e non contiene il nome utente."),
