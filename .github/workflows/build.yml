@@ -632,6 +632,7 @@ jobs:
   # libgdiplus con X11 per YAEC.app: quella di Mono per il Mac non sa disegnare nelle finestre di XQuartz
   macos-gdiplus:
     strategy:
+      fail-fast: false
       matrix:
         os: [ macos-15-intel, macos-latest ]
     runs-on: ${{ matrix.os }}
@@ -674,7 +675,8 @@ jobs:
           path: dist/
 
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # 25/12/2026, approvata dall'autore: se GitHub non assegna un Mac, Windows e Linux escono lo stesso; i file Mac si aggiungono dopo
+    if: ${{ !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     needs: [ windows, linux, macos ]
     runs-on: ubuntu-latest
     steps:
@@ -697,12 +699,17 @@ jobs:
           ( cd out && for f in windows/* linux/* macos/* vecchi/*; do if [ -f "$f" ]; then sha256sum "$f" | sed 's|  .*/|  |'; fi; done ) > SHA256SUMS.txt
           cat SHA256SUMS.txt
           bash packaging/release-notes.sh "$V" > notes.md
-          gh release create "$TAG" out/windows/* out/linux/* out/macos/* $(ls out/vecchi/* 2>/dev/null) SHA256SUMS.txt --target "$GITHUB_SHA" --title "YAEC ${V}" --notes-file notes.md
+          if ! ls out/macos/* >/dev/null 2>&1; then
+            echo "::warning::mancano i pacchetti Mac"
+            printf '\n%s\n' "- Mac: i pacchetti di questa versione arrivano più tardi. / Mac packages will follow later." >> notes.md
+          fi
+          gh release create "$TAG" out/windows/* out/linux/* $(ls out/macos/* 2>/dev/null) $(ls out/vecchi/* 2>/dev/null) SHA256SUMS.txt --target "$GITHUB_SHA" --title "YAEC ${V}" --notes-file notes.md
 
   aggiungi:
-    # Avvio manuale con aggiungi_pacchetti: carica sulla release esistente solo i pacchetti che non ha ancora
-    if: github.event_name == 'workflow_dispatch' && inputs.aggiungi_pacchetti
-    needs: [ windows, linux, macos ]
+    # Carica sulla release esistente solo i pacchetti che non ha ancora: avvio manuale con aggiungi_pacchetti,
+    # oppure da solo su main quando i Mac arrivano dopo la pubblicazione
+    if: ${{ !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.macos.result == 'success' && ((github.event_name == 'workflow_dispatch' && inputs.aggiungi_pacchetti) || (needs.release.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main')) }}
+    needs: [ windows, linux, macos, release ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
