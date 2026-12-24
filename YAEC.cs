@@ -88322,6 +88322,7 @@ namespace LunaCalc
                 TabPage p = z as TabPage;
                 if (g != null) p = g.Ultima;
                 if (p != null) tabs.SelectedTab = p;
+                if (z is string) ApriLink((string)z);   // GitHub e Ko-fi
                 pnlNav.Invalidate();
             };
             tabs.SelectedIndexChanged += (s, e) =>
@@ -88347,6 +88348,9 @@ namespace LunaCalc
 
         bool PaginaSpenta(TabPage p) { return (p == tpSolar || p == tpDebug || p == tpExcel) && !complessi; }
 
+        // pulsanti in coda ai gruppi della barra: scritta e indirizzo
+        static readonly string[][] linkNav = { new string[] { "GitHub", "https://github.com/ic8tem/YAEC" }, new string[] { "♥ Ko-fi", "https://ko-fi.com/ic8tem" } };
+
         void DisegnaNav(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -88366,6 +88370,8 @@ namespace LunaCalc
                 using (Font fip = FontPx("Segoe UI Symbol", pxG, false))
                     foreach (GruppoNav gr in gruppiNav)
                         tot += g.MeasureString(gr.Icona, fip).Width + g.MeasureString(gr.Nome, fgp).Width + pxG * 2f + S(4);
+                using (Font flp = FontPx("Segoe UI Symbol", pxG * 0.87f, false))
+                    foreach (string[] lk in linkNav) tot += g.MeasureString(lk[0], flp).Width + pxG * 1.6f + S(6);
                 if (tot <= cr.Width - S(8)) break;
             }
             using (Font fg = FontPx(Lang.FontUi, pxG, true))
@@ -88391,6 +88397,21 @@ namespace LunaCalc
                     navZone.Add(new KeyValuePair<RectangleF, object>(r, gr));
                     x = r.Right + S(4);
                 }
+                // GitHub e Ko-fi: pillole con il bordo
+                using (Font fl = FontPx("Segoe UI Symbol", pxG * 0.87f, false))
+                    foreach (string[] lk in linkNav)
+                    {
+                        RectangleF r = new RectangleF(x + S(2), y1 + S(9), g.MeasureString(lk[0], fl).Width + pxG * 1.6f, h1 - S(16));
+                        bool sopra = object.Equals(navSopra, lk[1]);
+                        using (GraphicsPath p = Arrotondato(r, r.Height / 2f))
+                        {
+                            if (sopra) using (Brush b = new SolidBrush(Color.FromArgb(Tema.Scuro ? 60 : 36, 59, 130, 246))) g.FillPath(b, p);
+                            using (Pen pn = new Pen(Tema.Linea)) g.DrawPath(pn, p);
+                        }
+                        Testo(g, lk[0], fl, Tema.Fore, r, StringAlignment.Center, StringAlignment.Center);
+                        navZone.Add(new KeyValuePair<RectangleF, object>(r, lk[1]));
+                        x = r.Right + S(4);
+                    }
                 // fascia della riga 2
                 RectangleF fascia = new RectangleF(0, y1 + h1, cr.Width, cr.Height - y1 - h1);
                 using (Brush b = new SolidBrush(Tema.Section)) g.FillRectangle(b, fascia);
