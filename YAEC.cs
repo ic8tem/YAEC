@@ -4101,6 +4101,7 @@ namespace LunaCalc
             "della versione per macOS",
             "DEGRADAZIONE",
             "1.9.21 - Nuova lingua: sloveno (38 in tutto).",
+            "1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto.",
         };
     }
     static class Testi_EN
@@ -6106,6 +6107,7 @@ namespace LunaCalc
             "the macOS version",
             "DEGRADATION",
             "1.9.21 - New language: Slovenian (38 in total).",
+            "1.9.22 - GitHub and Ko-fi buttons in the top bar.",
         };
     }
     static class Testi_DE
@@ -8111,6 +8113,7 @@ namespace LunaCalc
             "der macOS-Version",
             "DEGRADATION",
             "1.9.21 - Neue Sprache: Slowenisch (38 insgesamt).",
+            "1.9.22 - Schaltflächen für GitHub und Ko-fi in der oberen Leiste.",
         };
     }
     static class Testi_FR
@@ -10116,6 +10119,7 @@ namespace LunaCalc
             "de la version macOS",
             "DÉGRADATION",
             "1.9.21 - Nouvelle langue : slovène (38 au total).",
+            "1.9.22 - Boutons GitHub et Ko-fi dans la barre du haut.",
         };
     }
     static class Testi_ES
@@ -12121,6 +12125,7 @@ namespace LunaCalc
             "de la versión para macOS",
             "DEGRADACIÓN",
             "1.9.21 - Nuevo idioma: esloveno (38 en total).",
+            "1.9.22 - Botones de GitHub y Ko-fi en la barra superior.",
         };
     }
     static class Testi_PT
@@ -14126,6 +14131,7 @@ namespace LunaCalc
             "da versão para macOS",
             "DEGRADAÇÃO",
             "1.9.21 - Nova língua: esloveno (38 no total).",
+            "1.9.22 - Botões GitHub e Ko-fi na barra superior.",
         };
     }
     static class Testi_ZH
@@ -16131,6 +16137,7 @@ namespace LunaCalc
             "macOS 版本",
             "劣化",
             "1.9.21 - 新增斯洛文尼亚语（共 38 种）。",
+            "1.9.22 - 顶部栏新增 GitHub 和 Ko-fi 按钮。",
         };
     }
     static class Testi_JA
@@ -18136,6 +18143,7 @@ namespace LunaCalc
             "macOS 版",
             "劣化",
             "1.9.21 - スロベニア語を追加（計 38 言語）。",
+            "1.9.22 - 上部バーに GitHub と Ko-fi のボタンを追加。",
         };
     }
     static class Testi_HI
@@ -20141,6 +20149,7 @@ namespace LunaCalc
             "macOS संस्करण के",
             "गिरावट",
             "1.9.21 - नई भाषा: स्लोवेनियाई (कुल 38)।",
+            "1.9.22 - ऊपरी पट्टी में GitHub और Ko-fi के बटन।",
         };
     }
     static class Testi_KO
@@ -22146,6 +22155,7 @@ namespace LunaCalc
             "macOS 버전",
             "열화",
             "1.9.21 - 슬로베니아어 추가(총 38개).",
+            "1.9.22 - 상단 표시줄에 GitHub 및 Ko-fi 버튼 추가.",
         };
     }
     static class Testi_ID
@@ -24151,6 +24161,7 @@ namespace LunaCalc
             "versi macOS",
             "DEGRADASI",
             "1.9.21 - Bahasa baru: Slovenia (total 38).",
+            "1.9.22 - Tombol GitHub dan Ko-fi di bilah atas.",
         };
 
     }
@@ -26157,6 +26168,7 @@ namespace LunaCalc
             "версии для macOS",
             "ДЕГРАДАЦИЯ",
             "1.9.21 - Новый язык — словенский (всего 38).",
+            "1.9.22 - Кнопки GitHub и Ko-fi на верхней панели.",
         };
 
     }
@@ -28163,6 +28175,7 @@ namespace LunaCalc
             "версії для macOS",
             "ДЕГРАДАЦІЯ",
             "1.9.21 - Нова мова — словенська (усього 38).",
+            "1.9.22 - Кнопки GitHub і Ko-fi на верхній панелі.",
         };
 
     }
@@ -30169,6 +30182,7 @@ namespace LunaCalc
             "van die macOS-weergawe",
             "DEGRADASIE",
             "1.9.21 - Nuwe taal: Sloweens (altesaam 38).",
+            "1.9.22 - GitHub- en Ko-fi-knoppies in die boonste balk.",
         };
 
     }
@@ -32174,6 +32188,7 @@ namespace LunaCalc
             "macOS সংস্করণের",
             "অবনতি",
             "1.9.21 - নতুন ভাষা: স্লোভেনীয় (মোট 38)।",
+            "1.9.22 - উপরের বারে GitHub ও Ko-fi বোতাম।",
         };
 
     }
@@ -34179,6 +34194,7 @@ namespace LunaCalc
             "نسخة macOS",
             "التدهور",
             "1.9.21 - لغة جديدة: السلوفينية (38 لغة إجمالاً).",
+            "1.9.22 - زرا GitHub وKo-fi في الشريط العلوي.",
         };
 
     }
@@ -36184,6 +36200,7 @@ namespace LunaCalc
             "macOS sürümünün",
             "BOZULMA",
             "1.9.21 - Yeni dil: Slovence (toplam 38).",
+            "1.9.22 - Üst çubukta GitHub ve Ko-fi düğmeleri.",
         };
 
     }
@@ -38189,6 +38206,7 @@ namespace LunaCalc
             "van de macOS-versie",
             "DEGRADATIE",
             "1.9.21 - Nieuwe taal: Sloveens (38 in totaal).",
+            "1.9.22 - Knoppen voor GitHub en Ko-fi in de bovenste balk.",
         };
 
     }
@@ -40194,6 +40212,7 @@ namespace LunaCalc
             "macOS-i versiooni",
             "HALVENEMINE",
             "1.9.21 - Uus keel: sloveeni (kokku 38).",
+            "1.9.22 - GitHubi ja Ko-fi nupud ülemisel ribal.",
         };
 
     }
@@ -42199,6 +42218,7 @@ namespace LunaCalc
             "macOS versijas",
             "PASLIKTINĀJUMS",
             "1.9.21 - Jauna valoda – slovēņu (kopā 38).",
+            "1.9.22 - GitHub un Ko-fi pogas augšējā joslā.",
         };
 
     }
@@ -44204,6 +44224,7 @@ namespace LunaCalc
             "macOS versiją",
             "PABLOGĖJIMAS",
             "1.9.21 - Nauja kalba – slovėnų (iš viso 38).",
+            "1.9.22 - GitHub ir Ko-fi mygtukai viršutinėje juostoje.",
         };
 
     }
@@ -46209,6 +46230,7 @@ namespace LunaCalc
             "av macOS-versionen",
             "FÖRSÄMRING",
             "1.9.21 - Nytt språk: slovenska (38 totalt).",
+            "1.9.22 - Knappar för GitHub och Ko-fi i det övre fältet.",
         };
 
     }
@@ -48214,6 +48236,7 @@ namespace LunaCalc
             "av macOS-versjonen",
             "DEGRADERING",
             "1.9.21 - Nytt språk: slovensk (38 i alt).",
+            "1.9.22 - Knapper for GitHub og Ko-fi i den øverste linjen.",
         };
 
     }
@@ -50219,6 +50242,7 @@ namespace LunaCalc
             "macOS-útgáfunnar",
             "RÝRNUN",
             "1.9.21 - Nýtt tungumál: slóvenska (38 alls).",
+            "1.9.22 - Hnappar fyrir GitHub og Ko-fi í efstu stikunni.",
         };
 
     }
@@ -52224,6 +52248,7 @@ namespace LunaCalc
             "גרסת macOS",
             "הידרדרות",
             "1.9.21 - שפה חדשה: סלובנית (38 בסך הכול).",
+            "1.9.22 - כפתורי GitHub ו-Ko-fi בסרגל העליון.",
         };
 
     }
@@ -54229,6 +54254,7 @@ namespace LunaCalc
             "macOS ورژن کی",
             "انحطاط",
             "1.9.21 - نئی زبان: سلووینیائی (کل 38)۔",
+            "1.9.22 - اوپر کی پٹی میں GitHub اور Ko-fi کے بٹن۔",
         };
     }
     static class Testi_DA
@@ -56233,6 +56259,7 @@ namespace LunaCalc
             "af macOS-versionen",
             "FORRINGELSE",
             "1.9.21 - Nyt sprog: slovensk (38 i alt).",
+            "1.9.22 - Knapper til GitHub og Ko-fi i den øverste linje.",
         };
     }
     static class Testi_TL
@@ -58237,6 +58264,7 @@ namespace LunaCalc
             "ng bersyon para sa macOS",
             "PAGHINA",
             "1.9.21 - Bagong wika: Slovenian (38 lahat).",
+            "1.9.22 - Mga button ng GitHub at Ko-fi sa itaas na bar.",
         };
     }
     static class Testi_BR
@@ -60241,6 +60269,7 @@ namespace LunaCalc
             "da versão para macOS",
             "DEGRADAÇÃO",
             "1.9.21 - Novo idioma: esloveno (38 no total).",
+            "1.9.22 - Botões do GitHub e do Ko-fi na barra superior.",
         };
     }
     static class Testi_TH
@@ -62245,6 +62274,7 @@ namespace LunaCalc
             "เวอร์ชันสำหรับ macOS",
             "การลดทอน",
             "1.9.21 - ภาษาใหม่: สโลวีเนีย (รวม 38 ภาษา)",
+            "1.9.22 - ปุ่ม GitHub และ Ko-fi ในแถบด้านบน",
         };
     }
     static class Testi_TW
@@ -64249,6 +64279,7 @@ namespace LunaCalc
             "macOS 版本",
             "劣化",
             "1.9.21 - 新增斯洛維尼亞語（共 38 種）。",
+            "1.9.22 - 頂端列新增 GitHub 和 Ko-fi 按鈕。",
         };
     }
     static class Testi_PL
@@ -66253,6 +66284,7 @@ namespace LunaCalc
             "wersji dla macOS",
             "DEGRADACJA",
             "1.9.21 - Nowy język: słoweński (łącznie 38).",
+            "1.9.22 - Przyciski GitHub i Ko-fi na górnym pasku.",
         };
     }
     static class Testi_CS
@@ -68257,6 +68289,7 @@ namespace LunaCalc
             "verze pro macOS",
             "DEGRADACE",
             "1.9.21 - Nový jazyk: slovinština (celkem 38).",
+            "1.9.22 - Tlačítka GitHub a Ko-fi v horní liště.",
         };
     }
     static class Testi_RO
@@ -70261,6 +70294,7 @@ namespace LunaCalc
             "versiunii pentru macOS",
             "DEGRADARE",
             "1.9.21 - Limbă nouă: slovena (38 în total).",
+            "1.9.22 - Butoane GitHub și Ko-fi în bara de sus.",
         };
     }
     static class Testi_EL
@@ -72265,6 +72299,7 @@ namespace LunaCalc
             "της έκδοσης για macOS",
             "ΥΠΟΒΑΘΜΙΣΗ",
             "1.9.21 - Νέα γλώσσα: σλοβενικά (38 συνολικά).",
+            "1.9.22 - Κουμπιά GitHub και Ko-fi στην επάνω γραμμή.",
         };
     }
     static class Testi_HU
@@ -74269,6 +74304,7 @@ namespace LunaCalc
             "a macOS-változat",
             "ROMLÁS",
             "1.9.21 - Új nyelv: szlovén (összesen 38).",
+            "1.9.22 - GitHub és Ko-fi gombok a felső sávban.",
         };
     }
     static class Testi_SK
@@ -76273,6 +76309,7 @@ namespace LunaCalc
             "verzie pre macOS",
             "DEGRADÁCIA",
             "1.9.21 - Nový jazyk: slovinčina (spolu 38).",
+            "1.9.22 - Tlačidlá GitHub a Ko-fi v hornej lište.",
         };
     }
 
@@ -78278,6 +78315,7 @@ namespace LunaCalc
             "različice za macOS",
             "DEGRADACIJA",
             "1.9.21 - Nov jezik: slovenščina (skupaj 38).",
+            "1.9.22 - Gumba GitHub in Ko-fi v zgornji vrstici.",
         };
     }
 
@@ -91167,7 +91205,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.21";
+        public const string Versione = "1.9.22";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -94589,6 +94627,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto."),
             Lang.T("1.9.21 - Nuova lingua: sloveno (38 in tutto)."),
             Lang.T("1.9.20 - Schermata principale: il riquadro della Dgrd ha ora il titolo DEGRADAZIONE, più grande e in grassetto, al posto di CIELO E GEOMETRIA."),
             Lang.T("1.9.19 - macOS: YAEC si installa anche con Homebrew (brew install --cask ic8tem/tap/yaec, con Mono e XQuartz); con il Mono nativo per Apple Silicon, come quello di Homebrew, YAEC si chiudeva appena compariva la finestra (errore di Mono in XGetIMValues): il lanciatore ora spegne il metodo di input XIM, che per le lingue latine non serve."),

@@ -5,6 +5,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>English</b> – Version history</summary>
 
+- **1.9.22** – GitHub and Ko-fi buttons in the top bar.
 - **1.9.21** – New language: Slovenian (38 in total).
 - **1.9.20** – Main screen: the Dgrd box is now titled DEGRADATION, larger and in bold, instead of SKY AND GEOMETRY.
 - **1.9.19** – macOS: YAEC can also be installed with Homebrew (brew install --cask ic8tem/tap/yaec, with Mono and XQuartz); with the native Apple Silicon Mono, such as Homebrew's, YAEC closed as soon as its window appeared (Mono error in XGetIMValues): the launcher now turns off the XIM input method, which Latin-script languages do not need.
@@ -42,6 +43,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Italiano</b> – Storia delle versioni</summary>
 
+- **1.9.22** – Pulsanti GitHub e Ko-fi nella barra in alto.
 - **1.9.21** – Nuova lingua: sloveno (38 in tutto).
 - **1.9.20** – Schermata principale: il riquadro della Dgrd ha ora il titolo DEGRADAZIONE, più grande e in grassetto, al posto di CIELO E GEOMETRIA.
 - **1.9.19** – macOS: YAEC si installa anche con Homebrew (brew install --cask ic8tem/tap/yaec, con Mono e XQuartz); con il Mono nativo per Apple Silicon, come quello di Homebrew, YAEC si chiudeva appena compariva la finestra (errore di Mono in XGetIMValues): il lanciatore ora spegne il metodo di input XIM, che per le lingue latine non serve.
@@ -79,6 +81,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Deutsch</b> – Versionsgeschichte</summary>
 
+- **1.9.22** – Schaltflächen für GitHub und Ko-fi in der oberen Leiste.
 - **1.9.21** – Neue Sprache: Slowenisch (38 insgesamt).
 - **1.9.20** – Hauptbildschirm: das Dgrd-Feld trägt jetzt den Titel DEGRADATION, größer und fett, statt HIMMEL UND GEOMETRIE.
 - **1.9.19** – macOS: YAEC lässt sich auch mit Homebrew installieren (brew install --cask ic8tem/tap/yaec, mit Mono und XQuartz); mit dem nativen Mono für Apple Silicon, etwa dem von Homebrew, schloss sich YAEC, sobald das Fenster erschien (Mono-Fehler in XGetIMValues): der Starter schaltet jetzt die XIM-Eingabemethode ab, die für Sprachen mit lateinischer Schrift nicht nötig ist.
@@ -116,6 +119,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Français</b> – Historique des versions</summary>
 
+- **1.9.22** – Boutons GitHub et Ko-fi dans la barre du haut.
 - **1.9.21** – Nouvelle langue : slovène (38 au total).
 - **1.9.20** – Écran principal : le cadre de la Dgrd s'intitule désormais DÉGRADATION, plus grand et en gras, au lieu de CIEL ET GÉOMÉTRIE.
 - **1.9.19** – macOS : YAEC s'installe aussi avec Homebrew (brew install --cask ic8tem/tap/yaec, avec Mono et XQuartz) ; avec le Mono natif pour Apple Silicon, comme celui de Homebrew, YAEC se fermait dès l'apparition de la fenêtre (erreur de Mono dans XGetIMValues) : le lanceur désactive maintenant la méthode de saisie XIM, inutile pour les langues à alphabet latin.
@@ -153,6 +157,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Español</b> – Historial de versiones</summary>
 
+- **1.9.22** – Botones de GitHub y Ko-fi en la barra superior.
 - **1.9.21** – Nuevo idioma: esloveno (38 en total).
 - **1.9.20** – Pantalla principal: el recuadro de la Dgrd se titula ahora DEGRADACIÓN, más grande y en negrita, en lugar de CIELO Y GEOMETRÍA.
 - **1.9.19** – macOS: YAEC también se instala con Homebrew (brew install --cask ic8tem/tap/yaec, con Mono y XQuartz); con el Mono nativo para Apple Silicon, como el de Homebrew, YAEC se cerraba en cuanto aparecía la ventana (error de Mono en XGetIMValues): el lanzador ahora desactiva el método de entrada XIM, que no hace falta para los idiomas de alfabeto latino.
@@ -190,6 +195,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Português</b> – Histórico de versões</summary>
 
+- **1.9.22** – Botões GitHub e Ko-fi na barra superior.
 - **1.9.21** – Nova língua: esloveno (38 no total).
 - **1.9.20** – Ecrã principal: o quadro da Dgrd tem agora o título DEGRADAÇÃO, maior e a negrito, em vez de CÉU E GEOMETRIA.
 - **1.9.19** – macOS: o YAEC também se instala com o Homebrew (brew install --cask ic8tem/tap/yaec, com Mono e XQuartz); com o Mono nativo para Apple Silicon, como o do Homebrew, o YAEC fechava-se assim que a janela aparecia (erro do Mono em XGetIMValues): o lançador desativa agora o método de entrada XIM, que não é necessário para as línguas de alfabeto latino.
@@ -227,6 +233,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Türkçe</b> – Sürüm geçmişi</summary>
 
+- **1.9.22** – Üst çubukta GitHub ve Ko-fi düğmeleri.
 - **1.9.21** – Yeni dil: Slovence (toplam 38).
 - **1.9.20** – Ana ekran: Dgrd kutusunun başlığı artık GÖKYÜZÜ VE GEOMETRİ yerine daha büyük ve kalın BOZULMA.
 - **1.9.19** – macOS: YAEC artık Homebrew ile de kurulabiliyor (brew install --cask ic8tem/tap/yaec, Mono ve XQuartz ile birlikte); Homebrew'unki gibi Apple Silicon için yerel Mono ile YAEC pencere açılır açılmaz kapanıyordu (XGetIMValues'ta Mono hatası): başlatıcı artık Latin alfabeli dillerde gerekmeyen XIM giriş yöntemini kapatıyor.
@@ -264,6 +271,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Čeština</b> – Historie verzí</summary>
 
+- **1.9.22** – Tlačítka GitHub a Ko-fi v horní liště.
 - **1.9.21** – Nový jazyk: slovinština (celkem 38).
 - **1.9.20** – Hlavní obrazovka: rámeček Dgrd má nyní nadpis DEGRADACE, větší a tučně, místo OBLOHA A GEOMETRIE.
 - **1.9.19** – macOS: YAEC lze nyní nainstalovat i přes Homebrew (brew install --cask ic8tem/tap/yaec, s Mono a XQuartz); s nativním Mono pro Apple Silicon, jako je to z Homebrew, se YAEC zavřel hned po zobrazení okna (chyba Mono v XGetIMValues): spouštěč nyní vypíná vstupní metodu XIM, kterou jazyky s latinkou nepotřebují.
@@ -301,6 +309,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Slovenčina</b> – História verzií</summary>
 
+- **1.9.22** – Tlačidlá GitHub a Ko-fi v hornej lište.
 - **1.9.21** – Nový jazyk: slovinčina (spolu 38).
 - **1.9.20** – Hlavná obrazovka: rámček Dgrd má teraz nadpis DEGRADÁCIA, väčší a tučný, namiesto OBLOHA A GEOMETRIA.
 - **1.9.19** – macOS: YAEC sa teraz dá nainštalovať aj cez Homebrew (brew install --cask ic8tem/tap/yaec, spolu s Mono a XQuartz); s natívnym Mono pre Apple Silicon, ako je to z Homebrew, sa YAEC zatvoril hneď po zobrazení okna (chyba Mono v XGetIMValues): spúšťač teraz vypína vstupnú metódu XIM, ktorú jazyky s latinkou nepotrebujú.
@@ -338,6 +347,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>中文</b> – 版本历史</summary>
 
+- **1.9.22** – 顶部栏新增 GitHub 和 Ko-fi 按钮。
 - **1.9.21** – 新增斯洛文尼亚语（共 38 种）。
 - **1.9.20** – 主界面：Dgrd 方框的标题改为“劣化”，字体更大并加粗，取代“天空与几何”。
 - **1.9.19** – macOS：YAEC 也可以用 Homebrew 安装（brew install --cask ic8tem/tap/yaec，同时安装 Mono 和 XQuartz）；使用 Apple Silicon 原生 Mono（例如 Homebrew 提供的）时，YAEC 在窗口出现时立即关闭（Mono 在 XGetIMValues 中出错）：启动器现在会关闭 XIM 输入法，拉丁字母语言不需要它。
@@ -375,6 +385,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>日本語</b> – バージョン履歴</summary>
 
+- **1.9.22** – 上部バーに GitHub と Ko-fi のボタンを追加。
 - **1.9.21** – スロベニア語を追加（計 38 言語）。
 - **1.9.20** – メイン画面：Dgrd の枠のタイトルを「空と幾何」から、より大きな太字の「劣化」に変更しました。
 - **1.9.19** – macOS：Homebrew でもインストールできるようになりました（brew install --cask ic8tem/tap/yaec、Mono と XQuartz も導入）。Homebrew のような Apple Silicon ネイティブの Mono では、ウィンドウが表示された直後に YAEC が終了していました（XGetIMValues での Mono のエラー）。ランチャーは XIM 入力メソッドを無効にします。ラテン文字の言語には不要です。
@@ -412,6 +423,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>한국어</b> – 버전 기록</summary>
 
+- **1.9.22** – 상단 표시줄에 GitHub 및 Ko-fi 버튼 추가.
 - **1.9.21** – 슬로베니아어 추가(총 38개).
 - **1.9.20** – 메인 화면: Dgrd 상자의 제목이 '하늘과 기하' 대신 더 크고 굵은 '열화'로 바뀌었습니다.
 - **1.9.19** – macOS: 이제 Homebrew로도 설치할 수 있습니다(brew install --cask ic8tem/tap/yaec, Mono와 XQuartz 포함). Homebrew 같은 Apple Silicon 네이티브 Mono에서는 창이 나타나자마자 YAEC가 종료되었습니다(XGetIMValues에서 Mono 오류). 이제 실행기가 XIM 입력기를 끕니다. 라틴 문자 언어에는 필요하지 않습니다.
