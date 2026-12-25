@@ -93511,7 +93511,7 @@ namespace LunaCalc
         {
             try
             {
-                int x, y, w, h;
+                int x = 0, y = 0, w = 0, h = 0;
                 bool ok = int.TryParse(LeggiImpostazione("finestra_x"), NumberStyles.Integer, inv, out x)
                        && int.TryParse(LeggiImpostazione("finestra_y"), NumberStyles.Integer, inv, out y)
                        && int.TryParse(LeggiImpostazione("finestra_larghezza"), NumberStyles.Integer, inv, out w)
