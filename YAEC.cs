@@ -91082,6 +91082,7 @@ namespace LunaCalc
             this.ClientSize = new Size(S(1200), S(780));
             this.MinimumSize = new Size(S(900), S(600));
             this.StartPosition = FormStartPosition.CenterScreen;
+            RipristinaFinestra();   // dimensione, posizione, stato e monitor ricordati (richiesta dell'autore del 20-25/12/2026)
 
             BuildUi();
             // colore delle caselle di spunta: quello dominante di ogni linguetta
@@ -93492,12 +93493,56 @@ namespace LunaCalc
 
         // ---------- Impostazioni ----------
 
+        // Finestra che si riapre come era stata lasciata (richiesta dell'autore del 20-25/12/2026): dimensione,
+        // posizione, massimizzata o no e monitor; se non entra piu' nello schermo (monitor staccato, desktop remoto,
+        // risoluzione diversa) si riduce e torna dentro l'area libera, con la barra del titolo sempre visibile.
+        // Alla prima apertura la dimensione predefinita, centrata e ridotta se serve.
+        static Rectangle DentroLoSchermo(Rectangle r, bool centra)
+        {
+            Rectangle wa = Screen.FromRectangle(r).WorkingArea;
+            int w = Math.Min(r.Width, wa.Width), h = Math.Min(r.Height, wa.Height);
+            int x = centra ? wa.X + (wa.Width - w) / 2 : r.X, y = centra ? wa.Y + (wa.Height - h) / 2 : r.Y;
+            x = Math.Max(wa.X, Math.Min(x, wa.Right - w));
+            y = Math.Max(wa.Y, Math.Min(y, wa.Bottom - h));
+            return new Rectangle(x, y, w, h);
+        }
+
+        void RipristinaFinestra()
+        {
+            try
+            {
+                int x, y, w, h;
+                bool ok = int.TryParse(LeggiImpostazione("finestra_x"), NumberStyles.Integer, inv, out x)
+                       && int.TryParse(LeggiImpostazione("finestra_y"), NumberStyles.Integer, inv, out y)
+                       && int.TryParse(LeggiImpostazione("finestra_larghezza"), NumberStyles.Integer, inv, out w)
+                       && int.TryParse(LeggiImpostazione("finestra_altezza"), NumberStyles.Integer, inv, out h)
+                       && w > 200 && h > 150;
+                Rectangle r = ok ? new Rectangle(x, y, w, h) : new Rectangle(Screen.PrimaryScreen.WorkingArea.Location, this.Size);
+                r = DentroLoSchermo(r, !ok);
+                if (this.MinimumSize.Width > r.Width || this.MinimumSize.Height > r.Height)
+                    this.MinimumSize = new Size(Math.Min(this.MinimumSize.Width, r.Width), Math.Min(this.MinimumSize.Height, r.Height));
+                this.StartPosition = FormStartPosition.Manual;
+                this.Bounds = r;
+                if (LeggiImpostazione("finestra_massimizzata") == "1") this.WindowState = FormWindowState.Maximized;
+            }
+            catch { this.StartPosition = FormStartPosition.CenterScreen; }
+        }
+
         void SaveSettings()
         {
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(settingsPath));
                 List<string> lines = new List<string>();
+                {
+                    Rectangle fb = this.WindowState == FormWindowState.Normal ? this.Bounds : this.RestoreBounds;
+                    if (fb.Width > 200 && fb.Height > 150)
+                    {
+                        lines.Add("finestra_x=" + fb.X.ToString(inv)); lines.Add("finestra_y=" + fb.Y.ToString(inv));
+                        lines.Add("finestra_larghezza=" + fb.Width.ToString(inv)); lines.Add("finestra_altezza=" + fb.Height.ToString(inv));
+                    }
+                    lines.Add("finestra_massimizzata=" + (this.WindowState == FormWindowState.Maximized ? "1" : "0"));
+                }
                 lines.Add("locator=" + me.Loc.Text.Trim());
                 lines.Add("quota=" + me.H.Value.ToString(inv));
                 lines.Add("az1=" + me.Az1.Value.ToString(inv));
