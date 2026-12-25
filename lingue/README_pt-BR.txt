@@ -44,6 +44,9 @@ Erros, dados melhores, traduções: ccerrotta@gmail.com · ic8tem@gmail.com · w
 
 HISTÓRICO DE VERSÕES
 As versões anteriores à 1.0 são chamadas beta.
+- 1.9.23 - Manuais também em esloveno (38 idiomas completos); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber na tela, diminui e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.
+- 1.9.22 - Botões do GitHub e do Ko-fi na barra superior.
+- 1.9.21 - Novo idioma: esloveno (38 no total).
 - 1.9.20 - Tela principal: o quadro da Dgrd agora tem o título DEGRADAÇÃO, maior e em negrito, no lugar de CÉU E GEOMETRIA.
 - 1.9.19 - macOS: o YAEC também pode ser instalado com o Homebrew (brew install --cask ic8tem/tap/yaec, com Mono e XQuartz); com o Mono nativo para Apple Silicon, como o do Homebrew, o YAEC fechava assim que a janela aparecia (erro do Mono em XGetIMValues): o inicializador agora desativa o método de entrada XIM, que as línguas de alfabeto latino não usam.
 - 1.9.18 - macOS: instalação com um único comando no Terminal (instala também o Mono, o XQuartz e, se necessário, o Rosetta); o inicializador do YAEC.app procura atualizações e as instala antes de iniciar o Mono, mesmo quando a versão instalada não abre; se o YAEC parar na inicialização, um clique envia ao autor um relatório de erro (no GitHub ou por e-mail), que você lê antes de enviar e que não contém seu nome de usuário.

@@ -44,6 +44,9 @@ Bugs, better data, translations: ccerrotta@gmail.com · ic8tem@gmail.com · www.
 
 VERSION HISTORY
 Versions before 1.0 are called beta.
+- 1.9.23 - Manuals also in Slovenian (38 complete languages); the window remembers its size, position, maximised state and monitor and, if it does not fit the screen, shrinks and moves back inside; DEGRADATION box with min and max always visible and its name updated in the Help; technical manual updated on the manuals inside the program.
+- 1.9.22 - GitHub and Ko-fi buttons in the top bar.
+- 1.9.21 - New language: Slovenian (38 in total).
 - 1.9.20 - Main screen: the Dgrd box is now titled DEGRADATION, larger and in bold, instead of SKY AND GEOMETRY.
 - 1.9.19 - macOS: YAEC can also be installed with Homebrew (brew install --cask ic8tem/tap/yaec, with Mono and XQuartz); with the native Apple Silicon Mono, such as Homebrew's, YAEC closed as soon as its window appeared (Mono error in XGetIMValues): the launcher now turns off the XIM input method, which Latin-script languages do not need.
 - 1.9.18 - macOS: installation with a single Terminal command (it also installs Mono, XQuartz and, if needed, Rosetta); the YAEC.app launcher looks for updates and installs them before starting Mono, even when the installed version does not start; if YAEC stops at startup, one click sends the author an error report (on GitHub or by e-mail), which you read before sending and which does not contain your user name.

@@ -44,6 +44,9 @@ Napake, boljši podatki, prevodi: ccerrotta@gmail.com · ic8tem@gmail.com · www
 
 ZGODOVINA RAZLIČIC
 Različice pred 1.0 se imenujejo beta.
+- 1.9.23 - Priročniki tudi v slovenščini (38 popolnih jezikov); okno si zapomni velikost, položaj, povečano stanje in zaslon, in če ne gre na zaslon, se zmanjša in vrne nanj; okvir DEGRADACIJA z vedno vidnima min in maks ter posodobljenim imenom v Pomoči; tehnični priročnik posodobljen glede priročnikov v programu.
+- 1.9.22 - Gumba GitHub in Ko-fi v zgornji vrstici.
+- 1.9.21 - Nov jezik: slovenščina (skupaj 38).
 - 1.9.20 - Glavni zaslon: okvir Dgrd ima zdaj naslov DEGRADACIJA, večji in krepek, namesto NEBO IN GEOMETRIJA.
 - 1.9.19 - macOS: YAEC se lahko namesti tudi s Homebrew (brew install --cask ic8tem/tap/yaec, z Mono in XQuartz); z izvornim Mono za Apple Silicon, kakršen je tisti iz Homebrew, se je YAEC zaprl takoj, ko se je pojavilo okno (napaka Mono v XGetIMValues): zaganjalnik zdaj izklopi vnosno metodo XIM, ki je jeziki z latinico ne potrebujejo.
 - 1.9.18 - macOS: namestitev z enim samim ukazom v Terminalu (namesti tudi Mono, XQuartz in po potrebi Rosetto); zaganjalnik YAEC.app poišče posodobitve in jih namesti pred zagonom Mono, tudi kadar se nameščena različica ne zažene; če se YAEC ob zagonu ustavi, en klik avtorju pošlje poročilo o napaki (na GitHub ali po e-pošti), ki ga pred pošiljanjem prebereš in ne vsebuje uporabniškega imena.

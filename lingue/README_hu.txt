@@ -44,6 +44,9 @@ Hibák, jobb adatok, fordítások: ccerrotta@gmail.com · ic8tem@gmail.com · ww
 
 VERZIÓTÖRTÉNET
 Az 1.0 előtti verziók neve beta.
+- 1.9.23 - Kézikönyvek szlovénül is (38 teljes nyelv); az ablak megjegyzi a méretét, helyzetét, teljes méretű állapotát és a monitort, és ha nem fér el a képernyőn, kisebb lesz és visszakerül rá; a ROMLÁS mezőben a min és max mindig látható, a neve a Súgóban frissítve; a műszaki kézikönyv frissítve a programba épített kézikönyvekről.
+- 1.9.22 - GitHub és Ko-fi gombok a felső sávban.
+- 1.9.21 - Új nyelv: szlovén (összesen 38).
 - 1.9.20 - Főképernyő: a Dgrd mező címe most ROMLÁS, nagyobb és félkövér betűvel, az ÉG ÉS GEOMETRIA helyett.
 - 1.9.19 - macOS: a YAEC mostantól Homebrew-val is telepíthető (brew install --cask ic8tem/tap/yaec, Monóval és XQuartzcal együtt); az Apple Siliconra készült natív Monóval, például a Homebrew-éval, a YAEC az ablak megjelenésekor azonnal bezárult (Mono-hiba az XGetIMValues függvényben): az indító most kikapcsolja az XIM beviteli módszert, amelyre a latin betűs nyelveknek nincs szükségük.
 - 1.9.18 - macOS: telepítés egyetlen Terminál-paranccsal (a Monót, az XQuartzot és szükség esetén a Rosettát is telepíti); a YAEC.app indítója a Mono indítása előtt frissítéseket keres és telepít, akkor is, ha a telepített változat nem indul el; ha a YAEC induláskor leáll, egy kattintással hibajelentés megy a szerzőnek (GitHubon vagy e-mailben), amelyet küldés előtt el lehet olvasni, és nem tartalmazza a felhasználónevet.

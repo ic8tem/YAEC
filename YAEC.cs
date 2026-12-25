@@ -3934,6 +3934,7 @@ namespace LunaCalc
             "della versione per macOS",
             "DEGRADAZIONE",
             "1.9.21 - Nuova lingua: sloveno (38 in tutto).",
+            "1.9.23 - Manuali anche in sloveno (38 lingue complete); la finestra ricorda dimensione, posizione, stato massimizzato e monitor e, se non entra nello schermo, si riduce e torna dentro; riquadro DEGRADAZIONE con min e max sempre visibili e con il nome aggiornato nell'Aiuto; manuale tecnico aggiornato sui manuali dentro il programma.",
             "1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto.",
         };
     }
@@ -5773,6 +5774,7 @@ namespace LunaCalc
             "the macOS version",
             "DEGRADATION",
             "1.9.21 - New language: Slovenian (38 in total).",
+            "1.9.23 - Manuals also in Slovenian (38 complete languages); the window remembers its size, position, maximised state and monitor and, if it does not fit the screen, shrinks and moves back inside; DEGRADATION box with min and max always visible and its name updated in the Help; technical manual updated on the manuals inside the program.",
             "1.9.22 - GitHub and Ko-fi buttons in the top bar.",
         };
     }
@@ -7612,6 +7614,7 @@ namespace LunaCalc
             "der macOS-Version",
             "DEGRADATION",
             "1.9.21 - Neue Sprache: Slowenisch (38 insgesamt).",
+            "1.9.23 - Handbücher auch auf Slowenisch (38 vollständige Sprachen); das Fenster merkt sich Größe, Position, Maximierung und Monitor und wird, wenn es nicht auf den Bildschirm passt, verkleinert und zurückgeholt; Feld DEGRADATION mit stets sichtbarem Min und Max und aktualisiertem Namen in der Hilfe; technisches Handbuch zu den Handbüchern im Programm aktualisiert.",
             "1.9.22 - Schaltflächen für GitHub und Ko-fi in der oberen Leiste.",
         };
     }
@@ -9451,6 +9454,7 @@ namespace LunaCalc
             "de la version macOS",
             "DÉGRADATION",
             "1.9.21 - Nouvelle langue : slovène (38 au total).",
+            "1.9.23 - Manuels aussi en slovène (38 langues complètes) ; la fenêtre mémorise sa taille, sa position, l'état agrandi et l'écran et, si elle ne tient pas à l'écran, se réduit et y revient ; cadre DÉGRADATION avec min et max toujours visibles et nom mis à jour dans l'Aide ; manuel technique mis à jour sur les manuels intégrés au programme.",
             "1.9.22 - Boutons GitHub et Ko-fi dans la barre du haut.",
         };
     }
@@ -11290,6 +11294,7 @@ namespace LunaCalc
             "de la versión para macOS",
             "DEGRADACIÓN",
             "1.9.21 - Nuevo idioma: esloveno (38 en total).",
+            "1.9.23 - Manuales también en esloveno (38 idiomas completos); la ventana recuerda tamaño, posición, estado maximizado y monitor y, si no cabe en la pantalla, se reduce y vuelve dentro; recuadro DEGRADACIÓN con mín. y máx. siempre visibles y nombre actualizado en la Ayuda; manual técnico actualizado sobre los manuales integrados en el programa.",
             "1.9.22 - Botones de GitHub y Ko-fi en la barra superior.",
         };
     }
@@ -13129,6 +13134,7 @@ namespace LunaCalc
             "da versão para macOS",
             "DEGRADAÇÃO",
             "1.9.21 - Nova língua: esloveno (38 no total).",
+            "1.9.23 - Manuais também em esloveno (38 línguas completas); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber no ecrã, reduz-se e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.",
             "1.9.22 - Botões GitHub e Ko-fi na barra superior.",
         };
     }
@@ -14968,6 +14974,7 @@ namespace LunaCalc
             "macOS 版本",
             "劣化",
             "1.9.21 - 新增斯洛文尼亚语（共 38 种）。",
+            "1.9.23 - 手册也提供斯洛文尼亚语（38 种语言完整）；窗口会记住大小、位置、最大化状态和显示器，若超出屏幕则自动缩小并移回屏幕内；“劣化”方框的最小值和最大值始终可见，帮助中的名称已更新；技术手册中关于程序内置手册的说明已更新。",
             "1.9.22 - 顶部栏新增 GitHub 和 Ko-fi 按钮。",
         };
     }
@@ -16807,6 +16814,7 @@ namespace LunaCalc
             "macOS 版",
             "劣化",
             "1.9.21 - スロベニア語を追加（計 38 言語）。",
+            "1.9.23 - マニュアルもスロベニア語に対応（38 言語すべて完備）。ウィンドウはサイズ・位置・最大化状態・モニターを記憶し、画面に収まらない場合は縮小して画面内に戻ります。「劣化」の枠は最小値と最大値を常に表示し、ヘルプの名称も更新。技術マニュアルの内蔵マニュアルに関する説明を更新。",
             "1.9.22 - 上部バーに GitHub と Ko-fi のボタンを追加。",
         };
     }
@@ -18646,6 +18654,7 @@ namespace LunaCalc
             "macOS संस्करण के",
             "गिरावट",
             "1.9.21 - नई भाषा: स्लोवेनियाई (कुल 38)।",
+            "1.9.23 - मैनुअल अब स्लोवेनियाई में भी (38 भाषाएँ पूर्ण); विंडो अपना आकार, स्थिति, अधिकतम अवस्था और मॉनिटर याद रखती है और स्क्रीन में न समाने पर छोटी होकर वापस अंदर आ जाती है; गिरावट बॉक्स में न्यूनतम और अधिकतम हमेशा दिखते हैं और सहायता में नाम अद्यतन; प्रोग्राम के भीतर के मैनुअलों के बारे में तकनीकी मैनुअल अद्यतन।",
             "1.9.22 - ऊपरी पट्टी में GitHub और Ko-fi के बटन।",
         };
     }
@@ -20485,6 +20494,7 @@ namespace LunaCalc
             "macOS 버전",
             "열화",
             "1.9.21 - 슬로베니아어 추가(총 38개).",
+            "1.9.23 - 매뉴얼도 슬로베니아어 지원(38개 언어 완비); 창이 크기, 위치, 최대화 상태, 모니터를 기억하고 화면에 맞지 않으면 줄어들어 화면 안으로 돌아옵니다; 열화 상자의 최소값과 최대값이 항상 보이며 도움말의 이름도 갱신; 프로그램 내장 매뉴얼에 관한 기술 매뉴얼 갱신.",
             "1.9.22 - 상단 표시줄에 GitHub 및 Ko-fi 버튼 추가.",
         };
     }
@@ -22324,6 +22334,7 @@ namespace LunaCalc
             "versi macOS",
             "DEGRADASI",
             "1.9.21 - Bahasa baru: Slovenia (total 38).",
+            "1.9.23 - Manual kini juga dalam bahasa Slovenia (38 bahasa lengkap); jendela mengingat ukuran, posisi, status maksimal, dan monitor, dan jika tidak muat di layar akan mengecil dan kembali ke dalam; kotak DEGRADASI dengan min dan maks selalu terlihat serta nama yang diperbarui di Bantuan; manual teknis diperbarui tentang manual di dalam program.",
             "1.9.22 - Tombol GitHub dan Ko-fi di bilah atas.",
         };
 
@@ -24164,6 +24175,7 @@ namespace LunaCalc
             "версии для macOS",
             "ДЕГРАДАЦИЯ",
             "1.9.21 - Новый язык — словенский (всего 38).",
+            "1.9.23 - Руководства теперь и на словенском (38 языков полностью); окно запоминает размер, положение, развёрнутое состояние и монитор, а если не помещается на экране, уменьшается и возвращается в его пределы; в блоке ДЕГРАДАЦИЯ минимум и максимум видны всегда, название в справке обновлено; техническое руководство обновлено в части встроенных руководств.",
             "1.9.22 - Кнопки GitHub и Ko-fi на верхней панели.",
         };
 
@@ -26004,6 +26016,7 @@ namespace LunaCalc
             "версії для macOS",
             "ДЕГРАДАЦІЯ",
             "1.9.21 - Нова мова — словенська (усього 38).",
+            "1.9.23 - Посібники тепер і словенською (38 мов повністю); вікно запам'ятовує розмір, положення, розгорнутий стан і монітор, а якщо не вміщується на екрані, зменшується й повертається в його межі; у блоці ДЕГРАДАЦІЯ мінімум і максимум видно завжди, назву в довідці оновлено; технічний посібник оновлено щодо вбудованих посібників.",
             "1.9.22 - Кнопки GitHub і Ko-fi на верхній панелі.",
         };
 
@@ -27844,6 +27857,7 @@ namespace LunaCalc
             "van die macOS-weergawe",
             "DEGRADASIE",
             "1.9.21 - Nuwe taal: Sloweens (altesaam 38).",
+            "1.9.23 - Handleidings ook in Sloweens (38 volledige tale); die venster onthou sy grootte, posisie, gemaksimeerde toestand en monitor en, as dit nie op die skerm pas nie, krimp dit en skuif terug na binne; DEGRADASIE-blok met min en maks altyd sigbaar en die naam bygewerk in die Hulp; tegniese handleiding bygewerk oor die handleidings in die program.",
             "1.9.22 - GitHub- en Ko-fi-knoppies in die boonste balk.",
         };
 
@@ -29683,6 +29697,7 @@ namespace LunaCalc
             "macOS সংস্করণের",
             "অবনতি",
             "1.9.21 - নতুন ভাষা: স্লোভেনীয় (মোট 38)।",
+            "1.9.23 - ম্যানুয়াল এখন স্লোভেনীয় ভাষাতেও (38টি ভাষা সম্পূর্ণ); উইন্ডো তার আকার, অবস্থান, সর্বোচ্চ অবস্থা ও মনিটর মনে রাখে এবং পর্দায় না ধরলে ছোট হয়ে ভেতরে ফিরে আসে; অবনতি বাক্সে সর্বনিম্ন ও সর্বোচ্চ সবসময় দেখা যায় এবং সহায়তায় নাম হালনাগাদ; প্রোগ্রামের ভেতরের ম্যানুয়াল নিয়ে প্রযুক্তিগত ম্যানুয়াল হালনাগাদ।",
             "1.9.22 - উপরের বারে GitHub ও Ko-fi বোতাম।",
         };
 
@@ -31522,6 +31537,7 @@ namespace LunaCalc
             "نسخة macOS",
             "التدهور",
             "1.9.21 - لغة جديدة: السلوفينية (38 لغة إجمالاً).",
+            "1.9.23 - الأدلة متاحة أيضًا بالسلوفينية (38 لغة كاملة)؛ تتذكر النافذة حجمها وموضعها وحالة التكبير والشاشة، وإذا لم تتسع لها الشاشة تصغر وتعود إلى داخلها؛ مربع التدهور يعرض الحد الأدنى والأقصى دائمًا مع تحديث اسمه في التعليمات؛ تحديث الدليل التقني بشأن الأدلة المدمجة في البرنامج.",
             "1.9.22 - زرا GitHub وKo-fi في الشريط العلوي.",
         };
 
@@ -33361,6 +33377,7 @@ namespace LunaCalc
             "macOS sürümünün",
             "BOZULMA",
             "1.9.21 - Yeni dil: Slovence (toplam 38).",
+            "1.9.23 - Kılavuzlar artık Slovence de (38 dil eksiksiz); pencere boyutunu, konumunu, ekranı kaplama durumunu ve monitörü hatırlar, ekrana sığmazsa küçülüp ekranın içine döner; BOZULMA kutusunda min ve maks her zaman görünür, Yardım'daki adı güncellendi; teknik kılavuz, program içindeki kılavuzlar konusunda güncellendi.",
             "1.9.22 - Üst çubukta GitHub ve Ko-fi düğmeleri.",
         };
 
@@ -35200,6 +35217,7 @@ namespace LunaCalc
             "van de macOS-versie",
             "DEGRADATIE",
             "1.9.21 - Nieuwe taal: Sloveens (38 in totaal).",
+            "1.9.23 - Handleidingen ook in het Sloveens (38 volledige talen); het venster onthoudt grootte, positie, gemaximaliseerde stand en monitor en wordt, als het niet op het scherm past, kleiner en teruggezet; vak DEGRADATIE met min en max altijd zichtbaar en de naam bijgewerkt in de Help; technische handleiding bijgewerkt over de handleidingen in het programma.",
             "1.9.22 - Knoppen voor GitHub en Ko-fi in de bovenste balk.",
         };
 
@@ -37039,6 +37057,7 @@ namespace LunaCalc
             "macOS-i versiooni",
             "HALVENEMINE",
             "1.9.21 - Uus keel: sloveeni (kokku 38).",
+            "1.9.23 - Juhendid ka sloveeni keeles (38 täielikku keelt); aken jätab meelde suuruse, asukoha, maksimeeritud oleku ja monitori ning kui see ekraanile ei mahu, väheneb ja naaseb ekraanile; kast HALVENEMINE, kus min ja max on alati nähtaval ning nimi abis uuendatud; tehniline juhend uuendatud programmi sisseehitatud juhendite osas.",
             "1.9.22 - GitHubi ja Ko-fi nupud ülemisel ribal.",
         };
 
@@ -38878,6 +38897,7 @@ namespace LunaCalc
             "macOS versijas",
             "PASLIKTINĀJUMS",
             "1.9.21 - Jauna valoda – slovēņu (kopā 38).",
+            "1.9.23 - Rokasgrāmatas arī slovēņu valodā (38 pilnas valodas); logs atceras izmēru, novietojumu, maksimizēto stāvokli un monitoru un, ja neietilpst ekrānā, samazinās un atgriežas tajā; lodziņš PASLIKTINĀJUMS ar vienmēr redzamu min un max un atjauninātu nosaukumu palīdzībā; tehniskā rokasgrāmata atjaunināta par programmā iebūvētajām rokasgrāmatām.",
             "1.9.22 - GitHub un Ko-fi pogas augšējā joslā.",
         };
 
@@ -40717,6 +40737,7 @@ namespace LunaCalc
             "macOS versiją",
             "PABLOGĖJIMAS",
             "1.9.21 - Nauja kalba – slovėnų (iš viso 38).",
+            "1.9.23 - Vadovai ir slovėnų kalba (38 pilnos kalbos); langas įsimena dydį, padėtį, išdidintą būseną ir monitorių, o netilpdamas ekrane sumažėja ir grįžta į jį; langelyje PABLOGĖJIMAS min ir maks visada matomi, pavadinimas pagalboje atnaujintas; techninis vadovas atnaujintas apie programoje esančius vadovus.",
             "1.9.22 - GitHub ir Ko-fi mygtukai viršutinėje juostoje.",
         };
 
@@ -42556,6 +42577,7 @@ namespace LunaCalc
             "av macOS-versionen",
             "FÖRSÄMRING",
             "1.9.21 - Nytt språk: slovenska (38 totalt).",
+            "1.9.23 - Handböcker även på slovenska (38 kompletta språk); fönstret minns storlek, position, maximerat läge och skärm och krymper och flyttas tillbaka om det inte får plats; rutan FÖRSÄMRING med min och max alltid synliga och namnet uppdaterat i hjälpen; teknisk handbok uppdaterad om handböckerna i programmet.",
             "1.9.22 - Knappar för GitHub och Ko-fi i det övre fältet.",
         };
 
@@ -44395,6 +44417,7 @@ namespace LunaCalc
             "av macOS-versjonen",
             "DEGRADERING",
             "1.9.21 - Nytt språk: slovensk (38 i alt).",
+            "1.9.23 - Håndbøker også på slovensk (38 komplette språk); vinduet husker størrelse, posisjon, maksimert tilstand og skjerm og krymper og flyttes tilbake hvis det ikke får plass; feltet DEGRADERING med min og maks alltid synlig og navnet oppdatert i hjelpen; teknisk håndbok oppdatert om håndbøkene i programmet.",
             "1.9.22 - Knapper for GitHub og Ko-fi i den øverste linjen.",
         };
 
@@ -46234,6 +46257,7 @@ namespace LunaCalc
             "macOS-útgáfunnar",
             "RÝRNUN",
             "1.9.21 - Nýtt tungumál: slóvenska (38 alls).",
+            "1.9.23 - Handbækur einnig á slóvensku (38 fullbúin tungumál); glugginn man stærð, staðsetningu, hámörkun og skjá og minnkar og færist aftur inn ef hann kemst ekki fyrir á skjánum; reiturinn RÝRNUN með lágmark og hámark alltaf sýnileg og heitið uppfært í hjálpinni; tæknihandbók uppfærð um handbækurnar í forritinu.",
             "1.9.22 - Hnappar fyrir GitHub og Ko-fi í efstu stikunni.",
         };
 
@@ -48073,6 +48097,7 @@ namespace LunaCalc
             "גרסת macOS",
             "הידרדרות",
             "1.9.21 - שפה חדשה: סלובנית (38 בסך הכול).",
+            "1.9.23 - ‏מדריכים גם בסלובנית (38 שפות מלאות); החלון זוכר את הגודל, המיקום, מצב ההגדלה והמסך, ואם אינו נכנס במסך הוא מתכווץ וחוזר פנימה; בתיבת הידרדרות המינימום והמקסימום תמיד גלויים והשם עודכן בעזרה; המדריך הטכני עודכן לגבי המדריכים שבתוך התוכנית.",
             "1.9.22 - כפתורי GitHub ו-Ko-fi בסרגל העליון.",
         };
 
@@ -49912,6 +49937,7 @@ namespace LunaCalc
             "macOS ورژن کی",
             "انحطاط",
             "1.9.21 - نئی زبان: سلووینیائی (کل 38)۔",
+            "1.9.23 - مینوئل اب سلووینیائی میں بھی (38 زبانیں مکمل)؛ کھڑکی اپنا سائز، مقام، بڑی حالت اور مانیٹر یاد رکھتی ہے اور اسکرین میں نہ سمائے تو چھوٹی ہو کر واپس اندر آ جاتی ہے؛ انحطاط خانے میں کم از کم اور زیادہ سے زیادہ ہمیشہ نظر آتے ہیں اور مدد میں نام تازہ؛ پروگرام کے اندر موجود مینوئلز کے بارے میں تکنیکی مینوئل تازہ۔",
             "1.9.22 - اوپر کی پٹی میں GitHub اور Ko-fi کے بٹن۔",
         };
     }
@@ -51750,6 +51776,7 @@ namespace LunaCalc
             "af macOS-versionen",
             "FORRINGELSE",
             "1.9.21 - Nyt sprog: slovensk (38 i alt).",
+            "1.9.23 - Håndbøger også på slovensk (38 komplette sprog); vinduet husker størrelse, position, maksimeret tilstand og skærm og skrumper og flyttes tilbage, hvis det ikke kan være på skærmen; feltet FORRINGELSE med min og maks altid synlige og navnet opdateret i hjælpen; teknisk håndbog opdateret om håndbøgerne i programmet.",
             "1.9.22 - Knapper til GitHub og Ko-fi i den øverste linje.",
         };
     }
@@ -53588,6 +53615,7 @@ namespace LunaCalc
             "ng bersyon para sa macOS",
             "PAGHINA",
             "1.9.21 - Bagong wika: Slovenian (38 lahat).",
+            "1.9.23 - Mga manwal na rin sa Slovenian (38 kumpletong wika); naaalala ng window ang laki, posisyon, naka-maximize na estado at monitor, at kung hindi kasya sa screen, lumiliit at bumabalik sa loob; kahon ng PAGHINA na laging kita ang min at max at na-update ang pangalan sa Tulong; na-update ang teknikal na manwal tungkol sa mga manwal sa loob ng programa.",
             "1.9.22 - Mga button ng GitHub at Ko-fi sa itaas na bar.",
         };
     }
@@ -55426,6 +55454,7 @@ namespace LunaCalc
             "da versão para macOS",
             "DEGRADAÇÃO",
             "1.9.21 - Novo idioma: esloveno (38 no total).",
+            "1.9.23 - Manuais também em esloveno (38 idiomas completos); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber na tela, diminui e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.",
             "1.9.22 - Botões do GitHub e do Ko-fi na barra superior.",
         };
     }
@@ -57264,6 +57293,7 @@ namespace LunaCalc
             "เวอร์ชันสำหรับ macOS",
             "การลดทอน",
             "1.9.21 - ภาษาใหม่: สโลวีเนีย (รวม 38 ภาษา)",
+            "1.9.23 - คู่มือมีภาษาสโลวีเนียด้วย (ครบ 38 ภาษา) หน้าต่างจำขนาด ตำแหน่ง สถานะขยายเต็ม และจอภาพ และถ้าไม่พอดีหน้าจอจะย่อและกลับเข้ามาในหน้าจอ กรอบ การลดทอน แสดงค่าต่ำสุดและสูงสุดเสมอ และปรับชื่อในวิธีใช้แล้ว ปรับคู่มือทางเทคนิคเรื่องคู่มือภายในโปรแกรม",
             "1.9.22 - ปุ่ม GitHub และ Ko-fi ในแถบด้านบน",
         };
     }
@@ -59102,6 +59132,7 @@ namespace LunaCalc
             "macOS 版本",
             "劣化",
             "1.9.21 - 新增斯洛維尼亞語（共 38 種）。",
+            "1.9.23 - 手冊也提供斯洛維尼亞語（38 種語言完整）；視窗會記住大小、位置、最大化狀態和顯示器，若超出螢幕則自動縮小並移回螢幕內；「劣化」方框的最小值和最大值始終可見，說明中的名稱已更新；技術手冊中關於程式內建手冊的說明已更新。",
             "1.9.22 - 頂端列新增 GitHub 和 Ko-fi 按鈕。",
         };
     }
@@ -60940,6 +60971,7 @@ namespace LunaCalc
             "wersji dla macOS",
             "DEGRADACJA",
             "1.9.21 - Nowy język: słoweński (łącznie 38).",
+            "1.9.23 - Podręczniki także po słoweńsku (38 kompletnych języków); okno pamięta rozmiar, położenie, stan maksymalizacji i monitor, a gdy nie mieści się na ekranie, zmniejsza się i wraca na ekran; ramka DEGRADACJA z zawsze widocznym min i maks oraz zaktualizowaną nazwą w Pomocy; podręcznik techniczny zaktualizowany w części o podręcznikach w programie.",
             "1.9.22 - Przyciski GitHub i Ko-fi na górnym pasku.",
         };
     }
@@ -62778,6 +62810,7 @@ namespace LunaCalc
             "verze pro macOS",
             "DEGRADACE",
             "1.9.21 - Nový jazyk: slovinština (celkem 38).",
+            "1.9.23 - Příručky také ve slovinštině (38 úplných jazyků); okno si pamatuje velikost, polohu, maximalizaci a monitor, a když se nevejde na obrazovku, zmenší se a vrátí se na ni; rámeček DEGRADACE s vždy viditelným min a max a aktualizovaným názvem v nápovědě; technická příručka aktualizována o příručkách v programu.",
             "1.9.22 - Tlačítka GitHub a Ko-fi v horní liště.",
         };
     }
@@ -64616,6 +64649,7 @@ namespace LunaCalc
             "versiunii pentru macOS",
             "DEGRADARE",
             "1.9.21 - Limbă nouă: slovena (38 în total).",
+            "1.9.23 - Manuale și în slovenă (38 de limbi complete); fereastra își amintește dimensiunea, poziția, starea maximizată și monitorul și, dacă nu încape pe ecran, se micșorează și revine în interior; caseta DEGRADARE cu min și max mereu vizibile și numele actualizat în Ajutor; manualul tehnic actualizat privind manualele din program.",
             "1.9.22 - Butoane GitHub și Ko-fi în bara de sus.",
         };
     }
@@ -66454,6 +66488,7 @@ namespace LunaCalc
             "της έκδοσης για macOS",
             "ΥΠΟΒΑΘΜΙΣΗ",
             "1.9.21 - Νέα γλώσσα: σλοβενικά (38 συνολικά).",
+            "1.9.23 - Εγχειρίδια και στα σλοβενικά (38 πλήρεις γλώσσες)· το παράθυρο θυμάται μέγεθος, θέση, μεγιστοποίηση και οθόνη και, αν δεν χωρά στην οθόνη, μικραίνει και επιστρέφει μέσα· πλαίσιο ΥΠΟΒΑΘΜΙΣΗ με ελάχιστο και μέγιστο πάντα ορατά και ενημερωμένο όνομα στη Βοήθεια· ενημέρωση του τεχνικού εγχειριδίου για τα εγχειρίδια μέσα στο πρόγραμμα.",
             "1.9.22 - Κουμπιά GitHub και Ko-fi στην επάνω γραμμή.",
         };
     }
@@ -68292,6 +68327,7 @@ namespace LunaCalc
             "a macOS-változat",
             "ROMLÁS",
             "1.9.21 - Új nyelv: szlovén (összesen 38).",
+            "1.9.23 - Kézikönyvek szlovénül is (38 teljes nyelv); az ablak megjegyzi a méretét, helyzetét, teljes méretű állapotát és a monitort, és ha nem fér el a képernyőn, kisebb lesz és visszakerül rá; a ROMLÁS mezőben a min és max mindig látható, a neve a Súgóban frissítve; a műszaki kézikönyv frissítve a programba épített kézikönyvekről.",
             "1.9.22 - GitHub és Ko-fi gombok a felső sávban.",
         };
     }
@@ -70130,6 +70166,7 @@ namespace LunaCalc
             "verzie pre macOS",
             "DEGRADÁCIA",
             "1.9.21 - Nový jazyk: slovinčina (spolu 38).",
+            "1.9.23 - Príručky aj v slovinčine (38 úplných jazykov); okno si pamätá veľkosť, polohu, maximalizáciu a monitor, a keď sa nezmestí na obrazovku, zmenší sa a vráti sa na ňu; rámček DEGRADÁCIA so stále viditeľným min a max a aktualizovaným názvom v nápovede; technická príručka aktualizovaná o príručkách v programe.",
             "1.9.22 - Tlačidlá GitHub a Ko-fi v hornej lište.",
         };
     }
@@ -71969,6 +72006,7 @@ namespace LunaCalc
             "različice za macOS",
             "DEGRADACIJA",
             "1.9.21 - Nov jezik: slovenščina (skupaj 38).",
+            "1.9.23 - Priročniki tudi v slovenščini (38 popolnih jezikov); okno si zapomni velikost, položaj, povečano stanje in zaslon, in če ne gre na zaslon, se zmanjša in vrne nanj; okvir DEGRADACIJA z vedno vidnima min in maks ter posodobljenim imenom v Pomoči; tehnični priročnik posodobljen glede priročnikov v programu.",
             "1.9.22 - Gumba GitHub in Ko-fi v zgornji vrstici.",
         };
     }
@@ -84859,7 +84897,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.22";
+        public const string Versione = "1.9.23";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -88294,6 +88332,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.23 - Manuali anche in sloveno (38 lingue complete); la finestra ricorda dimensione, posizione, stato massimizzato e monitor e, se non entra nello schermo, si riduce e torna dentro; riquadro DEGRADAZIONE con min e max sempre visibili e con il nome aggiornato nell'Aiuto; manuale tecnico aggiornato sui manuali dentro il programma."),
             Lang.T("1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto."),
             Lang.T("1.9.21 - Nuova lingua: sloveno (38 in tutto)."),
             Lang.T("1.9.20 - Schermata principale: il riquadro della Dgrd ha ora il titolo DEGRADAZIONE, più grande e in grassetto, al posto di CIELO E GEOMETRIA."),

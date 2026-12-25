@@ -79,7 +79,7 @@ jobs:
           Copy-Item -Recurse lingue p32/
           Compress-Archive -Path p32/* -DestinationPath "dist/YAEC-$v-windows-x86-portatile.zip"
           Compress-Archive -Path YAEC.exe, YAEC.ico, README.txt, LICENZA.txt, lingue -DestinationPath "dist/YAEC-$v-windows-x64-portatile.zip"
-          Compress-Archive -Path YAEC.cs, compila.bat, YAEC.manifest, YAEC.ico, README.txt, YAEC.iss, LICENZA.txt, lingue -DestinationPath "dist/YAEC-$v-source.zip"
+          Compress-Archive -Path YAEC.cs, compila.bat, YAEC.manifest, YAEC.ico, README.txt, YAEC.iss, LICENZA.txt, lingue, risorse -DestinationPath "dist/YAEC-$v-source.zip"
           # Windows su ARM64 (PC con Snapdragon): YAEC.exe e' AnyCPU, con .NET Framework 4.8.1 gira nativo su ARM64
           # Windows 7 SP1, 8, 8.1: lo stesso programma (.NET Framework 4.8), con i nomi -windows7- come in YA-MS
           foreach ($n in "windows-arm64", "windows7-x64") {

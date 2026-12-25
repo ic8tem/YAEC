@@ -5,6 +5,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>English</b> – Version history</summary>
 
+- **1.9.23** – Manuals also in Slovenian (38 complete languages); the window remembers its size, position, maximised state and monitor and, if it does not fit the screen, shrinks and moves back inside; DEGRADATION box with min and max always visible and its name updated in the Help; technical manual updated on the manuals inside the program.
 - **1.9.22** – GitHub and Ko-fi buttons in the top bar.
 - **1.9.21** – New language: Slovenian (38 in total).
 - **1.9.20** – Main screen: the Dgrd box is now titled DEGRADATION, larger and in bold, instead of SKY AND GEOMETRY.
@@ -43,6 +44,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Italiano</b> – Storia delle versioni</summary>
 
+- **1.9.23** – Manuali anche in sloveno (38 lingue complete); la finestra ricorda dimensione, posizione, stato massimizzato e monitor e, se non entra nello schermo, si riduce e torna dentro; riquadro DEGRADAZIONE con min e max sempre visibili e con il nome aggiornato nell'Aiuto; manuale tecnico aggiornato sui manuali dentro il programma.
 - **1.9.22** – Pulsanti GitHub e Ko-fi nella barra in alto.
 - **1.9.21** – Nuova lingua: sloveno (38 in tutto).
 - **1.9.20** – Schermata principale: il riquadro della Dgrd ha ora il titolo DEGRADAZIONE, più grande e in grassetto, al posto di CIELO E GEOMETRIA.
@@ -81,6 +83,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Deutsch</b> – Versionsgeschichte</summary>
 
+- **1.9.23** – Handbücher auch auf Slowenisch (38 vollständige Sprachen); das Fenster merkt sich Größe, Position, Maximierung und Monitor und wird, wenn es nicht auf den Bildschirm passt, verkleinert und zurückgeholt; Feld DEGRADATION mit stets sichtbarem Min und Max und aktualisiertem Namen in der Hilfe; technisches Handbuch zu den Handbüchern im Programm aktualisiert.
 - **1.9.22** – Schaltflächen für GitHub und Ko-fi in der oberen Leiste.
 - **1.9.21** – Neue Sprache: Slowenisch (38 insgesamt).
 - **1.9.20** – Hauptbildschirm: das Dgrd-Feld trägt jetzt den Titel DEGRADATION, größer und fett, statt HIMMEL UND GEOMETRIE.
@@ -119,6 +122,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Français</b> – Historique des versions</summary>
 
+- **1.9.23** – Manuels aussi en slovène (38 langues complètes) ; la fenêtre mémorise sa taille, sa position, l'état agrandi et l'écran et, si elle ne tient pas à l'écran, se réduit et y revient ; cadre DÉGRADATION avec min et max toujours visibles et nom mis à jour dans l'Aide ; manuel technique mis à jour sur les manuels intégrés au programme.
 - **1.9.22** – Boutons GitHub et Ko-fi dans la barre du haut.
 - **1.9.21** – Nouvelle langue : slovène (38 au total).
 - **1.9.20** – Écran principal : le cadre de la Dgrd s'intitule désormais DÉGRADATION, plus grand et en gras, au lieu de CIEL ET GÉOMÉTRIE.
@@ -157,6 +161,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Español</b> – Historial de versiones</summary>
 
+- **1.9.23** – Manuales también en esloveno (38 idiomas completos); la ventana recuerda tamaño, posición, estado maximizado y monitor y, si no cabe en la pantalla, se reduce y vuelve dentro; recuadro DEGRADACIÓN con mín. y máx. siempre visibles y nombre actualizado en la Ayuda; manual técnico actualizado sobre los manuales integrados en el programa.
 - **1.9.22** – Botones de GitHub y Ko-fi en la barra superior.
 - **1.9.21** – Nuevo idioma: esloveno (38 en total).
 - **1.9.20** – Pantalla principal: el recuadro de la Dgrd se titula ahora DEGRADACIÓN, más grande y en negrita, en lugar de CIELO Y GEOMETRÍA.
@@ -195,6 +200,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Português</b> – Histórico de versões</summary>
 
+- **1.9.23** – Manuais também em esloveno (38 línguas completas); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber no ecrã, reduz-se e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.
 - **1.9.22** – Botões GitHub e Ko-fi na barra superior.
 - **1.9.21** – Nova língua: esloveno (38 no total).
 - **1.9.20** – Ecrã principal: o quadro da Dgrd tem agora o título DEGRADAÇÃO, maior e a negrito, em vez de CÉU E GEOMETRIA.
@@ -233,6 +239,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Türkçe</b> – Sürüm geçmişi</summary>
 
+- **1.9.23** – Kılavuzlar artık Slovence de (38 dil eksiksiz); pencere boyutunu, konumunu, ekranı kaplama durumunu ve monitörü hatırlar, ekrana sığmazsa küçülüp ekranın içine döner; BOZULMA kutusunda min ve maks her zaman görünür, Yardım'daki adı güncellendi; teknik kılavuz, program içindeki kılavuzlar konusunda güncellendi.
 - **1.9.22** – Üst çubukta GitHub ve Ko-fi düğmeleri.
 - **1.9.21** – Yeni dil: Slovence (toplam 38).
 - **1.9.20** – Ana ekran: Dgrd kutusunun başlığı artık GÖKYÜZÜ VE GEOMETRİ yerine daha büyük ve kalın BOZULMA.
@@ -271,6 +278,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Čeština</b> – Historie verzí</summary>
 
+- **1.9.23** – Příručky také ve slovinštině (38 úplných jazyků); okno si pamatuje velikost, polohu, maximalizaci a monitor, a když se nevejde na obrazovku, zmenší se a vrátí se na ni; rámeček DEGRADACE s vždy viditelným min a max a aktualizovaným názvem v nápovědě; technická příručka aktualizována o příručkách v programu.
 - **1.9.22** – Tlačítka GitHub a Ko-fi v horní liště.
 - **1.9.21** – Nový jazyk: slovinština (celkem 38).
 - **1.9.20** – Hlavní obrazovka: rámeček Dgrd má nyní nadpis DEGRADACE, větší a tučně, místo OBLOHA A GEOMETRIE.
@@ -309,6 +317,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>Slovenčina</b> – História verzií</summary>
 
+- **1.9.23** – Príručky aj v slovinčine (38 úplných jazykov); okno si pamätá veľkosť, polohu, maximalizáciu a monitor, a keď sa nezmestí na obrazovku, zmenší sa a vráti sa na ňu; rámček DEGRADÁCIA so stále viditeľným min a max a aktualizovaným názvom v nápovede; technická príručka aktualizovaná o príručkách v programe.
 - **1.9.22** – Tlačidlá GitHub a Ko-fi v hornej lište.
 - **1.9.21** – Nový jazyk: slovinčina (spolu 38).
 - **1.9.20** – Hlavná obrazovka: rámček Dgrd má teraz nadpis DEGRADÁCIA, väčší a tučný, namiesto OBLOHA A GEOMETRIA.
@@ -347,6 +356,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>中文</b> – 版本历史</summary>
 
+- **1.9.23** – 手册也提供斯洛文尼亚语（38 种语言完整）；窗口会记住大小、位置、最大化状态和显示器，若超出屏幕则自动缩小并移回屏幕内；“劣化”方框的最小值和最大值始终可见，帮助中的名称已更新；技术手册中关于程序内置手册的说明已更新。
 - **1.9.22** – 顶部栏新增 GitHub 和 Ko-fi 按钮。
 - **1.9.21** – 新增斯洛文尼亚语（共 38 种）。
 - **1.9.20** – 主界面：Dgrd 方框的标题改为“劣化”，字体更大并加粗，取代“天空与几何”。
@@ -385,6 +395,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>日本語</b> – バージョン履歴</summary>
 
+- **1.9.23** – マニュアルもスロベニア語に対応（38 言語すべて完備）。ウィンドウはサイズ・位置・最大化状態・モニターを記憶し、画面に収まらない場合は縮小して画面内に戻ります。「劣化」の枠は最小値と最大値を常に表示し、ヘルプの名称も更新。技術マニュアルの内蔵マニュアルに関する説明を更新。
 - **1.9.22** – 上部バーに GitHub と Ko-fi のボタンを追加。
 - **1.9.21** – スロベニア語を追加（計 38 言語）。
 - **1.9.20** – メイン画面：Dgrd の枠のタイトルを「空と幾何」から、より大きな太字の「劣化」に変更しました。
@@ -423,6 +434,7 @@ From the first stable version (1.0) to the current one; the full history, includ
 
 <details><summary><b>한국어</b> – 버전 기록</summary>
 
+- **1.9.23** – 매뉴얼도 슬로베니아어 지원(38개 언어 완비); 창이 크기, 위치, 최대화 상태, 모니터를 기억하고 화면에 맞지 않으면 줄어들어 화면 안으로 돌아옵니다; 열화 상자의 최소값과 최대값이 항상 보이며 도움말의 이름도 갱신; 프로그램 내장 매뉴얼에 관한 기술 매뉴얼 갱신.
 - **1.9.22** – 상단 표시줄에 GitHub 및 Ko-fi 버튼 추가.
 - **1.9.21** – 슬로베니아어 추가(총 38개).
 - **1.9.20** – 메인 화면: Dgrd 상자의 제목이 '하늘과 기하' 대신 더 크고 굵은 '열화'로 바뀌었습니다.

@@ -44,6 +44,9 @@ Mga mali, mas mahusay na datos, mga salin: ccerrotta@gmail.com · ic8tem@gmail.c
 
 KASAYSAYAN NG MGA BERSYON
 Beta ang tawag sa mga bersyon bago ang 1.0.
+- 1.9.23 - Mga manwal na rin sa Slovenian (38 kumpletong wika); naaalala ng window ang laki, posisyon, naka-maximize na estado at monitor, at kung hindi kasya sa screen, lumiliit at bumabalik sa loob; kahon ng PAGHINA na laging kita ang min at max at na-update ang pangalan sa Tulong; na-update ang teknikal na manwal tungkol sa mga manwal sa loob ng programa.
+- 1.9.22 - Mga button ng GitHub at Ko-fi sa itaas na bar.
+- 1.9.21 - Bagong wika: Slovenian (38 lahat).
 - 1.9.20 - Pangunahing screen: ang kahon ng Dgrd ay may pamagat na ngayong PAGHINA, mas malaki at naka-bold, sa halip na LANGIT AT GEOMETRY.
 - 1.9.19 - macOS: maaari na ring i-install ang YAEC gamit ang Homebrew (brew install --cask ic8tem/tap/yaec, kasama ang Mono at XQuartz); sa native na Mono para sa Apple Silicon, gaya ng sa Homebrew, nagsasara ang YAEC pagkalabas ng window (error ng Mono sa XGetIMValues): pinapatay na ngayon ng launcher ang XIM input method, na hindi kailangan ng mga wikang gumagamit ng alpabetong Latin.
 - 1.9.18 - macOS: pag-install gamit ang iisang utos sa Terminal (ini-install din nito ang Mono, XQuartz at, kung kailangan, Rosetta); hinahanap at ini-install ng launcher ng YAEC.app ang mga update bago patakbuhin ang Mono, kahit hindi tumatakbo ang naka-install na bersyon; kapag huminto ang YAEC sa pagsisimula, isang click lang para magpadala sa awtor ng ulat ng error (sa GitHub o sa e-mail), na mababasa bago ipadala at walang pangalan ng user.

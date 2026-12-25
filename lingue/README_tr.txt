@@ -44,6 +44,9 @@ Hatalar, daha iyi veriler, çeviriler: ccerrotta@gmail.com · ic8tem@gmail.com �
 
 SÜRÜM GEÇMİŞİ
 1.0'dan önceki sürümlere beta denir.
+- 1.9.23 - Kılavuzlar artık Slovence de (38 dil eksiksiz); pencere boyutunu, konumunu, ekranı kaplama durumunu ve monitörü hatırlar, ekrana sığmazsa küçülüp ekranın içine döner; BOZULMA kutusunda min ve maks her zaman görünür, Yardım'daki adı güncellendi; teknik kılavuz, program içindeki kılavuzlar konusunda güncellendi.
+- 1.9.22 - Üst çubukta GitHub ve Ko-fi düğmeleri.
+- 1.9.21 - Yeni dil: Slovence (toplam 38).
 - 1.9.20 - Ana ekran: Dgrd kutusunun başlığı artık GÖKYÜZÜ VE GEOMETRİ yerine daha büyük ve kalın BOZULMA.
 - 1.9.19 - macOS: YAEC artık Homebrew ile de kurulabiliyor (brew install --cask ic8tem/tap/yaec, Mono ve XQuartz ile birlikte); Homebrew'unki gibi Apple Silicon için yerel Mono ile YAEC pencere açılır açılmaz kapanıyordu (XGetIMValues'ta Mono hatası): başlatıcı artık Latin alfabeli dillerde gerekmeyen XIM giriş yöntemini kapatıyor.
 - 1.9.18 - macOS: Terminal'de tek bir komutla kurulum (Mono, XQuartz ve gerekirse Rosetta'yı da kurar); YAEC.app başlatıcısı Mono'yu başlatmadan önce güncellemeleri arar ve kurar, kurulu sürüm açılmasa bile; YAEC açılışta durursa tek tıkla yazara bir hata raporu gönderilir (GitHub'da veya e-postayla); rapor gönderilmeden önce okunabilir ve kullanıcı adını içermez.
