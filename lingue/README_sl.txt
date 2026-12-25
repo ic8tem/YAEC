@@ -2,7 +2,7 @@
 pripravil Costantino IC8TEM
 ==========================================
 
-Kalkulator za radioamaterje, ki delajo prek Lune (EME, Zemlja–Luna–Zemlja) od 50 MHz do 23 cm (1296 MHz): položaj Lune in okna usmerjanja glede na omejitve lastne antene, načrtovanje dni z najboljšim Dgrd, bilanca zveze EME z antenami yagi ali parabolami, šum neba in Sonca, zbirka podatkov o koaksialnih kablih in priročniki o EME. Za Windows, Linux in macOS, v 37 jezikih. Pasovi nad 432 MHz so v fazi dokončevanja, vendar je DGRD že pravilno izračunan pri vsaki frekvenci.
+Kalkulator za radioamaterje, ki delajo prek Lune (EME, Zemlja–Luna–Zemlja) od 50 MHz do 23 cm (1296 MHz): položaj Lune in okna usmerjanja glede na omejitve lastne antene, načrtovanje dni z najboljšim Dgrd, bilanca zveze EME z antenami yagi ali parabolami, šum neba in Sonca, zbirka podatkov o koaksialnih kablih in priročniki o EME. Za Windows, Linux in macOS, v 38 jezikih. Pasovi nad 432 MHz so v fazi dokončevanja, vendar je DGRD že pravilno izračunan pri vsaki frekvenci.
 Izvorna koda in prenos: https://github.com/ic8tem/YAEC/releases
 
 NAMESTITEV – WINDOWS

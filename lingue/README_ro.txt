@@ -2,7 +2,7 @@
 de Costantino IC8TEM
 ==========================================
 
-Calculator pentru radioamatorii care lucrează în EME (Pământ–Lună–Pământ) de la 50 MHz până la 23 cm (1296 MHz): poziția Lunii și ferestrele de orientare în funcție de limitele propriei antene, planificarea zilelor cu cea mai bună Dgrd, bugetul legăturii EME cu yagi sau parabole, zgomotul cerului și al Soarelui, baza de date a cablurilor coaxiale și manuale despre EME. Pentru Windows, Linux și macOS, în 37 de limbi. Benzile de peste 432 MHz sunt în curs de finalizare, dar DGRD este deja calculată corect la fiecare frecvență.
+Calculator pentru radioamatorii care lucrează în EME (Pământ–Lună–Pământ) de la 50 MHz până la 23 cm (1296 MHz): poziția Lunii și ferestrele de orientare în funcție de limitele propriei antene, planificarea zilelor cu cea mai bună Dgrd, bugetul legăturii EME cu yagi sau parabole, zgomotul cerului și al Soarelui, baza de date a cablurilor coaxiale și manuale despre EME. Pentru Windows, Linux și macOS, în 38 de limbi. Benzile de peste 432 MHz sunt în curs de finalizare, dar DGRD este deja calculată corect la fiecare frecvență.
 Cod sursă și descărcări: https://github.com/ic8tem/YAEC/releases
 
 INSTALARE – WINDOWS

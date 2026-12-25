@@ -2,7 +2,7 @@
 opracował Costantino IC8TEM
 ==========================================
 
-Kalkulator dla krótkofalowców pracujących przez EME (Ziemia–Księżyc–Ziemia) od 50 MHz do 23 cm (1296 MHz): pozycja Księżyca i okna nakierowania zgodne z ograniczeniami własnej anteny, planowanie dni z najlepszą Dgrd, bilans łączności EME z antenami Yagi lub czaszami, szum nieba i Słońca, baza danych kabli koncentrycznych oraz podręczniki o EME. Dla systemów Windows, Linux i macOS, w 37 językach. Pasma powyżej 432 MHz są w trakcie uzupełniania, ale DGRD jest już poprawnie obliczana dla każdej częstotliwości.
+Kalkulator dla krótkofalowców pracujących przez EME (Ziemia–Księżyc–Ziemia) od 50 MHz do 23 cm (1296 MHz): pozycja Księżyca i okna nakierowania zgodne z ograniczeniami własnej anteny, planowanie dni z najlepszą Dgrd, bilans łączności EME z antenami Yagi lub czaszami, szum nieba i Słońca, baza danych kabli koncentrycznych oraz podręczniki o EME. Dla systemów Windows, Linux i macOS, w 38 językach. Pasma powyżej 432 MHz są w trakcie uzupełniania, ale DGRD jest już poprawnie obliczana dla każdej częstotliwości.
 Kod źródłowy i pliki do pobrania: https://github.com/ic8tem/YAEC/releases
 
 INSTALACJA – WINDOWS

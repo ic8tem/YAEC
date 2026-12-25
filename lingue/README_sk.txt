@@ -2,7 +2,7 @@
 pripravil Costantino IC8TEM
 ==========================================
 
-Kalkulačka pre rádioamatérov pracujúcich cez EME (Zem–Mesiac–Zem) od 50 MHz po 23 cm (1296 MHz): poloha Mesiaca a okná namierenia podľa limitov vlastnej antény, plánovanie dní s najlepším Dgrd, bilancia spojenia EME s anténami yagi alebo parabolami, šum oblohy a Slnka, databáza koaxiálnych káblov a príručky o EME. Pre Windows, Linux a macOS, v 37 jazykoch. Pásma nad 432 MHz sa dokončujú, ale DGRD sa už počíta správne na každom kmitočte.
+Kalkulačka pre rádioamatérov pracujúcich cez EME (Zem–Mesiac–Zem) od 50 MHz po 23 cm (1296 MHz): poloha Mesiaca a okná namierenia podľa limitov vlastnej antény, plánovanie dní s najlepším Dgrd, bilancia spojenia EME s anténami yagi alebo parabolami, šum oblohy a Slnka, databáza koaxiálnych káblov a príručky o EME. Pre Windows, Linux a macOS, v 38 jazykoch. Pásma nad 432 MHz sa dokončujú, ale DGRD sa už počíta správne na každom kmitočte.
 Zdrojový kód a stiahnutie: https://github.com/ic8tem/YAEC/releases
 
 INŠTALÁCIA – WINDOWS

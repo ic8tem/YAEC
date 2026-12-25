@@ -9,5 +9,5 @@ set "PIATT=%~1"
 if "%PIATT%"=="" set "PIATT=anycpu"
 set "USCITA=%~2"
 if "%USCITA%"=="" set "USCITA=YAEC.exe"
-"%CSC%" /nologo /target:winexe /optimize+ /platform:%PIATT% /codepage:65001 /out:"%USCITA%" /win32manifest:YAEC.manifest /win32icon:YAEC.ico /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll YAEC.cs
+"%CSC%" /nologo /target:winexe /optimize+ /platform:%PIATT% /codepage:65001 /out:"%USCITA%" /win32manifest:YAEC.manifest /win32icon:YAEC.ico /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /resource:risorse\manuale_v27.gz,manuale_v27.gz YAEC.cs
 exit /b %errorlevel%

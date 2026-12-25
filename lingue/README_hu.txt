@@ -2,7 +2,7 @@
 készítette: Costantino IC8TEM
 ==========================================
 
-Számítóprogram EME-ben (Föld–Hold–Föld) dolgozó rádióamatőröknek 50 MHz-től a 23 cm-ig (1296 MHz): a Hold helyzete és az irányítási ablakok a saját antenna korlátai szerint, a legjobb Dgrd-jű napok tervezése, EME-összeköttetési mérleg Yagikkal vagy parabolákkal, égi és napzaj, koaxiáliskábel-adatbázis és kézikönyvek az EME-ről. Windowsra, Linuxra és macOS-re, 37 nyelven. A 432 MHz feletti sávok még fejlesztés alatt állnak, de a DGRD már minden frekvencián helyesen van számítva.
+Számítóprogram EME-ben (Föld–Hold–Föld) dolgozó rádióamatőröknek 50 MHz-től a 23 cm-ig (1296 MHz): a Hold helyzete és az irányítási ablakok a saját antenna korlátai szerint, a legjobb Dgrd-jű napok tervezése, EME-összeköttetési mérleg Yagikkal vagy parabolákkal, égi és napzaj, koaxiáliskábel-adatbázis és kézikönyvek az EME-ről. Windowsra, Linuxra és macOS-re, 38 nyelven. A 432 MHz feletti sávok még fejlesztés alatt állnak, de a DGRD már minden frekvencián helyesen van számítva.
 Forráskód és letöltés: https://github.com/ic8tem/YAEC/releases
 
 TELEPÍTÉS – WINDOWS

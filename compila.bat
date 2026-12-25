@@ -14,7 +14,7 @@ if not exist "%CSC%" (
 )
 set "ICONA="
 if exist "YAEC.ico" set "ICONA=/win32icon:YAEC.ico"
-"%CSC%" /nologo /target:winexe /optimize+ /codepage:65001 /out:YAEC.exe /win32manifest:YAEC.manifest %ICONA% /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll YAEC.cs
+"%CSC%" /nologo /target:winexe /optimize+ /codepage:65001 /out:YAEC.exe /win32manifest:YAEC.manifest %ICONA% /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /resource:risorse\manuale_v27.gz,manuale_v27.gz YAEC.cs
 if errorlevel 1 (
   echo.
   echo  BUILD ERROR: copy the messages above and send them to me.
