@@ -3936,6 +3936,20 @@ namespace LunaCalc
             "1.9.21 - Nuova lingua: sloveno (38 in tutto).",
             "1.9.23 - Manuali anche in sloveno (38 lingue complete); la finestra ricorda dimensione, posizione, stato massimizzato e monitor e, se non entra nello schermo, si riduce e torna dentro; riquadro DEGRADAZIONE con min e max sempre visibili e con il nome aggiornato nell'Aiuto; manuale tecnico aggiornato sui manuali dentro il programma.",
             "1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto.",
+            "Fattore Y misurato (dB)",
+            "Y Sole: rumore con l'antenna sul Sole diviso rumore sul cielo freddo alla stessa elevazione, in dB, con AGC spento e misura di potenza lineare. Y terra (facoltativo): rumore con l'antenna sul terreno o su un carico da 50 Ω diviso rumore sul cielo freddo. Lasciali vuoti se non li hai misurati.",
+            "Y Sole",
+            "Y terra",
+            "EFFICIENZA REALE DAL RUMORE SOLARE MISURATO",
+            "Inserisci in alto, in Y Sole, il fattore Y misurato sul Sole (dB): YAEC ricava G/T, guadagno ed efficienza reali.",
+            "Flusso solare non disponibile: aggiorna la linguetta Rumore solare",
+            "Fattore Y misurato sul Sole / previsto",
+            "G/T misurato: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys sul cielo freddo: (290 K + Te) / Y terra",
+            "Tsys sul cielo freddo stimata dal budget (manca Y terra)",
+            "Guadagno reale: G/T × Tsys (differenza dal budget)",
+            "Efficienza reale della parabola (impostata {0:F0} %)",
+            "Incertezza: flusso NOAA interpolato ±5–10 %; misura con il Sole quieto, AGC spento, potenza lineare.",
         };
     }
     static class Testi_EN
@@ -5776,6 +5790,20 @@ namespace LunaCalc
             "1.9.21 - New language: Slovenian (38 in total).",
             "1.9.23 - Manuals also in Slovenian (38 complete languages); the window remembers its size, position, maximised state and monitor and, if it does not fit the screen, shrinks and moves back inside; DEGRADATION box with min and max always visible and its name updated in the Help; technical manual updated on the manuals inside the program.",
             "1.9.22 - GitHub and Ko-fi buttons in the top bar.",
+            "Measured Y factor (dB)",
+            "Sun Y: noise with the antenna on the Sun divided by noise on cold sky at the same elevation, in dB, with AGC off and a linear power measurement. Ground Y (optional): noise with the antenna on the ground or on a 50 Ω load divided by noise on cold sky. Leave them empty if you have not measured them.",
+            "Sun Y",
+            "Ground Y",
+            "REAL EFFICIENCY FROM MEASURED SUN NOISE",
+            "Enter the Y factor measured on the Sun (dB) in Sun Y above: YAEC derives the real G/T, gain and efficiency.",
+            "Solar flux not available: update the Sun noise tab",
+            "Y factor measured on the Sun / predicted",
+            "Measured G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys on cold sky: (290 K + Te) / ground Y",
+            "Tsys on cold sky estimated from the budget (no ground Y)",
+            "Real gain: G/T × Tsys (difference from budget)",
+            "Real dish efficiency (set {0:F0} %)",
+            "Uncertainty: interpolated NOAA flux ±5–10 %; measure with a quiet Sun, AGC off, linear power.",
         };
     }
     static class Testi_DE
@@ -7616,6 +7644,20 @@ namespace LunaCalc
             "1.9.21 - Neue Sprache: Slowenisch (38 insgesamt).",
             "1.9.23 - Handbücher auch auf Slowenisch (38 vollständige Sprachen); das Fenster merkt sich Größe, Position, Maximierung und Monitor und wird, wenn es nicht auf den Bildschirm passt, verkleinert und zurückgeholt; Feld DEGRADATION mit stets sichtbarem Min und Max und aktualisiertem Namen in der Hilfe; technisches Handbuch zu den Handbüchern im Programm aktualisiert.",
             "1.9.22 - Schaltflächen für GitHub und Ko-fi in der oberen Leiste.",
+            "Gemessener Y-Faktor (dB)",
+            "Sonnen-Y: Rauschen mit der Antenne auf der Sonne geteilt durch Rauschen auf kaltem Himmel bei gleicher Elevation, in dB, mit AGC aus und linearer Leistungsmessung. Boden-Y (optional): Rauschen mit der Antenne auf dem Boden oder an einer 50-Ω-Last geteilt durch Rauschen auf kaltem Himmel. Leer lassen, wenn nicht gemessen.",
+            "Y Sonne",
+            "Y Boden",
+            "REALE EFFIZIENZ AUS GEMESSENEM SONNENRAUSCHEN",
+            "Oben bei Y Sonne den auf der Sonne gemessenen Y-Faktor (dB) eingeben: YAEC ermittelt reales G/T, Gewinn und Effizienz.",
+            "Sonnenfluss nicht verfügbar: Reiter Sonnenrauschen aktualisieren",
+            "Auf der Sonne gemessener / erwarteter Y-Faktor",
+            "Gemessenes G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys auf kaltem Himmel: (290 K + Te) / Y Boden",
+            "Tsys auf kaltem Himmel aus dem Budget geschätzt (Y Boden fehlt)",
+            "Realer Gewinn: G/T × Tsys (Abweichung vom Budget)",
+            "Reale Effizienz des Spiegels (eingestellt {0:F0} %)",
+            "Unsicherheit: interpolierter NOAA-Fluss ±5–10 %; bei ruhiger Sonne, AGC aus, linearer Leistung messen.",
         };
     }
     static class Testi_FR
@@ -9456,6 +9498,20 @@ namespace LunaCalc
             "1.9.21 - Nouvelle langue : slovène (38 au total).",
             "1.9.23 - Manuels aussi en slovène (38 langues complètes) ; la fenêtre mémorise sa taille, sa position, l'état agrandi et l'écran et, si elle ne tient pas à l'écran, se réduit et y revient ; cadre DÉGRADATION avec min et max toujours visibles et nom mis à jour dans l'Aide ; manuel technique mis à jour sur les manuels intégrés au programme.",
             "1.9.22 - Boutons GitHub et Ko-fi dans la barre du haut.",
+            "Facteur Y mesuré (dB)",
+            "Y Soleil : bruit avec l'antenne sur le Soleil divisé par le bruit sur ciel froid à la même élévation, en dB, AGC coupé et mesure de puissance linéaire. Y sol (facultatif) : bruit avec l'antenne vers le sol ou sur une charge de 50 Ω divisé par le bruit sur ciel froid. Laissez vide si non mesuré.",
+            "Y Soleil",
+            "Y sol",
+            "EFFICACITÉ RÉELLE D'APRÈS LE BRUIT SOLAIRE MESURÉ",
+            "Saisissez en haut, dans Y Soleil, le facteur Y mesuré sur le Soleil (dB) : YAEC en déduit G/T, gain et efficacité réels.",
+            "Flux solaire indisponible : mettez à jour l'onglet Bruit solaire",
+            "Facteur Y mesuré sur le Soleil / prévu",
+            "G/T mesuré : 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys sur ciel froid : (290 K + Te) / Y sol",
+            "Tsys sur ciel froid estimée par le bilan (Y sol absent)",
+            "Gain réel : G/T × Tsys (écart avec le bilan)",
+            "Efficacité réelle de la parabole (réglée {0:F0} %)",
+            "Incertitude : flux NOAA interpolé ±5–10 % ; mesurer avec Soleil calme, AGC coupé, puissance linéaire.",
         };
     }
     static class Testi_ES
@@ -11296,6 +11352,20 @@ namespace LunaCalc
             "1.9.21 - Nuevo idioma: esloveno (38 en total).",
             "1.9.23 - Manuales también en esloveno (38 idiomas completos); la ventana recuerda tamaño, posición, estado maximizado y monitor y, si no cabe en la pantalla, se reduce y vuelve dentro; recuadro DEGRADACIÓN con mín. y máx. siempre visibles y nombre actualizado en la Ayuda; manual técnico actualizado sobre los manuales integrados en el programa.",
             "1.9.22 - Botones de GitHub y Ko-fi en la barra superior.",
+            "Factor Y medido (dB)",
+            "Y Sol: ruido con la antena hacia el Sol dividido por el ruido en cielo frío a la misma elevación, en dB, con AGC apagado y medida de potencia lineal. Y tierra (opcional): ruido con la antena hacia el suelo o sobre una carga de 50 Ω dividido por el ruido en cielo frío. Déjalos vacíos si no los has medido.",
+            "Y Sol",
+            "Y tierra",
+            "EFICIENCIA REAL A PARTIR DEL RUIDO SOLAR MEDIDO",
+            "Introduce arriba, en Y Sol, el factor Y medido sobre el Sol (dB): YAEC obtiene G/T, ganancia y eficiencia reales.",
+            "Flujo solar no disponible: actualiza la pestaña Ruido solar",
+            "Factor Y medido sobre el Sol / previsto",
+            "G/T medido: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys en cielo frío: (290 K + Te) / Y tierra",
+            "Tsys en cielo frío estimada por el balance (falta Y tierra)",
+            "Ganancia real: G/T × Tsys (diferencia con el balance)",
+            "Eficiencia real de la parábola (fijada {0:F0} %)",
+            "Incertidumbre: flujo NOAA interpolado ±5–10 %; medir con Sol en calma, AGC apagado, potencia lineal.",
         };
     }
     static class Testi_PT
@@ -13136,6 +13206,20 @@ namespace LunaCalc
             "1.9.21 - Nova língua: esloveno (38 no total).",
             "1.9.23 - Manuais também em esloveno (38 línguas completas); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber no ecrã, reduz-se e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.",
             "1.9.22 - Botões GitHub e Ko-fi na barra superior.",
+            "Fator Y medido (dB)",
+            "Y Sol: ruído com a antena no Sol dividido pelo ruído no céu frio à mesma elevação, em dB, com AGC desligado e medição de potência linear. Y terra (opcional): ruído com a antena no solo ou numa carga de 50 Ω dividido pelo ruído no céu frio. Deixe vazio se não mediu.",
+            "Y Sol",
+            "Y terra",
+            "EFICIÊNCIA REAL A PARTIR DO RUÍDO SOLAR MEDIDO",
+            "Introduza acima, em Y Sol, o fator Y medido no Sol (dB): o YAEC obtém G/T, ganho e eficiência reais.",
+            "Fluxo solar indisponível: atualize o separador Ruído solar",
+            "Fator Y medido no Sol / previsto",
+            "G/T medido: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys no céu frio: (290 K + Te) / Y terra",
+            "Tsys no céu frio estimada pelo balanço (falta Y terra)",
+            "Ganho real: G/T × Tsys (diferença do balanço)",
+            "Eficiência real da parabólica (definida {0:F0} %)",
+            "Incerteza: fluxo NOAA interpolado ±5–10 %; medir com Sol calmo, AGC desligado, potência linear.",
         };
     }
     static class Testi_ZH
@@ -14976,6 +15060,20 @@ namespace LunaCalc
             "1.9.21 - 新增斯洛文尼亚语（共 38 种）。",
             "1.9.23 - 手册也提供斯洛文尼亚语（38 种语言完整）；窗口会记住大小、位置、最大化状态和显示器，若超出屏幕则自动缩小并移回屏幕内；“劣化”方框的最小值和最大值始终可见，帮助中的名称已更新；技术手册中关于程序内置手册的说明已更新。",
             "1.9.22 - 顶部栏新增 GitHub 和 Ko-fi 按钮。",
+            "实测 Y 因子 (dB)",
+            "太阳 Y：天线对准太阳时的噪声除以同一仰角冷空噪声，单位 dB，关闭 AGC 并用线性功率测量。地面 Y（可选）：天线对地面或 50 Ω 负载时的噪声除以冷空噪声。未测量请留空。",
+            "太阳 Y",
+            "地面 Y",
+            "由实测太阳噪声得出的实际效率",
+            "请在上方“太阳 Y”中输入在太阳上测得的 Y 因子 (dB)：YAEC 将算出实际 G/T、增益和效率。",
+            "无太阳通量：请更新“太阳噪声”选项卡",
+            "太阳上实测 / 预测 Y 因子",
+            "实测 G/T：8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "冷空 Tsys：(290 K + Te) / 地面 Y",
+            "由预算估算的冷空 Tsys（缺少地面 Y）",
+            "实际增益：G/T × Tsys（与预算之差）",
+            "抛物面实际效率（设定 {0:F0} %）",
+            "不确定度：NOAA 通量插值 ±5–10 %；请在太阳宁静、关闭 AGC、线性功率下测量。",
         };
     }
     static class Testi_JA
@@ -16816,6 +16914,20 @@ namespace LunaCalc
             "1.9.21 - スロベニア語を追加（計 38 言語）。",
             "1.9.23 - マニュアルもスロベニア語に対応（38 言語すべて完備）。ウィンドウはサイズ・位置・最大化状態・モニターを記憶し、画面に収まらない場合は縮小して画面内に戻ります。「劣化」の枠は最小値と最大値を常に表示し、ヘルプの名称も更新。技術マニュアルの内蔵マニュアルに関する説明を更新。",
             "1.9.22 - 上部バーに GitHub と Ko-fi のボタンを追加。",
+            "実測 Y ファクター (dB)",
+            "太陽 Y：アンテナを太陽に向けた雑音を同じ仰角の冷空雑音で割った値 (dB)、AGC オフ・線形電力で測定。地面 Y（任意）：アンテナを地面または 50 Ω 負荷に向けた雑音を冷空雑音で割った値。未測定なら空欄のまま。",
+            "太陽 Y",
+            "地面 Y",
+            "実測太陽雑音による実効率",
+            "上の「太陽 Y」に太陽で測った Y ファクター (dB) を入力すると、YAEC が実際の G/T・利得・効率を求めます。",
+            "太陽フラックスがありません：「太陽雑音」タブを更新してください",
+            "太陽で実測 / 予測の Y ファクター",
+            "実測 G/T：8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "冷空の Tsys：(290 K + Te) / 地面 Y",
+            "バジェットから推定した冷空の Tsys（地面 Y なし）",
+            "実利得：G/T × Tsys（バジェットとの差）",
+            "パラボラの実効率（設定 {0:F0} %）",
+            "不確かさ：NOAA フラックス補間 ±5–10 %。静穏な太陽、AGC オフ、線形電力で測定。",
         };
     }
     static class Testi_HI
@@ -18656,6 +18768,20 @@ namespace LunaCalc
             "1.9.21 - नई भाषा: स्लोवेनियाई (कुल 38)।",
             "1.9.23 - मैनुअल अब स्लोवेनियाई में भी (38 भाषाएँ पूर्ण); विंडो अपना आकार, स्थिति, अधिकतम अवस्था और मॉनिटर याद रखती है और स्क्रीन में न समाने पर छोटी होकर वापस अंदर आ जाती है; गिरावट बॉक्स में न्यूनतम और अधिकतम हमेशा दिखते हैं और सहायता में नाम अद्यतन; प्रोग्राम के भीतर के मैनुअलों के बारे में तकनीकी मैनुअल अद्यतन।",
             "1.9.22 - ऊपरी पट्टी में GitHub और Ko-fi के बटन।",
+            "मापा गया Y फ़ैक्टर (dB)",
+            "सूर्य Y: एंटीना सूर्य पर होने पर शोर को उसी ऊँचाई पर ठंडे आकाश के शोर से भाग, dB में, AGC बंद और रैखिक पावर माप के साथ। भूमि Y (वैकल्पिक): एंटीना भूमि या 50 Ω लोड पर होने पर शोर को ठंडे आकाश के शोर से भाग। न मापा हो तो खाली छोड़ें।",
+            "सूर्य Y",
+            "भूमि Y",
+            "मापे गए सौर शोर से वास्तविक दक्षता",
+            "ऊपर सूर्य Y में सूर्य पर मापा गया Y फ़ैक्टर (dB) दर्ज करें: YAEC वास्तविक G/T, गेन और दक्षता निकालता है।",
+            "सौर फ़्लक्स उपलब्ध नहीं: सौर शोर टैब अपडेट करें",
+            "सूर्य पर मापा गया / अनुमानित Y फ़ैक्टर",
+            "मापा गया G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "ठंडे आकाश पर Tsys: (290 K + Te) / भूमि Y",
+            "बजट से अनुमानित ठंडे आकाश पर Tsys (भूमि Y नहीं)",
+            "वास्तविक गेन: G/T × Tsys (बजट से अंतर)",
+            "डिश की वास्तविक दक्षता (सेट {0:F0} %)",
+            "अनिश्चितता: इंटरपोलेटेड NOAA फ़्लक्स ±5–10 %; शांत सूर्य, AGC बंद, रैखिक पावर से मापें।",
         };
     }
     static class Testi_KO
@@ -20496,6 +20622,20 @@ namespace LunaCalc
             "1.9.21 - 슬로베니아어 추가(총 38개).",
             "1.9.23 - 매뉴얼도 슬로베니아어 지원(38개 언어 완비); 창이 크기, 위치, 최대화 상태, 모니터를 기억하고 화면에 맞지 않으면 줄어들어 화면 안으로 돌아옵니다; 열화 상자의 최소값과 최대값이 항상 보이며 도움말의 이름도 갱신; 프로그램 내장 매뉴얼에 관한 기술 매뉴얼 갱신.",
             "1.9.22 - 상단 표시줄에 GitHub 및 Ko-fi 버튼 추가.",
+            "측정 Y 팩터 (dB)",
+            "태양 Y: 안테나를 태양에 향했을 때의 잡음을 같은 앙각의 냉천 잡음으로 나눈 값(dB), AGC 끄고 선형 전력으로 측정. 지면 Y(선택): 안테나를 지면 또는 50 Ω 부하에 향했을 때의 잡음을 냉천 잡음으로 나눈 값. 측정하지 않았다면 비워 두세요.",
+            "태양 Y",
+            "지면 Y",
+            "측정한 태양 잡음으로 구한 실제 효율",
+            "위의 태양 Y에 태양에서 측정한 Y 팩터(dB)를 입력하면 YAEC가 실제 G/T, 이득, 효율을 구합니다.",
+            "태양 플럭스 없음: 태양 잡음 탭을 업데이트하세요",
+            "태양에서 측정 / 예측 Y 팩터",
+            "측정 G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "냉천 Tsys: (290 K + Te) / 지면 Y",
+            "예산에서 추정한 냉천 Tsys(지면 Y 없음)",
+            "실제 이득: G/T × Tsys(예산과의 차이)",
+            "접시 안테나 실제 효율(설정 {0:F0} %)",
+            "불확도: NOAA 플럭스 보간 ±5–10 %; 조용한 태양, AGC 끔, 선형 전력으로 측정.",
         };
     }
     static class Testi_ID
@@ -22336,6 +22476,20 @@ namespace LunaCalc
             "1.9.21 - Bahasa baru: Slovenia (total 38).",
             "1.9.23 - Manual kini juga dalam bahasa Slovenia (38 bahasa lengkap); jendela mengingat ukuran, posisi, status maksimal, dan monitor, dan jika tidak muat di layar akan mengecil dan kembali ke dalam; kotak DEGRADASI dengan min dan maks selalu terlihat serta nama yang diperbarui di Bantuan; manual teknis diperbarui tentang manual di dalam program.",
             "1.9.22 - Tombol GitHub dan Ko-fi di bilah atas.",
+            "Faktor Y terukur (dB)",
+            "Y Matahari: derau dengan antena ke Matahari dibagi derau langit dingin pada elevasi sama, dalam dB, AGC mati dan pengukuran daya linear. Y tanah (opsional): derau dengan antena ke tanah atau beban 50 Ω dibagi derau langit dingin. Kosongkan jika belum diukur.",
+            "Y Matahari",
+            "Y tanah",
+            "EFISIENSI NYATA DARI DERAU MATAHARI TERUKUR",
+            "Masukkan di atas, pada Y Matahari, faktor Y yang diukur pada Matahari (dB): YAEC menghitung G/T, gain dan efisiensi nyata.",
+            "Fluks matahari tidak tersedia: perbarui tab Derau matahari",
+            "Faktor Y terukur pada Matahari / prediksi",
+            "G/T terukur: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys di langit dingin: (290 K + Te) / Y tanah",
+            "Tsys di langit dingin diperkirakan dari anggaran (tanpa Y tanah)",
+            "Gain nyata: G/T × Tsys (selisih dari anggaran)",
+            "Efisiensi nyata parabola (diatur {0:F0} %)",
+            "Ketidakpastian: fluks NOAA interpolasi ±5–10 %; ukur saat Matahari tenang, AGC mati, daya linear.",
         };
 
     }
@@ -24177,6 +24331,20 @@ namespace LunaCalc
             "1.9.21 - Новый язык — словенский (всего 38).",
             "1.9.23 - Руководства теперь и на словенском (38 языков полностью); окно запоминает размер, положение, развёрнутое состояние и монитор, а если не помещается на экране, уменьшается и возвращается в его пределы; в блоке ДЕГРАДАЦИЯ минимум и максимум видны всегда, название в справке обновлено; техническое руководство обновлено в части встроенных руководств.",
             "1.9.22 - Кнопки GitHub и Ko-fi на верхней панели.",
+            "Измеренный Y-фактор (дБ)",
+            "Y Солнца: шум с антенной на Солнце, делённый на шум холодного неба на той же высоте, в дБ, при выключенной АРУ и линейном измерении мощности. Y земли (необязательно): шум с антенной на землю или на нагрузку 50 Ом, делённый на шум холодного неба. Оставьте пустыми, если не измеряли.",
+            "Y Солнца",
+            "Y земли",
+            "РЕАЛЬНАЯ ЭФФЕКТИВНОСТЬ ПО ИЗМЕРЕННОМУ ШУМУ СОЛНЦА",
+            "Введите вверху, в Y Солнца, Y-фактор, измеренный на Солнце (дБ): YAEC найдёт реальные G/T, усиление и эффективность.",
+            "Солнечный поток недоступен: обновите вкладку Шум Солнца",
+            "Y-фактор на Солнце измеренный / расчётный",
+            "Измеренное G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys на холодном небе: (290 K + Te) / Y земли",
+            "Tsys на холодном небе по бюджету (нет Y земли)",
+            "Реальное усиление: G/T × Tsys (отличие от бюджета)",
+            "Реальная эффективность зеркала (задано {0:F0} %)",
+            "Погрешность: интерполированный поток NOAA ±5–10 %; измерять при спокойном Солнце, АРУ выкл., линейная мощность.",
         };
 
     }
@@ -26018,6 +26186,20 @@ namespace LunaCalc
             "1.9.21 - Нова мова — словенська (усього 38).",
             "1.9.23 - Посібники тепер і словенською (38 мов повністю); вікно запам'ятовує розмір, положення, розгорнутий стан і монітор, а якщо не вміщується на екрані, зменшується й повертається в його межі; у блоці ДЕГРАДАЦІЯ мінімум і максимум видно завжди, назву в довідці оновлено; технічний посібник оновлено щодо вбудованих посібників.",
             "1.9.22 - Кнопки GitHub і Ko-fi на верхній панелі.",
+            "Виміряний Y-фактор (дБ)",
+            "Y Сонця: шум з антеною на Сонце, поділений на шум холодного неба на тій самій висоті, у дБ, з вимкненим АРП і лінійним вимірюванням потужності. Y землі (необов'язково): шум з антеною на землю або на навантаження 50 Ом, поділений на шум холодного неба. Залиште порожніми, якщо не вимірювали.",
+            "Y Сонця",
+            "Y землі",
+            "РЕАЛЬНА ЕФЕКТИВНІСТЬ ЗА ВИМІРЯНИМ ШУМОМ СОНЦЯ",
+            "Введіть угорі, в Y Сонця, Y-фактор, виміряний на Сонці (дБ): YAEC знайде реальні G/T, підсилення та ефективність.",
+            "Сонячний потік недоступний: оновіть вкладку Шум Сонця",
+            "Y-фактор на Сонці виміряний / розрахунковий",
+            "Виміряне G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys на холодному небі: (290 K + Te) / Y землі",
+            "Tsys на холодному небі за бюджетом (немає Y землі)",
+            "Реальне підсилення: G/T × Tsys (відмінність від бюджету)",
+            "Реальна ефективність дзеркала (задано {0:F0} %)",
+            "Похибка: інтерпольований потік NOAA ±5–10 %; вимірювати за спокійного Сонця, АРП вимк., лінійна потужність.",
         };
 
     }
@@ -27859,6 +28041,20 @@ namespace LunaCalc
             "1.9.21 - Nuwe taal: Sloweens (altesaam 38).",
             "1.9.23 - Handleidings ook in Sloweens (38 volledige tale); die venster onthou sy grootte, posisie, gemaksimeerde toestand en monitor en, as dit nie op die skerm pas nie, krimp dit en skuif terug na binne; DEGRADASIE-blok met min en maks altyd sigbaar en die naam bygewerk in die Hulp; tegniese handleiding bygewerk oor die handleidings in die program.",
             "1.9.22 - GitHub- en Ko-fi-knoppies in die boonste balk.",
+            "Gemete Y-faktor (dB)",
+            "Son-Y: ruis met die antenna op die Son gedeel deur ruis op koue lug by dieselfde elevasie, in dB, met AGC af en lineêre drywingsmeting. Grond-Y (opsioneel): ruis met die antenna op die grond of 'n 50 Ω-las gedeel deur ruis op koue lug. Laat leeg as nie gemeet nie.",
+            "Son-Y",
+            "Grond-Y",
+            "WARE DOELTREFFENDHEID UIT GEMETE SONRUIS",
+            "Voer bo, by Son-Y, die Y-faktor in wat op die Son gemeet is (dB): YAEC bereken die ware G/T, wins en doeltreffendheid.",
+            "Sonvloed nie beskikbaar nie: werk die oortjie Sonruis by",
+            "Y-faktor op die Son gemeet / voorspel",
+            "Gemete G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys op koue lug: (290 K + Te) / grond-Y",
+            "Tsys op koue lug geskat uit die begroting (geen grond-Y)",
+            "Ware wins: G/T × Tsys (verskil van begroting)",
+            "Ware doeltreffendheid van die skottel (gestel {0:F0} %)",
+            "Onsekerheid: geïnterpoleerde NOAA-vloed ±5–10 %; meet met stil Son, AGC af, lineêre drywing.",
         };
 
     }
@@ -29699,6 +29895,20 @@ namespace LunaCalc
             "1.9.21 - নতুন ভাষা: স্লোভেনীয় (মোট 38)।",
             "1.9.23 - ম্যানুয়াল এখন স্লোভেনীয় ভাষাতেও (38টি ভাষা সম্পূর্ণ); উইন্ডো তার আকার, অবস্থান, সর্বোচ্চ অবস্থা ও মনিটর মনে রাখে এবং পর্দায় না ধরলে ছোট হয়ে ভেতরে ফিরে আসে; অবনতি বাক্সে সর্বনিম্ন ও সর্বোচ্চ সবসময় দেখা যায় এবং সহায়তায় নাম হালনাগাদ; প্রোগ্রামের ভেতরের ম্যানুয়াল নিয়ে প্রযুক্তিগত ম্যানুয়াল হালনাগাদ।",
             "1.9.22 - উপরের বারে GitHub ও Ko-fi বোতাম।",
+            "পরিমাপিত Y ফ্যাক্টর (dB)",
+            "সূর্য Y: অ্যান্টেনা সূর্যে থাকলে নয়েজকে একই উচ্চতায় ঠান্ডা আকাশের নয়েজ দিয়ে ভাগ, dB-তে, AGC বন্ধ ও রৈখিক পাওয়ার পরিমাপে। ভূমি Y (ঐচ্ছিক): অ্যান্টেনা ভূমি বা 50 Ω লোডে থাকলে নয়েজকে ঠান্ডা আকাশের নয়েজ দিয়ে ভাগ। পরিমাপ না করলে খালি রাখুন।",
+            "সূর্য Y",
+            "ভূমি Y",
+            "পরিমাপিত সৌর নয়েজ থেকে প্রকৃত দক্ষতা",
+            "উপরে সূর্য Y-তে সূর্যে পরিমাপিত Y ফ্যাক্টর (dB) দিন: YAEC প্রকৃত G/T, গেইন ও দক্ষতা বের করে।",
+            "সৌর ফ্লাক্স নেই: সৌর নয়েজ ট্যাব হালনাগাদ করুন",
+            "সূর্যে পরিমাপিত / পূর্বাভাসিত Y ফ্যাক্টর",
+            "পরিমাপিত G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "ঠান্ডা আকাশে Tsys: (290 K + Te) / ভূমি Y",
+            "বাজেট থেকে অনুমিত ঠান্ডা আকাশে Tsys (ভূমি Y নেই)",
+            "প্রকৃত গেইন: G/T × Tsys (বাজেট থেকে পার্থক্য)",
+            "ডিশের প্রকৃত দক্ষতা (নির্ধারিত {0:F0} %)",
+            "অনিশ্চয়তা: ইন্টারপোলেটেড NOAA ফ্লাক্স ±5–10 %; শান্ত সূর্য, AGC বন্ধ, রৈখিক পাওয়ারে পরিমাপ করুন।",
         };
 
     }
@@ -31539,6 +31749,20 @@ namespace LunaCalc
             "1.9.21 - لغة جديدة: السلوفينية (38 لغة إجمالاً).",
             "1.9.23 - الأدلة متاحة أيضًا بالسلوفينية (38 لغة كاملة)؛ تتذكر النافذة حجمها وموضعها وحالة التكبير والشاشة، وإذا لم تتسع لها الشاشة تصغر وتعود إلى داخلها؛ مربع التدهور يعرض الحد الأدنى والأقصى دائمًا مع تحديث اسمه في التعليمات؛ تحديث الدليل التقني بشأن الأدلة المدمجة في البرنامج.",
             "1.9.22 - زرا GitHub وKo-fi في الشريط العلوي.",
+            "معامل Y المقاس (dB)",
+            "Y الشمس: الضوضاء والهوائي موجه إلى الشمس مقسومة على ضوضاء السماء الباردة عند الارتفاع نفسه، بالـ dB، مع إيقاف AGC وقياس قدرة خطي. Y الأرض (اختياري): الضوضاء والهوائي موجه إلى الأرض أو إلى حمل 50 Ω مقسومة على ضوضاء السماء الباردة. اتركهما فارغين إن لم تقسهما.",
+            "Y الشمس",
+            "Y الأرض",
+            "الكفاءة الحقيقية من ضوضاء الشمس المقاسة",
+            "أدخل في الأعلى، في Y الشمس، معامل Y المقاس على الشمس (dB): يستخرج YAEC قيم G/T والكسب والكفاءة الحقيقية.",
+            "التدفق الشمسي غير متاح: حدّث تبويب ضوضاء الشمس",
+            "معامل Y على الشمس مقاس / متوقع",
+            "G/T المقاس: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys على السماء الباردة: (290 K + Te) / Y الأرض",
+            "Tsys على السماء الباردة مقدرة من الميزانية (لا يوجد Y الأرض)",
+            "الكسب الحقيقي: G/T × Tsys (الفرق عن الميزانية)",
+            "الكفاءة الحقيقية للطبق (المضبوطة {0:F0} %)",
+            "عدم اليقين: تدفق NOAA مستوفى ±5–10 %؛ قس والشمس هادئة وAGC متوقف وبقدرة خطية.",
         };
 
     }
@@ -33379,6 +33603,20 @@ namespace LunaCalc
             "1.9.21 - Yeni dil: Slovence (toplam 38).",
             "1.9.23 - Kılavuzlar artık Slovence de (38 dil eksiksiz); pencere boyutunu, konumunu, ekranı kaplama durumunu ve monitörü hatırlar, ekrana sığmazsa küçülüp ekranın içine döner; BOZULMA kutusunda min ve maks her zaman görünür, Yardım'daki adı güncellendi; teknik kılavuz, program içindeki kılavuzlar konusunda güncellendi.",
             "1.9.22 - Üst çubukta GitHub ve Ko-fi düğmeleri.",
+            "Ölçülen Y faktörü (dB)",
+            "Güneş Y: anten Güneş'e bakarken gürültünün aynı yükseklikteki soğuk gök gürültüsüne bölümü, dB olarak, AGC kapalı ve doğrusal güç ölçümüyle. Yer Y (isteğe bağlı): anten yere veya 50 Ω yüke bakarken gürültünün soğuk gök gürültüsüne bölümü. Ölçmediyseniz boş bırakın.",
+            "Güneş Y",
+            "Yer Y",
+            "ÖLÇÜLEN GÜNEŞ GÜRÜLTÜSÜNDEN GERÇEK VERİM",
+            "Yukarıda Güneş Y alanına Güneş'te ölçülen Y faktörünü (dB) girin: YAEC gerçek G/T, kazanç ve verimi hesaplar.",
+            "Güneş akısı yok: Güneş gürültüsü sekmesini güncelleyin",
+            "Güneş'te ölçülen / öngörülen Y faktörü",
+            "Ölçülen G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Soğuk gökte Tsys: (290 K + Te) / Yer Y",
+            "Bütçeden tahmin edilen soğuk gök Tsys (Yer Y yok)",
+            "Gerçek kazanç: G/T × Tsys (bütçeden fark)",
+            "Çanağın gerçek verimi (ayarlanan %{0:F0})",
+            "Belirsizlik: enterpolasyonlu NOAA akısı ±%5–10; sakin Güneş, AGC kapalı, doğrusal güçle ölçün.",
         };
 
     }
@@ -35219,6 +35457,20 @@ namespace LunaCalc
             "1.9.21 - Nieuwe taal: Sloveens (38 in totaal).",
             "1.9.23 - Handleidingen ook in het Sloveens (38 volledige talen); het venster onthoudt grootte, positie, gemaximaliseerde stand en monitor en wordt, als het niet op het scherm past, kleiner en teruggezet; vak DEGRADATIE met min en max altijd zichtbaar en de naam bijgewerkt in de Help; technische handleiding bijgewerkt over de handleidingen in het programma.",
             "1.9.22 - Knoppen voor GitHub en Ko-fi in de bovenste balk.",
+            "Gemeten Y-factor (dB)",
+            "Zon-Y: ruis met de antenne op de zon gedeeld door ruis op koude hemel op dezelfde elevatie, in dB, met AGC uit en lineaire vermogensmeting. Grond-Y (optioneel): ruis met de antenne op de grond of op een 50 Ω-belasting gedeeld door ruis op koude hemel. Laat leeg als niet gemeten.",
+            "Zon-Y",
+            "Grond-Y",
+            "WERKELIJKE EFFICIËNTIE UIT GEMETEN ZONNERUIS",
+            "Vul boven bij Zon-Y de op de zon gemeten Y-factor (dB) in: YAEC berekent de werkelijke G/T, winst en efficiëntie.",
+            "Zonneflux niet beschikbaar: werk het tabblad Zonneruis bij",
+            "Y-factor op de zon gemeten / verwacht",
+            "Gemeten G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys op koude hemel: (290 K + Te) / grond-Y",
+            "Tsys op koude hemel geschat uit het budget (geen grond-Y)",
+            "Werkelijke winst: G/T × Tsys (verschil met budget)",
+            "Werkelijke efficiëntie van de schotel (ingesteld {0:F0} %)",
+            "Onzekerheid: geïnterpoleerde NOAA-flux ±5–10 %; meet bij rustige zon, AGC uit, lineair vermogen.",
         };
 
     }
@@ -37059,6 +37311,20 @@ namespace LunaCalc
             "1.9.21 - Uus keel: sloveeni (kokku 38).",
             "1.9.23 - Juhendid ka sloveeni keeles (38 täielikku keelt); aken jätab meelde suuruse, asukoha, maksimeeritud oleku ja monitori ning kui see ekraanile ei mahu, väheneb ja naaseb ekraanile; kast HALVENEMINE, kus min ja max on alati nähtaval ning nimi abis uuendatud; tehniline juhend uuendatud programmi sisseehitatud juhendite osas.",
             "1.9.22 - GitHubi ja Ko-fi nupud ülemisel ribal.",
+            "Mõõdetud Y-tegur (dB)",
+            "Päikese Y: müra antenniga Päikesel jagatud külma taeva müraga samal kõrgusel, dB-des, AGC väljas ja lineaarse võimsuse mõõtmisega. Maa Y (valikuline): müra antenniga maapinnal või 50 Ω koormusel jagatud külma taeva müraga. Jäta tühjaks, kui pole mõõtnud.",
+            "Päikese Y",
+            "Maa Y",
+            "TEGELIK KASUTEGUR MÕÕDETUD PÄIKESEMÜRAST",
+            "Sisesta ülal väljale Päikese Y Päikesel mõõdetud Y-tegur (dB): YAEC leiab tegeliku G/T, võimenduse ja kasuteguri.",
+            "Päikesevoog pole saadaval: värskenda vahekaarti Päikesemüra",
+            "Päikesel mõõdetud / ennustatud Y-tegur",
+            "Mõõdetud G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys külmal taeval: (290 K + Te) / maa Y",
+            "Tsys külmal taevas eelarvest hinnatud (maa Y puudub)",
+            "Tegelik võimendus: G/T × Tsys (erinevus eelarvest)",
+            "Peegli tegelik kasutegur (seatud {0:F0} %)",
+            "Määramatus: interpoleeritud NOAA voog ±5–10 %; mõõda rahuliku Päikese, AGC väljas, lineaarse võimsusega.",
         };
 
     }
@@ -38899,6 +39165,20 @@ namespace LunaCalc
             "1.9.21 - Jauna valoda – slovēņu (kopā 38).",
             "1.9.23 - Rokasgrāmatas arī slovēņu valodā (38 pilnas valodas); logs atceras izmēru, novietojumu, maksimizēto stāvokli un monitoru un, ja neietilpst ekrānā, samazinās un atgriežas tajā; lodziņš PASLIKTINĀJUMS ar vienmēr redzamu min un max un atjauninātu nosaukumu palīdzībā; tehniskā rokasgrāmata atjaunināta par programmā iebūvētajām rokasgrāmatām.",
             "1.9.22 - GitHub un Ko-fi pogas augšējā joslā.",
+            "Izmērītais Y faktors (dB)",
+            "Saules Y: troksnis ar antenu uz Sauli, dalīts ar aukstu debesu troksni tajā pašā augstumā, dB, ar izslēgtu AGC un lineāru jaudas mērījumu. Zemes Y (neobligāti): troksnis ar antenu uz zemi vai 50 Ω slodzi, dalīts ar aukstu debesu troksni. Atstāj tukšu, ja nav mērīts.",
+            "Saules Y",
+            "Zemes Y",
+            "REĀLĀ EFEKTIVITĀTE PĒC IZMĒRĪTĀ SAULES TROKŠŅA",
+            "Ievadi augšā laukā Saules Y uz Saules izmērīto Y faktoru (dB): YAEC aprēķina reālo G/T, pastiprinājumu un efektivitāti.",
+            "Saules plūsma nav pieejama: atjaunini cilni Saules troksnis",
+            "Uz Saules izmērītais / prognozētais Y faktors",
+            "Izmērītais G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys uz aukstām debesīm: (290 K + Te) / zemes Y",
+            "Tsys uz aukstām debesīm novērtēta no budžeta (nav zemes Y)",
+            "Reālais pastiprinājums: G/T × Tsys (atšķirība no budžeta)",
+            "Šķīvja reālā efektivitāte (iestatīta {0:F0} %)",
+            "Nenoteiktība: interpolēta NOAA plūsma ±5–10 %; mēri pie mierīgas Saules, AGC izslēgts, lineāra jauda.",
         };
 
     }
@@ -40739,6 +41019,20 @@ namespace LunaCalc
             "1.9.21 - Nauja kalba – slovėnų (iš viso 38).",
             "1.9.23 - Vadovai ir slovėnų kalba (38 pilnos kalbos); langas įsimena dydį, padėtį, išdidintą būseną ir monitorių, o netilpdamas ekrane sumažėja ir grįžta į jį; langelyje PABLOGĖJIMAS min ir maks visada matomi, pavadinimas pagalboje atnaujintas; techninis vadovas atnaujintas apie programoje esančius vadovus.",
             "1.9.22 - GitHub ir Ko-fi mygtukai viršutinėje juostoje.",
+            "Išmatuotas Y faktorius (dB)",
+            "Saulės Y: triukšmas antenai nukreiptai į Saulę, padalytas iš šalto dangaus triukšmo tame pačiame aukštyje, dB, išjungus AGC ir matuojant tiesine galia. Žemės Y (nebūtina): triukšmas antenai nukreiptai į žemę ar 50 Ω apkrovą, padalytas iš šalto dangaus triukšmo. Palikite tuščius, jei nematavote.",
+            "Saulės Y",
+            "Žemės Y",
+            "TIKRASIS NAUDINGUMAS IŠ IŠMATUOTO SAULĖS TRIUKŠMO",
+            "Viršuje laukelyje Saulės Y įveskite Saulėje išmatuotą Y faktorių (dB): YAEC apskaičiuos tikrąjį G/T, stiprinimą ir naudingumą.",
+            "Saulės srautas nepasiekiamas: atnaujinkite skirtuką Saulės triukšmas",
+            "Saulėje išmatuotas / prognozuotas Y faktorius",
+            "Išmatuotas G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys šaltame danguje: (290 K + Te) / žemės Y",
+            "Tsys šaltame danguje įvertinta iš biudžeto (nėra žemės Y)",
+            "Tikrasis stiprinimas: G/T × Tsys (skirtumas nuo biudžeto)",
+            "Tikrasis lėkštės naudingumas (nustatyta {0:F0} %)",
+            "Neapibrėžtis: interpoliuotas NOAA srautas ±5–10 %; matuokite esant ramiai Saulei, AGC išjungtas, tiesinė galia.",
         };
 
     }
@@ -42579,6 +42873,20 @@ namespace LunaCalc
             "1.9.21 - Nytt språk: slovenska (38 totalt).",
             "1.9.23 - Handböcker även på slovenska (38 kompletta språk); fönstret minns storlek, position, maximerat läge och skärm och krymper och flyttas tillbaka om det inte får plats; rutan FÖRSÄMRING med min och max alltid synliga och namnet uppdaterat i hjälpen; teknisk handbok uppdaterad om handböckerna i programmet.",
             "1.9.22 - Knappar för GitHub och Ko-fi i det övre fältet.",
+            "Uppmätt Y-faktor (dB)",
+            "Sol-Y: brus med antennen mot solen delat med brus mot kall himmel på samma elevation, i dB, med AGC av och linjär effektmätning. Mark-Y (valfritt): brus med antennen mot marken eller en 50 Ω-last delat med brus mot kall himmel. Lämna tomt om du inte mätt.",
+            "Sol-Y",
+            "Mark-Y",
+            "VERKLIG VERKNINGSGRAD UR UPPMÄTT SOLBRUS",
+            "Ange ovan, i Sol-Y, Y-faktorn uppmätt mot solen (dB): YAEC räknar fram verklig G/T, förstärkning och verkningsgrad.",
+            "Solflöde saknas: uppdatera fliken Solbrus",
+            "Y-faktor mot solen uppmätt / förväntad",
+            "Uppmätt G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys mot kall himmel: (290 K + Te) / mark-Y",
+            "Tsys mot kall himmel uppskattad ur budgeten (mark-Y saknas)",
+            "Verklig förstärkning: G/T × Tsys (skillnad mot budget)",
+            "Parabolens verkliga verkningsgrad (inställd {0:F0} %)",
+            "Osäkerhet: interpolerat NOAA-flöde ±5–10 %; mät med lugn sol, AGC av, linjär effekt.",
         };
 
     }
@@ -44419,6 +44727,20 @@ namespace LunaCalc
             "1.9.21 - Nytt språk: slovensk (38 i alt).",
             "1.9.23 - Håndbøker også på slovensk (38 komplette språk); vinduet husker størrelse, posisjon, maksimert tilstand og skjerm og krymper og flyttes tilbake hvis det ikke får plass; feltet DEGRADERING med min og maks alltid synlig og navnet oppdatert i hjelpen; teknisk håndbok oppdatert om håndbøkene i programmet.",
             "1.9.22 - Knapper for GitHub og Ko-fi i den øverste linjen.",
+            "Målt Y-faktor (dB)",
+            "Sol-Y: støy med antennen mot sola delt på støy mot kald himmel på samme elevasjon, i dB, med AGC av og lineær effektmåling. Bakke-Y (valgfritt): støy med antennen mot bakken eller en 50 Ω-last delt på støy mot kald himmel. La stå tomt hvis ikke målt.",
+            "Sol-Y",
+            "Bakke-Y",
+            "REELL VIRKNINGSGRAD FRA MÅLT SOLSTØY",
+            "Skriv inn øverst, i Sol-Y, Y-faktoren målt mot sola (dB): YAEC finner reell G/T, forsterkning og virkningsgrad.",
+            "Solfluks ikke tilgjengelig: oppdater fanen Solstøy",
+            "Y-faktor mot sola målt / forventet",
+            "Målt G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys mot kald himmel: (290 K + Te) / bakke-Y",
+            "Tsys mot kald himmel anslått fra budsjettet (bakke-Y mangler)",
+            "Reell forsterkning: G/T × Tsys (avvik fra budsjett)",
+            "Parabolens reelle virkningsgrad (satt {0:F0} %)",
+            "Usikkerhet: interpolert NOAA-fluks ±5–10 %; mål med rolig sol, AGC av, lineær effekt.",
         };
 
     }
@@ -46259,6 +46581,20 @@ namespace LunaCalc
             "1.9.21 - Nýtt tungumál: slóvenska (38 alls).",
             "1.9.23 - Handbækur einnig á slóvensku (38 fullbúin tungumál); glugginn man stærð, staðsetningu, hámörkun og skjá og minnkar og færist aftur inn ef hann kemst ekki fyrir á skjánum; reiturinn RÝRNUN með lágmark og hámark alltaf sýnileg og heitið uppfært í hjálpinni; tæknihandbók uppfærð um handbækurnar í forritinu.",
             "1.9.22 - Hnappar fyrir GitHub og Ko-fi í efstu stikunni.",
+            "Mældur Y-stuðull (dB)",
+            "Sólar-Y: suð með loftnetið á sólina deilt með suði á kaldan himin í sömu hæð, í dB, með AGC af og línulegri aflmælingu. Jarðar-Y (valfrjálst): suð með loftnetið á jörðina eða 50 Ω álag deilt með suði á kaldan himin. Skildu eftir autt ef ekki mælt.",
+            "Sólar-Y",
+            "Jarðar-Y",
+            "RAUNNÝTNI ÚT FRÁ MÆLDU SÓLARSUÐI",
+            "Sláðu inn efst, í Sólar-Y, Y-stuðulinn mældan á sólina (dB): YAEC reiknar raunverulegt G/T, mögnun og nýtni.",
+            "Sólarflæði ekki tiltækt: uppfærðu flipann Sólarsuð",
+            "Y-stuðull á sól mældur / spáður",
+            "Mælt G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys á köldum himni: (290 K + Te) / jarðar-Y",
+            "Tsys á köldum himni metið úr kostnaðaráætlun (vantar jarðar-Y)",
+            "Raunmögnun: G/T × Tsys (munur frá áætlun)",
+            "Raunnýtni disksins (stillt {0:F0} %)",
+            "Óvissa: brúað NOAA-flæði ±5–10 %; mældu við rólega sól, AGC af, línulegt afl.",
         };
 
     }
@@ -48099,6 +48435,20 @@ namespace LunaCalc
             "1.9.21 - שפה חדשה: סלובנית (38 בסך הכול).",
             "1.9.23 - ‏מדריכים גם בסלובנית (38 שפות מלאות); החלון זוכר את הגודל, המיקום, מצב ההגדלה והמסך, ואם אינו נכנס במסך הוא מתכווץ וחוזר פנימה; בתיבת הידרדרות המינימום והמקסימום תמיד גלויים והשם עודכן בעזרה; המדריך הטכני עודכן לגבי המדריכים שבתוך התוכנית.",
             "1.9.22 - כפתורי GitHub ו-Ko-fi בסרגל העליון.",
+            "‏מקדם Y נמדד (dB)",
+            "‏Y שמש: הרעש כשהאנטנה מכוונת לשמש חלקי רעש השמיים הקרים באותה הגבהה, ב-dB, עם AGC כבוי ומדידת הספק ליניארית. Y קרקע (רשות): הרעש כשהאנטנה מכוונת לקרקע או לעומס 50 Ω חלקי רעש השמיים הקרים. השאר ריק אם לא נמדד.",
+            "‏Y שמש",
+            "‏Y קרקע",
+            "‏נצילות אמיתית מרעש השמש הנמדד",
+            "‏הזן למעלה, ב-Y שמש, את מקדם ה-Y שנמדד על השמש (dB): YAEC מחשב G/T, הגבר ונצילות אמיתיים.",
+            "‏שטף השמש אינו זמין: עדכן את לשונית רעש השמש",
+            "‏מקדם Y על השמש נמדד / חזוי",
+            "‏G/T נמדד: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "‏Tsys על שמיים קרים: (290 K + Te) / Y קרקע",
+            "‏Tsys על שמיים קרים מוערך מהתקציב (אין Y קרקע)",
+            "‏הגבר אמיתי: G/T × Tsys (הפרש מהתקציב)",
+            "‏נצילות אמיתית של הצלחת (מוגדרת {0:F0} %)",
+            "‏אי ודאות: שטף NOAA משוערך ±5–10 %; מדוד בשמש שקטה, AGC כבוי, הספק ליניארי.",
         };
 
     }
@@ -49939,6 +50289,20 @@ namespace LunaCalc
             "1.9.21 - نئی زبان: سلووینیائی (کل 38)۔",
             "1.9.23 - مینوئل اب سلووینیائی میں بھی (38 زبانیں مکمل)؛ کھڑکی اپنا سائز، مقام، بڑی حالت اور مانیٹر یاد رکھتی ہے اور اسکرین میں نہ سمائے تو چھوٹی ہو کر واپس اندر آ جاتی ہے؛ انحطاط خانے میں کم از کم اور زیادہ سے زیادہ ہمیشہ نظر آتے ہیں اور مدد میں نام تازہ؛ پروگرام کے اندر موجود مینوئلز کے بارے میں تکنیکی مینوئل تازہ۔",
             "1.9.22 - اوپر کی پٹی میں GitHub اور Ko-fi کے بٹن۔",
+            "ناپا گیا Y فیکٹر (dB)",
+            "سورج Y: اینٹینا سورج پر ہونے پر شور کو اسی بلندی پر ٹھنڈے آسمان کے شور سے تقسیم، dB میں، AGC بند اور لکیری پاور پیمائش کے ساتھ۔ زمین Y (اختیاری): اینٹینا زمین یا 50 Ω لوڈ پر ہونے پر شور کو ٹھنڈے آسمان کے شور سے تقسیم۔ نہ ناپا ہو تو خالی چھوڑیں۔",
+            "سورج Y",
+            "زمین Y",
+            "ناپے گئے شمسی شور سے حقیقی کارکردگی",
+            "اوپر سورج Y میں سورج پر ناپا گیا Y فیکٹر (dB) درج کریں: YAEC حقیقی G/T، گین اور کارکردگی نکالتا ہے۔",
+            "شمسی فلکس دستیاب نہیں: شمسی شور ٹیب اپ ڈیٹ کریں",
+            "سورج پر ناپا گیا / متوقع Y فیکٹر",
+            "ناپا گیا G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "ٹھنڈے آسمان پر Tsys: (290 K + Te) / زمین Y",
+            "بجٹ سے اندازہ شدہ ٹھنڈے آسمان کا Tsys (زمین Y نہیں)",
+            "حقیقی گین: G/T × Tsys (بجٹ سے فرق)",
+            "ڈش کی حقیقی کارکردگی (مقرر {0:F0} %)",
+            "غیر یقینی: انٹرپولیٹڈ NOAA فلکس ±5–10 %؛ پرسکون سورج، AGC بند، لکیری پاور سے ناپیں۔",
         };
     }
     static class Testi_DA
@@ -51778,6 +52142,20 @@ namespace LunaCalc
             "1.9.21 - Nyt sprog: slovensk (38 i alt).",
             "1.9.23 - Håndbøger også på slovensk (38 komplette sprog); vinduet husker størrelse, position, maksimeret tilstand og skærm og skrumper og flyttes tilbage, hvis det ikke kan være på skærmen; feltet FORRINGELSE med min og maks altid synlige og navnet opdateret i hjælpen; teknisk håndbog opdateret om håndbøgerne i programmet.",
             "1.9.22 - Knapper til GitHub og Ko-fi i den øverste linje.",
+            "Målt Y-faktor (dB)",
+            "Sol-Y: støj med antennen mod solen divideret med støj mod kold himmel i samme elevation, i dB, med AGC slået fra og lineær effektmåling. Jord-Y (valgfri): støj med antennen mod jorden eller en 50 Ω-belastning divideret med støj mod kold himmel. Lad være tomt, hvis ikke målt.",
+            "Sol-Y",
+            "Jord-Y",
+            "REEL VIRKNINGSGRAD UD FRA MÅLT SOLSTØJ",
+            "Indtast øverst, i Sol-Y, Y-faktoren målt mod solen (dB): YAEC finder reel G/T, forstærkning og virkningsgrad.",
+            "Solflux ikke tilgængelig: opdater fanen Solstøj",
+            "Y-faktor mod solen målt / forventet",
+            "Målt G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys mod kold himmel: (290 K + Te) / jord-Y",
+            "Tsys mod kold himmel anslået ud fra budgettet (jord-Y mangler)",
+            "Reel forstærkning: G/T × Tsys (afvigelse fra budget)",
+            "Parabolens reelle virkningsgrad (indstillet {0:F0} %)",
+            "Usikkerhed: interpoleret NOAA-flux ±5–10 %; mål ved rolig sol, AGC fra, lineær effekt.",
         };
     }
     static class Testi_TL
@@ -53617,6 +53995,20 @@ namespace LunaCalc
             "1.9.21 - Bagong wika: Slovenian (38 lahat).",
             "1.9.23 - Mga manwal na rin sa Slovenian (38 kumpletong wika); naaalala ng window ang laki, posisyon, naka-maximize na estado at monitor, at kung hindi kasya sa screen, lumiliit at bumabalik sa loob; kahon ng PAGHINA na laging kita ang min at max at na-update ang pangalan sa Tulong; na-update ang teknikal na manwal tungkol sa mga manwal sa loob ng programa.",
             "1.9.22 - Mga button ng GitHub at Ko-fi sa itaas na bar.",
+            "Nasukat na Y factor (dB)",
+            "Y Araw: ingay na nakatutok ang antena sa Araw hinati sa ingay ng malamig na langit sa parehong elebasyon, sa dB, naka-off ang AGC at linear na pagsukat ng lakas. Y lupa (opsyonal): ingay na nakatutok ang antena sa lupa o sa 50 Ω na load hinati sa ingay ng malamig na langit. Iwanang blangko kung hindi nasukat.",
+            "Y Araw",
+            "Y lupa",
+            "TUNAY NA EFFICIENCY MULA SA NASUKAT NA INGAY NG ARAW",
+            "Ilagay sa itaas, sa Y Araw, ang Y factor na nasukat sa Araw (dB): kinukuwenta ng YAEC ang tunay na G/T, gain at efficiency.",
+            "Walang solar flux: i-update ang tab na Ingay ng araw",
+            "Y factor sa Araw nasukat / inaasahan",
+            "Nasukat na G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys sa malamig na langit: (290 K + Te) / Y lupa",
+            "Tsys sa malamig na langit tantiya mula sa budget (walang Y lupa)",
+            "Tunay na gain: G/T × Tsys (diperensya sa budget)",
+            "Tunay na efficiency ng dish (itinakda {0:F0} %)",
+            "Kawalang-katiyakan: interpolated na NOAA flux ±5–10 %; sukatin sa tahimik na Araw, naka-off ang AGC, linear na lakas.",
         };
     }
     static class Testi_BR
@@ -55456,6 +55848,20 @@ namespace LunaCalc
             "1.9.21 - Novo idioma: esloveno (38 no total).",
             "1.9.23 - Manuais também em esloveno (38 idiomas completos); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber na tela, diminui e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.",
             "1.9.22 - Botões do GitHub e do Ko-fi na barra superior.",
+            "Fator Y medido (dB)",
+            "Y Sol: ruído com a antena no Sol dividido pelo ruído no céu frio na mesma elevação, em dB, com AGC desligado e medição de potência linear. Y terra (opcional): ruído com a antena no solo ou numa carga de 50 Ω dividido pelo ruído no céu frio. Deixe vazio se não mediu.",
+            "Y Sol",
+            "Y terra",
+            "EFICIÊNCIA REAL A PARTIR DO RUÍDO SOLAR MEDIDO",
+            "Digite acima, em Y Sol, o fator Y medido no Sol (dB): o YAEC calcula G/T, ganho e eficiência reais.",
+            "Fluxo solar indisponível: atualize a aba Ruído solar",
+            "Fator Y medido no Sol / previsto",
+            "G/T medido: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys no céu frio: (290 K + Te) / Y terra",
+            "Tsys no céu frio estimada pelo balanço (falta Y terra)",
+            "Ganho real: G/T × Tsys (diferença do balanço)",
+            "Eficiência real da parabólica (definida {0:F0} %)",
+            "Incerteza: fluxo NOAA interpolado ±5–10 %; meça com Sol calmo, AGC desligado, potência linear.",
         };
     }
     static class Testi_TH
@@ -57295,6 +57701,20 @@ namespace LunaCalc
             "1.9.21 - ภาษาใหม่: สโลวีเนีย (รวม 38 ภาษา)",
             "1.9.23 - คู่มือมีภาษาสโลวีเนียด้วย (ครบ 38 ภาษา) หน้าต่างจำขนาด ตำแหน่ง สถานะขยายเต็ม และจอภาพ และถ้าไม่พอดีหน้าจอจะย่อและกลับเข้ามาในหน้าจอ กรอบ การลดทอน แสดงค่าต่ำสุดและสูงสุดเสมอ และปรับชื่อในวิธีใช้แล้ว ปรับคู่มือทางเทคนิคเรื่องคู่มือภายในโปรแกรม",
             "1.9.22 - ปุ่ม GitHub และ Ko-fi ในแถบด้านบน",
+            "ค่า Y ที่วัดได้ (dB)",
+            "Y ดวงอาทิตย์: สัญญาณรบกวนเมื่อเสาชี้ดวงอาทิตย์หารด้วยสัญญาณรบกวนท้องฟ้าเย็นที่มุมเงยเดียวกัน หน่วย dB ปิด AGC และวัดกำลังแบบเชิงเส้น Y พื้นดิน (ไม่บังคับ): สัญญาณรบกวนเมื่อเสาชี้พื้นหรือโหลด 50 Ω หารด้วยสัญญาณรบกวนท้องฟ้าเย็น เว้นว่างหากไม่ได้วัด",
+            "Y ดวงอาทิตย์",
+            "Y พื้นดิน",
+            "ประสิทธิภาพจริงจากสัญญาณรบกวนดวงอาทิตย์ที่วัดได้",
+            "ใส่ค่า Y ที่วัดบนดวงอาทิตย์ (dB) ในช่อง Y ดวงอาทิตย์ด้านบน: YAEC จะคำนวณ G/T อัตราขยาย และประสิทธิภาพจริง",
+            "ไม่มีฟลักซ์ดวงอาทิตย์: อัปเดตแท็บสัญญาณรบกวนดวงอาทิตย์",
+            "ค่า Y บนดวงอาทิตย์ วัดได้ / คาดการณ์",
+            "G/T ที่วัดได้: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys บนท้องฟ้าเย็น: (290 K + Te) / Y พื้นดิน",
+            "Tsys บนท้องฟ้าเย็นประมาณจากงบ (ไม่มี Y พื้นดิน)",
+            "อัตราขยายจริง: G/T × Tsys (ต่างจากงบ)",
+            "ประสิทธิภาพจริงของจาน (ตั้งไว้ {0:F0} %)",
+            "ความไม่แน่นอน: ฟลักซ์ NOAA แบบประมาณค่า ±5–10 %; วัดเมื่อดวงอาทิตย์สงบ ปิด AGC กำลังเชิงเส้น",
         };
     }
     static class Testi_TW
@@ -59134,6 +59554,20 @@ namespace LunaCalc
             "1.9.21 - 新增斯洛維尼亞語（共 38 種）。",
             "1.9.23 - 手冊也提供斯洛維尼亞語（38 種語言完整）；視窗會記住大小、位置、最大化狀態和顯示器，若超出螢幕則自動縮小並移回螢幕內；「劣化」方框的最小值和最大值始終可見，說明中的名稱已更新；技術手冊中關於程式內建手冊的說明已更新。",
             "1.9.22 - 頂端列新增 GitHub 和 Ko-fi 按鈕。",
+            "實測 Y 因數 (dB)",
+            "太陽 Y：天線對準太陽時的雜訊除以同一仰角冷空雜訊，單位 dB，關閉 AGC 並以線性功率量測。地面 Y（選填）：天線對地面或 50 Ω 負載時的雜訊除以冷空雜訊。未量測請留空。",
+            "太陽 Y",
+            "地面 Y",
+            "由實測太陽雜訊得出的實際效率",
+            "請在上方「太陽 Y」輸入在太陽上量得的 Y 因數 (dB)：YAEC 會算出實際 G/T、增益與效率。",
+            "無太陽通量：請更新「太陽雜訊」分頁",
+            "太陽上實測 / 預測 Y 因數",
+            "實測 G/T：8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "冷空 Tsys：(290 K + Te) / 地面 Y",
+            "由預算估算的冷空 Tsys（缺地面 Y）",
+            "實際增益：G/T × Tsys（與預算之差）",
+            "碟形天線實際效率（設定 {0:F0} %）",
+            "不確定度：NOAA 通量內插 ±5–10 %；請於太陽寧靜、關閉 AGC、線性功率下量測。",
         };
     }
     static class Testi_PL
@@ -60973,6 +61407,20 @@ namespace LunaCalc
             "1.9.21 - Nowy język: słoweński (łącznie 38).",
             "1.9.23 - Podręczniki także po słoweńsku (38 kompletnych języków); okno pamięta rozmiar, położenie, stan maksymalizacji i monitor, a gdy nie mieści się na ekranie, zmniejsza się i wraca na ekran; ramka DEGRADACJA z zawsze widocznym min i maks oraz zaktualizowaną nazwą w Pomocy; podręcznik techniczny zaktualizowany w części o podręcznikach w programie.",
             "1.9.22 - Przyciski GitHub i Ko-fi na górnym pasku.",
+            "Zmierzony współczynnik Y (dB)",
+            "Y Słońca: szum z anteną na Słońce podzielony przez szum zimnego nieba na tej samej elewacji, w dB, przy wyłączonym AGC i liniowym pomiarze mocy. Y ziemi (opcjonalnie): szum z anteną na ziemię lub obciążenie 50 Ω podzielony przez szum zimnego nieba. Zostaw puste, jeśli nie mierzono.",
+            "Y Słońca",
+            "Y ziemi",
+            "RZECZYWISTA SPRAWNOŚĆ Z ZMIERZONEGO SZUMU SŁOŃCA",
+            "Wpisz u góry, w Y Słońca, współczynnik Y zmierzony na Słońcu (dB): YAEC wyznaczy rzeczywiste G/T, zysk i sprawność.",
+            "Strumień słoneczny niedostępny: zaktualizuj kartę Szum słoneczny",
+            "Współczynnik Y na Słońcu zmierzony / przewidywany",
+            "Zmierzone G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys na zimnym niebie: (290 K + Te) / Y ziemi",
+            "Tsys na zimnym niebie oszacowana z bilansu (brak Y ziemi)",
+            "Rzeczywisty zysk: G/T × Tsys (różnica względem bilansu)",
+            "Rzeczywista sprawność czaszy (ustawiona {0:F0} %)",
+            "Niepewność: interpolowany strumień NOAA ±5–10 %; mierz przy spokojnym Słońcu, AGC wył., moc liniowa.",
         };
     }
     static class Testi_CS
@@ -62812,6 +63260,20 @@ namespace LunaCalc
             "1.9.21 - Nový jazyk: slovinština (celkem 38).",
             "1.9.23 - Příručky také ve slovinštině (38 úplných jazyků); okno si pamatuje velikost, polohu, maximalizaci a monitor, a když se nevejde na obrazovku, zmenší se a vrátí se na ni; rámeček DEGRADACE s vždy viditelným min a max a aktualizovaným názvem v nápovědě; technická příručka aktualizována o příručkách v programu.",
             "1.9.22 - Tlačítka GitHub a Ko-fi v horní liště.",
+            "Změřený činitel Y (dB)",
+            "Y Slunce: šum s anténou na Slunce dělený šumem studené oblohy ve stejné elevaci, v dB, s vypnutým AGC a lineárním měřením výkonu. Y země (volitelné): šum s anténou na zem nebo zátěž 50 Ω dělený šumem studené oblohy. Nechte prázdné, pokud jste neměřili.",
+            "Y Slunce",
+            "Y země",
+            "SKUTEČNÁ ÚČINNOST ZE ZMĚŘENÉHO SLUNEČNÍHO ŠUMU",
+            "Zadejte nahoře do Y Slunce činitel Y změřený na Slunci (dB): YAEC určí skutečné G/T, zisk a účinnost.",
+            "Sluneční tok není k dispozici: aktualizujte kartu Sluneční šum",
+            "Činitel Y na Slunci změřený / předpokládaný",
+            "Změřené G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys na studené obloze: (290 K + Te) / Y země",
+            "Tsys na studené obloze odhadnutá z rozpočtu (chybí Y země)",
+            "Skutečný zisk: G/T × Tsys (rozdíl od rozpočtu)",
+            "Skutečná účinnost paraboly (nastaveno {0:F0} %)",
+            "Nejistota: interpolovaný tok NOAA ±5–10 %; měřte při klidném Slunci, AGC vyp., lineární výkon.",
         };
     }
     static class Testi_RO
@@ -64651,6 +65113,20 @@ namespace LunaCalc
             "1.9.21 - Limbă nouă: slovena (38 în total).",
             "1.9.23 - Manuale și în slovenă (38 de limbi complete); fereastra își amintește dimensiunea, poziția, starea maximizată și monitorul și, dacă nu încape pe ecran, se micșorează și revine în interior; caseta DEGRADARE cu min și max mereu vizibile și numele actualizat în Ajutor; manualul tehnic actualizat privind manualele din program.",
             "1.9.22 - Butoane GitHub și Ko-fi în bara de sus.",
+            "Factor Y măsurat (dB)",
+            "Y Soare: zgomotul cu antena spre Soare împărțit la zgomotul cerului rece la aceeași elevație, în dB, cu AGC oprit și măsurare liniară a puterii. Y sol (opțional): zgomotul cu antena spre sol sau pe o sarcină de 50 Ω împărțit la zgomotul cerului rece. Lasă gol dacă nu ai măsurat.",
+            "Y Soare",
+            "Y sol",
+            "EFICIENȚA REALĂ DIN ZGOMOTUL SOLAR MĂSURAT",
+            "Introdu sus, la Y Soare, factorul Y măsurat pe Soare (dB): YAEC calculează G/T, câștigul și eficiența reale.",
+            "Flux solar indisponibil: actualizează fila Zgomot solar",
+            "Factor Y pe Soare măsurat / prevăzut",
+            "G/T măsurat: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys pe cer rece: (290 K + Te) / Y sol",
+            "Tsys pe cer rece estimată din buget (lipsește Y sol)",
+            "Câștig real: G/T × Tsys (diferența față de buget)",
+            "Eficiența reală a parabolei (setată {0:F0} %)",
+            "Incertitudine: flux NOAA interpolat ±5–10 %; măsoară cu Soare liniștit, AGC oprit, putere liniară.",
         };
     }
     static class Testi_EL
@@ -66490,6 +66966,20 @@ namespace LunaCalc
             "1.9.21 - Νέα γλώσσα: σλοβενικά (38 συνολικά).",
             "1.9.23 - Εγχειρίδια και στα σλοβενικά (38 πλήρεις γλώσσες)· το παράθυρο θυμάται μέγεθος, θέση, μεγιστοποίηση και οθόνη και, αν δεν χωρά στην οθόνη, μικραίνει και επιστρέφει μέσα· πλαίσιο ΥΠΟΒΑΘΜΙΣΗ με ελάχιστο και μέγιστο πάντα ορατά και ενημερωμένο όνομα στη Βοήθεια· ενημέρωση του τεχνικού εγχειριδίου για τα εγχειρίδια μέσα στο πρόγραμμα.",
             "1.9.22 - Κουμπιά GitHub και Ko-fi στην επάνω γραμμή.",
+            "Μετρημένος συντελεστής Y (dB)",
+            "Y Ήλιου: θόρυβος με την κεραία στον Ήλιο διαιρεμένος με τον θόρυβο ψυχρού ουρανού στην ίδια ανύψωση, σε dB, με AGC κλειστό και γραμμική μέτρηση ισχύος. Y εδάφους (προαιρετικό): θόρυβος με την κεραία στο έδαφος ή σε φορτίο 50 Ω διαιρεμένος με τον θόρυβο ψυχρού ουρανού. Αφήστε κενά αν δεν μετρήθηκαν.",
+            "Y Ήλιου",
+            "Y εδάφους",
+            "ΠΡΑΓΜΑΤΙΚΗ ΑΠΟΔΟΣΗ ΑΠΟ ΜΕΤΡΗΜΕΝΟ ΗΛΙΑΚΟ ΘΟΡΥΒΟ",
+            "Εισάγετε επάνω, στο Y Ήλιου, τον συντελεστή Y που μετρήθηκε στον Ήλιο (dB): το YAEC βρίσκει πραγματικά G/T, κέρδος και απόδοση.",
+            "Η ηλιακή ροή δεν είναι διαθέσιμη: ενημερώστε την καρτέλα Ηλιακός θόρυβος",
+            "Συντελεστής Y στον Ήλιο μετρημένος / αναμενόμενος",
+            "Μετρημένο G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys σε ψυχρό ουρανό: (290 K + Te) / Y εδάφους",
+            "Tsys σε ψυχρό ουρανό εκτιμώμενη από τον προϋπολογισμό (λείπει Y εδάφους)",
+            "Πραγματικό κέρδος: G/T × Tsys (διαφορά από τον προϋπολογισμό)",
+            "Πραγματική απόδοση του πιάτου (ορισμένη {0:F0} %)",
+            "Αβεβαιότητα: παρεμβαλλόμενη ροή NOAA ±5–10 %· μετρήστε με ήσυχο Ήλιο, AGC κλειστό, γραμμική ισχύ.",
         };
     }
     static class Testi_HU
@@ -68329,6 +68819,20 @@ namespace LunaCalc
             "1.9.21 - Új nyelv: szlovén (összesen 38).",
             "1.9.23 - Kézikönyvek szlovénül is (38 teljes nyelv); az ablak megjegyzi a méretét, helyzetét, teljes méretű állapotát és a monitort, és ha nem fér el a képernyőn, kisebb lesz és visszakerül rá; a ROMLÁS mezőben a min és max mindig látható, a neve a Súgóban frissítve; a műszaki kézikönyv frissítve a programba épített kézikönyvekről.",
             "1.9.22 - GitHub és Ko-fi gombok a felső sávban.",
+            "Mért Y-tényező (dB)",
+            "Nap Y: a Napra irányított antenna zaja osztva a hideg égbolt zajával azonos elevációban, dB-ben, kikapcsolt AGC-vel és lineáris teljesítményméréssel. Föld Y (nem kötelező): a földre vagy 50 Ω-os terhelésre irányított antenna zaja osztva a hideg égbolt zajával. Hagyja üresen, ha nem mérte.",
+            "Nap Y",
+            "Föld Y",
+            "VALÓS HATÁSFOK A MÉRT NAPZAJBÓL",
+            "Írja be fent a Nap Y mezőbe a Napon mért Y-tényezőt (dB): a YAEC kiszámítja a valós G/T-t, nyereséget és hatásfokot.",
+            "Napfluxus nem érhető el: frissítse a Napzaj fület",
+            "Napon mért / várt Y-tényező",
+            "Mért G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys hideg égbolton: (290 K + Te) / föld Y",
+            "Tsys hideg égbolton a mérlegből becsülve (nincs föld Y)",
+            "Valós nyereség: G/T × Tsys (eltérés a mérlegtől)",
+            "A parabola valós hatásfoka (beállított {0:F0} %)",
+            "Bizonytalanság: interpolált NOAA-fluxus ±5–10 %; nyugodt Napnál, kikapcsolt AGC-vel, lineáris teljesítménnyel mérjen.",
         };
     }
     static class Testi_SK
@@ -70168,6 +70672,20 @@ namespace LunaCalc
             "1.9.21 - Nový jazyk: slovinčina (spolu 38).",
             "1.9.23 - Príručky aj v slovinčine (38 úplných jazykov); okno si pamätá veľkosť, polohu, maximalizáciu a monitor, a keď sa nezmestí na obrazovku, zmenší sa a vráti sa na ňu; rámček DEGRADÁCIA so stále viditeľným min a max a aktualizovaným názvom v nápovede; technická príručka aktualizovaná o príručkách v programe.",
             "1.9.22 - Tlačidlá GitHub a Ko-fi v hornej lište.",
+            "Zmeraný činiteľ Y (dB)",
+            "Y Slnka: šum s anténou na Slnko delený šumom studenej oblohy v rovnakej elevácii, v dB, s vypnutým AGC a lineárnym meraním výkonu. Y zeme (voliteľné): šum s anténou na zem alebo záťaž 50 Ω delený šumom studenej oblohy. Nechajte prázdne, ak ste nemerali.",
+            "Y Slnka",
+            "Y zeme",
+            "SKUTOČNÁ ÚČINNOSŤ ZO ZMERANÉHO SLNEČNÉHO ŠUMU",
+            "Zadajte hore do Y Slnka činiteľ Y zmeraný na Slnku (dB): YAEC určí skutočné G/T, zisk a účinnosť.",
+            "Slnečný tok nie je k dispozícii: aktualizujte kartu Slnečný šum",
+            "Činiteľ Y na Slnku zmeraný / predpokladaný",
+            "Zmerané G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys na studenej oblohe: (290 K + Te) / Y zeme",
+            "Tsys na studenej oblohe odhadnutá z rozpočtu (chýba Y zeme)",
+            "Skutočný zisk: G/T × Tsys (rozdiel od rozpočtu)",
+            "Skutočná účinnosť paraboly (nastavené {0:F0} %)",
+            "Neistota: interpolovaný tok NOAA ±5–10 %; merajte pri pokojnom Slnku, AGC vyp., lineárny výkon.",
         };
     }
 
@@ -72008,6 +72526,20 @@ namespace LunaCalc
             "1.9.21 - Nov jezik: slovenščina (skupaj 38).",
             "1.9.23 - Priročniki tudi v slovenščini (38 popolnih jezikov); okno si zapomni velikost, položaj, povečano stanje in zaslon, in če ne gre na zaslon, se zmanjša in vrne nanj; okvir DEGRADACIJA z vedno vidnima min in maks ter posodobljenim imenom v Pomoči; tehnični priročnik posodobljen glede priročnikov v programu.",
             "1.9.22 - Gumba GitHub in Ko-fi v zgornji vrstici.",
+            "Izmerjeni faktor Y (dB)",
+            "Y Sonca: šum z anteno na Sonce, deljen s šumom hladnega neba pri isti elevaciji, v dB, z izklopljenim AGC in linearnim merjenjem moči. Y tal (neobvezno): šum z anteno na tla ali na breme 50 Ω, deljen s šumom hladnega neba. Pustite prazno, če niste merili.",
+            "Y Sonca",
+            "Y tal",
+            "DEJANSKI IZKORISTEK IZ IZMERJENEGA SONČNEGA ŠUMA",
+            "Zgoraj v Y Sonca vnesite faktor Y, izmerjen na Soncu (dB): YAEC izračuna dejanske G/T, dobitek in izkoristek.",
+            "Sončni tok ni na voljo: posodobite zavihek Sončni šum",
+            "Faktor Y na Soncu izmerjen / predviden",
+            "Izmerjeni G/T: 8πk·(Y−1) / (S·λ²·K·(1−ρ))",
+            "Tsys na hladnem nebu: (290 K + Te) / Y tal",
+            "Tsys na hladnem nebu ocenjena iz proračuna (ni Y tal)",
+            "Dejanski dobitek: G/T × Tsys (razlika od proračuna)",
+            "Dejanski izkoristek parabole (nastavljeno {0:F0} %)",
+            "Negotovost: interpoliran tok NOAA ±5–10 %; merite ob mirnem Soncu, AGC izklopljen, linearna moč.",
         };
     }
 
@@ -73012,6 +73544,7 @@ namespace LunaCalc
 
         TabControl tabs;
         ComboBox cmbBand, cmbBw, cmbTau, cmbRos;
+        TextBox txtYSole, txtYTerra;   // fattori Y misurati (dB) per l'efficienza reale dal rumore solare
         DateTimePicker dtpB;
         CheckBox chkPol;
         BudgetUi bMe, bDx;
@@ -73580,6 +74113,18 @@ namespace LunaCalc
             cmbRos.SelectedIndexChanged += (s, e) => { RecalcBudget(); if (!caricamento) SaveSettings(); };
             tip.SetToolTip(cmbRos, Lang.T("ROS dell'antenna") + "\u0001" + Lang.T("Rapporto di onde stazionarie dell'antenna o dell'illuminatore visto dal preamplificatore, per la prova della stazione con il fattore Y. Il disadattamento riflette una parte ρ = ((ROS − 1)/(ROS + 1))² del rumore della sorgente, che non arriva al ricevitore: lo Y previsto scende (Antenna Engineering Handbook, 4ª ed., eq. 41-19). La parte ρ·TR del rumore che esce dal ricevitore e torna riflessa non si conosce e resta un errore sistematico."));
             bar.Controls.Add(L(Lang.T("ROS"))); bar.Controls.Add(cmbRos);
+            // fattori Y misurati (dB): Sole contro cielo freddo e, facoltativo, terra o carico a 290 K contro cielo freddo;
+            // vuoti = non usati. Danno G/T, guadagno ed efficienza reali nel capitolo dopo la prova della stazione
+            txtYSole = new TextBox(); txtYTerra = new TextBox();
+            foreach (TextBox tb in new TextBox[] { txtYSole, txtYTerra })
+            {
+                tb.Width = S(58);
+                tb.Margin = new Padding(S(3), S(4), S(3), S(3));
+                tb.TextChanged += (s, e) => { RecalcBudget(); if (!caricamento) SaveSettings(); };
+                tip.SetToolTip(tb, Lang.T("Fattore Y misurato (dB)") + "\u0001" + Lang.T("Y Sole: rumore con l'antenna sul Sole diviso rumore sul cielo freddo alla stessa elevazione, in dB, con AGC spento e misura di potenza lineare. Y terra (facoltativo): rumore con l'antenna sul terreno o su un carico da 50 Ω diviso rumore sul cielo freddo. Lasciali vuoti se non li hai misurati."));
+            }
+            bar.Controls.Add(L(Lang.T("Y Sole"))); bar.Controls.Add(txtYSole);
+            bar.Controls.Add(L(Lang.T("Y terra"))); bar.Controls.Add(txtYTerra);
             // CALCOLI APPROFONDITI: la stessa casella della schermata principale, riquadro viola in alto a destra
             chkComplessiB = new Pillola(Lang.T("CALCOLI APPROFONDITI"), StilePillola.Casella, Color.FromArgb(91, 63, 168), new Font(Lang.FontUi, 9.5F * fontFactor, FontStyle.Bold));
             chkComplessiB.Nota = "⇄ " + Lang.T("Posizione live e +- 24h");
@@ -74624,6 +75169,44 @@ namespace LunaCalc
                         RigaB(string.Format(c, Lang.T("Confronto: disco di 6 m di G3LTF a {0:F0} MHz, G/T misurato contro teorico"), GtG3ltf[i, 0]),
                             string.Format(c, "{0:F1} / {1:F1} dB/K ({2} dB)", m, th, Segno(m - th, c)), ya != null ? string.Format(c, "{0:F1} / {1:F1} dB/K", m, th) : "");
                     }
+            RigheEfficienzaReale(ta, ra, sfuA, tb, rb, sfuB, ya, yb, rho, freq, c);
+        }
+
+        // ---- Efficienza reale dal rumore solare misurato: il calcolo inverso della prova G3LTF, per la mia stazione.
+        // G/T = 8π·k·(Y−1) / (S·λ²·K·(1−ρ)), con S il flusso solare NOAA alla frequenza, K il guadagno medio del fascio gaussiano
+        // sul disco solare e ρ il disadattamento (AEH eq. 41-19). Tsys sul cielo freddo da Y terra, (290 K + Te) / Y, oppure dal budget;
+        // G = G/T · Tsys e, per le parabole, η = G / (π·D/λ)².
+        void RigheEfficienzaReale(Tratta ta, BudgetParams ra, double sfuA, Tratta tb, BudgetParams rb, double sfuB, double[] ya, double[] yb, double rho, double freq, CultureInfo c)
+        {
+            bool colC = ta != null;   // con il DX la mia ricezione è la seconda colonna; con l'eco la prima
+            Tratta tm = colC ? ta : tb;
+            BudgetParams pmio = colC ? ra : rb;
+            double sfu = colC ? sfuA : sfuB;
+            double[] yp = colC ? ya : yb;
+            Action<string, string> riga = (a, v) => { if (colC) RigaB(a, "", v); else RigaB(a, v, ""); };
+            double ySun = LeggiYMisurato(txtYSole), yTer = LeggiYMisurato(txtYTerra);
+            SezioneB(Lang.T("EFFICIENZA REALE DAL RUMORE SOLARE MISURATO"));
+            if (double.IsNaN(ySun)) { riga(Lang.T("Inserisci in alto, in Y Sole, il fattore Y misurato sul Sole (dB): YAEC ricava G/T, guadagno ed efficienza reali."), ""); return; }
+            if (double.IsNaN(sfu) || sfu <= 0) { riga(Lang.T("Flusso solare non disponibile: aggiorna la linguetta Rumore solare"), "–"); return; }
+            double lam = 299.792458 / freq, hp = pmio.Fascio(freq), xs = DiamSole / hp;
+            double kk = (1 - Math.Pow(2, -xs * xs)) / (Math.Log(2) * xs * xs);
+            double gt = 8.0 * Math.PI * KBOLTZ * (Math.Pow(10.0, ySun / 10.0) - 1.0) / (sfu * 1e-22 * lam * lam * kk * (1.0 - rho));
+            double gtDb = 10.0 * Math.Log10(gt);
+            bool conTerra = !double.IsNaN(yTer);
+            double tsys = conTerra ? (290.0 + tm.Tloss) / Math.Pow(10.0, yTer / 10.0) : yp[8];
+            double gR = gtDb + 10.0 * Math.Log10(tsys);
+            double gB = pmio.GAnt + 10.0 * Math.Log10(Math.Max(1, pmio.NAnt));
+            riga(Lang.T("Fattore Y misurato sul Sole / previsto"), ySun.ToString("F2", c) + " / " + (double.IsNaN(yp[1]) ? "–" : yp[1].ToString("F2", c)) + " dB");
+            riga(Lang.T("G/T misurato: 8πk·(Y−1) / (S·λ²·K·(1−ρ))"), gtDb.ToString("F1", c) + " dB/K (" + Segno(gtDb - yp[0], c) + " dB)");
+            riga(conTerra ? Lang.T("Tsys sul cielo freddo: (290 K + Te) / Y terra") : Lang.T("Tsys sul cielo freddo stimata dal budget (manca Y terra)"), K(tsys));
+            riga(Lang.T("Guadagno reale: G/T × Tsys (differenza dal budget)"), gR.ToString("F1", c) + " dBi (" + Segno(gR - gB, c) + " dB)");
+            if (pmio.Disco > 0.5)
+            {
+                double eta = Math.Pow(10.0, gR / 10.0) / Math.Pow(Math.PI * pmio.DiscoD / lam, 2) * 100.0;
+                RigaB(string.Format(c, Lang.T("Efficienza reale della parabola (impostata {0:F0} %)"), pmio.DiscoEff),
+                    colC ? "" : eta.ToString("F0", c) + " %", colC ? eta.ToString("F0", c) + " %" : "", Tema.Field, true, Tema.Accent, Tema.Accent);
+            }
+            riga(Lang.T("Incertezza: flusso NOAA interpolato ±5–10 %; misura con il Sole quieto, AGC spento, potenza lineare."), "");
         }
 
         // Figura di rumore complessiva della catena di ricezione (dB), formula di Friis
@@ -74726,6 +75309,14 @@ namespace LunaCalc
         double LeggiTau() { return cmbTau != null && cmbTau.SelectedIndex >= 0 ? TauValori[cmbTau.SelectedIndex] : 1.0; }
         static readonly double[] RosValori = { 1.0, 1.1, 1.2, 1.3, 1.5, 1.7, 2.0, 2.5, 3.0 };
         double LeggiRos() { return cmbRos != null && cmbRos.SelectedIndex >= 0 ? RosValori[cmbRos.SelectedIndex] : 1.0; }
+        // fattore Y misurato in dB (virgola o punto); NaN se la casella è vuota o non valida
+        static double LeggiYMisurato(TextBox tb)
+        {
+            if (tb == null) return double.NaN;
+            double v;
+            string t = tb.Text.Trim().Replace(',', '.');
+            return t.Length > 0 && double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out v) && v > 0 && v < 40 ? v : double.NaN;
+        }
         static double RhoDaRos(double ros) { double g = (ros - 1.0) / (ros + 1.0); return g * g; }
 
         double LeggiBw()
@@ -93685,6 +94276,8 @@ namespace LunaCalc
                 lines.Add("bw=" + cmbBw.Text);
                 if (cmbTau != null) lines.Add("tau=" + LeggiTau().ToString("R", inv));
                 if (cmbRos != null) lines.Add("ros=" + LeggiRos().ToString("R", inv));
+                if (txtYSole != null) lines.Add("ysole=" + txtYSole.Text.Trim());
+                if (txtYTerra != null) lines.Add("yterra=" + txtYTerra.Text.Trim());
                 if (chkEco != null) lines.Add("b_eco=" + (chkEco.Checked ? "1" : "0"));
                 lines.Add("tema=" + Tema.Chiave);
                 lines.Add("aggiorna_salta=" + aggSalta);
@@ -93951,6 +94544,8 @@ namespace LunaCalc
                         case "ros": { double rv; if (cmbRos != null && double.TryParse(v, NumberStyles.Float, inv, out rv) && Array.IndexOf(RosValori, rv) >= 0) cmbRos.SelectedIndex = Array.IndexOf(RosValori, rv); break; }
                         case "tau": { double tv; if (cmbTau != null && double.TryParse(v, NumberStyles.Float, inv, out tv) && Array.IndexOf(TauValori, tv) >= 0) cmbTau.SelectedIndex = Array.IndexOf(TauValori, tv); break; }
                         case "b_eco": if (chkEco != null) chkEco.Checked = v == "1"; break;
+                        case "ysole": if (txtYSole != null) txtYSole.Text = v; break;
+                        case "yterra": if (txtYTerra != null) txtYTerra.Text = v; break;
                         case "sfu_url": if (v.Length > 0) txtSfuUrl.Text = v; break;
                         case "sfu_auto": chkSfuAuto.Checked = v == "1"; break;
                         case "sfu_fonte": { int fv; if (int.TryParse(v, NumberStyles.Integer, inv, out fv) && fv >= 0 && fv <= 3) cmbSfuFonte.SelectedIndex = fv == 3 ? SfuPersonale : fv; break; }
