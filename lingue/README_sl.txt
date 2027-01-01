@@ -44,6 +44,7 @@ Napake, boljši podatki, prevodi: ccerrotta@gmail.com · ic8tem@gmail.com · www
 
 ZGODOVINA RAZLIČIC
 Različice pred 1.0 se imenujejo beta.
+- 1.9.25 - macOS: YAEC se je ob zagonu ustavil z «ControlCollection does not have that many controls» (časovnik nebesnega svoda); izbrani zavihek se zdaj bere varno. Hvala Selwyn ZL2BJO za prijavo.
 - 1.9.24 - Proračun EME: dejanski izkoristek iz izmerjenega sončnega šuma. Vnesite Y Sonca (in, če ga imate, Y tal) in YAEC z dnevnim tokom NOAA izračuna G/T, Tsys, dobitek in dejanski izkoristek parabole.
 - 1.9.23 - Priročniki tudi v slovenščini (38 popolnih jezikov); okno si zapomni velikost, položaj, povečano stanje in zaslon, in če ne gre na zaslon, se zmanjša in vrne nanj; okvir DEGRADACIJA z vedno vidnima min in maks ter posodobljenim imenom v Pomoči; tehnični priročnik posodobljen glede priročnikov v programu.
 - 1.9.22 - Gumba GitHub in Ko-fi v zgornji vrstici.

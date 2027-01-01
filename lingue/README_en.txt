@@ -44,6 +44,7 @@ Bugs, better data, translations: ccerrotta@gmail.com · ic8tem@gmail.com · www.
 
 VERSION HISTORY
 Versions before 1.0 are called beta.
+- 1.9.25 - macOS: YAEC stopped at start-up with «ControlCollection does not have that many controls» (Sky dome timer); the selected tab is now read safely. Thanks to Selwyn ZL2BJO for the report.
 - 1.9.24 - EME Budget: real efficiency from measured Sun noise. Enter Sun Y (and, if you have it, ground Y) and YAEC derives G/T, Tsys, gain and real dish efficiency using the day's NOAA flux.
 - 1.9.23 - Manuals also in Slovenian (38 complete languages); the window remembers its size, position, maximised state and monitor and, if it does not fit the screen, shrinks and moves back inside; DEGRADATION box with min and max always visible and its name updated in the Help; technical manual updated on the manuals inside the program.
 - 1.9.22 - GitHub and Ko-fi buttons in the top bar.

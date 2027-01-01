@@ -3934,6 +3934,7 @@ namespace LunaCalc
             "della versione per macOS",
             "DEGRADAZIONE",
             "1.9.21 - Nuova lingua: sloveno (38 in tutto).",
+            "1.9.25 - macOS: YAEC si fermava all'avvio con «ControlCollection does not have that many controls» (timer della Volta celeste); lettura protetta della linguetta selezionata. Grazie a Selwyn ZL2BJO per la segnalazione.",
             "1.9.24 - Budget EME: efficienza reale dal rumore solare misurato. Inserisci Y Sole (e, se l'hai, Y terra) e YAEC ricava G/T, Tsys, guadagno ed efficienza reale della parabola con il flusso NOAA del giorno.",
             "1.9.23 - Manuali anche in sloveno (38 lingue complete); la finestra ricorda dimensione, posizione, stato massimizzato e monitor e, se non entra nello schermo, si riduce e torna dentro; riquadro DEGRADAZIONE con min e max sempre visibili e con il nome aggiornato nell'Aiuto; manuale tecnico aggiornato sui manuali dentro il programma.",
             "1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto.",
@@ -5789,6 +5790,7 @@ namespace LunaCalc
             "the macOS version",
             "DEGRADATION",
             "1.9.21 - New language: Slovenian (38 in total).",
+            "1.9.25 - macOS: YAEC stopped at start-up with «ControlCollection does not have that many controls» (Sky dome timer); the selected tab is now read safely. Thanks to Selwyn ZL2BJO for the report.",
             "1.9.24 - EME Budget: real efficiency from measured Sun noise. Enter Sun Y (and, if you have it, ground Y) and YAEC derives G/T, Tsys, gain and real dish efficiency using the day's NOAA flux.",
             "1.9.23 - Manuals also in Slovenian (38 complete languages); the window remembers its size, position, maximised state and monitor and, if it does not fit the screen, shrinks and moves back inside; DEGRADATION box with min and max always visible and its name updated in the Help; technical manual updated on the manuals inside the program.",
             "1.9.22 - GitHub and Ko-fi buttons in the top bar.",
@@ -7644,6 +7646,7 @@ namespace LunaCalc
             "der macOS-Version",
             "DEGRADATION",
             "1.9.21 - Neue Sprache: Slowenisch (38 insgesamt).",
+            "1.9.25 - macOS: YAEC stoppte beim Start mit «ControlCollection does not have that many controls» (Timer des Himmelsgewölbes); der gewählte Reiter wird jetzt sicher gelesen. Danke an Selwyn ZL2BJO für die Meldung.",
             "1.9.24 - EME-Budget: reale Effizienz aus gemessenem Sonnenrauschen. Y Sonne (und, falls vorhanden, Y Boden) eingeben, YAEC ermittelt G/T, Tsys, Gewinn und reale Spiegeleffizienz mit dem NOAA-Fluss des Tages.",
             "1.9.23 - Handbücher auch auf Slowenisch (38 vollständige Sprachen); das Fenster merkt sich Größe, Position, Maximierung und Monitor und wird, wenn es nicht auf den Bildschirm passt, verkleinert und zurückgeholt; Feld DEGRADATION mit stets sichtbarem Min und Max und aktualisiertem Namen in der Hilfe; technisches Handbuch zu den Handbüchern im Programm aktualisiert.",
             "1.9.22 - Schaltflächen für GitHub und Ko-fi in der oberen Leiste.",
@@ -9499,6 +9502,7 @@ namespace LunaCalc
             "de la version macOS",
             "DÉGRADATION",
             "1.9.21 - Nouvelle langue : slovène (38 au total).",
+            "1.9.25 - macOS : YAEC s'arrêtait au démarrage avec « ControlCollection does not have that many controls » (minuterie de la voûte céleste) ; l'onglet sélectionné est maintenant lu de façon sûre. Merci à Selwyn ZL2BJO pour le signalement.",
             "1.9.24 - Bilan EME : efficacité réelle d'après le bruit solaire mesuré. Saisissez Y Soleil (et, si vous l'avez, Y sol) et YAEC en déduit G/T, Tsys, gain et efficacité réelle de la parabole avec le flux NOAA du jour.",
             "1.9.23 - Manuels aussi en slovène (38 langues complètes) ; la fenêtre mémorise sa taille, sa position, l'état agrandi et l'écran et, si elle ne tient pas à l'écran, se réduit et y revient ; cadre DÉGRADATION avec min et max toujours visibles et nom mis à jour dans l'Aide ; manuel technique mis à jour sur les manuels intégrés au programme.",
             "1.9.22 - Boutons GitHub et Ko-fi dans la barre du haut.",
@@ -11354,6 +11358,7 @@ namespace LunaCalc
             "de la versión para macOS",
             "DEGRADACIÓN",
             "1.9.21 - Nuevo idioma: esloveno (38 en total).",
+            "1.9.25 - macOS: YAEC se detenía al arrancar con «ControlCollection does not have that many controls» (temporizador de la bóveda celeste); ahora la pestaña seleccionada se lee de forma segura. Gracias a Selwyn ZL2BJO por el aviso.",
             "1.9.24 - Balance EME: eficiencia real a partir del ruido solar medido. Introduce Y Sol (y, si lo tienes, Y tierra) y YAEC obtiene G/T, Tsys, ganancia y eficiencia real de la parábola con el flujo NOAA del día.",
             "1.9.23 - Manuales también en esloveno (38 idiomas completos); la ventana recuerda tamaño, posición, estado maximizado y monitor y, si no cabe en la pantalla, se reduce y vuelve dentro; recuadro DEGRADACIÓN con mín. y máx. siempre visibles y nombre actualizado en la Ayuda; manual técnico actualizado sobre los manuales integrados en el programa.",
             "1.9.22 - Botones de GitHub y Ko-fi en la barra superior.",
@@ -13209,6 +13214,7 @@ namespace LunaCalc
             "da versão para macOS",
             "DEGRADAÇÃO",
             "1.9.21 - Nova língua: esloveno (38 no total).",
+            "1.9.25 - macOS: o YAEC parava no arranque com «ControlCollection does not have that many controls» (temporizador da abóbada celeste); o separador selecionado é agora lido de forma segura. Obrigado a Selwyn ZL2BJO pelo aviso.",
             "1.9.24 - Balanço EME: eficiência real a partir do ruído solar medido. Introduza Y Sol (e, se tiver, Y terra) e o YAEC obtém G/T, Tsys, ganho e eficiência real da parabólica com o fluxo NOAA do dia.",
             "1.9.23 - Manuais também em esloveno (38 línguas completas); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber no ecrã, reduz-se e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.",
             "1.9.22 - Botões GitHub e Ko-fi na barra superior.",
@@ -15064,6 +15070,7 @@ namespace LunaCalc
             "macOS 版本",
             "劣化",
             "1.9.21 - 新增斯洛文尼亚语（共 38 种）。",
+            "1.9.25 - macOS：YAEC 启动时因 «ControlCollection does not have that many controls»（天穹计时器）而停止；现已安全读取当前选项卡。感谢 Selwyn ZL2BJO 的报告。",
             "1.9.24 - EME 预算：由实测太阳噪声得出实际效率。输入太阳 Y（如有，再输入地面 Y），YAEC 用当天的 NOAA 通量算出 G/T、Tsys、增益和抛物面实际效率。",
             "1.9.23 - 手册也提供斯洛文尼亚语（38 种语言完整）；窗口会记住大小、位置、最大化状态和显示器，若超出屏幕则自动缩小并移回屏幕内；“劣化”方框的最小值和最大值始终可见，帮助中的名称已更新；技术手册中关于程序内置手册的说明已更新。",
             "1.9.22 - 顶部栏新增 GitHub 和 Ko-fi 按钮。",
@@ -16919,6 +16926,7 @@ namespace LunaCalc
             "macOS 版",
             "劣化",
             "1.9.21 - スロベニア語を追加（計 38 言語）。",
+            "1.9.25 - macOS：YAEC が起動時に «ControlCollection does not have that many controls»（天球タイマー）で停止していました。選択中のタブを安全に読むようにしました。報告してくれた Selwyn ZL2BJO に感謝します。",
             "1.9.24 - EME バジェット：実測太陽雑音から実効率を算出。太陽 Y（あれば地面 Y も）を入力すると、YAEC がその日の NOAA フラックスで G/T、Tsys、利得、パラボラの実効率を求めます。",
             "1.9.23 - マニュアルもスロベニア語に対応（38 言語すべて完備）。ウィンドウはサイズ・位置・最大化状態・モニターを記憶し、画面に収まらない場合は縮小して画面内に戻ります。「劣化」の枠は最小値と最大値を常に表示し、ヘルプの名称も更新。技術マニュアルの内蔵マニュアルに関する説明を更新。",
             "1.9.22 - 上部バーに GitHub と Ko-fi のボタンを追加。",
@@ -18774,6 +18782,7 @@ namespace LunaCalc
             "macOS संस्करण के",
             "गिरावट",
             "1.9.21 - नई भाषा: स्लोवेनियाई (कुल 38)।",
+            "1.9.25 - macOS: YAEC शुरू होते ही «ControlCollection does not have that many controls» (आकाश गुंबद टाइमर) से रुक जाता था; अब चुना गया टैब सुरक्षित रूप से पढ़ा जाता है। रिपोर्ट के लिए Selwyn ZL2BJO का धन्यवाद।",
             "1.9.24 - EME बजट: मापे गए सौर शोर से वास्तविक दक्षता। सूर्य Y (और हो तो भूमि Y) दर्ज करें, YAEC दिन के NOAA फ़्लक्स से G/T, Tsys, गेन और डिश की वास्तविक दक्षता निकालता है।",
             "1.9.23 - मैनुअल अब स्लोवेनियाई में भी (38 भाषाएँ पूर्ण); विंडो अपना आकार, स्थिति, अधिकतम अवस्था और मॉनिटर याद रखती है और स्क्रीन में न समाने पर छोटी होकर वापस अंदर आ जाती है; गिरावट बॉक्स में न्यूनतम और अधिकतम हमेशा दिखते हैं और सहायता में नाम अद्यतन; प्रोग्राम के भीतर के मैनुअलों के बारे में तकनीकी मैनुअल अद्यतन।",
             "1.9.22 - ऊपरी पट्टी में GitHub और Ko-fi के बटन।",
@@ -20629,6 +20638,7 @@ namespace LunaCalc
             "macOS 버전",
             "열화",
             "1.9.21 - 슬로베니아어 추가(총 38개).",
+            "1.9.25 - macOS: YAEC가 시작할 때 «ControlCollection does not have that many controls»(천구 타이머)로 멈췄습니다. 이제 선택된 탭을 안전하게 읽습니다. 제보해 준 Selwyn ZL2BJO에게 감사드립니다.",
             "1.9.24 - EME 예산: 측정한 태양 잡음으로 실제 효율 계산. 태양 Y(있으면 지면 Y도)를 입력하면 YAEC가 당일 NOAA 플럭스로 G/T, Tsys, 이득, 접시 안테나 실제 효율을 구합니다.",
             "1.9.23 - 매뉴얼도 슬로베니아어 지원(38개 언어 완비); 창이 크기, 위치, 최대화 상태, 모니터를 기억하고 화면에 맞지 않으면 줄어들어 화면 안으로 돌아옵니다; 열화 상자의 최소값과 최대값이 항상 보이며 도움말의 이름도 갱신; 프로그램 내장 매뉴얼에 관한 기술 매뉴얼 갱신.",
             "1.9.22 - 상단 표시줄에 GitHub 및 Ko-fi 버튼 추가.",
@@ -22484,6 +22494,7 @@ namespace LunaCalc
             "versi macOS",
             "DEGRADASI",
             "1.9.21 - Bahasa baru: Slovenia (total 38).",
+            "1.9.25 - macOS: YAEC berhenti saat mulai dengan «ControlCollection does not have that many controls» (timer kubah langit); tab terpilih kini dibaca dengan aman. Terima kasih kepada Selwyn ZL2BJO atas laporannya.",
             "1.9.24 - Anggaran EME: efisiensi nyata dari derau Matahari terukur. Masukkan Y Matahari (dan, bila ada, Y tanah) dan YAEC menghitung G/T, Tsys, gain dan efisiensi nyata parabola dengan fluks NOAA hari itu.",
             "1.9.23 - Manual kini juga dalam bahasa Slovenia (38 bahasa lengkap); jendela mengingat ukuran, posisi, status maksimal, dan monitor, dan jika tidak muat di layar akan mengecil dan kembali ke dalam; kotak DEGRADASI dengan min dan maks selalu terlihat serta nama yang diperbarui di Bantuan; manual teknis diperbarui tentang manual di dalam program.",
             "1.9.22 - Tombol GitHub dan Ko-fi di bilah atas.",
@@ -24340,6 +24351,7 @@ namespace LunaCalc
             "версии для macOS",
             "ДЕГРАДАЦИЯ",
             "1.9.21 - Новый язык — словенский (всего 38).",
+            "1.9.25 - macOS: YAEC останавливался при запуске с «ControlCollection does not have that many controls» (таймер небесного свода); выбранная вкладка теперь читается безопасно. Спасибо Selwyn ZL2BJO за сообщение.",
             "1.9.24 - Бюджет EME: реальная эффективность по измеренному шуму Солнца. Введите Y Солнца (и, если есть, Y земли), и YAEC найдёт G/T, Tsys, усиление и реальную эффективность зеркала по потоку NOAA за день.",
             "1.9.23 - Руководства теперь и на словенском (38 языков полностью); окно запоминает размер, положение, развёрнутое состояние и монитор, а если не помещается на экране, уменьшается и возвращается в его пределы; в блоке ДЕГРАДАЦИЯ минимум и максимум видны всегда, название в справке обновлено; техническое руководство обновлено в части встроенных руководств.",
             "1.9.22 - Кнопки GitHub и Ko-fi на верхней панели.",
@@ -26196,6 +26208,7 @@ namespace LunaCalc
             "версії для macOS",
             "ДЕГРАДАЦІЯ",
             "1.9.21 - Нова мова — словенська (усього 38).",
+            "1.9.25 - macOS: YAEC зупинявся під час запуску з «ControlCollection does not have that many controls» (таймер небесного склепіння); вибрана вкладка тепер читається безпечно. Дякуємо Selwyn ZL2BJO за повідомлення.",
             "1.9.24 - Бюджет EME: реальна ефективність за виміряним шумом Сонця. Введіть Y Сонця (і, якщо є, Y землі), і YAEC знайде G/T, Tsys, підсилення та реальну ефективність дзеркала за потоком NOAA за день.",
             "1.9.23 - Посібники тепер і словенською (38 мов повністю); вікно запам'ятовує розмір, положення, розгорнутий стан і монітор, а якщо не вміщується на екрані, зменшується й повертається в його межі; у блоці ДЕГРАДАЦІЯ мінімум і максимум видно завжди, назву в довідці оновлено; технічний посібник оновлено щодо вбудованих посібників.",
             "1.9.22 - Кнопки GitHub і Ko-fi на верхній панелі.",
@@ -28052,6 +28065,7 @@ namespace LunaCalc
             "van die macOS-weergawe",
             "DEGRADASIE",
             "1.9.21 - Nuwe taal: Sloweens (altesaam 38).",
+            "1.9.25 - macOS: YAEC het by die begin gestop met «ControlCollection does not have that many controls» (hemelkoepel-tydhouer); die gekose oortjie word nou veilig gelees. Dankie aan Selwyn ZL2BJO vir die verslag.",
             "1.9.24 - EME-begroting: ware doeltreffendheid uit gemete sonruis. Voer Son-Y (en, indien beskikbaar, grond-Y) in en YAEC bereken G/T, Tsys, wins en ware skotteldoeltreffendheid met die dag se NOAA-vloed.",
             "1.9.23 - Handleidings ook in Sloweens (38 volledige tale); die venster onthou sy grootte, posisie, gemaksimeerde toestand en monitor en, as dit nie op die skerm pas nie, krimp dit en skuif terug na binne; DEGRADASIE-blok met min en maks altyd sigbaar en die naam bygewerk in die Hulp; tegniese handleiding bygewerk oor die handleidings in die program.",
             "1.9.22 - GitHub- en Ko-fi-knoppies in die boonste balk.",
@@ -29907,6 +29921,7 @@ namespace LunaCalc
             "macOS সংস্করণের",
             "অবনতি",
             "1.9.21 - নতুন ভাষা: স্লোভেনীয় (মোট 38)।",
+            "1.9.25 - macOS: YAEC চালুর সময় «ControlCollection does not have that many controls» (আকাশ গম্বুজ টাইমার) দিয়ে থেমে যেত; এখন নির্বাচিত ট্যাব নিরাপদে পড়া হয়। রিপোর্টের জন্য Selwyn ZL2BJO-কে ধন্যবাদ।",
             "1.9.24 - EME বাজেট: পরিমাপিত সৌর নয়েজ থেকে প্রকৃত দক্ষতা। সূর্য Y (এবং থাকলে ভূমি Y) দিন, YAEC দিনের NOAA ফ্লাক্স দিয়ে G/T, Tsys, গেইন ও ডিশের প্রকৃত দক্ষতা বের করে।",
             "1.9.23 - ম্যানুয়াল এখন স্লোভেনীয় ভাষাতেও (38টি ভাষা সম্পূর্ণ); উইন্ডো তার আকার, অবস্থান, সর্বোচ্চ অবস্থা ও মনিটর মনে রাখে এবং পর্দায় না ধরলে ছোট হয়ে ভেতরে ফিরে আসে; অবনতি বাক্সে সর্বনিম্ন ও সর্বোচ্চ সবসময় দেখা যায় এবং সহায়তায় নাম হালনাগাদ; প্রোগ্রামের ভেতরের ম্যানুয়াল নিয়ে প্রযুক্তিগত ম্যানুয়াল হালনাগাদ।",
             "1.9.22 - উপরের বারে GitHub ও Ko-fi বোতাম।",
@@ -31762,6 +31777,7 @@ namespace LunaCalc
             "نسخة macOS",
             "التدهور",
             "1.9.21 - لغة جديدة: السلوفينية (38 لغة إجمالاً).",
+            "1.9.25 - macOS: كان YAEC يتوقف عند التشغيل برسالة «ControlCollection does not have that many controls» (مؤقت القبة السماوية)؛ أصبح التبويب المحدد يُقرأ الآن بأمان. شكرًا لـ Selwyn ZL2BJO على البلاغ.",
             "1.9.24 - ميزانية EME: الكفاءة الحقيقية من ضوضاء الشمس المقاسة. أدخل Y الشمس (وY الأرض إن توفر) ويستخرج YAEC قيم G/T وTsys والكسب والكفاءة الحقيقية للطبق بتدفق NOAA لذلك اليوم.",
             "1.9.23 - الأدلة متاحة أيضًا بالسلوفينية (38 لغة كاملة)؛ تتذكر النافذة حجمها وموضعها وحالة التكبير والشاشة، وإذا لم تتسع لها الشاشة تصغر وتعود إلى داخلها؛ مربع التدهور يعرض الحد الأدنى والأقصى دائمًا مع تحديث اسمه في التعليمات؛ تحديث الدليل التقني بشأن الأدلة المدمجة في البرنامج.",
             "1.9.22 - زرا GitHub وKo-fi في الشريط العلوي.",
@@ -33617,6 +33633,7 @@ namespace LunaCalc
             "macOS sürümünün",
             "BOZULMA",
             "1.9.21 - Yeni dil: Slovence (toplam 38).",
+            "1.9.25 - macOS: YAEC açılışta «ControlCollection does not have that many controls» (gök kubbe zamanlayıcısı) ile duruyordu; seçili sekme artık güvenle okunuyor. Bildirimi için Selwyn ZL2BJO'ya teşekkürler.",
             "1.9.24 - EME bütçesi: ölçülen Güneş gürültüsünden gerçek verim. Güneş Y (varsa Yer Y) girin, YAEC günün NOAA akısıyla G/T, Tsys, kazanç ve çanağın gerçek verimini hesaplar.",
             "1.9.23 - Kılavuzlar artık Slovence de (38 dil eksiksiz); pencere boyutunu, konumunu, ekranı kaplama durumunu ve monitörü hatırlar, ekrana sığmazsa küçülüp ekranın içine döner; BOZULMA kutusunda min ve maks her zaman görünür, Yardım'daki adı güncellendi; teknik kılavuz, program içindeki kılavuzlar konusunda güncellendi.",
             "1.9.22 - Üst çubukta GitHub ve Ko-fi düğmeleri.",
@@ -35472,6 +35489,7 @@ namespace LunaCalc
             "van de macOS-versie",
             "DEGRADATIE",
             "1.9.21 - Nieuwe taal: Sloveens (38 in totaal).",
+            "1.9.25 - macOS: YAEC stopte bij het opstarten met «ControlCollection does not have that many controls» (timer van de hemelkoepel); het gekozen tabblad wordt nu veilig gelezen. Dank aan Selwyn ZL2BJO voor de melding.",
             "1.9.24 - EME-budget: werkelijke efficiëntie uit gemeten zonneruis. Vul Zon-Y in (en, indien beschikbaar, Grond-Y) en YAEC berekent G/T, Tsys, winst en werkelijke schotelefficiëntie met de NOAA-flux van de dag.",
             "1.9.23 - Handleidingen ook in het Sloveens (38 volledige talen); het venster onthoudt grootte, positie, gemaximaliseerde stand en monitor en wordt, als het niet op het scherm past, kleiner en teruggezet; vak DEGRADATIE met min en max altijd zichtbaar en de naam bijgewerkt in de Help; technische handleiding bijgewerkt over de handleidingen in het programma.",
             "1.9.22 - Knoppen voor GitHub en Ko-fi in de bovenste balk.",
@@ -37327,6 +37345,7 @@ namespace LunaCalc
             "macOS-i versiooni",
             "HALVENEMINE",
             "1.9.21 - Uus keel: sloveeni (kokku 38).",
+            "1.9.25 - macOS: YAEC peatus käivitamisel veaga «ControlCollection does not have that many controls» (taevavõlvi taimer); valitud vahekaarti loetakse nüüd turvaliselt. Aitäh Selwyn ZL2BJO teate eest.",
             "1.9.24 - EME eelarve: tegelik kasutegur mõõdetud päikesemürast. Sisesta Päikese Y (ja olemasolul Maa Y) ning YAEC leiab päeva NOAA voo abil G/T, Tsys, võimenduse ja peegli tegeliku kasuteguri.",
             "1.9.23 - Juhendid ka sloveeni keeles (38 täielikku keelt); aken jätab meelde suuruse, asukoha, maksimeeritud oleku ja monitori ning kui see ekraanile ei mahu, väheneb ja naaseb ekraanile; kast HALVENEMINE, kus min ja max on alati nähtaval ning nimi abis uuendatud; tehniline juhend uuendatud programmi sisseehitatud juhendite osas.",
             "1.9.22 - GitHubi ja Ko-fi nupud ülemisel ribal.",
@@ -39182,6 +39201,7 @@ namespace LunaCalc
             "macOS versijas",
             "PASLIKTINĀJUMS",
             "1.9.21 - Jauna valoda – slovēņu (kopā 38).",
+            "1.9.25 - macOS: YAEC apstājās startējot ar «ControlCollection does not have that many controls» (debess velves taimeris); izvēlētā cilne tagad tiek nolasīta droši. Paldies Selwyn ZL2BJO par ziņojumu.",
             "1.9.24 - EME budžets: reālā efektivitāte pēc izmērītā Saules trokšņa. Ievadi Saules Y (un, ja ir, Zemes Y), un YAEC ar dienas NOAA plūsmu aprēķina G/T, Tsys, pastiprinājumu un šķīvja reālo efektivitāti.",
             "1.9.23 - Rokasgrāmatas arī slovēņu valodā (38 pilnas valodas); logs atceras izmēru, novietojumu, maksimizēto stāvokli un monitoru un, ja neietilpst ekrānā, samazinās un atgriežas tajā; lodziņš PASLIKTINĀJUMS ar vienmēr redzamu min un max un atjauninātu nosaukumu palīdzībā; tehniskā rokasgrāmata atjaunināta par programmā iebūvētajām rokasgrāmatām.",
             "1.9.22 - GitHub un Ko-fi pogas augšējā joslā.",
@@ -41037,6 +41057,7 @@ namespace LunaCalc
             "macOS versiją",
             "PABLOGĖJIMAS",
             "1.9.21 - Nauja kalba – slovėnų (iš viso 38).",
+            "1.9.25 - macOS: YAEC sustodavo paleidžiant su «ControlCollection does not have that many controls» (dangaus skliauto laikmatis); pasirinktas skirtukas dabar skaitomas saugiai. Ačiū Selwyn ZL2BJO už pranešimą.",
             "1.9.24 - EME biudžetas: tikrasis naudingumas iš išmatuoto Saulės triukšmo. Įveskite Saulės Y (ir, jei turite, Žemės Y), o YAEC pagal dienos NOAA srautą apskaičiuos G/T, Tsys, stiprinimą ir tikrąjį lėkštės naudingumą.",
             "1.9.23 - Vadovai ir slovėnų kalba (38 pilnos kalbos); langas įsimena dydį, padėtį, išdidintą būseną ir monitorių, o netilpdamas ekrane sumažėja ir grįžta į jį; langelyje PABLOGĖJIMAS min ir maks visada matomi, pavadinimas pagalboje atnaujintas; techninis vadovas atnaujintas apie programoje esančius vadovus.",
             "1.9.22 - GitHub ir Ko-fi mygtukai viršutinėje juostoje.",
@@ -42892,6 +42913,7 @@ namespace LunaCalc
             "av macOS-versionen",
             "FÖRSÄMRING",
             "1.9.21 - Nytt språk: slovenska (38 totalt).",
+            "1.9.25 - macOS: YAEC stannade vid start med «ControlCollection does not have that many controls» (himlavalvets timer); vald flik läses nu säkert. Tack till Selwyn ZL2BJO för rapporten.",
             "1.9.24 - EME-budget: verklig verkningsgrad ur uppmätt solbrus. Ange Sol-Y (och, om du har den, Mark-Y) så räknar YAEC fram G/T, Tsys, förstärkning och parabolens verkliga verkningsgrad med dagens NOAA-flöde.",
             "1.9.23 - Handböcker även på slovenska (38 kompletta språk); fönstret minns storlek, position, maximerat läge och skärm och krymper och flyttas tillbaka om det inte får plats; rutan FÖRSÄMRING med min och max alltid synliga och namnet uppdaterat i hjälpen; teknisk handbok uppdaterad om handböckerna i programmet.",
             "1.9.22 - Knappar för GitHub och Ko-fi i det övre fältet.",
@@ -44747,6 +44769,7 @@ namespace LunaCalc
             "av macOS-versjonen",
             "DEGRADERING",
             "1.9.21 - Nytt språk: slovensk (38 i alt).",
+            "1.9.25 - macOS: YAEC stoppet ved oppstart med «ControlCollection does not have that many controls» (himmelhvelvingens tidtaker); valgt fane leses nå trygt. Takk til Selwyn ZL2BJO for rapporten.",
             "1.9.24 - EME-budsjett: reell virkningsgrad fra målt solstøy. Skriv inn Sol-Y (og, om du har den, Bakke-Y), så finner YAEC G/T, Tsys, forsterkning og parabolens reelle virkningsgrad med dagens NOAA-fluks.",
             "1.9.23 - Håndbøker også på slovensk (38 komplette språk); vinduet husker størrelse, posisjon, maksimert tilstand og skjerm og krymper og flyttes tilbake hvis det ikke får plass; feltet DEGRADERING med min og maks alltid synlig og navnet oppdatert i hjelpen; teknisk håndbok oppdatert om håndbøkene i programmet.",
             "1.9.22 - Knapper for GitHub og Ko-fi i den øverste linjen.",
@@ -46602,6 +46625,7 @@ namespace LunaCalc
             "macOS-útgáfunnar",
             "RÝRNUN",
             "1.9.21 - Nýtt tungumál: slóvenska (38 alls).",
+            "1.9.25 - macOS: YAEC stöðvaðist við ræsingu með «ControlCollection does not have that many controls» (tímastillir himinhvolfsins); valinn flipi er nú lesinn á öruggan hátt. Takk til Selwyn ZL2BJO fyrir tilkynninguna.",
             "1.9.24 - EME-áætlun: raunnýtni út frá mældu sólarsuði. Sláðu inn Sólar-Y (og Jarðar-Y ef til er) og YAEC reiknar G/T, Tsys, mögnun og raunnýtni disksins með NOAA-flæði dagsins.",
             "1.9.23 - Handbækur einnig á slóvensku (38 fullbúin tungumál); glugginn man stærð, staðsetningu, hámörkun og skjá og minnkar og færist aftur inn ef hann kemst ekki fyrir á skjánum; reiturinn RÝRNUN með lágmark og hámark alltaf sýnileg og heitið uppfært í hjálpinni; tæknihandbók uppfærð um handbækurnar í forritinu.",
             "1.9.22 - Hnappar fyrir GitHub og Ko-fi í efstu stikunni.",
@@ -48457,6 +48481,7 @@ namespace LunaCalc
             "גרסת macOS",
             "הידרדרות",
             "1.9.21 - שפה חדשה: סלובנית (38 בסך הכול).",
+            "1.9.25 - ‏macOS: YAEC נעצר בהפעלה עם «ControlCollection does not have that many controls» (טיימר כיפת השמיים); הלשונית הנבחרת נקראת כעת בבטחה. תודה ל-Selwyn ZL2BJO על הדיווח.",
             "1.9.24 - ‏תקציב EME: נצילות אמיתית מרעש השמש הנמדד. הזן Y שמש (ואם יש, Y קרקע) ו-YAEC מחשב G/T, Tsys, הגבר ונצילות אמיתית של הצלחת לפי שטף NOAA של היום.",
             "1.9.23 - ‏מדריכים גם בסלובנית (38 שפות מלאות); החלון זוכר את הגודל, המיקום, מצב ההגדלה והמסך, ואם אינו נכנס במסך הוא מתכווץ וחוזר פנימה; בתיבת הידרדרות המינימום והמקסימום תמיד גלויים והשם עודכן בעזרה; המדריך הטכני עודכן לגבי המדריכים שבתוך התוכנית.",
             "1.9.22 - כפתורי GitHub ו-Ko-fi בסרגל העליון.",
@@ -50312,6 +50337,7 @@ namespace LunaCalc
             "macOS ورژن کی",
             "انحطاط",
             "1.9.21 - نئی زبان: سلووینیائی (کل 38)۔",
+            "1.9.25 - macOS: YAEC شروع ہوتے ہی «ControlCollection does not have that many controls» (آسمانی گنبد ٹائمر) سے رک جاتا تھا؛ اب منتخب ٹیب محفوظ طریقے سے پڑھا جاتا ہے۔ رپورٹ کے لیے Selwyn ZL2BJO کا شکریہ۔",
             "1.9.24 - EME بجٹ: ناپے گئے شمسی شور سے حقیقی کارکردگی۔ سورج Y (اور ہو تو زمین Y) درج کریں، YAEC دن کے NOAA فلکس سے G/T، Tsys، گین اور ڈش کی حقیقی کارکردگی نکالتا ہے۔",
             "1.9.23 - مینوئل اب سلووینیائی میں بھی (38 زبانیں مکمل)؛ کھڑکی اپنا سائز، مقام، بڑی حالت اور مانیٹر یاد رکھتی ہے اور اسکرین میں نہ سمائے تو چھوٹی ہو کر واپس اندر آ جاتی ہے؛ انحطاط خانے میں کم از کم اور زیادہ سے زیادہ ہمیشہ نظر آتے ہیں اور مدد میں نام تازہ؛ پروگرام کے اندر موجود مینوئلز کے بارے میں تکنیکی مینوئل تازہ۔",
             "1.9.22 - اوپر کی پٹی میں GitHub اور Ko-fi کے بٹن۔",
@@ -52166,6 +52192,7 @@ namespace LunaCalc
             "af macOS-versionen",
             "FORRINGELSE",
             "1.9.21 - Nyt sprog: slovensk (38 i alt).",
+            "1.9.25 - macOS: YAEC stoppede ved opstart med «ControlCollection does not have that many controls» (himmelhvælvingens timer); den valgte fane læses nu sikkert. Tak til Selwyn ZL2BJO for rapporten.",
             "1.9.24 - EME-budget: reel virkningsgrad ud fra målt solstøj. Indtast Sol-Y (og, hvis du har den, Jord-Y), så finder YAEC G/T, Tsys, forstærkning og parabolens reelle virkningsgrad med dagens NOAA-flux.",
             "1.9.23 - Håndbøger også på slovensk (38 komplette sprog); vinduet husker størrelse, position, maksimeret tilstand og skærm og skrumper og flyttes tilbage, hvis det ikke kan være på skærmen; feltet FORRINGELSE med min og maks altid synlige og navnet opdateret i hjælpen; teknisk håndbog opdateret om håndbøgerne i programmet.",
             "1.9.22 - Knapper til GitHub og Ko-fi i den øverste linje.",
@@ -54020,6 +54047,7 @@ namespace LunaCalc
             "ng bersyon para sa macOS",
             "PAGHINA",
             "1.9.21 - Bagong wika: Slovenian (38 lahat).",
+            "1.9.25 - macOS: humihinto ang YAEC sa pagbukas dahil sa «ControlCollection does not have that many controls» (timer ng simboryo ng langit); ligtas nang binabasa ang napiling tab. Salamat kay Selwyn ZL2BJO sa ulat.",
             "1.9.24 - EME budget: tunay na efficiency mula sa nasukat na ingay ng Araw. Ilagay ang Y Araw (at, kung mayroon, Y lupa) at kinukuwenta ng YAEC ang G/T, Tsys, gain at tunay na efficiency ng dish gamit ang NOAA flux ng araw na iyon.",
             "1.9.23 - Mga manwal na rin sa Slovenian (38 kumpletong wika); naaalala ng window ang laki, posisyon, naka-maximize na estado at monitor, at kung hindi kasya sa screen, lumiliit at bumabalik sa loob; kahon ng PAGHINA na laging kita ang min at max at na-update ang pangalan sa Tulong; na-update ang teknikal na manwal tungkol sa mga manwal sa loob ng programa.",
             "1.9.22 - Mga button ng GitHub at Ko-fi sa itaas na bar.",
@@ -55874,6 +55902,7 @@ namespace LunaCalc
             "da versão para macOS",
             "DEGRADAÇÃO",
             "1.9.21 - Novo idioma: esloveno (38 no total).",
+            "1.9.25 - macOS: o YAEC parava na inicialização com «ControlCollection does not have that many controls» (temporizador da abóbada celeste); a aba selecionada agora é lida com segurança. Obrigado a Selwyn ZL2BJO pelo aviso.",
             "1.9.24 - Balanço EME: eficiência real a partir do ruído solar medido. Digite Y Sol (e, se tiver, Y terra) e o YAEC calcula G/T, Tsys, ganho e eficiência real da parabólica com o fluxo NOAA do dia.",
             "1.9.23 - Manuais também em esloveno (38 idiomas completos); a janela lembra tamanho, posição, estado maximizado e monitor e, se não couber na tela, diminui e volta para dentro; quadro DEGRADAÇÃO com mín. e máx. sempre visíveis e nome atualizado na Ajuda; manual técnico atualizado sobre os manuais dentro do programa.",
             "1.9.22 - Botões do GitHub e do Ko-fi na barra superior.",
@@ -57728,6 +57757,7 @@ namespace LunaCalc
             "เวอร์ชันสำหรับ macOS",
             "การลดทอน",
             "1.9.21 - ภาษาใหม่: สโลวีเนีย (รวม 38 ภาษา)",
+            "1.9.25 - macOS: YAEC หยุดตอนเริ่มด้วย «ControlCollection does not have that many controls» (ตัวจับเวลาโดมท้องฟ้า) ตอนนี้อ่านแท็บที่เลือกอย่างปลอดภัยแล้ว ขอบคุณ Selwyn ZL2BJO ที่แจ้งปัญหา",
             "1.9.24 - งบ EME: ประสิทธิภาพจริงจากสัญญาณรบกวนดวงอาทิตย์ที่วัดได้ ใส่ Y ดวงอาทิตย์ (และ Y พื้นดินถ้ามี) แล้ว YAEC จะคำนวณ G/T, Tsys, อัตราขยาย และประสิทธิภาพจริงของจานด้วยฟลักซ์ NOAA ของวันนั้น",
             "1.9.23 - คู่มือมีภาษาสโลวีเนียด้วย (ครบ 38 ภาษา) หน้าต่างจำขนาด ตำแหน่ง สถานะขยายเต็ม และจอภาพ และถ้าไม่พอดีหน้าจอจะย่อและกลับเข้ามาในหน้าจอ กรอบ การลดทอน แสดงค่าต่ำสุดและสูงสุดเสมอ และปรับชื่อในวิธีใช้แล้ว ปรับคู่มือทางเทคนิคเรื่องคู่มือภายในโปรแกรม",
             "1.9.22 - ปุ่ม GitHub และ Ko-fi ในแถบด้านบน",
@@ -59582,6 +59612,7 @@ namespace LunaCalc
             "macOS 版本",
             "劣化",
             "1.9.21 - 新增斯洛維尼亞語（共 38 種）。",
+            "1.9.25 - macOS：YAEC 啟動時因 «ControlCollection does not have that many controls»（天穹計時器）而停止；現已安全讀取目前分頁。感謝 Selwyn ZL2BJO 的回報。",
             "1.9.24 - EME 預算：由實測太陽雜訊得出實際效率。輸入太陽 Y（如有，再輸入地面 Y），YAEC 以當天的 NOAA 通量算出 G/T、Tsys、增益與碟形天線實際效率。",
             "1.9.23 - 手冊也提供斯洛維尼亞語（38 種語言完整）；視窗會記住大小、位置、最大化狀態和顯示器，若超出螢幕則自動縮小並移回螢幕內；「劣化」方框的最小值和最大值始終可見，說明中的名稱已更新；技術手冊中關於程式內建手冊的說明已更新。",
             "1.9.22 - 頂端列新增 GitHub 和 Ko-fi 按鈕。",
@@ -61436,6 +61467,7 @@ namespace LunaCalc
             "wersji dla macOS",
             "DEGRADACJA",
             "1.9.21 - Nowy język: słoweński (łącznie 38).",
+            "1.9.25 - macOS: YAEC zatrzymywał się przy starcie z «ControlCollection does not have that many controls» (zegar sklepienia niebieskiego); wybrana karta jest teraz odczytywana bezpiecznie. Dziękujemy Selwyn ZL2BJO za zgłoszenie.",
             "1.9.24 - Bilans EME: rzeczywista sprawność z zmierzonego szumu Słońca. Wpisz Y Słońca (i, jeśli masz, Y ziemi), a YAEC wyznaczy G/T, Tsys, zysk i rzeczywistą sprawność czaszy na podstawie dziennego strumienia NOAA.",
             "1.9.23 - Podręczniki także po słoweńsku (38 kompletnych języków); okno pamięta rozmiar, położenie, stan maksymalizacji i monitor, a gdy nie mieści się na ekranie, zmniejsza się i wraca na ekran; ramka DEGRADACJA z zawsze widocznym min i maks oraz zaktualizowaną nazwą w Pomocy; podręcznik techniczny zaktualizowany w części o podręcznikach w programie.",
             "1.9.22 - Przyciski GitHub i Ko-fi na górnym pasku.",
@@ -63290,6 +63322,7 @@ namespace LunaCalc
             "verze pro macOS",
             "DEGRADACE",
             "1.9.21 - Nový jazyk: slovinština (celkem 38).",
+            "1.9.25 - macOS: YAEC se při spuštění zastavil s «ControlCollection does not have that many controls» (časovač nebeské klenby); vybraná karta se nyní čte bezpečně. Děkujeme Selwyn ZL2BJO za hlášení.",
             "1.9.24 - Rozpočet EME: skutečná účinnost ze změřeného slunečního šumu. Zadejte Y Slunce (a máte-li, Y země) a YAEC z denního toku NOAA určí G/T, Tsys, zisk a skutečnou účinnost paraboly.",
             "1.9.23 - Příručky také ve slovinštině (38 úplných jazyků); okno si pamatuje velikost, polohu, maximalizaci a monitor, a když se nevejde na obrazovku, zmenší se a vrátí se na ni; rámeček DEGRADACE s vždy viditelným min a max a aktualizovaným názvem v nápovědě; technická příručka aktualizována o příručkách v programu.",
             "1.9.22 - Tlačítka GitHub a Ko-fi v horní liště.",
@@ -65144,6 +65177,7 @@ namespace LunaCalc
             "versiunii pentru macOS",
             "DEGRADARE",
             "1.9.21 - Limbă nouă: slovena (38 în total).",
+            "1.9.25 - macOS: YAEC se oprea la pornire cu «ControlCollection does not have that many controls» (cronometrul bolții cerești); fila selectată este acum citită sigur. Mulțumiri lui Selwyn ZL2BJO pentru semnalare.",
             "1.9.24 - Buget EME: eficiența reală din zgomotul solar măsurat. Introdu Y Soare (și, dacă îl ai, Y sol) iar YAEC calculează G/T, Tsys, câștigul și eficiența reală a parabolei cu fluxul NOAA al zilei.",
             "1.9.23 - Manuale și în slovenă (38 de limbi complete); fereastra își amintește dimensiunea, poziția, starea maximizată și monitorul și, dacă nu încape pe ecran, se micșorează și revine în interior; caseta DEGRADARE cu min și max mereu vizibile și numele actualizat în Ajutor; manualul tehnic actualizat privind manualele din program.",
             "1.9.22 - Butoane GitHub și Ko-fi în bara de sus.",
@@ -66998,6 +67032,7 @@ namespace LunaCalc
             "της έκδοσης για macOS",
             "ΥΠΟΒΑΘΜΙΣΗ",
             "1.9.21 - Νέα γλώσσα: σλοβενικά (38 συνολικά).",
+            "1.9.25 - macOS: το YAEC σταματούσε στην εκκίνηση με «ControlCollection does not have that many controls» (χρονόμετρο ουράνιου θόλου)· η επιλεγμένη καρτέλα διαβάζεται πλέον με ασφάλεια. Ευχαριστούμε τον Selwyn ZL2BJO για την αναφορά.",
             "1.9.24 - Προϋπολογισμός EME: πραγματική απόδοση από μετρημένο ηλιακό θόρυβο. Εισάγετε Y Ήλιου (και, αν έχετε, Y εδάφους) και το YAEC βρίσκει G/T, Tsys, κέρδος και πραγματική απόδοση του πιάτου με τη ροή NOAA της ημέρας.",
             "1.9.23 - Εγχειρίδια και στα σλοβενικά (38 πλήρεις γλώσσες)· το παράθυρο θυμάται μέγεθος, θέση, μεγιστοποίηση και οθόνη και, αν δεν χωρά στην οθόνη, μικραίνει και επιστρέφει μέσα· πλαίσιο ΥΠΟΒΑΘΜΙΣΗ με ελάχιστο και μέγιστο πάντα ορατά και ενημερωμένο όνομα στη Βοήθεια· ενημέρωση του τεχνικού εγχειριδίου για τα εγχειρίδια μέσα στο πρόγραμμα.",
             "1.9.22 - Κουμπιά GitHub και Ko-fi στην επάνω γραμμή.",
@@ -68852,6 +68887,7 @@ namespace LunaCalc
             "a macOS-változat",
             "ROMLÁS",
             "1.9.21 - Új nyelv: szlovén (összesen 38).",
+            "1.9.25 - macOS: a YAEC indításkor leállt a «ControlCollection does not have that many controls» hibával (égbolt-kupola időzítő); a kiválasztott fület most biztonságosan olvassa. Köszönet Selwyn ZL2BJO-nak a jelzésért.",
             "1.9.24 - EME mérleg: valós hatásfok a mért napzajból. Adja meg a Nap Y-t (és ha van, a Föld Y-t), a YAEC a napi NOAA-fluxussal kiszámítja a G/T-t, Tsys-t, nyereséget és a parabola valós hatásfokát.",
             "1.9.23 - Kézikönyvek szlovénül is (38 teljes nyelv); az ablak megjegyzi a méretét, helyzetét, teljes méretű állapotát és a monitort, és ha nem fér el a képernyőn, kisebb lesz és visszakerül rá; a ROMLÁS mezőben a min és max mindig látható, a neve a Súgóban frissítve; a műszaki kézikönyv frissítve a programba épített kézikönyvekről.",
             "1.9.22 - GitHub és Ko-fi gombok a felső sávban.",
@@ -70706,6 +70742,7 @@ namespace LunaCalc
             "verzie pre macOS",
             "DEGRADÁCIA",
             "1.9.21 - Nový jazyk: slovinčina (spolu 38).",
+            "1.9.25 - macOS: YAEC sa pri spustení zastavil s «ControlCollection does not have that many controls» (časovač nebeskej klenby); vybraná karta sa teraz číta bezpečne. Ďakujeme Selwyn ZL2BJO za hlásenie.",
             "1.9.24 - Rozpočet EME: skutočná účinnosť zo zmeraného slnečného šumu. Zadajte Y Slnka (a ak máte, Y zeme) a YAEC z denného toku NOAA určí G/T, Tsys, zisk a skutočnú účinnosť paraboly.",
             "1.9.23 - Príručky aj v slovinčine (38 úplných jazykov); okno si pamätá veľkosť, polohu, maximalizáciu a monitor, a keď sa nezmestí na obrazovku, zmenší sa a vráti sa na ňu; rámček DEGRADÁCIA so stále viditeľným min a max a aktualizovaným názvom v nápovede; technická príručka aktualizovaná o príručkách v programe.",
             "1.9.22 - Tlačidlá GitHub a Ko-fi v hornej lište.",
@@ -72561,6 +72598,7 @@ namespace LunaCalc
             "različice za macOS",
             "DEGRADACIJA",
             "1.9.21 - Nov jezik: slovenščina (skupaj 38).",
+            "1.9.25 - macOS: YAEC se je ob zagonu ustavil z «ControlCollection does not have that many controls» (časovnik nebesnega svoda); izbrani zavihek se zdaj bere varno. Hvala Selwyn ZL2BJO za prijavo.",
             "1.9.24 - Proračun EME: dejanski izkoristek iz izmerjenega sončnega šuma. Vnesite Y Sonca (in, če ga imate, Y tal) in YAEC z dnevnim tokom NOAA izračuna G/T, Tsys, dobitek in dejanski izkoristek parabole.",
             "1.9.23 - Priročniki tudi v slovenščini (38 popolnih jezikov); okno si zapomni velikost, položaj, povečano stanje in zaslon, in če ne gre na zaslon, se zmanjša in vrne nanj; okvir DEGRADACIJA z vedno vidnima min in maks ter posodobljenim imenom v Pomoči; tehnični priročnik posodobljen glede priročnikov v programu.",
             "1.9.22 - Gumba GitHub in Ko-fi v zgornji vrstici.",
@@ -74660,7 +74698,7 @@ namespace LunaCalc
             g.Clear(Tema.Back);
             Rectangle cr = pnlKpi.ClientRectangle;
             // prima riga: collegamento, EIRP mia, EIRP del DX; seconda: perdita di tratta e S/N nei due sensi (con il Sole, se calcolato)
-            string[] tit = budgetEco && tabs != null && (tabs.SelectedTab == tpBudget || tabs.SelectedTab == tpBudgetD)
+            string[] tit = budgetEco && tabs != null && (SelTab(tabs) == tpBudget || SelTab(tabs) == tpBudgetD)
                 ? new string[] { Lang.T("ECO POSSIBILE"), Lang.T("EIRP mia").ToUpper(Lang.Cultura), Lang.T("RITARDO DELL'ECO"),
                     Lang.T("PERDITA DI TRATTA EME"), Lang.T("S/N del mio eco").ToUpper(Lang.Cultura), Lang.T("MARGINE SULLA SOGLIA") }
                 : new string[] { Lang.T("COLLEGAMENTO POSSIBILE"), Lang.T("EIRP mia").ToUpper(Lang.Cultura), Lang.T("EIRP del DX").ToUpper(Lang.Cultura),
@@ -74995,7 +75033,7 @@ namespace LunaCalc
             if (bandeAttive.Count == 0) return;
             int nf = bandeAttive[Math.Max(0, Math.Min(bandeAttive.Count - 1, cmbBand.SelectedIndex))];
             if (nf == curBand) return;
-            if (tabs != null && tabs.SelectedTab == tpBudgetD && Array.IndexOf(BandeDischi, nf) < 0 && Array.IndexOf(BandeDischi, curBand) >= 0)
+            if (tabs != null && SelTab(tabs) == tpBudgetD && Array.IndexOf(BandeDischi, nf) < 0 && Array.IndexOf(BandeDischi, curBand) >= 0)
             {
                 // nella linguetta dei dischi solo 432, 902 e 1296 MHz
                 cmbBand.SelectedIndex = bandeAttive.IndexOf(curBand);
@@ -75339,7 +75377,7 @@ namespace LunaCalc
             FillBudget(lvB, false);
             DimensionaTabB();
             if (lvS != null) FillBudget(lvS, true);
-            if (tabs != null && tpExcel != null && tabs.SelectedTab == tpExcel) RiempiExcel();
+            if (tabs != null && tpExcel != null && SelTab(tabs) == tpExcel) RiempiExcel();
             RiempiDebug();
         }
 
@@ -75820,7 +75858,7 @@ namespace LunaCalc
             tp.Controls.Add(pnlCieloScroll);
             Timer tm = new Timer();
             tm.Interval = 30000;
-            tm.Tick += (s, e) => { if (cieloOra && tabs != null && tabs.SelectedTab == tpCielo) pnlCielo.Invalidate(); };
+            tm.Tick += (s, e) => { if (cieloOra && tabs != null && SelTab(tabs) == tpCielo) pnlCielo.Invalidate(); };
             tm.Start();
         }
 
@@ -76791,8 +76829,8 @@ namespace LunaCalc
             trkWinCalc = DateTime.MinValue;
             AggiornaTracciamento(true);
             if (pnlPunt != null) pnlPunt.Invalidate();
-            if (dgChart != null && tabs != null && tabs.SelectedTab == tpDgrd) RecalcDgrd();
-            if (sky != null && tabs != null && tabs.SelectedTab == tpSky) RecalcSky();
+            if (dgChart != null && tabs != null && SelTab(tabs) == tpDgrd) RecalcDgrd();
+            if (sky != null && tabs != null && SelTab(tabs) == tpSky) RecalcSky();
             orizPassChiave = ""; orizPassDxChiave = ""; trkDxTerraChiave = "";
             if (pnlOriz != null) pnlOriz.Invalidate();
             if (pnlRum != null) pnlRum.Invalidate();
@@ -79578,7 +79616,7 @@ namespace LunaCalc
             tip.SetToolTip(lvEl, Lang.T("Elenchi delle stazioni EME") + "\u0001" + Lang.T("Clic sul titolo di una colonna per ordinare. Doppio clic su una riga: la stazione diventa il DX in tutto il programma, con il locator e, se l'elenco lo dice, antenna e potenza nel Budget EME."));
             root.Controls.Add(lvEl, 0, 2);
             tp.Controls.Add(root);
-            tabs.SelectedIndexChanged += (s, e) => { if (tabs.SelectedTab == tpElenchi) RiempiElenco(); };
+            tabs.SelectedIndexChanged += (s, e) => { if (SelTab(tabs) == tpElenchi) RiempiElenco(); };
         }
 
         void RiempiElenco()
@@ -80756,7 +80794,7 @@ namespace LunaCalc
             tmrGr.Interval = 200;
             tmrGr.Tick += (s, e) =>
             {
-                if (tabs == null || tabs.SelectedTab != tpGraves || !this.Visible) { GrControllaSuono(); return; }
+                if (tabs == null || SelTab(tabs) != tpGraves || !this.Visible) { GrControllaSuono(); return; }
                 pnlGr.Invalidate();
             };
             tmrGr.Start();
@@ -82153,7 +82191,7 @@ namespace LunaCalc
             skyTimer.Interval = 30000;
             skyTimer.Tick += (s, e) =>
             {
-                if (chkSkyLive.Checked && tabs.SelectedTab == tpSky && NowUtcMinute() != dtpSky.Value) dtpSky.Value = NowUtcMinute();
+                if (chkSkyLive.Checked && SelTab(tabs) == tpSky && NowUtcMinute() != dtpSky.Value) dtpSky.Value = NowUtcMinute();
             };
             skyTimer.Start();
         }
@@ -82686,10 +82724,10 @@ namespace LunaCalc
             };
             tabs.SelectedIndexChanged += (s, e) =>
             {
-                GruppoNav g = GruppoDi(tabs.SelectedTab);
-                if (g != null) g.Ultima = tabs.SelectedTab;
+                GruppoNav g = GruppoDi(SelTab(tabs));
+                if (g != null) g.Ultima = SelTab(tabs);
                 if (pnlNav != null) pnlNav.Invalidate();
-                if (tabs.SelectedTab == tpDgFreq) RecalcDgf(false);
+                if (SelTab(tabs) == tpDgFreq) RecalcDgf(false);
             };
         }
 
@@ -82717,7 +82755,7 @@ namespace LunaCalc
             pnlNav.BackColor = Tema.Back;
             Rectangle cr = pnlNav.ClientRectangle;
             navZone.Clear();
-            GruppoNav att = GruppoDi(tabs.SelectedTab);
+            GruppoNav att = GruppoDi(SelTab(tabs));
             float h1 = S(44), y1 = S(6);
             float x = S(12);
             // sei gruppi: se non entrano nella larghezza della finestra, il carattere dei gruppi si riduce (fino a 10 px)
@@ -82780,7 +82818,7 @@ namespace LunaCalc
                 x = S(14);
                 foreach (TabPage p in att.Pagine)
                 {
-                    bool on = p == tabs.SelectedTab, spenta = PaginaSpenta(p), sopra = object.Equals(navSopra, p);
+                    bool on = p == SelTab(tabs), spenta = PaginaSpenta(p), sopra = object.Equals(navSopra, p);
                     Font f = on ? fsb : fs;
                     float wt = g.MeasureString(p.Text, f).Width;
                     RectangleF r = new RectangleF(x, fascia.Top, wt + S(28), fascia.Height);
@@ -82922,7 +82960,7 @@ namespace LunaCalc
 
         void RiempiDebug()
         {
-            if (docDebug == null || tabs == null || tabs.SelectedTab != tpDebug) return;
+            if (docDebug == null || tabs == null || SelTab(tabs) != tpDebug) return;
             if (cmbDbgBudget != null && cmbDbgBudget.SelectedIndex != (budgetDisco ? 1 : 0))
             {
                 dbgSync = true;
@@ -83440,7 +83478,7 @@ namespace LunaCalc
 
             puntTimer = new Timer();
             puntTimer.Interval = 30000;
-            puntTimer.Tick += (s, e) => { if (tabs != null && tabs.SelectedTab == tpPunt) pnlPunt.Invalidate(); };
+            puntTimer.Tick += (s, e) => { if (tabs != null && SelTab(tabs) == tpPunt) pnlPunt.Invalidate(); };
             puntTimer.Start();
         }
 
@@ -84088,7 +84126,21 @@ namespace LunaCalc
             return Color.FromArgb(203, 213, 225);
         }
 
-        bool MondoVisibile() { return tabs != null && (tabs.SelectedTab == tpMondo || (tpMondoPol != null && tabs.SelectedTab == tpMondoPol)); }
+        // IC8TEM/Claude: con Mono (macOS) SelectedIndex può restare a 0 quando il TabControl non ha ancora, o non ha più,
+        // le pagine tra i suoi controlli, e SelectedTab lancia ArgumentOutOfRangeException dal timer (segnalazione di ZL2BJO):
+        // lettura protetta della pagina selezionata, null se non è disponibile
+        static TabPage SelTab(TabControl t)
+        {
+            if (t == null) return null;
+            try
+            {
+                int i = t.SelectedIndex;
+                return i >= 0 && i < t.TabPages.Count && i < t.Controls.Count ? t.SelectedTab : null;
+            }
+            catch (ArgumentOutOfRangeException) { return null; }
+        }
+
+        bool MondoVisibile() { return tabs != null && (SelTab(tabs) == tpMondo || (tpMondoPol != null && SelTab(tabs) == tpMondoPol)); }
 
         DateTime MondoMomento()
         {
@@ -84298,12 +84350,13 @@ namespace LunaCalc
             tabs.SelectedIndexChanged += (s, e) =>
             {
                 if (!MondoVisibile()) return;
-                bool pol = tabs.SelectedTab == tpMondoPol;
-                if (mondoRoot.Parent != tabs.SelectedTab)
+                bool pol = SelTab(tabs) == tpMondoPol;
+                TabPage stp = SelTab(tabs);
+                if (stp != null && mondoRoot.Parent != stp)
                 {
-                    tabs.SelectedTab.SuspendLayout();
-                    tabs.SelectedTab.Controls.Add(mondoRoot);
-                    tabs.SelectedTab.ResumeLayout(true);
+                    stp.SuspendLayout();
+                    stp.Controls.Add(mondoRoot);
+                    stp.ResumeLayout(true);
                 }
                 if (pol != mondoPol) { mondoPol = pol; mondoSporca = true; }
                 if (mondoSporca) pnlMondo.Invalidate();
@@ -85526,7 +85579,7 @@ namespace LunaCalc
         // ---------- Linguette fisse, tema e caratteri ----------
 
         public const string NomeProgramma = "YAEC - Yet Another EME Calc";
-        public const string Versione = "1.9.24";
+        public const string Versione = "1.9.25";
         public static string TitoloProgramma { get { return NomeProgramma + " " + Versione + " - " + Lang.T("a cura di Costantino IC8TEM"); } }
         string TitoloFinestra()
         {
@@ -85565,9 +85618,9 @@ namespace LunaCalc
                 freqTimer.Tick += (s, e) =>
                 {
                     freqTimer.Stop();
-                    if (tabs.SelectedTab == tpSky) RecalcSky();
-                    if (tabs.SelectedTab == tpDgrd) RecalcDgrd();
-                    if (tabs.SelectedTab == tpTrack) AggiornaTracciamento(true);
+                    if (SelTab(tabs) == tpSky) RecalcSky();
+                    if (SelTab(tabs) == tpDgrd) RecalcDgrd();
+                    if (SelTab(tabs) == tpTrack) AggiornaTracciamento(true);
                 };
             }
             freqTimer.Stop();
@@ -86337,7 +86390,7 @@ namespace LunaCalc
 
             trkTimer = new Timer();
             trkTimer.Interval = 1000;
-            trkTimer.Tick += (s, e) => { if (tabs != null && tabs.SelectedTab == tpTrack) AggiornaTracciamento(false); };
+            trkTimer.Tick += (s, e) => { if (tabs != null && SelTab(tabs) == tpTrack) AggiornaTracciamento(false); };
             trkTimer.Start();
         }
 
@@ -88391,7 +88444,7 @@ namespace LunaCalc
             RiempiTabellaDg();
             if (tabs != null)
             {
-                if (!complessi && (tabs.SelectedTab == tpSolar || tabs.SelectedTab == tpDebug || tabs.SelectedTab == tpExcel)) tabs.SelectedTab = tpTrack;
+                if (!complessi && (SelTab(tabs) == tpSolar || SelTab(tabs) == tpDebug || SelTab(tabs) == tpExcel)) tabs.SelectedTab = tpTrack;
                 tabs.Invalidate();
                 if (pnlNav != null) pnlNav.Invalidate();
             }
@@ -88961,6 +89014,7 @@ namespace LunaCalc
             Lang.T("1.9.2 - Nuova linguetta Rumore del cielo (Skynoise) in Pianificazione: temperatura d'antenna calcolata con il metodo di G8ONH e G4SWX dal diagramma completo dell'antenna (file .out del NEC, YA-NEC o fascio gaussiano) e dalla mappa del cielo (Remazeilles, Haslam, GSM 2008 o LFmap) a 50, 144, 432 MHz e 23 cm, con il percorso della Luna nel mese, la temperatura durante il passaggio per te e per il DX, l'effetto sul Budget EME yagi e il confronto con DJ9BV; collaudo automatico in compila.bat; nel manuale TEORIA E CONSIGLI SULL'EME il rumore del cielo con le fonti a confronto, il guadagno dei dischi (PE1RKI o calcolo per aliquote, Ruze), il primo fuoco sopra i 2320 MHz, la rotazione dell'illuminatore e la Luna illuminata dal fascio (BWF)."),
             Lang.T("1.9.3 - Nomi dei pacchetti uguali a quelli di YA-MS (-windows-x64/-x86/-arm64, -windows7-x64/-x86, -mac-apple-silicon, -mac-intel, -linux-x64/-arm64/-armv7l/-x86, -raspberry-pi-64bit/-32bit, -alpine-x64/-arm64); pacchetti .rpm, Arch e Slackware anche per ARM; nelle note della release una tabella con il collegamento a ogni pacchetto per ogni sistema. Questa versione contiene anche i file con i vecchi nomi, solo per l'aggiornamento automatico dalla 1.9.1 e dalla 1.9.2."),
             Lang.T("1.9.5 - Budget EME yagi e dischi: costo di 0,1 dB di perdita in più prima del preampli (PA3CSG) e nuova sezione Prova della stazione con il G/T sul cielo freddo e il fattore Y previsto su Sole, Luna, Cas A e terreno (G3LTF, EMECalc di VK3UM); Budget EME dischi: calo dell'illuminazione al bordo e rete del disco, con la Tant stimata da cielo, ricaduta e rete, e il G/T misurato da G3LTF a confronto; nuovo paragrafo nel manuale; riga ΔT minimo misurabile con la banda passante e il tempo d'integrazione τ (Antenna Engineering Handbook, eq. 41-21); terreno del DX: orizzonte SRTM1 attorno al suo locator nella linguetta Il mio orizzonte, con finestre comuni, barra delle 24 ore, Volta celeste e Stazioni da provare che ne tengono conto (locator di almeno 6 caratteri); ROS dell'antenna nella prova della stazione (AEH eq. 41-19); diametro del Sole da 0,524° a 0,542° con la distanza Terra–Sole; nota «YAEC calcola, non progetta apparati» nelle fonti e nei consigli."),
+            Lang.T("1.9.25 - macOS: YAEC si fermava all'avvio con «ControlCollection does not have that many controls» (timer della Volta celeste); lettura protetta della linguetta selezionata. Grazie a Selwyn ZL2BJO per la segnalazione."),
             Lang.T("1.9.24 - Budget EME: efficienza reale dal rumore solare misurato. Inserisci Y Sole (e, se l'hai, Y terra) e YAEC ricava G/T, Tsys, guadagno ed efficienza reale della parabola con il flusso NOAA del giorno."),
             Lang.T("1.9.23 - Manuali anche in sloveno (38 lingue complete); la finestra ricorda dimensione, posizione, stato massimizzato e monitor e, se non entra nello schermo, si riduce e torna dentro; riquadro DEGRADAZIONE con min e max sempre visibili e con il nome aggiornato nell'Aiuto; manuale tecnico aggiornato sui manuali dentro il programma."),
             Lang.T("1.9.22 - Pulsanti GitHub e Ko-fi nella barra in alto."),
@@ -90580,7 +90634,7 @@ namespace LunaCalc
                 grazie.Add(new string[] { Lang.T("per il controllo in regime di"), Lang.T("beta-tester"), "IZ7NLJ|Fabio", "I2NOY|Maurizio", "IK4GNG|Gilberto" });
                 grazie.Add(new string[] { Lang.T("per le notizie di sviluppo"), Lang.T("sulle frequenze sopra i 432 MHz"), "HA5OLA|Robert" });
                 grazie.Add(new string[] { Lang.T("per l'idea della linguetta"), Lang.T("Stazioni da provare"), "IW5DHN|Matteo" });
-                grazie.Add(new string[] { Lang.T("per l'aiuto nello sviluppo"), Lang.T("della versione per macOS"), "DL6KAI|Randolf" });
+                grazie.Add(new string[] { Lang.T("per l'aiuto nello sviluppo"), Lang.T("della versione per macOS"), "DL6KAI|Randolf", "ZL2BJO|Selwyn" });
                 grazie.Add(new string[] { Lang.T("per l'incitamento a non mollare"), Lang.T("nell'ambiente dell'EME"),
                     "NJ9R|Relu|0|" + FumettoGrazie("NJ9R", "Relu", "“2M EME the easy way… the secret sauce to success”", "PREF, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13, 1.14") });
                 grazie.Add(new string[] { Lang.T("un pensiero e un ricordo a"), Lang.T("Giorgio IK1UWL, pioniere italiano dell'EME"),
@@ -91547,7 +91601,7 @@ namespace LunaCalc
                     else tileFailed.Add(key);
                     ((WebClient)s).Dispose();
                     if (map != null) map.Invalidate();
-                    if (pnlPunt != null && tabs != null && tabs.SelectedTab == tpPunt) pnlPunt.Invalidate();
+                    if (pnlPunt != null && tabs != null && SelTab(tabs) == tpPunt) pnlPunt.Invalidate();
                     AvviaScaricamenti();
                 };
                 try { wc.DownloadDataAsync(new Uri(url)); }
@@ -93097,7 +93151,7 @@ namespace LunaCalc
             };
             tabs.SelectedIndexChanged += (s, e) =>
             {
-                TabPage sel = tabs.SelectedTab;
+                TabPage sel = SelTab(tabs);
                 if (sel == tpTrack) AggiornaTracciamento(true);
                 if (sel == tpSolar) AggiornaTabellaSfu();
                 if (sel == tpSky) RecalcSky();
