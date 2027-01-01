@@ -648,7 +648,10 @@ jobs:
 
   macos:
     needs: [ windows, macos-gdiplus ]
-    runs-on: macos-latest
+    # 01/01/2027: i Mac arm64 di GitHub non venivano assegnati ("not acquired ... capacity constraints"); il job impacchetta
+    # soltanto (.app e .dmg, nessuna compilazione per architettura), quindi va bene anche il Mac Intel
+    runs-on: macos-15-intel
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
